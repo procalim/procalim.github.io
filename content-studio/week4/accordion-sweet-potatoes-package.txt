@@ -6,9 +6,9 @@ Potatoes (p173). The sell: the trick is from the book (true: N° 026 uses two ch
 ===== COVER TITLE (not the video's hook) =====
 بطاطا حلوة أكورديون 🍠 / Accordion Sweet Potatoes 🍠
 
-===== CAPTION =====
-مقرمشة من برّا وطرية من جوّا 🍠🥢
-Crispy outside, soft inside. Two chopsticks do it.
+===== CAPTION (193 characters; the dish name first, 28 Nov: research/keywords-2026-11-28.md) =====
+بطاطا حلوة أكورديون، مقرمشة من برّا وطرية من جوّا 🍠🥢
+Crispy accordion sweet potatoes, soft inside.
 حيلة العودين من كتابي، واحدة من ٣٦١ وصفة حلال 📖
 الكتاب بالبايو، اكتب «أكورديون» وببعتلك الوصفة
 
@@ -52,3 +52,6 @@ Here's your recipe 🤍 Accordion Sweet Potatoes 🍠🥢 (serves 2, halal)
 The secret: the chopsticks stop every cut at the same depth, so the block fans open and stays in one piece 🥢
 
 ===== MESSAGE 2: as week4/three-reels-dm-package.txt (the free PDF, then the book page) =====
+
+===== ALT TEXT (Advanced settings) =====
+بطاطا حلوة أكورديون مقرمشة بالفرن، مقطّعة بعودين صيني / Crispy accordion sweet potatoes, sliced between two chopsticks and roasted
