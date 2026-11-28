@@ -241,3 +241,9 @@ THE LOCK form: the failure as a question on the first card, the answer only on t
 | «زيت بمي المعكرونة؟» / "Oil in the pasta water?" | «بيطوف، وبيخلّي الصوص يزحلق» / "It floats, and the sauce slides off" | stir in the first minutes instead |
 | «نواة الأفوكادو بتمنعه يسوّد؟» / "Does the pit stop the browning?" | «بتحمي اللي تحتها بس» / "Only where it touches" | air causes the browning; cover the surface |
 | «الملح بيخلّي المي تغلي أسرع؟» / "Does salt make water boil faster?" | «الفرق جزء من درجة» / "A fraction of a degree" | salt is for taste |
+
+## Naming the end in the hook (28 Nov, the owner: «الهوك هل صحيح لازم تذكر بالاخر ولا لا؟»)
+Not in a long video. On a 29 s reel «بالآخر» tells the viewer the answer is far away, and it reads as bait; the promise
+(«في غلطة وحدة…») is the loop on its own, and one reminder card just before the reveal («والغلطة؟ ثواني وبتشوفها 👀»)
+re-opens it. On a 6-8 s reel the end is close and «بالآخر» costs nothing. No study measures either way; our own reads
+decide.
