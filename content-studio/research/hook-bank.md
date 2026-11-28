@@ -179,3 +179,17 @@ Food-ready: 12 «يمكن عم تعملوا هالغلطة؟», 16 «بطّلو�
 عمري…», 37 «شوف كيف بتتغير بالفرن 👀».
 Used, 27 Nov, Accordion Sweet Potatoes: V1 hook 35 «طلع إني عم بقطّع البطاطا غلط طول عمري…» against V2 the proven aunt;
 re-hook from 30 «السر كله بعودين صيني 🥢»; hook 2 from 37 «شوف كيف بتتغير بالفرن 👀». The Trial read decides.
+
+## THE LOCK: the text that holds from the first second to the last (28 Nov)
+The owner: «شوف نوع هوك تاكست ... بمسك المشاهد من اول ثانية للثانية الاخيرة ... فيديو 7.5 ثواني ... الاكمال من 60 ل 70%».
+The type: one open loop, opened in the first second and closed only by the last frame. A hook that answers itself in
+the middle (a trick shown at 2 s) lets the viewer go; our sweet potato's «استنى آخر ثانية…» came at 8.5 s and was vague,
+and the line slid. Three parts:
+1. The first card names the payoff and says it comes at the end, in the person's shape that already stops the scroll:
+   «لما خالتك تسمع القرمشة بالآخر 😳🔊». The payoff is a sound, a reveal or a number the viewer can only get at the end.
+2. The middle card gives value without closing the loop (the trick: «السر كله بعودين صيني 🥢»).
+3. The last 2.5 s count down to the payoff: «ارفع الصوت… ٣ 🔊», «٢», «١». Then the payoff, then the loop.
+From the banks: Kienobi 37 "Watch ___ change after I ___" («شوف شو بيصير فيها بالفرن 👀», when frame one is raw), 34
+"Crazy to think ___" (answered by the last frame), and the old list's 12 "Here's what actually happened...". Outside
+evidence is creator reports, not studies: open-loop rewrites from 19% to 37% and 21% to 40% completion (HookConfessions),
+Meta counting sound-on views, and replays counted for completion. Our own read decides.
