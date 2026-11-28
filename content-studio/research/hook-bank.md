@@ -212,3 +212,32 @@ one, the answer only on the last frame (a short answer card on the payoff). Hala
 | Week-old eggs peel cleaner than fresh ones | «البيض الطازة أصعب بالتقشير 🥚» / "Fresh eggs are harder to peel 🥚" | «بيض عمره أسبوع» / "Use week-old eggs" | the ramen eggs |
 | Tomatoes lose their aroma in the fridge | «البندورة بالتلاجة بتفقد طعمها 🍅» / "Fridge tomatoes lose their flavour 🍅" | «خلّيها برّا لحد ما تقطّعها» / "Keep them out until you cut them" | the salad, the pico |
 Each answer is a reason to save the reel: the fact is the kitchen value, the video is the show.
+
+## THE FORBIDDEN, proven (28 Nov, the owner: «شفت الفرق بين الاثنين؟ طابق اشي بجيب نتيجة»)
+The Loaded Sweet Potato, the same video twice: «لما الكوتش يقلك «ممنوع الأكل الطيب» 😏» 27,000 views; «لما رفيقك بالجيم
+يسألك «شو بتاكل؟» 💪» 5,000. The winner: someone with authority, a «ممنوع» on a pleasure, and 😏 (we break it, and the food
+is why). The loser asks a neutral question. The first card copies the winner's build:
+«لما [صاحب سلطة] يقلك «ممنوع [متعة]» 😏». The coach (diet food), the doctor («ممنوع المقلي», fried food), mum
+(«عنا أكل بالبيت», takeaway at home), the diet («الدايت بيبلّش بكرا»).
+
+## FAILURE HOOKS from the research (28 Nov; research_notes/علم الطبخ من ماكغي وكينجي/; facts only, our words)
+THE LOCK form: the failure as a question on the first card, the answer only on the payoff.
+| The failure (first card) | The answer (on the payoff) | The fact |
+|---|---|---|
+| «البيض ما بيتقشّر؟ الغلط من أول دقيقة 🥚» / "Eggs won't peel? It's the first minute 🥚" | «حطه بمي بتغلي، مش باردة» / "Into boiling water, not cold" | a hot start peels clean far more often (Kenji's tests, over 90% against about half) |
+| «صوص الجبنة صار محبّب؟ 🧀» / "Grainy cheese sauce? 🧀" | «غلّيته: طفّي النار قبل الجبنة» / "You boiled it: heat off before the cheese" | boiling squeezes the cheese proteins; bagged shredded and aged cheese make it worse |
+| «المايونيز فرط؟ ما خرب 🥄» / "Split mayo? It's not ruined 🥄" | «صبّيت الزيت بسرعة: نقطة نقطة بالأول» / "Too fast: drop by drop at first" | an emulsion needs the oil slowly at the start |
+| «الحلّوم ما بيسيح… ليش؟» / "Why won't halloumi melt?" | «مش عناد، كيمياء» / "Not stubborn. Chemistry" | its high pH and the calcium kept in the curd hold the protein net |
+| «تحمير اللحمة بيحبس العصارة؟ 🥩» / "Does searing seal in juice? 🥩" | «لا، التحمير للطعم» / "No. Searing is for flavour" | seared first loses as much juice or more (McGee, Kenji) |
+| «الشورت ريبس قاسية؟ وقّفت بكير ⏱️» / "Tough short ribs? You stopped early ⏱️" | «الكولاجين بدو ساعات على نار هادية» / "Collagen needs hours on low heat" | collagen turns to gelatin from about 70°C over hours |
+| «التتبيلة بتوصل لجوّا اللحمة؟» / "Does a marinade reach the middle?" | «ملّيمترات بس، الملح هو اللي بيوصل» / "A few millimetres. Salt goes deeper" | flavour stays near the surface |
+| «الليمون بيعجّن الدجاج… اللبن لا 🍋» / "Lemon turns chicken mushy. Yogurt doesn't 🍋" | «اللبن حامض ألطف» / "Yogurt is the gentler acid" | strong acid softens only the surface |
+| «الكفتة بتوقع عن السيخ؟» / "Kofta falling off the skewer?" | «اعجنها مع الملح لحد ما تلزق» / "Knead it with salt till it sticks" | salt binds minced meat |
+| «أجنحة بالفرن بتقرمش زي المقلي؟» / "Oven wings as crisp as fried?" | «بيكنج باودر وملح وليلة بالتلاجة مكشوفة» / "Baking powder, salt, a night uncovered in the fridge" | dry skin and a higher pH brown and crisp |
+| «العصارة الحمرا بالستيك دم؟ 🥩» / "Is the red juice in steak blood? 🥩" | «لا، ميوغلوبين» / "No. Myoglobin" | the blood is drained at slaughter; the red is the muscle's pigment (a halal-trust fact) |
+| «النبيذ بيتبخّر بالطبخ؟» / "Does wine cook off?" | «بعد ساعة غلي بيضل حوالي ٢٥٪» / "After an hour, about 25% stays" | USDA retention data (Augustin 1992): why our book cooks without it |
+| «بزر الفلفل هو الحار؟ 🌶️» / "Are the seeds the hot part? 🌶️" | «لا، العروق البيضا» / "No. The white pith" | capsaicin sits mostly in the pith |
+| «المي بتطفي الحار؟» / "Does water put out chilli heat?" | «لا، الحليب، حتى الخالي الدسم» / "No. Milk, even skim" | milk protein does the work (Penn State, 2019) |
+| «زيت بمي المعكرونة؟» / "Oil in the pasta water?" | «بيطوف، وبيخلّي الصوص يزحلق» / "It floats, and the sauce slides off" | stir in the first minutes instead |
+| «نواة الأفوكادو بتمنعه يسوّد؟» / "Does the pit stop the browning?" | «بتحمي اللي تحتها بس» / "Only where it touches" | air causes the browning; cover the surface |
+| «الملح بيخلّي المي تغلي أسرع؟» / "Does salt make water boil faster?" | «الفرق جزء من درجة» / "A fraction of a degree" | salt is for taste |
