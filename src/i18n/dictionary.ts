@@ -557,10 +557,10 @@ export const dictionary = {
      what a searcher is looking for and closes with the reason to click —
      price, delivery, refund. Kept short enough to survive Google's truncation.
      عناوين مكتوبة لنتيجة البحث لا للصفحة نفسها. */
-  "seo.home.title": { ar: "كتاب طبخ رقمي: ٣٦١ وصفة تجعلك تطبخ كالمطاعم", en: "Cook Like a Chef: 361-Recipe Digital Cookbook" },
+  "seo.home.title": { ar: "📖 كتاب طبخ رقمي: ٣٦١ وصفة تجعلك تطبخ كالمطاعم 👨‍🍳", en: "👨‍🍳 Cook Like a Chef: 361-Recipe Digital Cookbook 📖" },
   "seo.home.desc": {
-    ar: "اختر صورة تشتهيها، وبعد ساعة يكون الطبق نفسه على سفرتك. ٣٦١ وصفة مصوّرة بمقادير دقيقة من مطبخ الشيف أحمد سلامة. تحميل فوري وضمان استرداد ٣٠ يوماً.",
-    en: "Pick a photo that makes you hungry, and an hour later it's on your table. 361 photographed chef recipes with exact measurements. $14.99 · 30-day refund.",
+    ar: "🍽️ تخيّل عائلتك تسكت من أول لقمة… ثم تسألك: «من وين تعلّمتها؟» ٣٦١ وصفة مصوّرة خطوة بخطوة من مطبخ الشيف أحمد سلامة. ✨ ابدأ الليلة، تحميل فوري.",
+    en: "🍽️ Imagine the table going quiet at the first bite, then: “Where did you learn this?” 361 photographed chef recipes, step by step. ✨ Start tonight.",
   },
   "seo.shop.title": { ar: "الكتاب الكامل والصلصات الخمس", en: "The Book & The Five Sauces" },
   "seo.shop.desc": {
