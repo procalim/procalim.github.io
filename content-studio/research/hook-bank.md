@@ -247,3 +247,6 @@ Not in a long video. On a 29 s reel «بالآخر» tells the viewer the answer
 («في غلطة وحدة…») is the loop on its own, and one reminder card just before the reveal («والغلطة؟ ثواني وبتشوفها 👀»)
 re-opens it. On a 6-8 s reel the end is close and «بالآخر» costs nothing. No study measures either way; our own reads
 decide.
+A FORBIDDEN hook has to be true to life: a coach does ban junk food («ممنوع الأكل الطيب»), nobody's coach bans potatoes
+(the owner, 28 Nov: «هاي كذبة»). When no believable person forbids the dish, the situation carries it: «لما تكون عالدايت
+ونفسك بشي مقرمش 😏».

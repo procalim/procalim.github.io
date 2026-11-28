@@ -10,3 +10,13 @@ node $B kE.png "احفظها 📌 والوصفة بالكتاب 📖" "Save it �
 # frames; the cards 0-40 kH, 41-54 c5, 55-68 c4, 69-82 c3, 83-96 c2, 97-111 c1, 112-139 kE. The sound: the stems cut with
 # the picture (8 ms fades), the music from 5.963 s, the snap at 0.315 s, the toast crunch at 4.772 s (-10 dB) and 5.188 s
 # (-4 dB); +16 dB into the house limiter at 0.80. The full filter graph: /home/user/acc/coach.sh in the sandbox.
+
+# THE DIET version, 7.17 s (28 Nov). The owner: «الخوارزميات ما بتدعم فيديو مدته 5 ثواني» and «هاي كذبة. مين كوتش بيحكي
+# للشخص ممنوع تاكل بطاطا؟ ... اعطيني هوك زي العالم». The coach card never went out. The first card now a true situation in
+# the winner's frame (the diet, a craving, 😏): «لما تكون عالدايت ونفسك بشي مقرمش 😏» / "On a diet, craving something
+# crispy 😏" (0-2.6 s); the squaring (a knife move) back in for length, still no peeling and no raw potato. Picture: orig
+# 20-40, 84-125, 134-214, 261-288 (172 frames); zoom on the first 47; cards: the hook 0-62, «ارفع الصوت… ٥ ٤ ٣ ٢ ١» 63-143,
+# «احفظها 📌 والوصفة بالكتاب 📖» 144-171. Sound: stems in [0.8333,1.7083] [3.5,5.25] [5.5833,8.9583] [10.875,end], the music
+# from 4.629 s, the crunch at 6.105 s and 6.522 s. -14.9 LUFS. Sandbox /home/user/acc/coach7.sh. Media
+# dceda4a7-fb02-4d26-8cd8-6201c0ab9ae4.
+node $B kH.png "لما تكون عالدايت ونفسك بشي مقرمش 😏" "On a diet, craving something crispy 😏" 960 50 44
