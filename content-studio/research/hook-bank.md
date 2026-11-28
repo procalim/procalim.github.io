@@ -193,3 +193,22 @@ From the banks: Kienobi 37 "Watch ___ change after I ___" («شوف شو بيص�
 "Crazy to think ___" (answered by the last frame), and the old list's 12 "Here's what actually happened...". Outside
 evidence is creator reports, not studies: open-loop rewrites from 19% to 37% and 21% to 40% completion (HookConfessions),
 Meta counting sound-on views, and replays counted for completion. Our own read decides.
+
+## SCIENCE HOOKS (28 Nov, the owner, with Harold McGee's On Food and Cooking and Kenji López-Alt's The Food Lab:
+«هل تستطيع أن تستخلص منه معلومات قوية تفيد محتوانا ... كهوك في بداية الفيديو»)
+On Food and Cooking: first published 1984, revised 2004 (not 80 years). The facts below are kitchen science covered by
+these books and food-science sources, in our words, no quotes. Each one is THE LOCK: the claim or the question on frame
+one, the answer only on the last frame (a short answer card on the payoff). Halal throughout.
+| Fact | First card (AR / EN) | The answer card at the end | Fits |
+|---|---|---|---|
+| Searing makes flavour (browning); it does not seal juices in | «تحمير اللحمة ما بيحبس العصارة… ليش منحمّرها؟ 🥩» / "Searing doesn't seal in juices. So why do it? 🥩" | «عشان الطعم، مش العصارة» / "For flavour, not juice" | v4 steak sandwich, the short ribs |
+| Cold storage turns potato starch to sugar: they brown and burn before they crisp | «البطاطا من التلاجة بتحترق قبل ما تقرمش 😳» / "Fridge potatoes burn before they crisp 😳" | «خزّنها برّا التلاجة» / "Store them out of the fridge" | v1 smashed potatoes, any potato |
+| Slow oven heat gives sweet potato's enzyme time to make sugar; the microwave rushes past it | «البطاطا الحلوة بالفرن أحلى من المايكرويف… ليش؟ 🍠» / "Oven sweet potato is sweeter than microwaved. Why? 🍠" | «الفرن البطيء بيعطي الإنزيم وقت» / "Slow heat gives the enzyme time" | the accordion, the sweet potato bowl |
+| Young, moist cheese (mozzarella) stretches; aged cheese breaks into oil | «ليش جبنتك ما بتمطّ؟ الجواب بالآخر 🧀» / "Why won't your cheese stretch? Answer at the end 🧀" | «موزاريلا طازة، مش جبنة معتّقة» / "Young mozzarella, not aged cheese" | v2 and v3 the rolls |
+| Chilli heat dissolves in fat, not water; dairy protein lifts it off | «المي ما بتطفي الحار… شو بيطفيه؟ 🌶️» / "Water won't kill chilli heat. What will? 🌶️" | «اللبن 🥛» / "Yogurt or milk 🥛" | the ramen, any spicy dish |
+| Bread stales fastest at fridge temperature; the freezer stops it | «الخبز بالتلاجة بيبيس أسرع من برّا 😳» / "Bread goes stale faster in the fridge 😳" | «الفريزر، مش التلاجة» / "Freeze it, don't chill it" | v4 the sandwich, any bread |
+| A crowded pan steams the meat instead of browning it | «ليش لحمتك بتسلق بدل ما تتحمّر؟» / "Why does your meat boil instead of brown?" | «المقلاة مزحومة: على دفعتين» / "Crowded pan: cook in two batches" | v2 the beef |
+| Cold onions release less of the tear gas when cut | «بدك تقطّع بصل بدون دموع؟ 🧅» / "Cut onions without crying? 🧅" | «١٠ دقايق بالفريزر قبل» / "10 minutes in the freezer first" | v2 the onions |
+| Week-old eggs peel cleaner than fresh ones | «البيض الطازة أصعب بالتقشير 🥚» / "Fresh eggs are harder to peel 🥚" | «بيض عمره أسبوع» / "Use week-old eggs" | the ramen eggs |
+| Tomatoes lose their aroma in the fridge | «البندورة بالتلاجة بتفقد طعمها 🍅» / "Fridge tomatoes lose their flavour 🍅" | «خلّيها برّا لحد ما تقطّعها» / "Keep them out until you cut them" | the salad, the pico |
+Each answer is a reason to save the reel: the fact is the kitchen value, the video is the show.
