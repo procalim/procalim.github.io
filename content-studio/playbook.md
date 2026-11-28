@@ -17,6 +17,24 @@ that fails one does not go out until it is fixed. After posting, one change at a
 The read: at 24 h, not at 1 h. Reach, skip, average watch, sends a 1,000, and the second where the curve goes flat. The
 next reel changes the one gate that failed.
 
+### THE LAST SECONDS (28 Nov, the owner: «المشكلة بالثواني الأخيرة، من الثانية 5 للثانية الأخيرة ... نشتغل على سيستم نخلي الشخص يضل للآخر»)
+Read from the Loaded Sweet Potato (followers' copy, 15.25 s, 24,671 views, skip 26.7%, 12% at the end), its line against
+its cards (edits/sweet-potato-bowl/notes.md):
+| seconds | the line | on screen | what it says |
+|---|---|---|---|
+| 0-5 | 100% to 61% | the hook, the halving, «بالفرن عالوجه… مش عالقشرة» | the opening loss (the hook is solved; skip 26.7%) |
+| 5-7 | 61% to 54% (3.5 a second) | «لما الدايت بيبلّش بكرا 😅» | the flattest part: a new, specific line |
+| 7-12 | 54% to 29% (5 a second, the steepest after 5 s) | the toppings one by one; «استنى آخر ثانية…» from 8.5 s | a vague promise over a repeated beat (layer, layer, layer) |
+| 12-15 | 29% to 12%, 8 points in the last second | the cheese pull at 12.3 s, then 3 s of save card, the bite, his head back | the payoff came and the video went on |
+The rules for every second after 5:
+1. The promise is named in the first card and is concrete (a sound, a pull, a number), never «استنى آخر ثانية».
+2. A repeated beat (topping after topping, cut after cut) gets 1.5 s at most, as jump cuts.
+3. Something visibly changes every second; no shot after 5 s holds longer than 1 s unless it is the payoff.
+4. The last 2.5 s count down to the payoff («٣ ٢ ١»).
+5. The video ends at most 1 s after the payoff starts, on a frame that loops to frame one; the save line sits on the
+   payoff, not after it.
+The accordion LOCK version (9594060e) is the first reel built on these: the payoff at 6.38 s, the end at 7.54 s.
+
 ## THE DOOR (the formula v2, the owner, 24 Nov: «اعطيني حل»)
 Our own reads decide it, not taste. The crunchwrap on the 26 s template: skip 47.3%, 68% gone by 2 s inside the
 living-room skit, 21 more points on the prep to 6 s, then flat, and the ones who stayed liked, saved and commented above
@@ -255,3 +273,4 @@ prompts/_template-kevin-motion-26s.txt). A reference video is read by Higgsfield
 | 2026-11-28 | Originality, closed | 0 | the owner: «فيديوهاتي ما هي مطابقة لأي حدا تاني ... الموتيشن كنترول ... حسابي صحي ما عليه إشي ... في كثير فيديوهات مطابقة لنفس الحركة بس المطبخ والشخص مختلف» | the owner's account status is healthy; a motion-control copy with his face and his kitchen is not an identical repost, and Instagram's swap covers identical reposts only. Closed: no further originality checks. The open problem stays completion | I raised a check the owner had already answered | the work is the line: flat after 4-5 s |
 | 2026-11-28 | The sweet potato at 24,500; the accordion pinned and the book's recipe; the next four planned | 12, 0-3 | the owner: «ارجع اعطيني التعليق المثبت تاع البطاطا الاكوريدان والوصفة اللي من الكتاب بس بالبطاطا الحلوة. وجهزت لها في 4 فيديوهات، شوفهم بس ما تعملهم ... فيديو البطاطا الحلوة وصل الى الان كمان 24500» | the sweet potato (followers' copy): 24,500 views. The accordion DM now the book's N° 026 Accordion Potatoes (p173) word for word with sweet potato (696 / 813 characters). The four jobs (d9f79077, 353c73e3, aff8aef0, 810aecf6) watched; THE LOCK plan per video in edits/next4-lock-plan.md, nothing edited | | the plan waits on the accordion's read |
 | 2026-11-28 | Who sees the reel | 12 | the owner: «في بعض جمهور ... مهتم وهم اللي بيكملوا، وفي بعض جمهور ... مش مهتمين ... بيعمل سكيب ... حطيت الكلمات ... انه هذا المحتوى ... ما بيطلع للناس اللي انا مش مهتم لهم» | his reason is right (a wrong first audience skips and stops the reel); the hide list cannot do it: it filters only what he sees and does not choose who sees his reels. What tells Instagram the audience: the dish and "halal recipes" words in Arabic first in the caption, the name field and the on-screen text; one niche every day; the first viewers' saves and sends. The one tool that picks the audience: a paid boost with his own audience (Jordan and Saudi, 25-44, cooking and recipes interests), only with his budget | | the audience is chosen by the post's words and a paid audience, not by the hide list |
+| 2026-11-28 | THE LAST SECONDS | 4-12 | the owner, with the sweet potato at 24,671 views, skip 26.7%, 12% at 15 s: «المشكلة بالثواني الأخيرة، من الثانية 5 للثانية الأخيرة ... نجرب بطاطا الأكوردان اليوم» | the line read against the cards: 5-7 s the flattest (a new specific line), 7-12 s the steepest (toppings one by one under a vague «استنى آخر ثانية»), the last second 8 points (3 s after the payoff). Five rules for every second after 5, written under THE SYSTEM | the sweet potato ran 3 s past its payoff | the end at most 1 s after the payoff |
