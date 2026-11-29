@@ -250,3 +250,15 @@ decide.
 A FORBIDDEN hook has to be true to life: a coach does ban junk food («ممنوع الأكل الطيب»), nobody's coach bans potatoes
 (the owner, 28 Nov: «هاي كذبة»). When no believable person forbids the dish, the situation carries it: «لما تكون عالدايت
 ونفسك بشي مقرمش 😏».
+
+## CORRECTION, 29 Nov: public against Trial is not a fair test (the owner: «الجمهور غير مهتم»)
+A Trial reel goes to non-followers only; the public post reaches followers first. Every pair we have shows the gap:
+| Reel | public skip | Trial skip |
+|---|---|---|
+| Loaded Sweet Potato | 26.0% (the coach hook) | 39.2% (the gym-buddy hook) |
+| Accordion | 44.8% | 59.9% |
+| Beef and cheese rolls | 25.4% | 46.4% |
+About 15-20 points of skip come from who sees it, not from the video. So THE FORBIDDEN "proof" above (the coach 27,000
+against the gym buddy 5,000) is not a proof: the coach card went out public, the gym-buddy card as the Trial. Which hook
+is stronger is still unknown. From now on hooks are compared Trial against Trial or public against public, never across.
+On the Trials the viewers who stay engage above the account's usual (the rolls Trial: share 0.5%, like 0.9%, save 0.6%).
