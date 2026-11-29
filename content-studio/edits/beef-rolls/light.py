@@ -1,3 +1,4 @@
+# WITHDRAWN 29 Nov with v7: a single curve on the whole frame lifts the blacks to grey. Kept for the record only.
 # Lift a dark generation's light shot by shot to its reference, keeping the blacks (29 Nov, the rolls v7).
 # Run in the Higgsfield sandbox /home/user/next4 with v2.mp4 (the generation) and ref2.mp4 (the reference, media 3429772a).
 # Each shot (cut where the 68x120 grey frame difference is over 18) gets a gamma, searched from 1.0 to 2.4, with a small

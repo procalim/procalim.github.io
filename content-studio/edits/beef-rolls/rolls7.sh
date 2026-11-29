@@ -1,3 +1,4 @@
+# WITHDRAWN 29 Nov: the one curve turned the blacks grey (5 -> 45); the sweet potato, our best, is darker (mean 60). Do not post v7; keep the house look.
 # v7, THE LIGHT (29 Nov): v4 exactly (hook, twelve cards n01-n12 from rolls3.sh, the eating shot, the sound), only the light,
 # lifted shot by shot to the viral original's level by light.py. Tasting shot 52 -> 109 (the original 111). The owner:
 # «معناها المشكلة بالإضاءة ... والمشكلة من لقطة الأكل إنها غير واضحة». Media 92e3985a-f63d-472a-8a15-93f128d110eb.
