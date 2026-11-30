@@ -30,3 +30,16 @@ To generate (credits, only on «ولد»): the 2 s talking potato clip; the voic
    (element d0a5674d-b81e-4113-998c-1bb3a4424ad4) for a native Levantine accent, pitched up about 4 semitones in the
    edit so it reads as the potato, not him. The clip's own audio is muted under it.
 Then the edit (no credits): the 2 s clip, the smashed footage, the voice, the seven cards, -14.5 LUFS.
+
+## Made (30 Nov, the owner: «تمام صوتي ولد»). 15.6 credits (158.17 to 142.57).
+- The face: gpt_image_2_6 job 7fc23357-be58-4423-9350-14d1b039e4e1. The scream: gemini_omni_flash_1_2 job
+  44c3bea1-b325-4906-afba-1971347f094f (4 s; its own voice says the line, muted under ours). The voice:
+  elevenlabs_v4_turbo job 6c589905-ced2-4b2f-a0dd-dce2ab355341 (19.1 s as spoken).
+- The edit (Higgsfield sandbox /home/user/tp/build.py): each line cut from the voice and raised with asetrate x1.30-1.35
+  (higher and quicker, about 4.5 semitones), long pauses inside a line shortened; each picture group stretched to its
+  line (slowest 0.7x); the footage sound 12 dB under the voice; the seven cards on their lines (the hook and the
+  countdown in the centre, the rest at the top). 13.79 s, -14.9 LUFS, peak -1.9 dBFS.
+- A fault found and fixed before delivery: one ffmpeg graph that took the same input stream for every piece showed the
+  wrong frames after the order jumped back (the oven, the lace and the dip showed the cheese shots). Each piece is now
+  rendered to its own file and the files are joined.
+- Media 82afba62-60ab-4d7f-92e9-42400412a776.
