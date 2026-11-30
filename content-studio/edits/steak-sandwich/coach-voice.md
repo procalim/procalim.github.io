@@ -1,14 +1,15 @@
-# The steak sandwich, his voice, the coach hook, the recipe and the asks (30 Nov), v2 of the script for approval.
-The owner: «غير من طريقة الكلام، اعمل الصوت يكون بداية الفيديو لما يحكي لك الكوتش ستيك بلا خبز، بس حطه بالخبز السور دوغ او
-خبز اللوف، واعمل شرح عن الوصفة بدقيق، واعمل كول تو اكشن، متابعة، احفظ ولا تنسى تتابعني، واذا بدك الوصفة علق بكذا».
-Picture: v4.mp4 (MAGI-2 810aecf6) whole, in its order, no new video, slowed smoothly to about 22 s (0.6x) so the recipe
-can be said, one slow push-in on the sandwich from the first frame to the last. Voice: his, normal pitch. The recipe:
-book-additions/steak-sourdough-onion-dip.md (N° 369 on N° 116, for approval). The ask says «اكتب», the house rule.
-| s | picture | he says |
-|---|---|---|
-| 0-4.5 | the cheese, the steak, the potato straws | «لما يحكيلك الكوتش: ستيك بلا خبز 😏… بس حطّه بخبز الساوردو أو خبز اللوف» |
-| 4.5-9.5 | the top slice goes on, the cut | «الستيك: ملح وفلفل، نار عالية دقيقتين كل جهة، يرتاح ٥ دقايق، وقطّعه شرايح رفيعة» |
-| 9.5-14.5 | the half lifted to the lens | «زبدة عالخبز، موزاريلا، الستيك، بطاطا مقرمشة… وعالمقلاة لحتى تذوب الجبنة» |
-| 14.5-17.5 | the onion dip | «والغمسة: بصل بالزبدة ٢٥ دقيقة لحتى يكرمل، ومرق لحمة» |
-| 17.5-19.7 | the dip | «٣… ٢… ١…» |
-| 19.7-22 | out of the dip, dripping, the end | «احفظها ولا تنسى تتابعني… وإذا بدك الوصفة اكتب «ستيك» 👇» |
+# The steak sandwich, his voice, the coach hook, the food close (30 Nov). Media f8197f5e-7468-4a3f-86ee-ce4955be33d7.
+The owner: «اختزل الفيديو، سيبك من الغمسة، سيبك من البصل ... شد المتابع من الثانية الأولى للثانية 13 بس بكلام مفيد»,
+then «تمام ولد، بس ما تعمل زوم بطيء ... خلي الساندويش قريب من الكاميرا طول الفيديو، يبين بالقوة البصرية».
+v4.mp4 (MAGI-2 810aecf6) whole, 13.2 s, its own order and speed. Each shot cropped tight on the food (1.30-1.45x, centred
+on the sandwich or the bowl) and sharpened; no moving zoom. His cloned voice (elevenlabs_v4_turbo job 6903f1ac,
+0.6 credits; 19.4 s as spoken), each line cut, pauses trimmed, atempo 1.25 (pitch kept). -14.7 LUFS.
+Higgsfield sandbox /home/user/steak/build.py.
+| s | he says | card | place |
+|---|---|---|---|
+| 0.05-3.6 | «لما يحكيلك الكوتش: ستيك بلا خبز… حطّه بالساوردو!» | «لما يحكيلك الكوتش «ستيك بلا خبز» 😏… حطّه بالساوردو» | y 520, above the food |
+| 3.7-6.3 | «نار عالية، دقيقتين كل جهة، وشرايح رفيعة» | the same + 🔥 | top |
+| 6.4-9.1 | «والسر: بطاطا مقرمشة فوق الجبنة… قرمشة بكل لقمة» | «والسر: بطاطا مقرمشة فوق الجبنة 🥔» | top |
+| 9.25-11.2 | «احفظها وتابعني لوصفات أكتر» | «احفظها 📌 وتابعني لوصفات أكتر» | bottom, over the bowl |
+| 11.3-13.2 | «وإذا بدك الوصفة، اكتب ستيك» | «بدك الوصفة؟ اكتب «ستيك» 👇» | bottom |
+The recipe for the «ستيك» DM: book-additions/steak-sourdough-onion-dip.md (N° 369 on N° 116), the owner's approval owed.
