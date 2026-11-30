@@ -13,3 +13,20 @@ Every line is also a card (Arabic big, English small) for viewers on mute. About
 | 8.4-10.6 | the lace lifted, into the garlic dip (158-217) | «طيب… ٣… ٢… ١…» | "Okay… 3… 2… 1…" |
 | 10.6-12.4 | out of the dip, dripping (217-265), the end | «…طلعت أطيب منكم كلكم 😌» | "…turns out I'm tastier than all of you 😌" |
 To generate (credits, only on «ولد»): the 2 s talking potato clip; the voice for the seven lines.
+
+## The generation plan (the owner approved the script: «تمام»). Nothing runs before «ولد». About 16 credits (balance 158.17).
+1. The face, gpt_image_2_6 (high, 2k, 9:16; 2 credits), on frame 36 of v1.mp4 (the glass coming down; media
+   b977ef73-ea1c-4fec-a3fa-ac3406d69393):
+   "Edit this photo. Give the potato a cartoon face: two big round expressive eyes wide open in panic looking up at the
+   glass, raised eyebrows, and a small open mouth mid-scream, drawn as part of the potato skin, Pixar-like but keeping
+   the potato's real photographic skin texture and colour. Keep everything else exactly as it is: the glass coming down,
+   the shredded cheese, the parchment paper, the light, the framing."
+2. The scream, gemini_omni_flash_1_2 (image-to-video, 4 s, 1080p, 9:16; 13 credits), start image = step 1:
+   "Static top-down camera. A clear drinking glass slowly comes down from above toward the potato. The cartoon-faced
+   potato looks up at it in panic, its eyes widen, and it screams in Levantine Arabic: «لا لا لا… مش الكاسة!», its
+   mouth moving with every word. At the end the glass base touches the top of the potato. Real kitchen light, a
+   photorealistic potato with a cartoon face, nothing else changes."
+3. The voice, elevenlabs_v4_turbo (0.6 credits), the seven lines in one voice: the owner's cloned voice «Chef-Ahmad--1»
+   (element d0a5674d-b81e-4113-998c-1bb3a4424ad4) for a native Levantine accent, pitched up about 4 semitones in the
+   edit so it reads as the potato, not him. The clip's own audio is muted under it.
+Then the edit (no credits): the 2 s clip, the smashed footage, the voice, the seven cards, -14.5 LUFS.
