@@ -100,6 +100,14 @@ Evidence (research/swipe-2026-11-30.md): the pot flip 25.3x and 14.2x on Arabic 
 | 8.2 | **Dubai Kunafa Maqluba «مقلوبة كنافة دبي»** (N° 100 Dubai Pistachio Kunafa Chocolate p247, word for word; one round mould instead of the bar mould) | kataifi crackling in butter, deep gold | «شو جوّاها؟» → the round flipped out, the knife cracks the shell: the green centre | a round chocolate dome | dubai chocolate maqluba, كنافة دبي مقلوبة |
 | 8.3 | **The Pastry Maqluba «مقلوبة الباف باستري»** (N° 043 Upside-down Puff Pastry Tarts p190; the page is needed word for word) | close-ups only: honey, za'atar, halloumi laid in the tray, never a wide shot | «شو الرسمة؟» → the tray flipped: the picture shows for the first time | a tart tray | upside down puff pastry maqluba, مقلوبة باف باستري |
 
+### F9. «شو هاد؟!» frame one asks, the last second answers (the owner, 30 Nov: «بدنا أفكار فيروسية ما انعملت بالمرة، يعني إشي المشاهد من أول ما ينعمل يقول شو هاد، يضطر يكمل للنهاية»; F8 refused: «مش هاي الأفكار»)
+The first frame cannot be read; the answer is the last shot. Evidence and novelty: research/swipe-2026-11-30.md, round 2.
+| # | Trick | Frame one | The question → the last second | Book | Novelty |
+|---|---|---|---|---|---|
+| 9.1 | **The food talks «الأكل بيحكي»** (the 2026 AI-food format, in Levantine, and the food does not know what it will become) | a potato with a face, the glass coming down on it: «لا لا لا… مش الكاسة! 😰» | «شو رح يصير فيها؟» → the cheese lace dipped in the garlic sauce, the potato: «طلعت أطيب منكم 😌» | N° 015 Smashed Potatoes p162 (the footage exists: f212ab6c) | Arabic version not found; the format 14M / 8.8M / 2.8M in Jan 2026 |
+| 9.2 | **The sweet mansaf «المنسف الحلو»** | a tray of mansaf, the jameed poured, a hand lifts a piece of "meat" | «شو فيه هاد المنسف؟» → the knife through the "meat": a brownie; the "jameed" is white chocolate | N° 064 Mochi Brownies p211 + the illusion (book addition for approval) | «منسف حلو» 0 results |
+| 9.3 | **Mum's slipper «شبشب الماما»** | the slipper flies in and slaps onto the board | «شو هاد؟!» → the knife: the slipper is bread, the cream cheese runs | N° 121 Korean Cream Cheese Garlic Bread p271 + the slipper shape (book addition) | not found |
+
 ## The order to make them (the owner can change it)
 The owner, 21 Nov: «غير أصلا فكرة النقانق هاي الحلقة الرابعة روح لوصفات مختلفة وافكار من الي سجلتها». F1 is parked:
 the lantern, the chain, the braid and the zipper made four hot dog episodes in a row. Never more than 3 episodes of
