@@ -88,6 +88,18 @@ matched to the book, then an object on top.
 | 7.5 | **Cheetos Dynamite «ديناميت الشيتوس»** (N° 149 Takis-crusted Cheese Sticks p300; the book's Takis or the trend's Flamin' Hot Cheetos, halal-certified, for the owner's approval; halal-certified mozzarella). Google: «ترند الشيتوس مع الجبن», «والفلفل», «الحار» | three crusted sticks tied with a green-onion ribbon into a bundle, a chive fuse on top, fried | frame one: a fist smashes the bag of hot chips, a red cloud bursting at the lens → snapped apart: three cheese pulls at once | a dynamite bundle | cheetos dynamite cheese, ديناميت شيتوس |
 | 7.6 | **The Cookie Record «أسطوانة الكوكيز»** (N° 120 Pan-banging Chocolate Chip Cookies p269; alcohol-free vanilla). Google: «ترند الكوكيز والايسكريم», «سكوب», «كيكة الكوكيز» | one big pan-banged cookie whose rings are a record's grooves, a scoop of vanilla ice cream pressed in the centre as its label | frame one: BANG, the tray dropped on the rack (the book's own hack), the cookie rippling → snapped: crisp rings, a molten centre, the ice cream running into it | a vinyl record | pan banging cookie record, cookie vinyl |
 
+### F8. Maqluba of everything «مقلوبة كل شي» (the owner, 30 Nov: «المشاهد من اول ما يشوف الفيديو ما يعرف شو فيه بنهايته، يضطر يكمل الفيديو للنهاية ليشوف شو بيصير ... نخترع وصفات ... مش بس كوبي»)
+The Arab flip on the world's viral dishes. The ending is hidden by the dish itself: what is built in the pot is upside
+down and covered, and nobody knows if it holds until the pot is lifted. The countdown is the family's own («٣ ٢ ١»
+before every maqluba flip). The speaker of the hook is the family's maqluba authority (ستّك), new to the account.
+Evidence (research/swipe-2026-11-30.md): the pot flip 25.3x and 14.2x on Arabic shorts; the rigatoni pie 34.5x, 9.0x,
+6.7x; the upside-down tart 34.8x, 18.3x, 6.1x; Dubai kunafa chocolate 82.3x; dates unreadable.
+| # | Trick | Frame one | The question → the last second | Silhouette | IG check |
+|---|---|---|---|---|---|
+| 8.1 | **Honeycomb Maqluba «مقلوبة خلية النحل»** (N° 094 Honeycomb Pasta Pie p241, word for word; built in a deep pot lined with fried aubergine, flipped onto a tray; halal beef sauce, halal-certified cheeses) | rigatoni stood upright one by one in a pot, fast taps, nobody can tell what it is | «رح تمسك؟» → the pot flipped on the count and lifted: a honeycomb dome, the knife, the cheese pull | a maqluba dome | honeycomb maqluba, rigatoni maqluba, مقلوبة معكرونة واقفة |
+| 8.2 | **Dubai Kunafa Maqluba «مقلوبة كنافة دبي»** (N° 100 Dubai Pistachio Kunafa Chocolate p247, word for word; one round mould instead of the bar mould) | kataifi crackling in butter, deep gold | «شو جوّاها؟» → the round flipped out, the knife cracks the shell: the green centre | a round chocolate dome | dubai chocolate maqluba, كنافة دبي مقلوبة |
+| 8.3 | **The Pastry Maqluba «مقلوبة الباف باستري»** (N° 043 Upside-down Puff Pastry Tarts p190; the page is needed word for word) | close-ups only: honey, za'atar, halloumi laid in the tray, never a wide shot | «شو الرسمة؟» → the tray flipped: the picture shows for the first time | a tart tray | upside down puff pastry maqluba, مقلوبة باف باستري |
+
 ## The order to make them (the owner can change it)
 The owner, 21 Nov: «غير أصلا فكرة النقانق هاي الحلقة الرابعة روح لوصفات مختلفة وافكار من الي سجلتها». F1 is parked:
 the lantern, the chain, the braid and the zipper made four hot dog episodes in a row. Never more than 3 episodes of
