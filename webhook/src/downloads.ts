@@ -16,11 +16,15 @@
  *
  * A file link is signed per payment, so it cannot be made up from a payment
  * number. The thank-you page may ask for the links only in the first day
- * after paying; after that they live in the buyer's email. Each link works
+ * after paying, and only from the browser that asked first — the buyer's,
+ * which asks the moment the payment goes through. That browser keeps a
+ * cookie; anyone else opening a shared thank-you address is sent to the
+ * email, which only the buyer has. Each link works
  * for 30 days after the payment and for 10 downloads per edition, so a link
  * posted somewhere cannot give the book away for long.
  * Whop يستلم الدفع فقط، والمشتري يحمّل الكتاب من الموقع مباشرة.
  * الرابط موقّع لكل دفعة، يعمل ٣٠ يوماً ولعشر تحميلات لكل نسخة.
+ * صفحة الشكر تعطي الروابط لمتصفح المشتري وحده؛ من يفتح رابطها المنسوخ يُحال إلى الإيميل.
  */
 import { json } from "./ratings";
 
@@ -34,7 +38,8 @@ export type Edition = "ar" | "en";
 export const EDITIONS: readonly Edition[] = ["ar", "en"];
 export type Links = Partial<Record<Edition, string>>;
 
-type Paid = { product: string; at: string };
+/** `claim` marks the browser the thank-you page handed the links to. */
+type Paid = { product: string; at: string; claim?: string };
 /** Written by the sync workflow next to the pieces it uploads. */
 type Manifest = { version: string; chunks: number; size: number; filename: string };
 
@@ -109,8 +114,18 @@ export const handleDownloads = async (request: Request, env: DownloadsEnv, ctx: 
     const paid = await env.ORDERS.get<Paid>(paidKey(payment), "json");
     if (!paid) return json({ status: "pending" });
     if (age(paid) > PAGE_WINDOW) return json({ status: "email" });
+    const cookie = `ec_dl_${payment}`;
+    const held = new RegExp(`(?:^|;\\s*)${cookie}=([0-9a-f]{32})`).exec(request.headers.get("cookie") ?? "")?.[1];
+    const extra: Record<string, string> = {};
+    if (paid.claim) {
+      if (held !== paid.claim) return json({ status: "email" });
+    } else {
+      const claim = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
+      await env.ORDERS.put(paidKey(payment), JSON.stringify({ ...paid, claim } satisfies Paid), { expirationTtl: KEEP });
+      extra["set-cookie"] = `${cookie}=${claim}; Path=/api/download; Max-Age=86400; Secure; HttpOnly; SameSite=Lax`;
+    }
     const files = await downloadLinks(env, payment, paid.product);
-    return json(Object.keys(files).length ? { status: "ready", files } : { status: "unavailable" });
+    return json(Object.keys(files).length ? { status: "ready", files } : { status: "unavailable" }, 200, extra);
   }
 
   const lang = url.searchParams.get("lang") as Edition;

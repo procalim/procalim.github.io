@@ -167,13 +167,16 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
 
           {/* Buy box */}
           <div>
-            {/* Real buyers' ratings, linked to where they were given. Not on
-                the Digistore24 page, which may link to no other store. */}
-            {product.whopRating && product.accessUrl && !viaDigistore && (
+            {/* Real buyers' ratings; a tap goes down to the reviews written
+                on this page. Not on the Digistore24 page.
+                تقييمات المشترين الحقيقية؛ النقر ينزل إلى آراء الموقع. */}
+            {product.whopRating && !viaDigistore && (
               <a
-                href={product.accessUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#reviews"
+                onClick={(event) => {
+                  event.preventDefault();
+                  document.getElementById("reviews")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
                 className="mb-4 inline-flex items-center gap-2 text-[12px] text-ivory/75 hover:text-gold"
               >
                 <span className="flex items-center gap-0.5" aria-hidden="true">

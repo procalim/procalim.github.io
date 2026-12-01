@@ -44,7 +44,7 @@ export type Product = {
   directDownload?: boolean;
   /**
    * The buyers' own star ratings on Whop, copied by hand from the product's
-   * Whop page and linked back to it. Shown on the page only — never in the
+   * Whop page; tapping it scrolls to the reviews written on the site. Shown on the page only — never in the
    * structured data, since Google refuses ratings gathered on another site.
    * Update both numbers when a new rating arrives on Whop.
    * تقييمات المشترين الحقيقية على Whop. تُعرض في الصفحة فقط، لا في بيانات جوجل.
