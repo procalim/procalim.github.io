@@ -9,6 +9,7 @@
 //   {k: "line", t}       a medium Arabic line
 //   {k: "caps", t}       English in spaced serif capitals
 //   {k: "italic", t}     English in serif italic
+//   {k: "gold", t}       a gold Arabic line (the book's number, 2026-12-01)
 // ]}]}   cps = letters per second (default 26); scrim: true puts a soft dark glow (no shape, no edge) behind the
 // lines where the picture is bright
 // Writes outDir/<key>/f###.png and outDir/<key>/events.json (the frames where a letter appears).
@@ -38,6 +39,8 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent}
 .line{font:700 60px/1.2 Mes,MesL,serif;direction:rtl}
 .caps{font:600 34px/1.25 PF,serif;letter-spacing:.2em;text-transform:uppercase;direction:ltr}
 .italic{font:600 italic 36px/1.25 PF,serif;direction:ltr}
+.gold{font:700 52px/1.25 Mes,MesL,serif;direction:rtl}
+.u.gold{color:#D9B13B}
 .scrim{position:absolute;left:50%;top:50%;width:980px;height:calc(100% + 220px);transform:translate(-50%,-50%);z-index:-1;
   background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,.18) 60%,rgba(0,0,0,0));pointer-events:none}`;
 
