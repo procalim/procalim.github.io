@@ -86,7 +86,7 @@ export const guides: Guide[] = [
       },
       {
         q: { ar: "هل الوصفات مجانية؟", en: "Are these recipes free?" },
-        a: { ar: "نعم، كل وصفة في هذه القائمة منشورة كاملة ومجاناً على الموقع. وفي كتاب ذا إديبل كودكس ٣٦١ وصفة لمن يريد المزيد.", en: "Yes — every recipe on this list is published in full, free, on the site. The Edible Codex cookbook has 361 recipes for anyone who wants more." },
+        a: { ar: "نعم، كل وصفة في هذه القائمة منشورة كاملة ومجاناً على الموقع. وفي كتاب ذا إديبل كودكس ٣٩٥ وصفة لمن يريد المزيد.", en: "Yes — every recipe on this list is published in full, free, on the site. The Edible Codex cookbook has 395 recipes for anyone who wants more." },
       },
       {
         q: { ar: "هل تحتاج هذه الوصفات أدوات خاصة؟", en: "Do I need special equipment?" },
@@ -155,7 +155,7 @@ export const guides: Guide[] = [
       },
       {
         q: { ar: "أين أجد وصفات عشاء أكثر؟", en: "Where can I find more dinner recipes?" },
-        a: { ar: "في كتاب ذا إديبل كودكس ٣٦١ وصفة في ٣٨٦ صفحة، منها عشرات أطباق العشاء من مطبخ المطعم.", en: "The Edible Codex has 361 recipes across 386 pages, including dozens of restaurant-kitchen dinners." },
+        a: { ar: "في كتاب ذا إديبل كودكس ٣٩٥ وصفة في أكثر من ٤٤٠ صفحة، منها عشرات أطباق العشاء من مطبخ المطعم.", en: "The Edible Codex has 395 recipes over 440 pages, including dozens of restaurant-kitchen dinners." },
       },
     ],
   },

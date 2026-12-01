@@ -44,13 +44,14 @@ export const PRODUCTS: Record<string, Product> = {
   },
   plan_em9IY2N3WR5Je: {
     name: { ar: "ذا إديبل كودكس", en: "The Edible Codex" },
-    tagline: { ar: "٢٦١ وصفة احترافية + ١٠٠ وصفة مجاناً · ٣٨٦ صفحة", en: "261 chef recipes + 100 free · 386 pages" },
+    tagline: { ar: "٣٩٥ وصفة + ٢٧ صفحة من علم المطبخ", en: "395 recipes + 27 pages of kitchen science" },
     description: {
-      ar: "المجلّد الرقمي الكامل: ٣٦١ وصفة — ٢٦١ وصفة من المطبخ المحترف، ومعها ١٠٠ وصفة من الوصفات التي اجتاحت الإنترنت. كل وصفة على صفحة واحدة، بصورتها الخاصة، بالمقادير والخطوات وملاحظة الشيف.",
-      en: "The complete digital volume: 361 recipes — 261 from a professional kitchen, plus 100 of the internet's most-cooked dishes. Every recipe on a single page, with its own photograph, measurements, method and a chef's note.",
+      ar: "المجلّد الرقمي الكامل: ٣٩٥ وصفة — ٢٦١ وصفة من المطبخ المحترف، و١٠٠ وصفة من الوصفات التي اجتاحت الإنترنت، و٣٤ طبقاً جديداً من فيديوهات المطبخ، ثم ٢٧ صفحة من علم المطبخ. كل وصفة على صفحة واحدة، بصورتها الخاصة، بالمقادير والخطوات وملاحظة الشيف.",
+      en: "The complete digital volume: 395 recipes — 261 from a professional kitchen, 100 of the internet's most-cooked dishes and 34 new dishes from the kitchen videos, then 27 pages of kitchen science. Every recipe on a single page, with its own photograph, measurements, method and a chef's note.",
     },
     features: [
-      { ar: "٣٦١ وصفة، لكل وصفة صورتها الخاصة", en: "361 recipes, each with its own photograph" },
+      { ar: "٣٩٥ وصفة، لكل وصفة صورتها الخاصة", en: "395 recipes, each with its own photograph" },
+      { ar: "٢٧ صفحة من علم المطبخ: لماذا تنجح الوصفة", en: "27 pages of kitchen science: why recipes work" },
       { ar: "كل وصفة كاملة على صفحة واحدة", en: "Every recipe complete on one page" },
       { ar: "ملاحظة الشيف مع كل وصفة", en: "A chef's note with every recipe" },
       { ar: "يُقرأ على الجوال واللوح والحاسوب", en: "Reads on phone, tablet and desktop" },
