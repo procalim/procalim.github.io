@@ -6,6 +6,7 @@ import { useLang } from "@/i18n/LanguageContext";
 import { getProduct, products } from "@/data/products";
 import { lastCheckout, paidInThisTab } from "@/lib/last-checkout";
 import { whatsappLink } from "@/data/site";
+import BookDownloads from "@/components/BookDownloads";
 
 /**
  * Where Whop sends the buyer back after an off-site payment step (3DS, a
@@ -14,10 +15,11 @@ import { whatsappLink } from "@/data/site";
  *
  * This page only tells the buyer what happened. It never grants access or
  * marks anything paid: anyone can type these parameters, and a buyer can
- * close the tab before it loads. Whop delivers the purchase itself, from
- * its own record of the payment.
- * صفحة العودة بعد الدفع تعرض النتيجة فقط، ولا تمنح أي وصول — فمعاملاتها
- * يمكن كتابتها يدوياً، وWhop هو من يسلّم المشتريات.
+ * close the tab before it loads. For the book, it asks the Worker for the
+ * download links, which the Worker gives only once Whop's signed webhook
+ * has recorded the payment; anything else is opened on Whop.
+ * صفحة العودة بعد الدفع تعرض النتيجة فقط، ولا تمنح أي وصول بنفسها: روابط
+ * تحميل الكتاب لا تُعطى إلا بعد أن يؤكّد Whop الدفعة.
  */
 const CheckoutCompletePage = () => {
   const { t, L } = useLang();
@@ -34,6 +36,10 @@ const CheckoutCompletePage = () => {
   // access is checked against the buyer's own account.
   const bought = getProduct(params.get("product") ?? undefined) ?? getProduct(lastCheckout() ?? undefined);
   const openable = (bought ? [bought] : products).filter((p) => p.accessUrl);
+  // The book downloads from the site; only a paid product has a payment
+  // number, so an unknown purchase with one is the book too.
+  // الكتاب يُحمَّل من الموقع مباشرة.
+  const downloads = Boolean(reference) && (bought ? Boolean(bought.directDownload) : true);
 
   const view =
     status === "succeeded"
@@ -62,7 +68,8 @@ const CheckoutCompletePage = () => {
         )}
         {/* After a payment, the way to what was bought — on Whop, signed in
             with the email used at checkout. */}
-        {!view.retry && openable.length > 0 && (
+        {!view.retry && downloads && reference && <BookDownloads payment={reference} />}
+        {!view.retry && !downloads && openable.length > 0 && (
           <div className="mt-9 w-full max-w-md rounded-sm border border-gold/40 bg-black p-6 shadow-gold-glow">
             <p className="font-display text-lg text-ivory">{t("done.access.title")}</p>
             <p className="mt-2 text-[13px] leading-relaxed text-ivory/75">{t("done.access.body")}</p>

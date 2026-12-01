@@ -539,6 +539,36 @@ export const dictionary = {
   "done.help": { ar: "💬 واجهتك مشكلة؟ راسلنا على واتساب", en: "💬 Stuck? Message us on WhatsApp" },
   "done.retry": { ar: "العودة إلى المتجر", en: "Back to the shop" },
   "done.home": { ar: "الصفحة الرئيسية", en: "Home" },
+  // The book downloads straight from the site after paying. تحميل الكتاب مباشرة بعد الدفع.
+  "done.dl.title": { ar: "📥 كتابك جاهز للتحميل", en: "📥 Your book is ready to download" },
+  "done.dl.waiting": { ar: "⏳ نجهّز روابط التحميل… ثوانٍ فقط", en: "⏳ Getting your download links ready… just a few seconds" },
+  "done.dl.body": {
+    ar: "اختر النسخة والتحميل يبدأ فوراً. نفس الروابط وصلتك على بريدك أيضاً.",
+    en: "Pick an edition and the download starts at once. The same links are in your email too.",
+  },
+  "done.dl.ar": { ar: "حمّل الكتاب بالعربي", en: "Download the Arabic edition" },
+  "done.dl.en": { ar: "حمّل النسخة الإنجليزية", en: "Download in English" },
+  "done.dl.email": {
+    ar: "📧 أرسلنا روابط التحميل إلى بريدك الإلكتروني، بالعربي والإنجليزي. لم تجدها؟ افحص مجلد الرسائل غير المرغوبة (Spam).",
+    en: "📧 Your download links, Arabic and English, are in your email. Can't find it? Check your spam folder.",
+  },
+  "done.dl.steps.title": { ar: "🧭 كيف تحمّل كتابك", en: "🧭 How to download your book" },
+  "done.dl.steps.1": {
+    ar: "👆 اضغط زر النسخة التي تريدها: العربية أو الإنجليزية، أو الاثنتين.",
+    en: "👆 Tap the edition you want: Arabic, English, or both.",
+  },
+  "done.dl.steps.2": {
+    ar: "📱 على الآيفون: اضغط «تنزيل»، وتجد الكتاب في تطبيق «الملفات» ← التنزيلات. افتحه واضغط مشاركة ← «الكتب» ليبقى معك دائماً.",
+    en: "📱 On iPhone: tap “Download” and find the book in the Files app → Downloads. Open it and tap Share → “Books” to keep it close.",
+  },
+  "done.dl.steps.3": {
+    ar: "💻 على أندرويد والحاسوب: يُحفظ الملف في مجلد التنزيلات مباشرة.",
+    en: "💻 On Android and computers: the file goes straight to your Downloads folder.",
+  },
+  "done.dl.steps.4": {
+    ar: "🔐 الروابط شخصية لك: تعمل ٣٠ يوماً ولعشر تحميلات لكل نسخة. احفظ الملف على جهازك، فهو لك مدى الحياة.",
+    en: "🔐 These links are yours: they work for 30 days and 10 downloads per edition. Keep the file on your device — it's yours for life.",
+  },
 
   /* ── Technique videos · مقاطع التقنيات ── */
   "videos.eyebrow": { ar: "من المطبخ", en: "From the kitchen" },
