@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Link } from "@/components/LocalLink";
-import { ChevronLeft, Check, Download, RotateCcw, ShieldCheck } from "lucide-react";
+import { ChevronLeft, Check, Download, RotateCcw, ShieldCheck, Star } from "lucide-react";
 import Seo from "@/components/Seo";
 import { localePath } from "@/i18n/locale-path";
 import { productGraph } from "@/lib/structured-data";
@@ -162,6 +162,31 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
 
           {/* Buy box */}
           <div>
+            {/* Real buyers' ratings, linked to where they were given. Not on
+                the Digistore24 page, which may link to no other store. */}
+            {product.whopRating && product.accessUrl && !viaDigistore && (
+              <a
+                href={product.accessUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mb-4 inline-flex items-center gap-2 text-[12px] text-ivory/75 hover:text-gold"
+              >
+                <span className="flex items-center gap-0.5" aria-hidden="true">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <Star
+                      key={n}
+                      className={`h-4 w-4 ${n <= Math.round(product.whopRating!.average) ? "fill-gold text-gold" : "text-border"}`}
+                    />
+                  ))}
+                </span>
+                <span>
+                  <span className="font-semibold text-ivory">{product.whopRating.average.toFixed(1)}</span> ·{" "}
+                  {lang === "ar"
+                    ? `${product.whopRating.count === 2 ? "تقييمان" : `${product.whopRating.count} تقييم`} من المشترين على Whop`
+                    : `${product.whopRating.count} ${product.whopRating.count === 1 ? "rating" : "ratings"} from buyers on Whop`}
+                </span>
+              </a>
+            )}
             <h1 className="font-display text-3xl leading-tight text-ivory md:text-[2.5rem]">
               {L(product.title)}
             </h1>

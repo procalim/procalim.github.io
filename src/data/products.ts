@@ -35,6 +35,14 @@ export type Product = {
   accessUrl?: string;
   /** Digistore24 order form, used on the affiliate sales page (/codex). */
   digistoreUrl?: string;
+  /**
+   * The buyers' own star ratings on Whop, copied by hand from the product's
+   * Whop page and linked back to it. Shown on the page only — never in the
+   * structured data, since Google refuses ratings gathered on another site.
+   * Update both numbers when a new rating arrives on Whop.
+   * تقييمات المشترين الحقيقية على Whop. تُعرض في الصفحة فقط، لا في بيانات جوجل.
+   */
+  whopRating?: { average: number; count: number };
 };
 
 /**
@@ -75,6 +83,8 @@ export const products: Product[] = [
     checkoutUrl: "https://whop.com/c/the-edible-codex-cookbook/codex",
     planId: "plan_em9IY2N3WR5Je",
     accessUrl: "https://whop.com/the-edible-codex-cookbook",
+    // As shown on Whop, 1 December 2026: two buyers, both five stars.
+    whopRating: { average: 5, count: 2 },
     digistoreUrl: "https://www.checkout-ds24.com/product/749266",
   },
   {
