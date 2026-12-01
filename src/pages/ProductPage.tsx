@@ -11,6 +11,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { formatPrice, useLang } from "@/i18n/LanguageContext";
 import BuyButton from "@/components/BuyButton";
 import CodexFooter from "@/components/CodexFooter";
+import ProductReviews from "@/components/ProductReviews";
+import { useProductReviews } from "@/lib/reviews";
 import { faqs, getProduct, products } from "@/data/products";
 import { checkoutUrlFor, site } from "@/data/site";
 
@@ -43,6 +45,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
       ? { ...catalogued, checkoutUrl: catalogued.digistoreUrl, planId: undefined }
       : catalogued;
   const [active, setActive] = useState(0);
+  const [reviews, setReviews] = useProductReviews(slug ?? "");
 
   useEffect(() => {
     setActive(0);
@@ -91,6 +94,8 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
           image: product.image,
           slug: product.slug,
           price: product.price,
+          rating: reviews.rating,
+          reviews: reviews.reviews,
         })}
       />
 
@@ -321,6 +326,8 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
             : "Payment is processed by Digistore24.com · 60-day money-back guarantee"}
         />
       )}
+
+      {!viaDigistore && <ProductReviews product={product.slug} data={reviews} onRated={setReviews} />}
 
       {related.length > 0 && (
         <section className="bg-navy-700/40 section">

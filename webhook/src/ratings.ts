@@ -24,20 +24,20 @@ export interface RatingsEnv {
 
 const SITE_ORIGIN = "https://ediblecodex.com";
 const TALLIES = "ratings:tallies";
-const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+){0,9}$/;
+export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+){0,9}$/;
 /** More slugs than the site will ever have; junk cannot grow the store past it. */
 const MAX_RECIPES = 300;
 /** Votes one visitor can cast in a day, across all recipes. */
 const DAILY_LIMIT = 30;
 const YEAR = 365 * 24 * 60 * 60;
 
-const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =>
+export const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), {
     status,
     headers: { "content-type": "application/json", "cache-control": "no-store", ...extra },
   });
 
-const sha256 = async (text: string) => {
+export const sha256 = async (text: string) => {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 };
@@ -59,10 +59,7 @@ export const handleRatings = async (request: Request, env: RatingsEnv): Promise<
   if (request.method !== "POST") return json({ error: "method" }, 405);
 
   // Only the site's own pages vote. A browser always sends Origin on a POST.
-  const origin = request.headers.get("origin");
-  if (origin !== SITE_ORIGIN && origin !== SITE_ORIGIN.replace("https://", "https://www.")) {
-    return json({ error: "origin" }, 403);
-  }
+  if (!isSiteOrigin(request)) return json({ error: "origin" }, 403);
 
   let body: { recipe?: unknown; stars?: unknown };
   try {
@@ -76,18 +73,43 @@ export const handleRatings = async (request: Request, env: RatingsEnv): Promise<
     return json({ error: "invalid" }, 400);
   }
 
-  const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
-  const visitor = await sha256(`edible-codex-ratings:${ip}`);
+  const result = await castVote(env, recipe, stars, visitorOf(request));
+  if ("error" in result) return json({ error: result.error }, result.status);
+  return json({ recipe, ...result });
+};
+
+/** A visitor, as the SHA-256 of their IP address: no address is stored. */
+export const visitorOf = (request: Request) =>
+  sha256(`edible-codex-ratings:${request.headers.get("cf-connecting-ip") ?? "unknown"}`);
+
+export const isSiteOrigin = (request: Request) => {
+  const origin = request.headers.get("origin");
+  return origin === SITE_ORIGIN || origin === SITE_ORIGIN.replace("https://", "https://www.");
+};
+
+/**
+ * Records one visitor's stars for a slug (a recipe, or "product-<slug>" for
+ * a book) and returns the new standing. A repeat vote replaces the earlier
+ * stars. Shared by the recipe ratings and the product reviews.
+ * يسجّل نجوم زائر واحد؛ التصويت المكرر يستبدل السابق.
+ */
+export const castVote = async (
+  env: RatingsEnv,
+  slug: string,
+  stars: number,
+  visitorPromise: Promise<string>,
+): Promise<{ yours: number; count: number; average: number } | { error: string; status: number }> => {
+  const visitor = await visitorPromise;
   const today = new Date().toISOString().slice(0, 10);
   const dayKey = `ratings:day:${today}:${visitor}`;
   const usedToday = Number((await env.ORDERS.get(dayKey)) ?? 0);
-  if (usedToday >= DAILY_LIMIT) return json({ error: "limit" }, 429);
+  if (usedToday >= DAILY_LIMIT) return { error: "limit", status: 429 };
 
   const tallies = await readTallies(env);
-  if (!tallies[recipe] && Object.keys(tallies).length >= MAX_RECIPES) return json({ error: "invalid" }, 400);
-  const tally = tallies[recipe] ?? { count: 0, sum: 0 };
+  if (!tallies[slug] && Object.keys(tallies).length >= MAX_RECIPES) return { error: "invalid", status: 400 };
+  const tally = tallies[slug] ?? { count: 0, sum: 0 };
 
-  const voteKey = `ratings:vote:${recipe}:${await sha256(`${recipe}:${visitor}`)}`;
+  const voteKey = `ratings:vote:${slug}:${await sha256(`${slug}:${visitor}`)}`;
   const earlier = Number((await env.ORDERS.get(voteKey)) ?? 0);
   if (earlier >= 1 && earlier <= 5) {
     tally.sum += stars - earlier;
@@ -95,11 +117,14 @@ export const handleRatings = async (request: Request, env: RatingsEnv): Promise<
     tally.count += 1;
     tally.sum += stars;
   }
-  tallies[recipe] = tally;
+  tallies[slug] = tally;
 
   await env.ORDERS.put(TALLIES, JSON.stringify(tallies));
   await env.ORDERS.put(voteKey, String(stars), { expirationTtl: YEAR });
   await env.ORDERS.put(dayKey, String(usedToday + 1), { expirationTtl: 2 * 24 * 60 * 60 });
 
-  return json({ recipe, yours: stars, ...summary({ [recipe]: tally })[recipe] });
+  return { yours: stars, ...summary({ [slug]: tally })[slug] };
 };
+
+/** One slug's current standing, or null before anyone has rated it. */
+export const standing = async (env: RatingsEnv, slug: string) => summary(await readTallies(env))[slug] ?? null;

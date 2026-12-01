@@ -237,3 +237,68 @@ test("other /api paths are not the Whop webhook", async () => {
   assert.equal(res.status, 404);
   assert.equal(sent.filter((m) => /other/.test(m.key ?? "")).length, 0);
 });
+
+/* ── Book reviews · مراجعات الكتاب ── */
+
+const review = (body, { origin = SITE, ip = "203.0.113.50" } = {}) =>
+  fetch(`${WORKER}/api/reviews`, {
+    method: "POST",
+    headers: { "content-type": "application/json", origin, "cf-connecting-ip": ip },
+    body: JSON.stringify(body),
+  });
+
+test("stars count at once; a written review waits for approval by email", async () => {
+  const before = sent.length;
+  let res = await review({ product: "the-edible-codex", stars: 5, name: "Sara", text: "Every recipe worked <b>first</b> time." });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { yours: 5, count: 1, average: 5, pending: true });
+
+  // Shown: the rating, but no review until it is approved.
+  let shown = await (await fetch(`${WORKER}/api/reviews?product=the-edible-codex`)).json();
+  assert.deepEqual(shown, { rating: { count: 1, average: 5 }, reviews: [] });
+
+  // The owner is emailed a signed link; tags are stripped from the text.
+  const mail = sent.slice(before).find((m) => /^review-moderate\//.test(m.key));
+  assert.ok(mail, "moderation email sent");
+  assert.deepEqual(mail.to, ["support@example.com"]);
+  const link = mail.text.match(/https:\/\/ediblecodex\.com(\/api\/reviews\/moderate\?[^\s]+)/)[1];
+  assert.doesNotMatch(mail.html, /<b>first/);
+
+  // Opening the link only shows buttons; nothing is published yet.
+  const view = await fetch(`${WORKER}${link}`);
+  assert.equal(view.status, 200);
+  assert.match(await view.text(), /name="action" value="approve"/);
+  shown = await (await fetch(`${WORKER}/api/reviews?product=the-edible-codex`)).json();
+  assert.equal(shown.reviews.length, 0);
+
+  // A forged signature is refused.
+  const params = new URL(`https://x${link}`).searchParams;
+  const forged = await fetch(`${WORKER}/api/reviews/moderate`, {
+    method: "POST",
+    body: new URLSearchParams({ id: params.get("id"), sig: "0".repeat(64), action: "approve" }),
+  });
+  assert.equal(forged.status, 403);
+
+  // Approving publishes it.
+  const ok = await fetch(`${WORKER}/api/reviews/moderate`, {
+    method: "POST",
+    body: new URLSearchParams({ id: params.get("id"), sig: params.get("sig"), action: "approve" }),
+  });
+  assert.equal(ok.status, 200);
+  shown = await (await fetch(`${WORKER}/api/reviews?product=the-edible-codex`)).json();
+  assert.equal(shown.reviews.length, 1);
+  assert.equal(shown.reviews[0].name, "Sara");
+  assert.equal(shown.reviews[0].text, "Every recipe worked b first /b time.");
+});
+
+test("reviews refuse other sites, missing names and a second written review", async () => {
+  assert.equal((await review({ product: "the-edible-codex", stars: 5 }, { origin: "https://evil.example" })).status, 403);
+  assert.equal((await review({ product: "the-edible-codex", stars: 4, text: "No name given here" }, { ip: "198.51.100.77" })).status, 400);
+  // Stars alone need no name.
+  const starsOnly = await review({ product: "the-edible-codex", stars: 4 }, { ip: "198.51.100.77" });
+  assert.deepEqual(await starsOnly.json(), { yours: 4, count: 2, average: 4.5, pending: false });
+  // The first visitor writes again: refused, their stars still update.
+  const again = await (await review({ product: "the-edible-codex", stars: 4, name: "Sara", text: "Second review attempt" })).json();
+  assert.equal(again.already, true);
+  assert.equal(again.count, 2);
+});

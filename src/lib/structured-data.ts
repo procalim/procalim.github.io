@@ -156,6 +156,14 @@ type ProductArgs = {
   image: string;
   slug: string;
   price: number;
+  /**
+   * Readers' ratings and approved written reviews, given on the site's own
+   * book page (/api/reviews). Ratings from other sites (Whop) never go here:
+   * Google refuses them. Left out until someone has rated.
+   * تقييمات القرّاء على صفحة الكتاب نفسها فقط، لا تقييمات Whop.
+   */
+  rating?: { count: number; average: number } | null;
+  reviews?: { name: string; stars: number; text: string; date: string }[];
 };
 
 const paidProduct = (args: ProductArgs) =>
@@ -165,10 +173,28 @@ const paidProduct = (args: ProductArgs) =>
     description: args.description,
     image: `${site.url}${args.image}`,
     brand: { "@type": "Brand", name: site.brand.name },
-    // No aggregateRating here: the reviews on the site are still
-    // placeholders, and publishing invented ratings as structured data would
-    // mislead shoppers and breach Google's guidelines. Add it once real
-    // reviews exist.
+    ...(args.rating && args.rating.count > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: args.rating.average,
+            ratingCount: args.rating.count,
+            bestRating: 5,
+            worstRating: 1,
+          },
+        }
+      : {}),
+    ...(args.reviews && args.reviews.length > 0
+      ? {
+          review: args.reviews.slice(0, 10).map((r) => ({
+            "@type": "Review",
+            author: { "@type": "Person", name: r.name },
+            datePublished: r.date,
+            reviewBody: r.text,
+            reviewRating: { "@type": "Rating", ratingValue: r.stars, bestRating: 5, worstRating: 1 },
+          })),
+        }
+      : {}),
     sku: args.slug,
     offers: {
       "@type": "Offer",

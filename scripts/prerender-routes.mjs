@@ -106,6 +106,22 @@ const ratings = await fetch(`${origin}/api/ratings`, { signal: AbortSignal.timeo
   .catch(() => ({}));
 console.log(`prerender: ${Object.keys(ratings).length} recipes with ratings`);
 
+/** The books' own ratings and approved reviews, the same way. تقييمات الكتب وقت البناء. */
+const productReviews = Object.fromEntries(
+  await Promise.all(
+    products.map(async (product) => {
+      const data = await fetch(`${origin}/api/reviews?product=${product.slug}`, { signal: AbortSignal.timeout(8000) })
+        .then((response) => (response.ok ? response.json() : null))
+        .catch(() => null);
+      const rating = data?.rating && Number.isInteger(data.rating.count) && data.rating.count > 0 ? data.rating : null;
+      const reviews = Array.isArray(data?.reviews)
+        ? data.reviews.filter((r) => typeof r?.name === "string" && typeof r?.text === "string" && r.stars >= 1 && r.stars <= 5)
+        : [];
+      return [product.slug, { rating, reviews }];
+    }),
+  ),
+);
+
 // A guide's picture is its cover recipe's photograph. صورة الدليل صورة وصفته.
 const guideCover = new Map(guides.map((g) => [g.slug, hashed(g.cover)]));
 await vite.close();
@@ -157,6 +173,8 @@ for (const lang of LANGS) {
       image: product.image,
       slug: product.slug,
       price: product.price,
+      rating: productReviews[product.slug]?.rating ?? null,
+      reviews: productReviews[product.slug]?.reviews ?? [],
     }));
   }
   for (const video of videos) {
