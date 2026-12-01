@@ -13,8 +13,6 @@ export type Product = {
   price: number;
   compareAt?: number;
   badge?: "bestseller" | "new" | "free";
-  rating: number;
-  reviews: number;
   featured?: boolean;
   /** CSS object-position for the cover crop — keeps the dish in frame. */
   focus?: string;
@@ -73,8 +71,6 @@ export const products: Product[] = [
     price: 14.99,
     compareAt: 29.99,
     badge: "bestseller",
-    rating: 4.9,
-    reviews: 812,
     featured: true,
     checkoutUrl: "https://whop.com/c/the-edible-codex-cookbook/codex",
     planId: "plan_em9IY2N3WR5Je",
@@ -101,8 +97,6 @@ export const products: Product[] = [
     /** مجاني · free — a price of 0 renders as "مجاناً" everywhere */
     price: 0,
     badge: "free",
-    rating: 4.9,
-    reviews: 208,
     featured: true,
     focus: "center 75%",
     checkoutUrl: "https://whop.com/checkout/plan_yC2EH8kuwf8pi",
@@ -114,65 +108,12 @@ export const products: Product[] = [
 export const getProduct = (slug?: string) => products.find((p) => p.slug === slug);
 
 /**
- * PLACEHOLDER REVIEWS — replace with your real customer reviews before going live.
- * تقييمات نموذجية — استبدلها بتقييمات عملائك الحقيقيين قبل النشر.
+ * Real customer reviews only, shown on the home page — each one written by a
+ * buyer, with their permission. Empty, the reviews section is not shown.
+ * Never invent one: shoppers and the law treat a made-up review as a lie.
+ * آراء عملاء حقيقيين فقط وبإذنهم. القائمة فارغة = القسم لا يظهر.
  */
-export const testimonials: { name: Localized; role: Localized; quote: Localized; rating: number }[] = [
-  {
-    name: { ar: "ل. الحربي", en: "L. Alharbi" },
-    role: { ar: "طاهية منزلية", en: "Home cook" },
-    quote: {
-      ar: "أول مرة يخرج مني طبق يشبه صور المطاعم. فصل الصلصات وحده يستحق السعر.",
-      en: "First time a plate of mine actually looked like the restaurant photos. The sauce chapter alone is worth the price.",
-    },
-    rating: 5,
-  },
-  {
-    name: { ar: "م. عبد الله", en: "M. Abdullah" },
-    role: { ar: "صاحب مقهى", en: "Café owner" },
-    quote: {
-      ar: "استخدمت طريقة التنسيق في قائمتنا الجديدة، وارتفعت صور الزبائن على إنستغرام بشكل ملحوظ.",
-      en: "I used the plating method for our new menu and customer photos on Instagram jumped noticeably.",
-    },
-    rating: 5,
-  },
-  {
-    name: { ar: "S. Moreau", en: "S. Moreau" },
-    role: { ar: "هاوي طهي", en: "Weekend cook" },
-    quote: {
-      ar: "المقادير مضبوطة فعلاً. جرّبت أربع وصفات ونجحت كلها من المرة الأولى.",
-      en: "The ratios are genuinely dialled in. Four recipes, all of them worked first try.",
-    },
-    rating: 5,
-  },
-  {
-    name: { ar: "ن. القحطاني", en: "N. Alqahtani" },
-    role: { ar: "مصوّرة طعام", en: "Food photographer" },
-    quote: {
-      ar: "الصلصات الخمس غيّرت شكل أطباقي بالكامل — ألوان حقيقية بلا أي إضافات.",
-      en: "The five sauces changed how my plates look — real colour, nothing artificial.",
-    },
-    rating: 5,
-  },
-  {
-    name: { ar: "R. Silva", en: "R. Silva" },
-    role: { ar: "شيف مساعد", en: "Sous chef" },
-    quote: {
-      ar: "أعطيت النسخة لفريقي كمرجع تدريب. الخطوات قصيرة وواضحة ولا تحتاج شرحاً إضافياً.",
-      en: "I handed it to my team as a training reference. The steps are short, clear and need no extra explaining.",
-    },
-    rating: 5,
-  },
-  {
-    name: { ar: "ه. إبراهيم", en: "H. Ibrahim" },
-    role: { ar: "أمّ لثلاثة أطفال", en: "Parent of three" },
-    quote: {
-      ar: "فصل الوصفات السريعة أنقذ أسبوعي. عشاء كامل في عشرين دقيقة وبمكوّنات موجودة أصلاً.",
-      en: "The quick-meals chapter saved my week. Full dinner in twenty minutes from what I already had.",
-    },
-    rating: 5,
-  },
-];
+export const testimonials: { name: Localized; role: Localized; quote: Localized; rating: number }[] = [];
 
 export const faqs: { q: Localized; a: Localized }[] = [
   {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Link } from "@/components/LocalLink";
-import { ChevronLeft, Check, Download, RotateCcw, ShieldCheck, Star } from "lucide-react";
+import { ChevronLeft, Check, Download, RotateCcw, ShieldCheck } from "lucide-react";
 import Seo from "@/components/Seo";
 import { localePath } from "@/i18n/locale-path";
 import { productGraph } from "@/lib/structured-data";
@@ -162,22 +162,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
 
           {/* Buy box */}
           <div>
-            {/* The ratings are still placeholders, so the Digistore24 page leaves them out. */}
-            {!viaDigistore && (
-            <div className="flex items-center gap-2">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star
-                  key={i}
-                  className={`h-4 w-4 ${i < Math.round(product.rating) ? "fill-gold text-gold" : "text-border"}`}
-                />
-              ))}
-              <span className="ms-1 text-[12px] text-muted-foreground">
-                {product.rating} · {product.reviews} {t("reviews.count")}
-              </span>
-            </div>
-            )}
-
-            <h1 className="mt-4 font-display text-3xl leading-tight text-ivory md:text-[2.5rem]">
+            <h1 className="font-display text-3xl leading-tight text-ivory md:text-[2.5rem]">
               {L(product.title)}
             </h1>
             <p className="mt-3 text-[15px] text-gold">{L(product.subtitle)}</p>

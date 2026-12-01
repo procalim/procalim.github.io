@@ -368,7 +368,6 @@ export const dictionary = {
   "reviews.title": { ar: "ماذا قالوا بعد أول أسبوع", en: "What They Said After Week One" },
   "reviews.verified": { ar: "مشترٍ موثّق", en: "Verified buyer" },
   "reviews.count": { ar: "تقييم", en: "reviews" },
-  "reviews.rating": { ar: "٤٫٩ من ٥ · أكثر من ٨٠٠ تقييم", en: "4.9 / 5 · 800+ ratings" },
 
   /* ── Offer strip ── */
   "offer.eyebrow": {
