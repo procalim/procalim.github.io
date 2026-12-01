@@ -47,8 +47,8 @@ export const dictionary = {
   "flip.serves": { ar: "لـ", en: "Serves" },
   "flip.end.title": { ar: "وصفة أخرى بانتظارك في الكتاب", en: "more recipes waiting inside the book" },
   "flip.end.body": {
-    ar: "هذه ٢٨ وصفة فقط. الكتاب كاملاً: ٣٦١ وصفة في ٣٨٦ صفحة، بتحميل فوري.",
-    en: "That was just 28. The full book: 361 recipes across 386 pages, instant download.",
+    ar: "هذه ٢٨ وصفة فقط. الكتاب كاملاً: ٣٩٥ وصفة و٢٧ صفحة من علم المطبخ، في أكثر من ٤٤٠ صفحة، بتحميل فوري.",
+    en: "That was just 28. The full book: 395 recipes and 27 pages of kitchen science, over 440 pages, instant download.",
   },
   "nav.cart": { ar: "السلة", en: "Cart" },
   "nav.search": { ar: "بحث", en: "Search" },
@@ -69,8 +69,8 @@ export const dictionary = {
     en: "A Fine-Dining Chef",
   },
   "hero.subtitle": {
-    ar: "٣٦١ وصفة تحوّل مطبخ بيتك إلى مطبخ مطعم — نفس المقادير، نفس الخطوات، ونفس الطبق الذي تراه في الصورة.",
-    en: "361 recipes that turn your home kitchen into a restaurant pass — the same measurements, the same steps, the same plate you see in the photo.",
+    ar: "٣٩٥ وصفة تحوّل مطبخ بيتك إلى مطبخ مطعم — نفس المقادير، نفس الخطوات، ونفس الطبق الذي تراه في الصورة.",
+    en: "395 recipes that turn your home kitchen into a restaurant pass — the same measurements, the same steps, the same plate you see in the photo.",
   },
   "hero.cta.primary": { ar: "احصل على النسخة", en: "Get the Codex" },
   "hero.cta.secondary": { ar: "تصفّح المتجر", en: "Browse the Shop" },
@@ -78,8 +78,8 @@ export const dictionary = {
   "hero.stat.bonus": { ar: "وصفة سريعة مجاناً", en: "Free quick meals" },
   "hero.stat.readers": { ar: "قارئ حول العالم", en: "Readers worldwide" },
   "hero.portrait.line": {
-    ar: "كتبتُ ٣٦١ وصفة كما أطبخها فعلاً — لا كما تُكتب في الكتب.",
-    en: "I wrote 361 recipes the way I actually cook them — not the way books write them.",
+    ar: "كتبتُ ٣٩٥ وصفة كما أطبخها فعلاً — لا كما تُكتب في الكتب.",
+    en: "I wrote 395 recipes the way I actually cook them — not the way books write them.",
   },
   "hero.portrait.brand": { ar: "مؤسّس ذا إديبل كودكس · عمّان", en: "Founder of The Edible Codex · Amman" },
   "hero.scroll": { ar: "تابع النزول", en: "Scroll" },
@@ -114,8 +114,8 @@ export const dictionary = {
 
   /* ── Home · scrolling band ── */
   "band.1": {
-    ar: "٣٦١ وصفة",
-    en: "361 recipes",
+    ar: "٣٩٥ وصفة",
+    en: "395 recipes",
   },
   "band.2": {
     ar: "١٠٠ وصفة اجتاحت الإنترنت",
@@ -144,8 +144,8 @@ export const dictionary = {
     en: "In Your Pocket",
   },
   "reveal.body": {
-    ar: "٣٦١ وصفة في ٣٨٦ صفحة — لكل طبق صورته ومقاديره وملاحظة الشيف. افتحه على جوالك وأنت أمام الموقد، وابدأ الليلة.",
-    en: "361 recipes across 386 pages — every plate with its own photograph, measurements and chef's note. Open it on your phone at the stove and start tonight.",
+    ar: "٣٩٥ وصفة في أكثر من ٤٤٠ صفحة — لكل طبق صورته ومقاديره وملاحظة الشيف، و٢٧ صفحة من علم المطبخ تشرح لماذا ينجح. افتحه على جوالك وأنت أمام الموقد، وابدأ الليلة.",
+    en: "395 recipes over 440 pages — every plate with its own photograph, measurements and chef's note, plus 27 pages of kitchen science on why it works. Open it on your phone at the stove and start tonight.",
   },
   "reveal.page.cover": { ar: "الغلاف", en: "The cover" },
   "reveal.page.contents": { ar: "الفهرس", en: "Contents" },
@@ -390,8 +390,8 @@ export const dictionary = {
     en: "Tonight, Cook a Plate They'll Remember",
   },
   "offer.body": {
-    ar: "بأقل من سعر وجبة واحدة في مطعم، تحصل على ٣٦١ وصفة تطبخها العمر كله. وإن لم تعجبك، نعيد لك مالك كاملاً خلال ٣٠ يوماً — بلا أسئلة.",
-    en: "For less than one restaurant meal, you get 361 recipes to cook for the rest of your life. And if it's not for you, we refund every cent within 30 days — no questions.",
+    ar: "بأقل من سعر وجبة واحدة في مطعم، تحصل على ٣٩٥ وصفة تطبخها العمر كله. وإن لم تعجبك، نعيد لك مالك كاملاً خلال ٣٠ يوماً — بلا أسئلة.",
+    en: "For less than one restaurant meal, you get 395 recipes to cook for the rest of your life. And if it's not for you, we refund every cent within 30 days — no questions.",
   },
   "offer.cta": {
     ar: "ابدأ الآن",
@@ -567,10 +567,10 @@ export const dictionary = {
      what a searcher is looking for and closes with the reason to click —
      price, delivery, refund. Kept short enough to survive Google's truncation.
      عناوين مكتوبة لنتيجة البحث لا للصفحة نفسها. */
-  "seo.home.title": { ar: "📖 كتاب طبخ رقمي: ٣٦١ وصفة تجعلك تطبخ كالمطاعم 👨‍🍳", en: "👨‍🍳 Cook Like a Chef: 361-Recipe Digital Cookbook 📖" },
+  "seo.home.title": { ar: "📖 كتاب طبخ رقمي: ٣٩٥ وصفة تجعلك تطبخ كالمطاعم 👨‍🍳", en: "👨‍🍳 Cook Like a Chef: 395-Recipe Digital Cookbook 📖" },
   "seo.home.desc": {
-    ar: "🍽️ تخيّل عائلتك تسكت من أول لقمة… ثم تسألك: «من وين تعلّمتها؟» ٣٦١ وصفة مصوّرة خطوة بخطوة من مطبخ الشيف أحمد سلامة. ✨ ابدأ الليلة، تحميل فوري.",
-    en: "🍽️ Imagine the table going quiet at the first bite, then: “Where did you learn this?” 361 photographed chef recipes, step by step. ✨ Start tonight.",
+    ar: "🍽️ تخيّل عائلتك تسكت من أول لقمة… ثم تسألك: «من وين تعلّمتها؟» ٣٩٥ وصفة مصوّرة خطوة بخطوة، وعلم المطبخ الذي يشرح لماذا تنجح. ✨ ابدأ الليلة، تحميل فوري.",
+    en: "🍽️ Imagine the table going quiet at the first bite, then: “Where did you learn this?” 395 photographed recipes + the science behind them. ✨ Start tonight.",
   },
   "seo.shop.title": { ar: "الكتاب الكامل والصلصات الخمس", en: "The Book & The Five Sauces" },
   "seo.shop.desc": {
@@ -600,7 +600,7 @@ export const dictionary = {
   "guides.faq": { ar: "أسئلة شائعة", en: "Questions" },
   "guides.recipe": { ar: "الوصفة كاملة", en: "Full recipe" },
   "guides.more": { ar: "أدلة أخرى", en: "More guides" },
-  "guides.cta.book.title": { ar: "تريد ٣٦١ وصفة مثل هذه؟", en: "Want 361 recipes like these?" },
+  "guides.cta.book.title": { ar: "تريد ٣٩٥ وصفة مثل هذه؟", en: "Want 395 recipes like these?" },
   "guides.cta.book.body": {
     ar: "كتاب ذا إديبل كودكس: ٢٦١ وصفة من مطبخ المطعم و١٠٠ من أشهر وصفات الإنترنت، مصوّرة ومضبوطة بالجرام، بتحميل فوري واسترداد خلال ٣٠ يوماً.",
     en: "The Edible Codex: 261 restaurant-kitchen recipes plus 100 of the internet's most famous, photographed and measured in grams — instant download, 30-day refund.",
