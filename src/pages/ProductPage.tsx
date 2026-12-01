@@ -187,8 +187,8 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
                 <span>
                   <span className="font-semibold text-ivory">{product.whopRating.average.toFixed(1)}</span> ·{" "}
                   {lang === "ar"
-                    ? `${product.whopRating.count === 2 ? "تقييمان" : `${product.whopRating.count} تقييم`} من المشترين على Whop`
-                    : `${product.whopRating.count} ${product.whopRating.count === 1 ? "rating" : "ratings"} from buyers on Whop`}
+                    ? `${product.whopRating.count} تقييم من المشترين`
+                    : `${product.whopRating.count} ${product.whopRating.count === 1 ? "rating" : "ratings"} from buyers`}
                 </span>
               </a>
             )}
