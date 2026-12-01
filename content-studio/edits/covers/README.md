@@ -19,3 +19,23 @@ tile, so the pin and reel icons never cover it.
 | بطاطا مهروسة بالجبنة | next4/v1.mp4 at 9.84 s | على طريقة وصفة ١٥ بالكتاب (N° 015) | 7ff0126f-3e41-4632-bb27-71b7348a8fe6 |
 
 Links: https://d2ol7oe51mr4n9.cloudfront.net/user_2x0tp0odsOo92J2AkNG46XQD8Gw/<media id>.jpg
+
+## 1 Dec, later: the macaron and patties covers; the highlight stories
+
+Covers from the owner's screenshots (cropped to the reel, no number: neither dish is in the book):
+ماكرون فرنسي 770567d5-6173-4b27-8bb1-93f624569d23; أقراص بطاطا / حلوة محشية (two lines) dd786554-b028-400f-a20a-6e254d07da45.
+
+Highlight stories (Higgsfield sandbox /home/user/profile/story/story.js; book pictures from the live site):
+| Highlight | Story | Text | Media |
+|---|---|---|---|
+| آراء | 1 | أول تقييم للكتاب • ٥ نجوم من ٥ • طبخت وصفة من الكتاب؟ صوّر طبختك وابعتلي وبنشرها هون | 86b59265-8552-44ef-9ffb-c2ef4e0032bf |
+| الكتاب | 1 | ٣٦١ وصفة حلال • بكتاب واحد | eb6cb13b-9d4a-418e-90c6-a7c6e415b932 |
+| الكتاب | 2 | ٢٦١ وصفة من مطبخ محترف • + ١٠٠ من أشهر وصفات الإنترنت | a87b0989-ed66-4157-a90f-f390428587e1 |
+| الكتاب | 3 | كل وصفة على صفحة • صورتها، مقاديرها، خطواتها، وملاحظة الشيف | 54aeea06-63fd-4969-abb2-eaf591b8a331 |
+| الكتاب | 4 | بيوصلك فوراً بعد الدفع • $14.99 • وإذا ما عجبك بترجعلك مصاريك خلال ٣٠ يوم (the site's guarantee) | 65ad606b-0692-4d4f-a9c0-3ac7a6c37fde |
+| ببلاش | 1 | ٥٨ وصفة ببلاش • بالعربي، على موقعي | eea9d2f1-c886-4efb-b55b-38db8c67df5f |
+| ببلاش | 2 | الصلصات الخمس… ببلاش • اللي بتشوفها بصحوني | c07d0ec3-2f0c-407f-9708-05d61754efc2 |
+| ببلاش | 3 | شفت أكلة عجبتك؟ • اكتب اسمها تحت الفيديو وببعتلك الوصفة | 65b0dade-85b5-431e-8586-79b1d241fa52 |
+| اطلب الوصفة | 1 | شفت أكلة عجبتك؟ | b241f16d-5346-4f28-a302-8ed1cb7d63f6 |
+| اطلب الوصفة | 2 | اكتب اسمها تحت الفيديو | 3ccb5c31-d81a-4567-babd-a98f6fbb84d2 |
+| اطلب الوصفة | 3 | وببعتلك الوصفة عالخاص | 5a7f82b7-803f-4b7d-8aba-3204ebae76df |
