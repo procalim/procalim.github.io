@@ -10,7 +10,8 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
 import { createHmac } from "node:crypto";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -55,7 +56,22 @@ const payment = (id, plan, email = "buyer@example.com") => ({
   },
 });
 
+/* A tiny stand-in for the Arabic edition, stored in two pieces the way the
+   sync workflow stores the real one. No English edition is uploaded. */
+const PIECES = ["%PDF-1.4 the edible ", "codex %%EOF"];
+const BOOK = PIECES.join("");
+const store = mkdtempSync(join(tmpdir(), "kv-"));
+
 before(async () => {
+  const seed = join(store, "seed.json");
+  writeFileSync(seed, JSON.stringify([
+    { key: "book:the-edible-codex:ar", value: JSON.stringify({ version: "t1", chunks: 2, size: Buffer.byteLength(BOOK), filename: "The-Edible-Codex-Arabic.pdf" }) },
+    { key: "book:the-edible-codex:ar:t1:0", value: PIECES[0] },
+    { key: "book:the-edible-codex:ar:t1:1", value: PIECES[1] },
+  ]));
+  execFileSync("npx", ["wrangler", "kv", "bulk", "put", seed, "--binding", "ORDERS", "--local", "--persist-to", store],
+    { stdio: "ignore", env: { ...process.env, WRANGLER_SEND_METRICS: "false" } });
+
   resend = createServer((req, res) => {
     // Also stands in for Whop's API: the membership list with its member's email.
     if (req.method === "GET" && req.url.startsWith("/memberships")) {
@@ -74,7 +90,7 @@ before(async () => {
 
   worker = spawn(
     "npx",
-    ["wrangler", "dev", "--port", "8799", "--ip", "127.0.0.1", "--test-scheduled", "--persist-to", mkdtempSync(join(tmpdir(), "kv-")),
+    ["wrangler", "dev", "--port", "8799", "--ip", "127.0.0.1", "--test-scheduled", "--persist-to", store,
      "--var", `WHOP_WEBHOOK_SECRET:${SECRET}`, "--var", "EMAIL_API_KEY:re_test", "--var", "EMAIL_REPLY_TO:support@example.com",
      "--var", "RESEND_API_URL:http://127.0.0.1:8798",
      "--var", "WHOP_API_URL:http://127.0.0.1:8798", "--var", "WHOP_API_KEY:apik_test", "--var", "REVIEW_DELAY_DAYS:0"],
@@ -126,10 +142,13 @@ test("a retried delivery of the same payment sends nothing more", async () => {
   assert.equal(sent.length, 1);
 });
 
-test("the cookbook links to the cookbook", async () => {
+test("the cookbook emails download links for the uploaded editions, not Whop", async () => {
   await deliver(payment("pay_book1", "plan_em9IY2N3WR5Je", "reader@example.com"));
   assert.equal(sent.length, 2);
-  assert.match(sent[1].html, /https:\/\/whop\.com\/the-edible-codex-cookbook/);
+  assert.match(sent[1].html, /https:\/\/ediblecodex\.com\/api\/download\/file\?payment=pay_book1&amp;lang=ar&amp;sig=[0-9a-f]{64}/);
+  assert.doesNotMatch(sent[1].html, /lang=en/);
+  assert.doesNotMatch(sent[1].html, /whop\.com\/the-edible-codex-cookbook/);
+  assert.match(sent[1].text, /حمّل الكتاب بالعربي: https:\/\/ediblecodex\.com\/api\/download\/file/);
   assert.deepEqual(sent[1].to, ["reader@example.com"]);
 });
 
@@ -301,4 +320,104 @@ test("reviews refuse other sites, missing names and a second written review", as
   const again = await (await review({ product: "the-edible-codex", stars: 4, name: "Sara", text: "Second review attempt" })).json();
   assert.equal(again.already, true);
   assert.equal(again.count, 2);
+});
+
+/* ── Book downloads · تحميل الكتاب ── */
+
+const linksFor = async (id) => (await fetch(`${WORKER}/api/download?payment=${id}`)).json();
+
+test("the thank-you page waits for the payment, then gets signed links", async () => {
+  assert.deepEqual(await linksFor("pay_notyet"), { status: "pending" });
+  assert.equal((await fetch(`${WORKER}/api/download?payment=../etc`)).status, 400);
+  const ready = await linksFor("pay_book1");
+  assert.equal(ready.status, "ready");
+  assert.deepEqual(Object.keys(ready.files), ["ar"]);
+  assert.match(ready.files.ar, /^https:\/\/ediblecodex\.com\/api\/download\/file\?payment=pay_book1&lang=ar&sig=[0-9a-f]{64}$/);
+  // The free guide is not a download.
+  assert.deepEqual(await linksFor("pay_free1"), { status: "pending" });
+});
+
+test("a signed link downloads the whole file, joined from its pieces", async () => {
+  const { files } = await linksFor("pay_book1");
+  const res = await fetch(files.ar.replace("https://ediblecodex.com", WORKER));
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("content-type"), "application/pdf");
+  assert.match(res.headers.get("content-disposition"), /attachment; filename="The-Edible-Codex-Arabic.pdf"/);
+  assert.equal(await res.text(), BOOK);
+});
+
+test("forged, other-payment and missing-edition links are refused", async () => {
+  const { files } = await linksFor("pay_book1");
+  const local = files.ar.replace("https://ediblecodex.com", WORKER);
+  assert.equal((await fetch(local.replace(/sig=[0-9a-f]+/, "sig=" + "0".repeat(64)))).status, 403);
+  assert.equal((await fetch(local.replace("payment=pay_book1", "payment=pay_other1"))).status, 403);
+  assert.equal((await fetch(local.replace("lang=ar", "lang=fr"))).status, 403);
+  assert.equal((await fetch(local.replace("lang=ar", "lang=en"))).status, 503);
+});
+
+test("each edition stops after ten downloads", async () => {
+  const { files } = await linksFor("pay_book1");
+  const local = files.ar.replace("https://ediblecodex.com", WORKER);
+  // One download happened in the test above.
+  for (let i = 0; i < 9; i++) assert.equal((await fetch(local)).status, 200);
+  const res = await fetch(local);
+  assert.equal(res.status, 429);
+  assert.match(await res.text(), /١٠ مرات/);
+});
+
+/* ── Uploading the book files · رفع ملفات الكتاب ── */
+
+let uploadQuery;
+
+test("the upload page emails the owner a signed link, once per ten minutes", async () => {
+  const open = await fetch(`${WORKER}/api/books`);
+  assert.equal(open.status, 200);
+  assert.match(await open.text(), /أرسل لي رابط الرفع/);
+
+  const before = sent.length;
+  assert.equal((await fetch(`${WORKER}/api/books/link`, { method: "POST" })).status, 200);
+  assert.equal(sent.length, before + 1);
+  const mail = sent.at(-1);
+  assert.deepEqual(mail.to, ["support@example.com"]);
+  const link = mail.text.match(/https:\/\/ediblecodex\.com\/api\/books\?t=\d{13}&sig=[0-9a-f]{64}/)[0];
+  uploadQuery = link.split("?")[1];
+
+  await fetch(`${WORKER}/api/books/link`, { method: "POST" });
+  assert.equal(sent.length, before + 1);
+
+  const form = await fetch(link.replace("https://ediblecodex.com", WORKER));
+  assert.match(await form.text(), /⬆️ ارفع/);
+});
+
+test("uploads need the signed link and whole files", async () => {
+  const forged = uploadQuery.replace(/sig=[0-9a-f]+/, "sig=" + "0".repeat(64));
+  assert.equal((await fetch(`${WORKER}/api/books/piece?${forged}&lang=en&version=v1xy&n=0`, { method: "PUT", body: "x" })).status, 403);
+  assert.equal((await fetch(`${WORKER}/api/books/piece?${uploadQuery}&lang=fr&version=v1xy&n=0`, { method: "PUT", body: "x" })).status, 400);
+  await fetch(`${WORKER}/api/books/piece?${uploadQuery}&lang=en&version=v1xy&n=0`, { method: "PUT", body: "%PDF-" });
+  assert.equal((await fetch(`${WORKER}/api/books/finish?${uploadQuery}&lang=en&version=v1xy&chunks=2&size=5`, { method: "POST" })).status, 409);
+  assert.equal((await fetch(`${WORKER}/api/books/finish?${uploadQuery}&lang=en&version=v1xy&chunks=1&size=9`, { method: "POST" })).status, 409);
+});
+
+const upload = async (lang, pieces) => {
+  const version = "v" + Math.random().toString(36).slice(2, 10);
+  for (const [n, piece] of pieces.entries()) {
+    const res = await fetch(`${WORKER}/api/books/piece?${uploadQuery}&lang=${lang}&version=${version}&n=${n}`, { method: "PUT", body: piece });
+    assert.equal(res.status, 200);
+  }
+  const size = pieces.reduce((s, p) => s + Buffer.byteLength(p), 0);
+  const res = await fetch(`${WORKER}/api/books/finish?${uploadQuery}&lang=${lang}&version=${version}&chunks=${pieces.length}&size=${size}`, { method: "POST" });
+  assert.equal(res.status, 200);
+};
+
+test("an uploaded edition is offered and downloads whole; a new upload replaces it", async () => {
+  await upload("en", ["%PDF-1.7 english ", "edition %%EOF"]);
+  const { files } = await linksFor("pay_book1");
+  assert.deepEqual(Object.keys(files).sort(), ["ar", "en"]);
+  const en = await fetch(files.en.replace("https://ediblecodex.com", WORKER));
+  assert.match(en.headers.get("content-disposition"), /The-Edible-Codex-English\.pdf/);
+  assert.equal(await en.text(), "%PDF-1.7 english edition %%EOF");
+
+  await upload("en", ["%PDF-1.7 second edition %%EOF"]);
+  const again = await fetch(files.en.replace("https://ediblecodex.com", WORKER));
+  assert.equal(await again.text(), "%PDF-1.7 second edition %%EOF");
 });

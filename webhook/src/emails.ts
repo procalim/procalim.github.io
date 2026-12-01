@@ -1,4 +1,5 @@
 import type { Localized, Product } from "./products";
+import type { Links } from "./downloads";
 
 /**
  * The two emails a buyer receives: an order confirmation the moment they pay,
@@ -92,10 +93,14 @@ const summary = (product: Product, reference: string, lang: Lang) => {
 </table>`;
 };
 
-const steps = (lang: Lang) => {
-  const items = lang === "ar"
-    ? ["اضغط زر «افتح المحتوى» أعلاه.", "سجّل الدخول في Whop بنفس هذا الإيميل.", "حمّل الملف أو اقرأه مباشرة — واحفظه على جهازك."]
-    : ["Tap “Open your content” above.", "Sign in to Whop with this same email.", "Download or read it right away — it's yours for life."];
+const steps = (lang: Lang, direct = false) => {
+  const items = direct
+    ? lang === "ar"
+      ? ["اضغط زر النسخة التي تريدها أعلاه: العربية أو الإنجليزية، أو الاثنتين.", "يبدأ التحميل فوراً. على الآيفون اضغط «تنزيل»، وتجد الملف في تطبيق «الملفات».", "الروابط شخصية لك: تعمل ٣٠ يوماً ولعشر تحميلات لكل نسخة. احفظ الملف على جهازك، فهو لك مدى الحياة."]
+      : ["Tap the edition you want above: Arabic, English, or both.", "The download starts at once. On iPhone, tap “Download” and find the file in the Files app.", "These links are yours: they work for 30 days and 10 downloads per edition. Keep the file on your device — it's yours for life."]
+    : lang === "ar"
+      ? ["اضغط زر «افتح المحتوى» أعلاه.", "سجّل الدخول في Whop بنفس هذا الإيميل.", "حمّل الملف أو اقرأه مباشرة — واحفظه على جهازك."]
+      : ["Tap “Open your content” above.", "Sign in to Whop with this same email.", "Download or read it right away — it's yours for life."];
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" dir="${dirOf(lang)}">${items
     .map(
       (text, i) => `<tr>
@@ -152,9 +157,28 @@ const shell = (preheader: string, rows: string) => `<!doctype html>
 </td></tr></table>
 </body></html>`;
 
-export const thankYouEmail = (product: Product, reference: string): Email => {
+/** The download buttons, Arabic edition first; or the one button to the content. */
+const access = (product: Product, links: Links | undefined, lang: Lang) => {
+  const labels = lang === "ar"
+    ? { ar: "⬇️ حمّل الكتاب بالعربي", en: "⬇️ حمّل النسخة الإنجليزية", open: "افتح المحتوى الآن ←" }
+    : { ar: "⬇️ Download the Arabic edition", en: "⬇️ Download in English", open: "Open your content →" };
+  const buttons = (["ar", "en"] as const).filter((edition) => links?.[edition]).map((edition) => button(links![edition]!, labels[edition]));
+  return buttons.length ? buttons.join(`<div style="height:12px;line-height:12px;font-size:12px">&nbsp;</div>`) : button(product.url, labels.open);
+};
+
+export const thankYouEmail = (product: Product, reference: string, links?: Links): Email => {
+  const direct = Boolean(links && (links.ar || links.en));
+  const textLinks = (lang: Lang) =>
+    direct
+      ? [
+          links!.ar ? `${lang === "ar" ? "حمّل الكتاب بالعربي" : "Arabic edition"}: ${links!.ar}` : "",
+          links!.en ? `${lang === "ar" ? "النسخة الإنجليزية" : "English edition"}: ${links!.en}` : "",
+        ].filter(Boolean)
+      : [lang === "ar" ? `افتح المحتوى: ${product.url}` : `Open your content: ${product.url}`];
   const html = shell(
-    `طلبك جاهز — ${product.name.ar}. افتح المحتوى من هنا · Your order is ready.`,
+    direct
+      ? `كتابك جاهز للتحميل — ${product.name.ar}، بالعربي والإنجليزي · Your book is ready to download.`
+      : `طلبك جاهز — ${product.name.ar}. افتح المحتوى من هنا · Your order is ready.`,
     [
       row(`${eyebrow("✓ تمّ تأكيد طلبك", "ar")}${headline("طلبك جاهز! 🎉", "ar")}${paragraph(
         `شكراً لك على ثقتك. <strong style="color:${IVORY}">${escape(product.name.ar)}</strong> صار لك الآن — تقدر توصل له بضغطة واحدة.`,
@@ -165,9 +189,9 @@ export const thankYouEmail = (product: Product, reference: string): Email => {
       row(productCard(product), "12px 32px 8px"),
       row(paragraph(escape(product.description.ar), "ar"), "20px 32px 0"),
       row(features(product.features, "ar"), "0 32px 8px"),
-      row(button(product.url, "افتح المحتوى الآن ←"), "24px 32px 28px"),
+      row(access(product, links, "ar"), "24px 32px 28px"),
       row(summary(product, reference, "ar"), "0 32px 24px"),
-      row(`${paragraph(`<strong style="color:${GOLD}">كيف توصل لمحتواك</strong>`, "ar", IVORY, 15)}${steps("ar")}`, "0 32px 8px"),
+      row(`${paragraph(`<strong style="color:${GOLD}">${direct ? "كيف تحمّل كتابك" : "كيف توصل لمحتواك"}</strong>`, "ar", IVORY, 15)}${steps("ar", direct)}`, "0 32px 8px"),
       row(paragraph("إذا احتجت أي مساعدة، رد على هذا الإيميل مباشرة وراح نساعدك. 🤍", "ar", MUTED, 15), "16px 32px 0"),
       row(divider),
       row(`${eyebrow("Order confirmed", "en")}${headline("Your order is ready", "en")}${paragraph(
@@ -176,9 +200,9 @@ export const thankYouEmail = (product: Product, reference: string): Email => {
       ).replace("text-align:left", "text-align:center")}`, "0 32px 8px"),
       row(paragraph(escape(product.description.en), "en"), "8px 32px 0"),
       row(features(product.features, "en"), "0 32px 8px"),
-      row(button(product.url, "Open your content →"), "24px 32px 28px"),
+      row(access(product, links, "en"), "24px 32px 28px"),
       row(summary(product, reference, "en"), "0 32px 24px"),
-      row(steps("en"), "0 32px 8px"),
+      row(steps("en", direct), "0 32px 8px"),
       row(paragraph("Need a hand? Just reply to this email and we'll help.", "en", MUTED, 15), "16px 32px 28px"),
     ].join(""),
   );
@@ -190,7 +214,7 @@ export const thankYouEmail = (product: Product, reference: string): Email => {
       `شكراً لك! ${product.name.ar} صار لك الآن.`,
       product.description.ar,
       ...product.features.map((f) => `• ${f.ar}`),
-      `افتح المحتوى: ${product.url}`,
+      ...textLinks("ar"),
       `المبلغ: ${product.price.ar} · رقم الطلب: ${reference}`,
       "إذا احتجت أي مساعدة، رد على هذا الإيميل وراح نساعدك.",
       "",
@@ -198,7 +222,7 @@ export const thankYouEmail = (product: Product, reference: string): Email => {
       `Thank you! ${product.name.en} is yours now.`,
       product.description.en,
       ...product.features.map((f) => `• ${f.en}`),
-      `Open your content: ${product.url}`,
+      ...textLinks("en"),
       `Total: ${product.price.en} · Order no. ${reference}`,
       "Need a hand? Just reply to this email and we'll help.",
       "",

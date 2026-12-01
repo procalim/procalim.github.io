@@ -36,6 +36,13 @@ export type Product = {
   /** Digistore24 order form, used on the affiliate sales page (/codex). */
   digistoreUrl?: string;
   /**
+   * Bought on the site, the PDFs download straight from ediblecodex.com
+   * (Arabic and English) — the thank-you page shows the buttons. Whop only
+   * takes the payment. See webhook/src/downloads.ts.
+   * يُحمَّل الكتاب من الموقع مباشرة بعد الدفع؛ Whop للدفع فقط.
+   */
+  directDownload?: boolean;
+  /**
    * The buyers' own star ratings on Whop, copied by hand from the product's
    * Whop page and linked back to it. Shown on the page only — never in the
    * structured data, since Google refuses ratings gathered on another site.
@@ -84,6 +91,7 @@ export const products: Product[] = [
     checkoutUrl: "https://whop.com/c/the-edible-codex-cookbook/codex",
     planId: "plan_em9IY2N3WR5Je",
     accessUrl: "https://whop.com/the-edible-codex-cookbook",
+    directDownload: true,
     // As shown on Whop, 1 December 2026: two buyers, both five stars.
     whopRating: { average: 5, count: 2 },
     digistoreUrl: "https://www.checkout-ds24.com/product/749266",

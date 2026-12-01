@@ -3,6 +3,8 @@ import { PRODUCTS, type Product } from "./products";
 import { reviewEmail, thankYouEmail, type Email } from "./emails";
 import { handleRatings } from "./ratings";
 import { handleReviews } from "./reviews";
+import { downloadLinks, handleDownloads, recordPaid } from "./downloads";
+import { handleBooks } from "./books";
 
 /**
  * Whop payment webhook → order emails · رسائل الطلب من Whop
@@ -112,6 +114,10 @@ const handlePayment = async (env: Env, payment: Payment): Promise<Response> => {
     log("info", "payment.ignored", { payment: payment.id, plan: planId, reason: "plan not handled" });
     return reply("ignored");
   }
+  // A paid book is recorded first, so the thank-you page can hand out its
+  // download links even if the email below fails or comes late.
+  // نسجّل الدفعة أولاً لتظهر روابط التحميل في صفحة الشكر فوراً.
+  if (product.download) await recordPaid(env, payment.id, product.download);
   const to = emailOf(payment);
   if (!to) {
     // A retry would carry the same empty field, so there is nothing to wait for.
@@ -169,7 +175,8 @@ const sendThanks = async (env: Env, ref: string, planId: string, product: Produc
 
   let emailId: string | null;
   try {
-    emailId = await sendEmail(env, to, thankYouEmail(product, payment.id), `thanks/${payment.id}`);
+    const downloads = product.download ? await downloadLinks(env, payment.id, product.download) : undefined;
+    emailId = await sendEmail(env, to, thankYouEmail(product, payment.id, downloads), `thanks/${payment.id}`);
   } catch (error) {
     // Answer 500 so Whop retries; nothing was recorded, so the retry tries again.
     log("error", "thanks.failed", { payment: payment.id, to: maskEmail(to), error: String(error) });
@@ -229,13 +236,17 @@ export const sendDueReviews = async (env: Env, now = new Date()) => {
 };
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     // The site's recipe ratings, routed here from ediblecodex.com/api/*.
     // تقييمات الوصفات تصل هنا من مسار ‎/api‎ على الموقع.
     const { pathname } = new URL(request.url);
     if (pathname === "/api/ratings" || pathname === "/api/ratings/") return handleRatings(request, env);
     if (pathname.startsWith("/api/reviews")) {
       return handleReviews(request, env, (to, subject, html, text, key) => sendEmail(env, to, { subject, html, text }, key));
+    }
+    if (pathname === "/api/download" || pathname.startsWith("/api/download/")) return handleDownloads(request, env, ctx);
+    if (pathname === "/api/books" || pathname.startsWith("/api/books/")) {
+      return handleBooks(request, env, (to, subject, html, text, key) => sendEmail(env, to, { subject, html, text }, key));
     }
     if (pathname.startsWith("/api/")) return reply("not found", 404);
 

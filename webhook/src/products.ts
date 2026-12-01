@@ -19,6 +19,12 @@ export type Product = {
   url: string;
   /** A free plan, claimed without a payment — emailed on `membership.activated`. */
   free?: boolean;
+  /**
+   * The site product whose PDFs the buyer downloads from ediblecodex.com
+   * (see ./downloads). Without it, the email sends the buyer to `url`.
+   * المنتج الذي يُحمَّل من الموقع مباشرة بعد الدفع.
+   */
+  download?: string;
 };
 
 const IMAGES = "https://ediblecodex.com/brand/email";
@@ -60,5 +66,6 @@ export const PRODUCTS: Record<string, Product> = {
     image: `${IMAGES}/cookbook.jpg`,
     price: { ar: "١٤٫٩٩ دولار", en: "$14.99" },
     url: "https://whop.com/the-edible-codex-cookbook",
+    download: "the-edible-codex",
   },
 };
