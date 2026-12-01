@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Quote, Star } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 import { sendReview, type ProductReviews as Data } from "@/lib/reviews";
@@ -14,7 +14,9 @@ const Stars = ({ value, size = "h-4 w-4" }: { value: number; size?: string }) =>
 /**
  * Readers rate the book with one tap and may add a written review. Stars
  * count at once; a written review appears once the owner approves it from
- * the email the Worker sends. Nothing here is seeded.
+ * the email the Worker sends. Nothing here is seeded. A link like ?rate=5
+ * (from the review email) only pre-selects the stars; the reader still taps
+ * to send, because mail scanners open every link.
  * القارئ يقيّم الكتاب بنقرة ويكتب رأيه إن شاء؛ الرأي المكتوب يظهر بعد الموافقة.
  */
 const ProductReviews = ({ product, data, onRated }: { product: string; data: Data; onRated: (next: Data) => void }) => {
@@ -24,6 +26,19 @@ const ProductReviews = ({ product, data, onRated }: { product: string; data: Dat
   const [name, setName] = useState("");
   const [text, setText] = useState("");
   const [state, setState] = useState<"idle" | "saving" | "done" | "pending" | "already" | "error" | "name">("idle");
+
+  useEffect(() => {
+    const wanted = Number(new URLSearchParams(window.location.search).get("rate"));
+    if (!(wanted >= 1 && wanted <= 5)) return;
+    setStars(wanted);
+    // After the page's own scroll-to-top, which runs once this has mounted.
+    // بعد رجوع الصفحة لأعلاها عند الفتح.
+    const timer = window.setTimeout(
+      () => document.getElementById("reviews")?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      400,
+    );
+    return () => window.clearTimeout(timer);
+  }, [product]);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();

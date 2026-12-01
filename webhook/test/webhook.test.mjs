@@ -173,6 +173,11 @@ test("the cron sends each due review request once", async () => {
   assert.deepEqual(reviews.map((m) => m.key).sort(), ["review/pay_book1", "review/pay_flat1", "review/pay_free1"]);
   assert.match(reviews.find((m) => m.key === "review/pay_free1").subject, /وش رأيك/);
   assert.match(reviews.find((m) => m.key === "review/pay_free1").html, /the-edible-codex-five-sauces/);
+  // The book is reviewed on the site, where the stars count on Google.
+  const book = reviews.find((m) => m.key === "review/pay_book1");
+  assert.match(book.html, /https:\/\/ediblecodex\.com\/shop\/the-edible-codex\/\?rate=5#reviews/);
+  assert.match(book.html, /https:\/\/ediblecodex\.com\/en\/shop\/the-edible-codex\/#reviews/);
+  assert.doesNotMatch(book.html, /whop\.com/);
 
   await fetch(`${WORKER}/__scheduled?cron=17+*+*+*+*`);
   await new Promise((r) => setTimeout(r, 1500));
@@ -324,7 +329,14 @@ test("reviews refuse other sites, missing names and a second written review", as
 
 /* ── Book downloads · تحميل الكتاب ── */
 
-const linksFor = async (id) => (await fetch(`${WORKER}/api/download?payment=${id}`)).json();
+/* The buyer's browser: it keeps the cookie the Worker sets for each payment. */
+const jar = {};
+const linksFor = async (id, { browser = jar } = {}) => {
+  const res = await fetch(`${WORKER}/api/download?payment=${id}`, { headers: browser[id] ? { cookie: browser[id] } : {} });
+  const set = res.headers.get("set-cookie");
+  if (set) browser[id] = set.split(";")[0];
+  return res.json();
+};
 
 test("the thank-you page waits for the payment, then gets signed links", async () => {
   assert.deepEqual(await linksFor("pay_notyet"), { status: "pending" });
@@ -335,6 +347,14 @@ test("the thank-you page waits for the payment, then gets signed links", async (
   assert.match(ready.files.ar, /^https:\/\/ediblecodex\.com\/api\/download\/file\?payment=pay_book1&lang=ar&sig=[0-9a-f]{64}$/);
   // The free guide is not a download.
   assert.deepEqual(await linksFor("pay_free1"), { status: "pending" });
+});
+
+test("a shared thank-you address gives nothing to another browser", async () => {
+  assert.match(jar.pay_book1, /^ec_dl_pay_book1=[0-9a-f]{32}$/);
+  assert.deepEqual(await linksFor("pay_book1", { browser: {} }), { status: "email" });
+  assert.deepEqual(await linksFor("pay_book1", { browser: { pay_book1: "ec_dl_pay_book1=" + "0".repeat(32) } }), { status: "email" });
+  // The buyer's own browser still gets them.
+  assert.equal((await linksFor("pay_book1")).status, "ready");
 });
 
 test("a signed link downloads the whole file, joined from its pieces", async () => {

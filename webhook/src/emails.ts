@@ -111,9 +111,10 @@ const steps = (lang: Lang, direct = false) => {
     .join("")}</table>`;
 };
 
-const stars = (href: string) =>
+/** Five stars, each a link: one address for all, or one per number of stars. */
+const stars = (href: string | ((n: number) => string)) =>
   `<p style="margin:0 0 6px;text-align:center;font-size:34px;letter-spacing:6px;line-height:1">${[1, 2, 3, 4, 5]
-    .map((n) => `<a href="${escape(href)}" target="_blank" title="${n}/5" style="color:${GOLD};text-decoration:none">★</a>`)
+    .map((n) => `<a href="${escape(typeof href === "string" ? href : href(n))}" target="_blank" title="${n}/5" style="color:${GOLD};text-decoration:none">★</a>`)
     .join("")}</p>`;
 
 const footer = `
@@ -231,7 +232,27 @@ export const thankYouEmail = (product: Product, reference: string, links?: Links
   };
 };
 
+/**
+ * Where a buyer leaves their review. A book bought on the site is reviewed
+ * on its own page there, so the stars count on Google; `?rate=` only
+ * pre-selects the stars, the buyer still taps to send. Anything else is
+ * reviewed where it was delivered.
+ * الكتاب يُقيَّم على صفحته في الموقع لتظهر النجوم في جوجل.
+ */
+const reviewLink = (product: Product, lang: Lang, n?: number) =>
+  product.download
+    ? `${SITE}${lang === "en" ? "/en" : ""}/shop/${product.download}/${n ? `?rate=${n}` : ""}#reviews`
+    : product.url;
+
 export const reviewEmail = (product: Product): Email => {
+  const ar = reviewLink(product, "ar");
+  const en = reviewLink(product, "en");
+  const backAr = product.download
+    ? "وروابط التحميل موجودة في إيميل الشكر، لو احتجت تحمّل الكتاب مرة ثانية."
+    : `ولو احتجت ترجع للمحتوى، نفس الرابط يوديك له: <a href="${escape(product.url)}" style="color:${GOLD}">${escape(product.url)}</a>`;
+  const backEn = product.download
+    ? "Your download links are in the thank-you email, if you need the book again."
+    : `The same link takes you back to your content: <a href="${escape(product.url)}" style="color:${GOLD}">${escape(product.url)}</a>`;
   const html = shell(
     `وش رأيك بـ ${product.name.ar}؟ قيّمنا بنقرة · How's it going so far?`,
     [
@@ -240,28 +261,28 @@ export const reviewEmail = (product: Product): Email => {
         "ar",
       ).replace("text-align:right", "text-align:center")}`, "16px 32px 8px"),
       row(productCard(product), "12px 32px 8px"),
-      row(`${paragraph("اضغط على عدد النجوم وقيّمنا — تاخذ دقيقة وتفرق معنا كثير:", "ar", IVORY, 15).replace("text-align:right", "text-align:center")}${stars(product.url)}`, "24px 32px 8px"),
-      row(button(product.url, "قيّم تجربتك ←"), "16px 32px 16px"),
-      row(paragraph(`ولو احتجت ترجع للمحتوى، نفس الرابط يوديك له: <a href="${escape(product.url)}" style="color:${GOLD}">${escape(product.url)}</a>`, "ar", MUTED, 14), "8px 32px 0"),
+      row(`${paragraph("اضغط على عدد النجوم وقيّمنا — تاخذ دقيقة وتفرق معنا كثير:", "ar", IVORY, 15).replace("text-align:right", "text-align:center")}${stars((n) => reviewLink(product, "ar", n))}`, "24px 32px 8px"),
+      row(button(ar, "قيّم تجربتك ←"), "16px 32px 16px"),
+      row(paragraph(backAr, "ar", MUTED, 14), "8px 32px 0"),
       row(divider),
       row(`${eyebrow("We'd love your thoughts", "en")}${headline("How's it going so far?", "en")}${paragraph(
         `It's been a few days with <strong style="color:${IVORY}">${escape(product.name.en)}</strong>. Tried something yet? A quick review means a lot to us.`,
         "en",
       ).replace("text-align:left", "text-align:center")}`, "0 32px 8px"),
-      row(stars(product.url), "8px 32px 8px"),
-      row(button(product.url, "Leave a quick review →"), "16px 32px 16px"),
-      row(paragraph(`The same link takes you back to your content: <a href="${escape(product.url)}" style="color:${GOLD}">${escape(product.url)}</a>`, "en", MUTED, 14), "8px 32px 28px"),
+      row(stars((n) => reviewLink(product, "en", n)), "8px 32px 8px"),
+      row(button(en, "Leave a quick review →"), "16px 32px 16px"),
+      row(paragraph(backEn, "en", MUTED, 14), "8px 32px 28px"),
     ].join(""),
   );
   return {
     subject: `وش رأيك بتجربتك؟ ⭐ ${product.name.ar} · How's it going so far?`,
     html,
     text: [
-      `جربت ${product.name.ar}؟ نحب نسمع رأيك! خذ دقيقة وقيّمنا من هنا: ${product.url}`,
-      `ولو احتجت ترجع للمحتوى، نفس الرابط يوديك له: ${product.url}`,
+      `جربت ${product.name.ar}؟ نحب نسمع رأيك! خذ دقيقة وقيّمنا من هنا: ${ar}`,
+      product.download ? "وروابط التحميل موجودة في إيميل الشكر." : `ولو احتجت ترجع للمحتوى، نفس الرابط يوديك له: ${product.url}`,
       "",
-      `Tried ${product.name.en} yet? We'd love a quick review: ${product.url}`,
-      `The same link takes you back to your content: ${product.url}`,
+      `Tried ${product.name.en} yet? We'd love a quick review: ${en}`,
+      product.download ? "Your download links are in the thank-you email." : `The same link takes you back to your content: ${product.url}`,
       "",
       "The Edible Codex · https://ediblecodex.com",
     ].join("\n"),
