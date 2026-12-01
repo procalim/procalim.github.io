@@ -1,5 +1,4 @@
 import { Link } from "@/components/LocalLink";
-import { Star } from "lucide-react";
 import { formatPrice, useLang } from "@/i18n/LanguageContext";
 import BuyButton from "@/components/BuyButton";
 import { site } from "@/data/site";
@@ -48,15 +47,6 @@ const ProductCard = ({ product }: { product: Product }) => {
       </Link>
 
       <div className="flex flex-1 flex-col p-6">
-        <div className="mb-3 flex items-center gap-1.5">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Star
-              key={i}
-              className={`h-3.5 w-3.5 ${i < Math.round(product.rating) ? "fill-gold text-gold" : "text-border"}`}
-            />
-          ))}
-          <span className="ms-1 text-[11px] text-muted-foreground">({product.reviews})</span>
-        </div>
 
         <h3 className="font-display text-lg leading-snug text-ivory">
           <Link to={`/shop/${product.slug}/`} className="transition-colors hover:text-gold">

@@ -2,6 +2,7 @@ import { unwrapWebhook } from "@whop/sdk/helpers";
 import { PRODUCTS, type Product } from "./products";
 import { reviewEmail, thankYouEmail, type Email } from "./emails";
 import { handleRatings } from "./ratings";
+import { handleReviews } from "./reviews";
 
 /**
  * Whop payment webhook → order emails · رسائل الطلب من Whop
@@ -233,6 +234,9 @@ export default {
     // تقييمات الوصفات تصل هنا من مسار ‎/api‎ على الموقع.
     const { pathname } = new URL(request.url);
     if (pathname === "/api/ratings" || pathname === "/api/ratings/") return handleRatings(request, env);
+    if (pathname.startsWith("/api/reviews")) {
+      return handleReviews(request, env, (to, subject, html, text, key) => sendEmail(env, to, { subject, html, text }, key));
+    }
     if (pathname.startsWith("/api/")) return reply("not found", 404);
 
     if (request.method !== "POST") return new Response("Edible Codex webhook", { status: 200 });

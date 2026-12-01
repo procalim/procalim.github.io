@@ -198,10 +198,11 @@ const HomePage = () => {
 
       <div className="gold-divider" aria-hidden="true" />
 
-      {/* ── REVIEWS · swiped sideways on a phone rather than stacked ── */}
+      {/* ── REVIEWS · real buyers only; hidden until there are some ── */}
+      {testimonials.length > 0 && (
       <section className="texture-dark py-14 md:py-20">
         <div className="container-luxe">
-          <SectionHeading eyebrow={t("reviews.eyebrow")} title={t("reviews.title")} subtitle={t("reviews.rating")} tone="light" numeral="02" />
+          <SectionHeading eyebrow={t("reviews.eyebrow")} title={t("reviews.title")} tone="light" numeral="02" />
           <p className="-mt-8 mb-5 flex items-center justify-center gap-2 text-[12px] uppercase tracking-[0.14em] text-gold/85 md:hidden">
             <ChevronsLeftRight className="h-4 w-4" aria-hidden="true" />
             {t("reviews.swipe")}
@@ -234,6 +235,7 @@ const HomePage = () => {
           ))}
         </div>
       </section>
+      )}
 
       {/* ── OFFER ── */}
       <section className="relative overflow-hidden border-y border-gold/40 bg-ink">

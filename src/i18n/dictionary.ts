@@ -336,6 +336,17 @@ export const dictionary = {
   "rating.change": { ar: "يمكنك تغييره بالضغط على نجمة أخرى.", en: "Tap another star to change it." },
   "rating.error": { ar: "لم يُحفظ التقييم، حاول مرة أخرى.", en: "Your rating wasn't saved. Please try again." },
   "rating.of": { ar: "من ٥", en: "out of 5" },
+  // Readers' reviews of a book. آراء القرّاء في الكتاب.
+  "reviews.bookTitle": { ar: "آراء القرّاء", en: "Reader reviews" },
+  "reviews.first": { ar: "كن أول من يقيّم الكتاب", en: "Be the first to rate this book" },
+  "reviews.formTitle": { ar: "قيّم الكتاب واكتب رأيك", en: "Rate the book and share your thoughts" },
+  "reviews.name": { ar: "اسمك (مطلوب إذا كتبت رأياً)", en: "Your name (needed for a written review)" },
+  "reviews.text": { ar: "رأيك (اختياري)", en: "Your review (optional)" },
+  "reviews.submit": { ar: "أرسل تقييمي", en: "Send my rating" },
+  "reviews.done": { ar: "شكراً! تقييمك انحسب.", en: "Thank you! Your rating counts." },
+  "reviews.pending": { ar: "شكراً! تقييمك انحسب، ورأيك المكتوب يظهر بعد المراجعة.", en: "Thank you! Your rating counts, and your review appears once it's checked." },
+  "reviews.already": { ar: "كتبت رأيك من قبل — حدّثنا نجومك فقط.", en: "You've already written a review — we updated your stars only." },
+  "reviews.needName": { ar: "اكتب اسمك حتى ننشر رأيك.", en: "Add your name so we can publish your review." },
   "recipes.more": { ar: "وصفات أخرى", en: "More recipes" },
   "recipes.backToAll": { ar: "كل الوصفات", en: "All recipes" },
   "recipes.notFound": { ar: "هذه الوصفة غير موجودة.", en: "That recipe could not be found." },
@@ -368,7 +379,6 @@ export const dictionary = {
   "reviews.title": { ar: "ماذا قالوا بعد أول أسبوع", en: "What They Said After Week One" },
   "reviews.verified": { ar: "مشترٍ موثّق", en: "Verified buyer" },
   "reviews.count": { ar: "تقييم", en: "reviews" },
-  "reviews.rating": { ar: "٤٫٩ من ٥ · أكثر من ٨٠٠ تقييم", en: "4.9 / 5 · 800+ ratings" },
 
   /* ── Offer strip ── */
   "offer.eyebrow": {

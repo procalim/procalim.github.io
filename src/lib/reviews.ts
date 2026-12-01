@@ -1,0 +1,52 @@
+import { useEffect, useState } from "react";
+import type { RecipeRating } from "@/lib/ratings";
+
+/**
+ * Readers' reviews of a book, from the Cloudflare Worker on the site's own
+ * domain (webhook/src/reviews.ts): the star rating, which counts at once, and
+ * the written reviews the owner has approved.
+ * آراء القرّاء في الكتاب: النجوم فوراً، والآراء المكتوبة بعد موافقة صاحب المتجر.
+ */
+export type Review = { name: string; stars: number; text: string; date: string };
+export type ProductReviews = { rating: RecipeRating | null; reviews: Review[] };
+
+const empty: ProductReviews = { rating: null, reviews: [] };
+
+export const useProductReviews = (product: string) => {
+  const [data, setData] = useState<ProductReviews>(empty);
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/reviews?product=${encodeURIComponent(product)}`)
+      .then((response) => (response.ok ? response.json() : empty))
+      .then((value: ProductReviews) => {
+        if (live && value && Array.isArray(value.reviews)) setData(value);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [product]);
+  return [data, setData] as const;
+};
+
+export const sendReview = async (product: string, stars: number, name: string, text: string) => {
+  const response = await fetch("/api/reviews", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ product, stars, name, text }),
+  });
+  const body = (await response.json().catch(() => ({}))) as {
+    count?: number;
+    average?: number;
+    pending?: boolean;
+    already?: boolean;
+    error?: string;
+  };
+  if (!response.ok) throw new Error(body.error ?? `review ${response.status}`);
+  try {
+    localStorage.setItem(`ec-reviewed:${product}`, String(stars));
+  } catch {
+    /* private mode: the review still counted */
+  }
+  return body;
+};

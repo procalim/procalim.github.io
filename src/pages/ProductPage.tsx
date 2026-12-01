@@ -11,6 +11,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { formatPrice, useLang } from "@/i18n/LanguageContext";
 import BuyButton from "@/components/BuyButton";
 import CodexFooter from "@/components/CodexFooter";
+import ProductReviews from "@/components/ProductReviews";
+import { useProductReviews } from "@/lib/reviews";
 import { faqs, getProduct, products } from "@/data/products";
 import { checkoutUrlFor, site } from "@/data/site";
 
@@ -43,6 +45,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
       ? { ...catalogued, checkoutUrl: catalogued.digistoreUrl, planId: undefined }
       : catalogued;
   const [active, setActive] = useState(0);
+  const [reviews, setReviews] = useProductReviews(slug ?? "");
 
   useEffect(() => {
     setActive(0);
@@ -91,6 +94,8 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
           image: product.image,
           slug: product.slug,
           price: product.price,
+          rating: reviews.rating,
+          reviews: reviews.reviews,
         })}
       />
 
@@ -162,22 +167,32 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
 
           {/* Buy box */}
           <div>
-            {/* The ratings are still placeholders, so the Digistore24 page leaves them out. */}
-            {!viaDigistore && (
-            <div className="flex items-center gap-2">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star
-                  key={i}
-                  className={`h-4 w-4 ${i < Math.round(product.rating) ? "fill-gold text-gold" : "text-border"}`}
-                />
-              ))}
-              <span className="ms-1 text-[12px] text-muted-foreground">
-                {product.rating} · {product.reviews} {t("reviews.count")}
-              </span>
-            </div>
+            {/* Real buyers' ratings, linked to where they were given. Not on
+                the Digistore24 page, which may link to no other store. */}
+            {product.whopRating && product.accessUrl && !viaDigistore && (
+              <a
+                href={product.accessUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mb-4 inline-flex items-center gap-2 text-[12px] text-ivory/75 hover:text-gold"
+              >
+                <span className="flex items-center gap-0.5" aria-hidden="true">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <Star
+                      key={n}
+                      className={`h-4 w-4 ${n <= Math.round(product.whopRating!.average) ? "fill-gold text-gold" : "text-border"}`}
+                    />
+                  ))}
+                </span>
+                <span>
+                  <span className="font-semibold text-ivory">{product.whopRating.average.toFixed(1)}</span> ·{" "}
+                  {lang === "ar"
+                    ? `${product.whopRating.count === 2 ? "تقييمان" : `${product.whopRating.count} تقييم`} من المشترين على Whop`
+                    : `${product.whopRating.count} ${product.whopRating.count === 1 ? "rating" : "ratings"} from buyers on Whop`}
+                </span>
+              </a>
             )}
-
-            <h1 className="mt-4 font-display text-3xl leading-tight text-ivory md:text-[2.5rem]">
+            <h1 className="font-display text-3xl leading-tight text-ivory md:text-[2.5rem]">
               {L(product.title)}
             </h1>
             <p className="mt-3 text-[15px] text-gold">{L(product.subtitle)}</p>
@@ -311,6 +326,8 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
             : "Payment is processed by Digistore24.com · 60-day money-back guarantee"}
         />
       )}
+
+      {!viaDigistore && <ProductReviews product={product.slug} data={reviews} onRated={setReviews} />}
 
       {related.length > 0 && (
         <section className="bg-navy-700/40 section">
