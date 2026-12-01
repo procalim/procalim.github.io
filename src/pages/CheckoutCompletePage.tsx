@@ -4,7 +4,7 @@ import { Link } from "@/components/LocalLink";
 import Seo from "@/components/Seo";
 import { useLang } from "@/i18n/LanguageContext";
 import { getProduct, products } from "@/data/products";
-import { lastCheckout } from "@/lib/last-checkout";
+import { lastCheckout, paidInThisTab } from "@/lib/last-checkout";
 import { whatsappLink } from "@/data/site";
 
 /**
@@ -22,8 +22,12 @@ import { whatsappLink } from "@/data/site";
 const CheckoutCompletePage = () => {
   const { t, L } = useLang();
   const [params] = useSearchParams();
-  const status = params.get("status");
-  const payment = params.get("payment");
+  const payment = params.get("payment") ?? paidInThisTab();
+  // Whop's redirect after a payment made inside the dialog may carry no
+  // `status`; the payment this tab saw confirmed stands in for it. Only
+  // what is shown changes — access is still checked by Whop.
+  // إن عاد التحويل بلا status، تكفي الدفعة التي أكّدها Whop في هذه النافذة.
+  const status = params.get("status") ?? (paidInThisTab() ? "succeeded" : null);
   const reference = payment && /^pay_[A-Za-z0-9]+$/.test(payment) ? payment : null;
   // What was bought: named on the return URL, else remembered from this tab.
   // Unknown, every product is offered — the button only opens Whop, where

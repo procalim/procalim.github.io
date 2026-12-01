@@ -4,6 +4,7 @@ import { WhopElements, Checkout, CheckoutElement } from "@whop/elements-react";
 import { useLang } from "@/i18n/LanguageContext";
 import { loadCheckout } from "@/lib/whopCheckout";
 import type { Product } from "@/data/products";
+import { rememberPayment } from "@/lib/last-checkout";
 
 /**
  * Whop's checkout, mounted inside the buy dialog. It lives in its own file
@@ -34,6 +35,20 @@ const CheckoutEmbed = ({
         plan={product.planId}
         returnUrl={returnUrl}
         attribution={{ source: `ediblecodex.com/${product.slug}` }}
+        // Paid inside the dialog: go straight to the thank-you page in its
+        // success state, with the way to the purchase on Whop. A checkout that
+        // reopens already paid (the buyer came back to the product page)
+        // fires this again and lands there too, instead of showing the
+        // payment form a second time. Access itself is granted by Whop.
+        // بعد الدفع داخل النافذة: مباشرة إلى صفحة الشكر بحالة النجاح.
+        onComplete={(done) => {
+          if (done.result !== "payment") return;
+          rememberPayment(done.paymentId);
+          const target = new URL(returnUrl);
+          target.searchParams.set("payment", done.paymentId);
+          target.searchParams.set("status", "succeeded");
+          window.location.assign(target.toString());
+        }}
         fallback={<CheckoutLoading label={t("checkout.loading")} />}
       >
         <CheckoutElement className="min-h-[420px]" onError={onFailed} />

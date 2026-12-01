@@ -15,6 +15,29 @@ export const rememberCheckout = (slug: string) => {
   }
 };
 
+/**
+ * The payment Whop confirmed in this tab, so the return page can show the
+ * sale even if Whop's own redirect arrives without `status`.
+ * رقم الدفعة التي أكّدها Whop في هذه النافذة، لتعرض صفحة الشكر النجاح.
+ */
+const PAID = "edible-codex:paid";
+
+export const rememberPayment = (paymentId: string) => {
+  try {
+    sessionStorage.setItem(PAID, paymentId);
+  } catch {
+    /* storage unavailable — the redirect's own query still carries it */
+  }
+};
+
+export const paidInThisTab = (): string | null => {
+  try {
+    return sessionStorage.getItem(PAID);
+  } catch {
+    return null;
+  }
+};
+
 export const lastCheckout = (): string | null => {
   try {
     return sessionStorage.getItem(KEY);
