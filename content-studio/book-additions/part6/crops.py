@@ -47,3 +47,8 @@ for key, (kind, src, f, cy) in SRC.items():
 src = 'frames/volcano.png'; W, H = map(int, subprocess.run(['identify', '-format', '%w %h', src], capture_output=True, text=True).stdout.split())
 ch = round(W / 1.5); y = min(max(round(H * .55 - ch / 2), 0), H - ch)
 subprocess.run(['convert', src, '-crop', f'{W}x{ch}+0+{y}', '+repage', '-resize', '1100x733!', '-quality', '88', 'photos/divider.jpg'], check=True)
+
+# Part Seven's divider: the steak, sliced (doneness), 1.5:1
+src = f'{C}/src-steak.jpg'; W, H = map(int, subprocess.run(['identify', '-format', '%w %h', src], capture_output=True, text=True).stdout.split())
+ch = round(W / 1.5); y = min(max(round(H * .55 - ch / 2), 0), H - ch)
+subprocess.run(['convert', src, '-crop', f'{W}x{ch}+0+{y}', '+repage', '-resize', '1100x733!', '-quality', '88', 'photos/divider7.jpg'], check=True)

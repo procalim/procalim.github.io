@@ -16,15 +16,18 @@ for (const lang of ['en', 'ar']) {
       const ph = s.querySelector('.ph'), box = s.querySelector('.box'), note = s.querySelector('.note');
       const key = s.dataset.photo;
       let chosen = null;
-      const tries = [['t', ''], ['w', ''], ['w', 'wide'], ['s', ''], ['s', 'wide'], ['s', 'wide compact'], ['s', 'wide compact c2'], ['s', 'wide compact c2 c3']];
+      const tries = ph ? [['t', ''], ['w', ''], ['w', 'wide'], ['s', ''], ['s', 'wide'], ['s', 'wide compact'], ['s', 'wide compact c2'], ['s', 'wide compact c2 c3']]
+                       : [['', ''], ['', 'compact'], ['', 'compact c2'], ['', 'compact c2 c3']];
       for (const [v, mode] of tries) {
         s.classList.remove('wide', 'compact', 'c2', 'c3');
         mode.split(' ').filter(Boolean).forEach(c => s.classList.add(c));
-        ph.className = 'ph ' + v;
-        ph.style.backgroundImage = `url(photos/${key.replace(':', '_')}_${v}.jpg)`;
-        if (note.getBoundingClientRect().bottom <= box.getBoundingClientRect().bottom + 0.5) { chosen = v + (mode ? '+' + mode.replace(/ /g, '+') : ''); break; }
+        if (ph) {
+          ph.className = 'ph ' + v;
+          ph.style.backgroundImage = `url(photos/${key.replace(':', '_')}_${v}.jpg)`;
+        }
+        if (note.getBoundingClientRect().bottom <= box.getBoundingClientRect().bottom + 0.5) { chosen = (v || '-') + (mode ? '+' + mode.replace(/ /g, '+') : ''); break; }
       }
-      if (!chosen) chosen = 'OVERFLOW ' + Math.round(note.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom);
+      if (chosen === null) chosen = 'OVERFLOW ' + Math.round(note.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom);
       out.push([s.querySelector('.lab').textContent, chosen]);
     });
     return out;

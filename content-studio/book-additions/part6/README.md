@@ -4,13 +4,27 @@ The owner, 1 Dec: «كمل بحثك فيهم وضيف كل معلومة قيمة
 34 recipes from the owner's videos, in both books, in the books' own page design. The books grow from 361 to 395
 recipes; the covers, the site and the Whop pages still say 361 (the owner's call).
 
-## The books (Higgsfield storage)
+## The books (Higgsfield storage), with Part Seven and the 395 cover (latest)
 | File | Pages | Link |
 |---|---|---|
-| English, 395 recipes | 421 (386 + 35) | https://d2ol7oe51mr4n9.cloudfront.net/user_2x0tp0odsOo92J2AkNG46XQD8Gw/cbe9a1d6-fec0-44af-b569-0b2b378607df.pdf |
-| Arabic, 395 recipes | 415 (380 + 35) | https://d2ol7oe51mr4n9.cloudfront.net/user_2x0tp0odsOo92J2AkNG46XQD8Gw/dad75542-9359-47ca-a013-9c4d1f6224bb.pdf |
-| Part Six only, English | 35 | https://d2ol7oe51mr4n9.cloudfront.net/user_2x0tp0odsOo92J2AkNG46XQD8Gw/c631e0ec-7302-498f-aa33-e07e6d5c8353.pdf |
-| Part Six only, Arabic | 35 | https://d2ol7oe51mr4n9.cloudfront.net/user_2x0tp0odsOo92J2AkNG46XQD8Gw/11e37a08-4d5b-45c4-ae52-840803c30674.pdf |
+| English, 395 recipes + science | 449 | https://d2ol7oe51mr4n9.cloudfront.net/user_2x0tp0odsOo92J2AkNG46XQD8Gw/e7b66230-6ce2-48f6-b46d-cd246d5c9ce3.pdf |
+| Arabic, 395 recipes + science | 443 | https://d2ol7oe51mr4n9.cloudfront.net/user_2x0tp0odsOo92J2AkNG46XQD8Gw/b6f4628d-109d-4458-ab4a-133c498dee83.pdf |
+| The new pages only, English (Parts Six and Seven) | 63 | https://d2ol7oe51mr4n9.cloudfront.net/user_2x0tp0odsOo92J2AkNG46XQD8Gw/6304be14-b6bb-438d-8e6d-23f896c94251.pdf |
+| The new pages only, Arabic | 63 | https://d2ol7oe51mr4n9.cloudfront.net/user_2x0tp0odsOo92J2AkNG46XQD8Gw/a27f626b-aec2-4983-9344-1acf7dc8a3ba.pdf |
+The first upload (Part Six alone, 421 and 415 pages, cover still 361) is replaced by these.
+
+## Part Seven: «The Science of the Kitchen» / «علم المطبخ»
+The owner, 1 Dec: «البحث العام يضيفهم عشان نحطهم على الكتاب ... المعلومات القيمة الاكثر اشي فيها قيمة، والاشياء الموجودة بالعلم».
+27 pages (part7_science.py) from the research of 28 Nov on McGee's «On Food and Cooking» and Kenji's «The Food Lab»
+(research_notes/علم الطبخ من ماكغي وكينجي/), in our own words: facts and numbers, no text copied from either book.
+Each page: the rule, a key number, why it happens, what to do in your kitchen, a photo from the videos, and the
+recipes in this book where it matters. Six groups: meat and poultry (7), potatoes, vegetables and frying (5),
+flavour, sauces and grains (6), eggs, dairy and halal (3), baking and sweets (5), the kitchen (2... incl. myths).
+English pp 421-448, Arabic pp 415-442; the closing page 449 / 443.
+
+## The cover
+«361 Recipes» / «٣٦١ وصفة» on page 1 replaced with «395 Recipes» / «٣٩٥ وصفة» in the cover's own font (Lora Italic /
+Amiri) and colour, over the cover's black. The product page copy: ../../sales-plan/product-395.md.
 
 ## What changed in each book
 - Every page of the book is kept as it was.

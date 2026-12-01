@@ -1,4 +1,4 @@
-# Puts Part Six into both books (run in the sandbox): python3 assemble.py
+# Puts Parts Six and Seven into both books (run in the sandbox): python3 assemble.py
 # The book's pages stay as they are; Part Six goes in before the closing page; the contents page gets the Part Six
 # lines and the closing page its new number, stamped from over_<lang>.pdf.
 import json, sys
@@ -13,6 +13,7 @@ for lang in ('en', 'ar'):
     w = PdfWriter()
     for i in range(n - 1):
         w.add_page(book.pages[i])
+    w.pages[0].merge_page(over.pages[2])            # the cover: 361 -> 395
     w.pages[3].merge_page(over.pages[0])            # the contents page
     for p in part.pages:
         w.add_page(p)
