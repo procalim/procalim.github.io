@@ -23,3 +23,13 @@ seed 21891). Prompt: prompts/w4-protein-ep2-cottage-cheese-ice-cream-20s.txt, th
   send card «بروتين من الكتاب · حلقة ٢» / «ابعتها للي عامل دايت وبيحب الحلو» on his bite. No card over the reveal
   and the scoop (the lid rises into the top of shot 6: white on white in the first read).
 - Media c452f560.
+
+## v2, «من كتابي» day 2 (2 Dec 2026), edit_ice_cream_v2.py
+- The same take (f6c85c84, re-fetched to the sandbox's /home/user/ice2), v1's blur of the made-up print kept.
+- Shot 01 ramps instead of running 4.4 s: the drop at 1.0x (the curds land at 0.38 s), the honey and the vanilla at
+  2.5x, the lid at 1.0x; the blend starts at 2.33 s. Every shot an eased push or pull and a punch-in on its hit, no shake.
+- Words for the buyer: hook C (the owner), the chef's note on the pour, mix-ins, the freezer time, the send line for a
+  parent, the book number and the follow ask over the bite (no static end card).
+- Fixed after the first frame check: «٣-٤» drew as «٤-٣» (now «٣ لـ ٤»); the end card touched his sunglasses (y 300 to
+  230); «٠٨٣ •» read as two dots (now «رقم ٨٣», no bullet).
+- 14.33 s, -18.0 LUFS, -0.9 dBTP, range 27.0 dB, 6 onsets in 0-3 s. Media 68778f36.
