@@ -59,7 +59,7 @@ The best-documented digital-cookbook wins share three things: the product was as
 - Sells a "Cookbook Bundle" of 270+ high-protein recipes; 11M+ followers across platforms (aggregator data refreshed 5 Oct 2026, unverified) — [CreatorDB](https://creatordb.app/creatorstats/jalalsamfit/)
 
 **Supporting context**
-- A Circana analyst said "nothing has converted quite as well as TikTok to actual sales" for cookbooks — [Spokesman-Review / Washington Post syndication (27 Sep 2023)](https://spokesman.com/stories/2023/sep/27/how-tiktok-is-reshaping-the-american-cookbook)
+- A Circana analyst said "nothing has converted quite as well as TikTok to actual sales" for cookbooks — [Spokesman-Review (27 Sep 2023)](https://spokesman.com/stories/2023/sep/27/how-tiktok-is-reshaping-the-american-cookbook)
 - Philadelphia-area recipe influencers making six figures report working up to 70 hours a week — [Philadelphia Inquirer (2 Aug 2025)](https://www.inquirer.com/business/small-business/recipe-influencers-food-bloggers-income-20250802.html)
 - The highest earners usually have other income streams (Substack, podcasts, merch), not just Instagram ads and cookbooks (anonymous influencer) — [HuffPost](https://www.huffpost.com/entry/how-much-a-cookbook-author-influencer-makes_l_65df74d7e4b005b858328374)
 
@@ -146,7 +146,6 @@ What repeats across the cases: a problem-solving niche for adults, a recurring s
 - **Social proof:** "2,000+ families cooking with Stealth Health every week" — [Stealth Health](https://stealthhealthcookbook.com/pages/lp05); award ("Gourmand best charity cookbook") and edition count used in Abu Maizar's press — [Gulf Weekly](https://www.gdnonline.com/Details/1346798)
 - **Family/parent targeting in the copy:** "families" (Stealth Health), "mommas" (Milkmaid Farm), "family meals" origins (Jawad, Karolia), "The Ramadan Family Cookbook" (Karolia) — [Stealth Health](https://stealthhealthcookbook.com/pages/lp05); [Milkmaid Farm Stan](https://stan.store/Milkmaidfarm/p/staples-made-simple-recipe-guide--now-available); [Fed and Fit](https://fedandfit.com/get-to-know-tuesdays-yumna-jawad-of-feel-good-foodie/); [Penguin UK](https://www.penguin.co.uk/books/461146/the-ramadan-family-cookbook-by-karolia-anisa/9781529928648)
 - **Updating the product:** Kyle Smith adds recipes monthly — [Substack](https://seanthielen.substack.com/p/how-an-ordinary-dude-makes-over-40k); Abu Maizar releases a new Ramadan edition yearly with 85% new recipes — [Gulf Weekly](https://www.gdnonline.com/Details/1346798)
-- **Selling happens off Instagram:** the sale almost always happens off the app (blog, store, email) — [Sellfy, monetize food Instagram](https://sellfy.com/blog/monetize-food-instagram/)
 
 ### Inferences
 - Dish type and buyer: desserts brought buyers only when tied to an adult need (gluten-free in Collins' case) or a skill people pay to learn (April del Monte's buttercream and decorating). Family dinners, meal prep, air fryer, high protein and Ramadan menus are the categories that carry the "parent/host/health" buyer. That fits the 32% teen audience on the dessert reel.
@@ -168,7 +167,6 @@ Failures are documented mostly as "views without a path to buy": no store, no li
 - Kyle Smith's first month earned only $1,100; revenue grew after he iterated on offers and CTA placement — [Sean Thielen Substack](https://seanthielen.substack.com/p/how-an-ordinary-dude-makes-over-40k)
 - Excel Dictionary's Emma Chieppor (non-food) said it is "really hard to actually convert sales from social" and that she had no funnel for 1-2 years at peak growth — [ManyChat success story](https://manychat.com/blog/success-stories/excel-dictionary/)
 - A viral post from a food vendor drew engagement but no purchases; the commentator's read was that the humour overshadowed the product and viewers didn't know she sold food — [LinkedIn commentary](https://ke.linkedin.com/in/sharrymae) (single commentator, low-quality source)
-- Engagement matters more than follower count; a large audience that doesn't engage converts poorly — [Sellfy](https://sellfy.com/blog/monetize-food-instagram/)
 - ManyChat: high leads with low sales means the offer or keyword targeting is wrong — [ManyChat](https://manychat.com/blog/instagram-dm-automations-for-ecommerce/)
 
 ### Inferences
