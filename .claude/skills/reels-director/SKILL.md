@@ -10,6 +10,12 @@ description: >
 
 # Reels Director
 
+## THE 30-DAY SYSTEM (3 Dec 2026 – 1 Jan 2027) comes first
+Read `content-studio/system-30-days.md` before any reel. For these 30 days it fixes the series, the cook (the face
+without glasses, fa420272), the template, the posting hour and the weekly reading, and it overrides every format rule
+below that differs from it. Nothing in it changes before 1 Jan; only the recipe, the keyword, the hook words and the send
+line change from reel to reel.
+
 ## PROMPT MISTAKES NOT TO REPEAT (owner, 2026-11-19: «سرلي اكثر من 5 شهور بشتغل معاك لازم ضلك تغلط بالبرومبت رغم كلشي معطيك اياه»)
 Check every video prompt against this list before sending it. These come from the Lantern Corn Dog v1-v3 and the
 take read of job 462bf076.
