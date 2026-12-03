@@ -1,0 +1,44 @@
+name: New reviews to Google
+
+# Every hour: if a reader rated the book or a review was approved since the
+# last build, rebuild the site, so the stars Google reads stay current
+# without anyone pressing anything. Most hours nothing changed, and the check
+# ends in seconds.
+# كل ساعة: إذا وصل تقييم جديد يُعاد بناء الموقع ليقرأه جوجل.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: reviews-to-google
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/check-reviews.mjs
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - id: reviews
+        run: node scripts/check-reviews.mjs
+
+      # A run started with the workflow's own token is allowed to start
+      # another workflow by dispatch, which is what the deploy listens for.
+      - if: steps.reviews.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/deploy-pages.yml/dispatches" -f ref=main
