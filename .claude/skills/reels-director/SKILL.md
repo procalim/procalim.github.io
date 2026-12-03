@@ -103,6 +103,6 @@ comment that asks for a mention or the keyword. Share line is also the first cap
    unique keywords (no case duplicates), the book page in the DM, book button
    `https://ediblecodex.com/shop/the-edible-codex`, extra message after 1 day, autoAnswers.
 3. Fix quick-setup quirks: remove `<code>` from the extra message with
-   `automations_messages_update`, add «شوف الكتاب 📕» on it and
-   «الصلصات مجاناً 🎁» `https://whop.com/the-edible-codex-five-sauces` on the recipe message.
+   `automations_messages_update`, and add «شوف الكتاب 📕» on it. No free-sauces button:
+   the Five Sauces guide is retired into the book.
 4. Tell the user to test with a comment from another account.

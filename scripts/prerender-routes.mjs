@@ -57,7 +57,6 @@ const hashed = (slug, ext = "jpg") => {
 
 const PRODUCT_IMAGE = {
   "the-edible-codex": "/brand/book/cover.jpg",
-  "the-five-sauces": "/brand/chef-shrimp-rainbow.jpg",
 };
 
 const imageFor = (route) => {
@@ -285,16 +284,16 @@ const LINK = "color:#C9A227";
  * The home page's own text. The pinned, scroll-driven scenes say all this
  * in pictures; a reader that does not run the app (Bing, link previews, AI
  * crawlers, SEO checkers) gets it in words — what the book is, what is in
- * it, the free guide, the chef — instead of a two-line summary.
- * نصّ الصفحة الرئيسية لمن لا يشغّل الجافاسكربت: الكتاب، محتواه، الدليل
- * المجاني، والشيف — بدل سطرين فقط.
+ * it, the chef — instead of a two-line summary.
+ * نصّ الصفحة الرئيسية لمن لا يشغّل الجافاسكربت: الكتاب، محتواه، والشيف —
+ * بدل سطرين فقط.
  */
 const HOME = {
   ar: {
     h1: "ذا إديبل كودكس — اطبخ كأنك شيف مطعم",
     paras: [
       "ذا إديبل كودكس كتاب طبخ رقمي من تأليف الشيف أحمد سلامة، فيه ٣٩٥ وصفة في أكثر من ٤٤٠ صفحة: ٢٦١ وصفة من المطبخ المحترف، و١٠٠ وصفة من أشهر الوصفات التي اجتاحت الإنترنت، و٣٤ طبقاً جديداً من فيديوهات المطبخ، ثم ٢٧ صفحة من علم المطبخ تشرح لماذا تنجح الوصفات والخرافات التي تفسدها. لكل وصفة صفحتها الخاصة، بصورتها، ومقاديرها المضبوطة، وخطواتها، وملاحظة الشيف — مكتوبة كما تُطبخ فعلاً في مطبخ مطعم، لا كما تُكتب في الكتب.",
-      "الصلصة هي الفرق بين طبق جيّد وطبق لا يُنسى. لذلك في الكتاب فصل كامل عن الصلصات الملوّنة: البنجر، الكركم، الأعشاب، الفلفل المشوي، والبلسمك المركّز، بنِسَب بالجرام وطريقة رسمها على الطبق. ويمكنك أن تبدأ مجاناً بدليل الصلصات الخمس.",
+      "الصلصة هي الفرق بين طبق جيّد وطبق لا يُنسى. لذلك في الكتاب فصل كامل عن الصلصات الملوّنة: البنجر، الكركم، الأعشاب، الفلفل المشوي، والبلسمك المركّز، بنِسَب بالجرام وطريقة رسمها على الطبق.",
       "الكتاب ملف رقمي يُقرأ على الجوال واللوح والحاسوب، بتحميل فوري بعد الدفع، وسعره ١٤٫٩٩ دولار — أقل من سعر وجبة واحدة في مطعم — مع ضمان استرداد كامل خلال ٣٠ يوماً.",
       "على الموقع ٥٨ وصفة كاملة من الكتاب مجاناً، ومقاطع قصيرة لتقنيات المطبخ مثل شيبس ورق الأرز الذي ينتفخ في ثانية واحدة، وصوص الهولنديز، والأرز المقرمش.",
     ],
@@ -303,7 +302,7 @@ const HOME = {
     h1: "The Edible Codex — Cook Like a Fine-Dining Chef",
     paras: [
       "The Edible Codex is a digital cookbook by Chef Ahmet Salameh: 395 recipes over 440 pages — 261 from a professional kitchen, 100 of the internet's most-cooked dishes and 34 new dishes from the kitchen videos, followed by 27 pages of kitchen science on why recipes work and the myths that ruin them. Every recipe has its own page, its own photograph, exact measurements, a step-by-step method and a chef's note, written the way a restaurant kitchen actually cooks it.",
-      "Sauce is the difference between a good plate and one people remember, so the book gives a whole chapter to colour sauces — beetroot, turmeric, herb, roasted pepper and reduced balsamic — with ratios in grams and how to draw each one on the plate. You can start for free with the Five Signature Sauces guide.",
+      "Sauce is the difference between a good plate and one people remember, so the book gives a whole chapter to colour sauces — beetroot, turmeric, herb, roasted pepper and reduced balsamic — with ratios in grams and how to draw each one on the plate.",
       "The book is a digital file that reads on phone, tablet and desktop, with instant download after payment. It costs $14.99 — less than one restaurant meal — with a full 30-day money-back guarantee.",
       "The site also publishes 58 complete recipes from the book for free, and short technique videos such as rice-paper chips that puff up in one second, hollandaise and crispy rice.",
     ],
@@ -629,7 +628,8 @@ for (const lang of LANGS) {
  * retired. Without a page behind them they surface as "Not found (404)" in
  * Search Console. Each gets a stub that sends the visitor — and Google,
  * which reads an immediate meta refresh as a permanent redirect — to the
- * page that replaced it.
+ * page that replaced it. The free Five Sauces guide was retired into the
+ * book, which holds all five sauces, so its page leads there.
  * عناوين قديمة قد يعرفها جوجل؛ لكل منها صفحة تحوّل فوراً إلى بديلها حتى لا
  * تظهر خطأ 404 في Search Console.
  */
@@ -637,13 +637,15 @@ const RETIRED = ["chefs-table-bundle", "meat-and-fire", "signature-plating-maste
 const moved = new Map([
   ...products.map((p) => [`/product/${p.slug}`, `/shop/${p.slug}`]),
   ...RETIRED.flatMap((slug) => [[`/product/${slug}`, "/shop"], [`/shop/${slug}`, "/shop"]]),
+  ...["/product/the-five-sauces", "/shop/the-five-sauces"].map((from) => [from, "/shop/the-edible-codex"]),
+  ["/en/shop/the-five-sauces", "/en/shop/the-edible-codex"],
   ["/index", "/"],
 ]);
 for (const [from, to] of moved) {
   const target = pageUrl({ path: to });
   const stub =
     `<!doctype html>\n<html lang="ar"><head><meta charset="utf-8" />\n` +
-    `<title>${escape(pageTitle(routes.find((r) => r.path === to)))}</title>\n` +
+    `<title>${escape(pageTitle(routes.find((r) => r.path === to.replace(/^\/en(?=\/)/, ""))))}</title>\n` +
     `<link rel="canonical" href="${target}" />\n` +
     `<meta http-equiv="refresh" content="0; url=${target}" />\n` +
     `</head><body><a href="${target}">${target}</a></body></html>\n`;

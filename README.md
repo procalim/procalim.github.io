@@ -75,7 +75,6 @@ Each product carries a `focus` value (e.g. `"center 75%"`) that decides which pa
 | المنتج | السعر | رابط Whop |
 | --- | --- | --- |
 | الكتاب | $14.99 | `whop.com/the-edible-codex/the-edible-codex-cookbook/` |
-| الصلصات الخمس | مجاناً | `whop.com/the-edible-codex/the-edible-codex-five-sauces/` |
 
 سعر `0` يُعرض تلقائياً كـ «مجاناً» ويتغيّر نص الزر إلى «احصل عليه مجاناً».
 

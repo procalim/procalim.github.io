@@ -33,7 +33,6 @@ const GuidePage = () => {
     const recipe = getRecipe(pick.recipe);
     return recipe ? [{ recipe, why: pick.why }] : [];
   });
-  const sauces = guide.product === "the-five-sauces";
   const others = guides.filter((g) => g.slug !== guide.slug);
 
   return (
@@ -130,12 +129,12 @@ const GuidePage = () => {
         </div>
 
         <div className="mx-auto mt-16 max-w-3xl rounded-sm border border-gold/40 bg-navy-700/60 p-7 text-center shadow-gold-glow md:p-10">
-          <p className="font-display text-2xl text-ivory">{t(sauces ? "guides.cta.sauces.title" : "guides.cta.book.title")}</p>
+          <p className="font-display text-2xl text-ivory">{t("guides.cta.book.title")}</p>
           <p className="mx-auto mt-3 max-w-xl text-[14px] leading-relaxed text-ivory/75">
-            {t(sauces ? "guides.cta.sauces.body" : "guides.cta.book.body")}
+            {t("guides.cta.book.body")}
           </p>
           <Link to={`/shop/${guide.product}/`} className="btn-gold mt-6">
-            {t(sauces ? "guides.cta.sauces.button" : "guides.cta.book.button")}
+            {t("guides.cta.book.button")}
             <ArrowRight className="h-4 w-4 flip-rtl" />
           </Link>
         </div>

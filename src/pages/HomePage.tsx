@@ -17,7 +17,6 @@ import ChipsFilm from "@/components/cinematic/ChipsFilm";
 import Deferred from "@/components/Deferred";
 import GoldBand from "@/components/cinematic/GoldBand";
 import RecipeReel from "@/components/cinematic/RecipeReel";
-import SauceFeature from "@/components/cinematic/SauceFeature";
 import Picture from "@/components/Picture";
 
 const HomePage = () => {
@@ -59,11 +58,6 @@ const HomePage = () => {
       {/* ── INSIDE THE BOOK · one plate per scroll ── */}
       <Deferred height="370svh">
         <RecipeReel />
-      </Deferred>
-
-      {/* ── THE FIVE SAUCES · the free guide ── */}
-      <Deferred height="215svh">
-        <SauceFeature />
       </Deferred>
 
       {/* Everything below the scenes mounts as the visitor nears it */}
