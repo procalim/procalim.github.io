@@ -27,7 +27,9 @@ person first (the hashbrown skit 47.3% skip; the steak face intro 60.4%).
    as the reel on the page began; the take's first 1.2 s (his face) was never on the page (the owner, 3 Dec: «ابدأ
    بصوت الكرنكل الأصلي من بداية وضع اليد ... سيبك من الثواني الأولى، هاي ما نزلت أصلا على الفيديو الأصلي اللي
    بالصفحة»). It plays as it is: no lift, no EQ, no duck, matched to the body's level +2 dB, crossfaded into the
-   take's own sound over 0.12 s. The hook card whole from frame one.
+   take's own sound over 0.12 s. Its tray hit (the tray onto the oven rack) lands on the frame where our food's tray or
+   hand lands: the hand sound runs on under the press and the hit moves to that frame (the owner, 3 Dec: «ضربة
+   الصينية تسبق ضربة الصينية بالفيديو تاع البيتزا»). The hook card whole from frame one.
 3. **The hook is the mistake:** the book's one step that goes against habit, said as the viewer's mistake («… هي
    الغلطة» / «ليش … بيطلع …؟»). One question, opened here, answered only at the end.
 4. **The middle, the proof:** the book's steps in order; a physical event every 2-3 s; every cut changes angle and

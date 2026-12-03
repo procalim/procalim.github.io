@@ -37,3 +37,11 @@ now starts there and plays as it is: no lift, no EQ, no duck. What is in the 3 s
 tray onto the oven rack at 1.5 s, the oven door at 2.55 s. Checks: the first 2.85 s match the original take (corr
 0.987, 1 ms); the two hits touch -1 dBFS (the limiter takes 1-2 dB off them only); -18.4 LUFS, -0.8 dBTP; range 21.8 dB;
 the picture unchanged. Media: video 71556e3f-4d13-4c05-ac3a-7ba853e1b4f8 (md5 426023d8), the cover unchanged (5ad60f4a).
+
+## v5, the tray hit on the pizza's tray (3 Dec 2026, night)
+The owner on v4: «صوت صحيح، بس ضربة الصينية تسبق ضربة الصينية بالفيديو تاع البيتزا». The crinkle's tray hit (onto the
+oven rack) sat at 1.51 s; the pizza tray is lifted at 2.45 s and lands at output frame 62 (2.583 s). Re-cut of the same
+sound: the hand in the phyllo 0-1.20 s (the original), the same hand sound again (0.12-1.33) at 1.18-2.39 s under the
+rest of the press, then the tray hit with its tail so its onset lands on frame 62; the oven door drops out. Checks: the
+hit's onset at 2.582 s (frame 62 at 2.583); 0.1-1.15 s match the original (corr 0.993); -18.3 LUFS, -1.0 dBTP; range
+21.5 dB; the picture unchanged. Media: video 2bdb0a9c-f84c-4f6c-8c81-1d330e0b98a3 (md5 df72cfb2), cover 5ad60f4a.

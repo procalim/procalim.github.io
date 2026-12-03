@@ -95,7 +95,19 @@ for off, a in pieces:
 SIG_IN = 29 / FPS
 run(['ffmpeg', '-v', 'error', '-y', '-i', SIG, '-vn', '-af', f'atrim={SIG_IN:.5f}:{SIG_IN + SIG_LEN + 0.12:.5f},asetpts=PTS-STARTPTS,'
      f'aresample={SR},aformat=channel_layouts=mono', '-c:a', 'pcm_s16le', 'sig.wav'])
-sig = rd('sig.wav')
+sig_raw = rd('sig.wav')
+# the owner on v4: «صوت صحيح، بس ضربة الصينية تسبق ضربة الصينية بالفيديو تاع البيتزا». The crinkle's tray hit (the tray
+# onto the oven rack, 1.506 s into the signature) came 1.08 s before the pizza tray lands (output frame 62, 2.583 s).
+# A re-cut of the same sound, nothing new: the hand in the phyllo 0-1.20 s, the same hand sound again (0.12-1.33) under
+# the rest of the press, then the tray hit with its tail placed so its onset lands on frame 62. The oven door (2.63 s)
+# drops out under the move.
+HIT_SIG, HIT_OUT, XF = 1.506, 62 / FPS, 0.025
+sig = np.zeros(int((SIG_LEN + 0.12) * SR), np.float32)
+for a, b, at in [(0.0, 1.20, 0.0), (0.12, 1.33, 1.18), (HIT_SIG - 0.20, HIT_SIG + 0.92, HIT_OUT - 0.20)]:
+    pc = sig_raw[int(a * SR):int(b * SR)].copy(); x = int(XF * SR)
+    if at > 0: pc[:x] *= np.linspace(0, 1, x)
+    pc[-x:] *= np.linspace(1, 0, x)
+    s0 = int(round(at * SR)); n = min(len(pc), len(sig) - s0); sig[s0:s0 + n] += pc[:n]
 body = mix[int(SIG_LEN * SR):int(TOTAL * SR)]
 rms = lambda x: float(np.sqrt(np.mean(x ** 2)) + 1e-9)
 sig = sig * (rms(body) / rms(sig[:int(SIG_LEN * SR)])) * 10 ** (2 / 20)   # the signature 2 dB over the body
