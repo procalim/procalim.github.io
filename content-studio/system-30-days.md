@@ -19,9 +19,13 @@ What lost the end on the others: the finished dish shown early (the 2 Dec salad:
 by 7 s), seconds after the payoff (the salad tower: 5 s of orbit and a save card after the reveal, 10% at the end), a
 person first (the hashbrown skit 47.3% skip; the steak face intro 60.4%).
 1. **The series:** «من كتابي», home and family food from the book; every reel is a book recipe with its number.
-2. **The gate, 0-1 s:** frame one is the food in a close shot doing something (a shape, a press, a crack, a pour of
-   the raw stage), no face, no context. The hook card whole from frame one (no typing), the loudest sound of the reel at
-   0.1-0.4 s.
+2. **The gate, the first 3 s, the same in every reel** (the owner, 3 Dec: «نشتغل نفس كاميرا الكرينكل ونفس أول 3 ثواني
+   بنفس صوت الكرينكل، صوت الخرخشة ... حافظ إنه كل أول 3 ثواني نفس الصوت ونفس السيستم»; «اسحب الصوت الأصلي من تاع
+   الكرينكل»): the crinkle camera (a locked top-down or close macro of the food being pressed or shaped by his hand, no
+   face, no context) for exactly 3.0 s, and under it THE SIGNATURE: the first 3.0 s of the original Crinkle Cake take
+   (Higgsfield job 9529bac4, 1 Oct, the 537K reel; the dry phyllo crackle, 2-8 kHz share 0.64-0.70 in its first
+   second), its first 0.6 s lifted 6 dB so the crackle is the loudest onset of the first 3 s, crossfaded into the
+   take's own sound over 0.12 s. The hook card whole from frame one.
 3. **The hook is the mistake:** the book's one step that goes against habit, said as the viewer's mistake («… هي
    الغلطة» / «ليش … بيطلع …؟»). One question, opened here, answered only at the end.
 4. **The middle, the proof:** the book's steps in order; a physical event every 2-3 s; every cut changes angle and
@@ -39,7 +43,8 @@ person first (the hashbrown skit 47.3% skip; the steak face intro 60.4%).
    بكتابي 📕» / «اكتب «كلمة» وببعتلك الوصفة» / English. The pinned comment is the keyword only. The DM is the recipe
    from the book word for word, then the book page (utm_medium=dm, utm_campaign = the keyword) and «تابعني للوصفة
    الجاية». The buyer downloads on the site after paying (Whop is the payment only).
-Checked before delivery, every reel: the hook whole at frame one; the loudest onset in 0.1-0.4 s; the finished dish
+Checked before delivery, every reel: the crinkle camera and THE SIGNATURE for 0-3.0 s; the hook whole at frame one;
+the loudest onset of the first 3 s in 0.1-0.4 s; the finished dish
 absent before the last quarter (frames at 25, 50 and 75%); the end at most 1.5 s after the payoff; the cards on dark.
 
 ## What changes from reel to reel
