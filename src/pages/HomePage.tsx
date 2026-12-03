@@ -1,5 +1,5 @@
 import { Link } from "@/components/LocalLink";
-import { ArrowRight, BookOpen, ChefHat, Check, ChevronsLeftRight, Droplets, Infinity as InfinityIcon, Quote, Star } from "lucide-react";
+import { ArrowRight, BookOpen, ChefHat, Check, Droplets, Infinity as InfinityIcon } from "lucide-react";
 import Seo from "@/components/Seo";
 import { homeGraph } from "@/lib/structured-data";
 import { localePath } from "@/i18n/locale-path";
@@ -8,7 +8,7 @@ import TrustStrip from "@/components/TrustStrip";
 import VideoStrip from "@/components/VideoStrip";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { formatPrice, useLang } from "@/i18n/LanguageContext";
-import { faqs, getProduct, testimonials } from "@/data/products";
+import { faqs, getProduct } from "@/data/products";
 import BuyButton from "@/components/BuyButton";
 import { bookPages, brandImages, site } from "@/data/site";
 import PlateStory from "@/components/cinematic/PlateStory";
@@ -18,10 +18,14 @@ import Deferred from "@/components/Deferred";
 import GoldBand from "@/components/cinematic/GoldBand";
 import RecipeReel from "@/components/cinematic/RecipeReel";
 import Picture from "@/components/Picture";
+import HomeReviews from "@/components/HomeReviews";
+import RatingBadge from "@/components/RatingBadge";
+import { useProductReviews } from "@/lib/reviews";
 
 const HomePage = () => {
   const { t, L, lang } = useLang();
   const flagship = getProduct("the-edible-codex")!;
+  const [reviews] = useProductReviews(flagship.slug);
 
   const valueProps = [
     { Icon: ChefHat, title: t("value.1.title"), body: t("value.1.body") },
@@ -40,6 +44,9 @@ const HomePage = () => {
 
       {/* ── HERO · the book in 3D, opened and turned by the scroll ── */}
       <BookFlip3D headingLevel="h1" />
+
+      {/* ── READERS · their stars and words, live, right under the book ── */}
+      <HomeReviews product={flagship.slug} />
 
       {/* ── THE FILM · the chef's one-second chips, played by the scroll ── */}
       <Deferred height="330svh">
@@ -157,6 +164,9 @@ const HomePage = () => {
 
           <div data-reveal className="order-1 lg:order-2">
             <span className="eyebrow eyebrow-start">{t("featured.eyebrow")}</span>
+            <div className="mt-3">
+              <RatingBadge rating={reviews.rating} to={`/shop/${flagship.slug}/#reviews`} scrollTo="reviews" />
+            </div>
             <h2 className="mt-5 font-display text-3xl leading-tight text-ivory md:text-[2.7rem]">
               {t("featured.title")}
             </h2>
@@ -189,47 +199,6 @@ const HomePage = () => {
           </div>
         </div>
       </section>
-
-      <div className="gold-divider" aria-hidden="true" />
-
-      {/* ── REVIEWS · real buyers only; hidden until there are some ── */}
-      {testimonials.length > 0 && (
-      <section className="texture-dark py-14 md:py-20">
-        <div className="container-luxe">
-          <SectionHeading eyebrow={t("reviews.eyebrow")} title={t("reviews.title")} tone="light" numeral="02" />
-          <p className="-mt-8 mb-5 flex items-center justify-center gap-2 text-[12px] uppercase tracking-[0.14em] text-gold/85 md:hidden">
-            <ChevronsLeftRight className="h-4 w-4" aria-hidden="true" />
-            {t("reviews.swipe")}
-          </p>
-        </div>
-
-        <div className="-mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:container-luxe md:grid md:grid-cols-2 md:gap-6 md:overflow-visible lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
-          {testimonials.map((review, i) => (
-            <blockquote
-              key={L(review.name)}
-              data-reveal={Math.min(i, 3)}
-              className="flex w-[82%] shrink-0 snap-center flex-col rounded-sm border border-gold/25 bg-navy-800/60 p-6 md:w-auto"
-            >
-              <div className="flex items-center gap-1">
-                {Array.from({ length: review.rating }).map((_, i) => (
-                  <Star key={i} className="h-3.5 w-3.5 fill-gold text-gold" />
-                ))}
-              </div>
-              <p className="mt-4 flex-1 text-[14px] leading-relaxed text-ivory/85">“{L(review.quote)}”</p>
-              <footer className="mt-5 flex items-center gap-3 border-t border-gold/15 pt-4">
-                <Quote className="h-5 w-5 shrink-0 text-gold/50 flip-rtl" />
-                <div>
-                  <p className="font-display text-[14px] text-gold">{L(review.name)}</p>
-                  <p className="mt-0.5 text-[11px] uppercase tracking-[0.12em] text-ivory/65">
-                    {L(review.role)} · {t("reviews.verified")}
-                  </p>
-                </div>
-              </footer>
-            </blockquote>
-          ))}
-        </div>
-      </section>
-      )}
 
       {/* ── OFFER ── */}
       <section className="relative overflow-hidden border-y border-gold/40 bg-ink">

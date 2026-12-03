@@ -28,9 +28,13 @@ const ProductReviews = ({ product, data, onRated }: { product: string; data: Dat
   const [state, setState] = useState<"idle" | "saving" | "done" | "pending" | "already" | "error" | "name">("idle");
 
   useEffect(() => {
+    // ?rate=N comes from the review email and picks the stars; a link that
+    // ends in #reviews (the shop card, the home page) only scrolls here.
+    // ?rate من إيميل التقييم يختار النجوم، و#reviews ينزل إلى الآراء فقط.
     const wanted = Number(new URLSearchParams(window.location.search).get("rate"));
-    if (!(wanted >= 1 && wanted <= 5)) return;
-    setStars(wanted);
+    const rate = wanted >= 1 && wanted <= 5;
+    if (rate) setStars(wanted);
+    if (!rate && window.location.hash !== "#reviews") return;
     // After the page's own scroll-to-top, which runs once this has mounted.
     // بعد رجوع الصفحة لأعلاها عند الفتح.
     const timer = window.setTimeout(

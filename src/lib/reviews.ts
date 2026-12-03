@@ -12,16 +12,34 @@ export type ProductReviews = { rating: RecipeRating | null; reviews: Review[] };
 
 const empty: ProductReviews = { rating: null, reviews: [] };
 
+/**
+ * One request per book per visit, shared by every badge and list on the page
+ * (the 3D hero, the reviews under it, the buy box, the shop card).
+ * طلب واحد لكل كتاب في الزيارة، تتشاركه كل أماكن التقييم في الصفحة.
+ */
+const requests = new Map<string, Promise<ProductReviews | null>>();
+const load = (product: string) => {
+  let request = requests.get(product);
+  if (!request) {
+    request = fetch(`/api/reviews?product=${encodeURIComponent(product)}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((value: ProductReviews | null) => (value && Array.isArray(value.reviews) ? value : null))
+      .catch(() => {
+        requests.delete(product);
+        return null;
+      });
+    requests.set(product, request);
+  }
+  return request;
+};
+
 export const useProductReviews = (product: string) => {
   const [data, setData] = useState<ProductReviews>(empty);
   useEffect(() => {
     let live = true;
-    fetch(`/api/reviews?product=${encodeURIComponent(product)}`)
-      .then((response) => (response.ok ? response.json() : empty))
-      .then((value: ProductReviews) => {
-        if (live && value && Array.isArray(value.reviews)) setData(value);
-      })
-      .catch(() => undefined);
+    load(product).then((value) => {
+      if (live && value) setData(value);
+    });
     return () => {
       live = false;
     };
@@ -43,6 +61,8 @@ export const sendReview = async (product: string, stars: number, name: string, t
     error?: string;
   };
   if (!response.ok) throw new Error(body.error ?? `review ${response.status}`);
+  // The next page opened in this visit asks again, and shows the new count.
+  requests.delete(product);
   try {
     localStorage.setItem(`ec-reviewed:${product}`, String(stars));
   } catch {

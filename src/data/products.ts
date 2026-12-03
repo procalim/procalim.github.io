@@ -42,18 +42,10 @@ export type Product = {
    * يُحمَّل الكتاب من الموقع مباشرة بعد الدفع؛ Whop للدفع فقط.
    */
   directDownload?: boolean;
-  /**
-   * The buyers' own star ratings on Whop, copied by hand from the product's
-   * Whop page; tapping it scrolls to the reviews written on the site. Shown on the page only — never in the
-   * structured data, since Google refuses ratings gathered on another site.
-   * Update both numbers when a new rating arrives on Whop.
-   * تقييمات المشترين الحقيقية على Whop. تُعرض في الصفحة فقط، لا في بيانات جوجل.
-   */
-  whopRating?: { average: number; count: number };
 };
 
 /**
- * المنتجان · The two products
+ * المنتجات · The products
  * عدّل الأسعار والنصوص وروابط Whop من هنا فقط.
  */
 export const products: Product[] = [
@@ -92,21 +84,12 @@ export const products: Product[] = [
     planId: "plan_em9IY2N3WR5Je",
     accessUrl: "https://whop.com/the-edible-codex-cookbook",
     directDownload: true,
-    // As shown on Whop, 1 December 2026: two buyers, both five stars.
-    whopRating: { average: 5, count: 2 },
     digistoreUrl: "https://www.checkout-ds24.com/product/749266",
   },
 ];
 
 export const getProduct = (slug?: string) => products.find((p) => p.slug === slug);
 
-/**
- * Real customer reviews only, shown on the home page — each one written by a
- * buyer, with their permission. Empty, the reviews section is not shown.
- * Never invent one: shoppers and the law treat a made-up review as a lie.
- * آراء عملاء حقيقيين فقط وبإذنهم. القائمة فارغة = القسم لا يظهر.
- */
-export const testimonials: { name: Localized; role: Localized; quote: Localized; rating: number }[] = [];
 
 export const faqs: { q: Localized; a: Localized }[] = [
   {

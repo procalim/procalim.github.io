@@ -12,6 +12,7 @@ import { formatPrice, useLang } from "@/i18n/LanguageContext";
 import BuyButton from "@/components/BuyButton";
 import CodexFooter from "@/components/CodexFooter";
 import ProductReviews from "@/components/ProductReviews";
+import RatingBadge from "@/components/RatingBadge";
 import { useProductReviews } from "@/lib/reviews";
 import { faqs, getProduct, products } from "@/data/products";
 import { checkoutUrlFor, site } from "@/data/site";
@@ -167,33 +168,8 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
 
           {/* Buy box */}
           <div>
-            {/* Real buyers' ratings; a tap goes down to the reviews written
-                on this page. Not on the Digistore24 page.
-                تقييمات المشترين الحقيقية؛ النقر ينزل إلى آراء الموقع. */}
-            {product.whopRating && !viaDigistore && (
-              <a
-                href="#reviews"
-                onClick={(event) => {
-                  event.preventDefault();
-                  document.getElementById("reviews")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                }}
-                className="mb-4 inline-flex items-center gap-2 text-[12px] text-ivory/75 hover:text-gold"
-              >
-                <span className="flex items-center gap-0.5" aria-hidden="true">
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <Star
-                      key={n}
-                      className={`h-4 w-4 ${n <= Math.round(product.whopRating!.average) ? "fill-gold text-gold" : "text-border"}`}
-                    />
-                  ))}
-                </span>
-                <span>
-                  <span className="font-semibold text-ivory">{product.whopRating.average.toFixed(1)}</span> ·{" "}
-                  {lang === "ar"
-                    ? `${product.whopRating.count} تقييم من المشترين`
-                    : `${product.whopRating.count} ${product.whopRating.count === 1 ? "rating" : "ratings"} from buyers`}
-                </span>
-              </a>
+            {!viaDigistore && (
+              <RatingBadge rating={reviews.rating} to={`/shop/${product.slug}/#reviews`} scrollTo="reviews" className="mb-4" />
             )}
             <h1 className="font-display text-3xl leading-tight text-ivory md:text-[2.5rem]">
               {L(product.title)}
