@@ -28,3 +28,12 @@ Checks: the crackle at -24 dB rms in the first 20 ms and -15 by 60 ms; peaks mov
 above -1.2 dBFS in 0-3 s, none above -0.5); the loudest 50 ms of 0-3 s is the crackle at 0.15 s (-13.7 dB; the tray
 hit -15.0); above 6 kHz 12.7% of 0-0.5 s; -18.0 LUFS, -1.0 dBTP; range 21.4 dB; the picture unchanged.
 Media: video d0ccb0ca-932b-4bf8-90c0-eec56901836b (md5 15b6264d), the cover unchanged (5ad60f4a).
+
+## v4, the signature from the hand in the tray (3 Dec 2026, night)
+The owner on v3: «يا رجل نفس المشكلة», then: «ابدأ بصوت الكرنكل الأصلي من بداية وضع اليد ... سيبك من الثواني الأولى،
+هاي ما نزلت أصلا على الفيديو الأصلي اللي بالصفحة». The take's first 1.2 s is his face crumpling a sheet in his hands (a
+long «شششش» rustle); the reel on the page began at the cut to the hand in the tray (frame 29, 1.208 s). The signature
+now starts there and plays as it is: no lift, no EQ, no duck. What is in the 3 s: the hand in the phyllo 0-1.4 s, the
+tray onto the oven rack at 1.5 s, the oven door at 2.55 s. Checks: the first 2.85 s match the original take (corr
+0.987, 1 ms); the two hits touch -1 dBFS (the limiter takes 1-2 dB off them only); -18.4 LUFS, -0.8 dBTP; range 21.8 dB;
+the picture unchanged. Media: video 71556e3f-4d13-4c05-ac3a-7ba853e1b4f8 (md5 426023d8), the cover unchanged (5ad60f4a).

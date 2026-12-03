@@ -22,13 +22,12 @@ person first (the hashbrown skit 47.3% skip; the steak face intro 60.4%).
 2. **The gate, the first 3 s, the same in every reel** (the owner, 3 Dec: «نشتغل نفس كاميرا الكرينكل ونفس أول 3 ثواني
    بنفس صوت الكرينكل، صوت الخرخشة ... حافظ إنه كل أول 3 ثواني نفس الصوت ونفس السيستم»; «اسحب الصوت الأصلي من تاع
    الكرينكل»): the crinkle camera (a locked top-down or close macro of the food being pressed or shaped by his hand, no
-   face, no context) for exactly 3.0 s, and under it THE SIGNATURE: the first 3.0 s of the original Crinkle Cake take
-   (Higgsfield job 9529bac4, 1 Oct, the 537K reel; the dry phyllo crackle, 2-8 kHz share 0.64-0.70 in its first
-   second), taken from 0.10 s of the take (its first 0.1 s is near silence) so the crackle is on frame one, matched
-   to the body's level +2 dB with no lift, highshelf -4 dB at 8 kHz (no «سسس»), the tray hit at 2.62-2.95 s ducked
-   4 dB so the crackle stays the loudest onset of the first 3 s, a 4 ms fade-in, crossfaded into the take's own sound
-   over 0.12 s (the owner, 3 Dec: «الصوت بأول نص ثانية مش مظبوط، في بطيء أو فيه هيك زي لسس»: the +6 dB lift hit the
-   limiter). The hook card whole from frame one.
+   face, no context) for exactly 3.0 s, and under it THE SIGNATURE: 3.0 s of the original Crinkle Cake take
+   (Higgsfield job 9529bac4, 1 Oct, the 537K reel) from the cut where his hand goes into the tray (frame 29, 1.208 s),
+   as the reel on the page began; the take's first 1.2 s (his face) was never on the page (the owner, 3 Dec: «ابدأ
+   بصوت الكرنكل الأصلي من بداية وضع اليد ... سيبك من الثواني الأولى، هاي ما نزلت أصلا على الفيديو الأصلي اللي
+   بالصفحة»). It plays as it is: no lift, no EQ, no duck, matched to the body's level +2 dB, crossfaded into the
+   take's own sound over 0.12 s. The hook card whole from frame one.
 3. **The hook is the mistake:** the book's one step that goes against habit, said as the viewer's mistake («… هي
    الغلطة» / «ليش … بيطلع …؟»). One question, opened here, answered only at the end.
 4. **The middle, the proof:** the book's steps in order; a physical event every 2-3 s; every cut changes angle and
@@ -47,7 +46,7 @@ person first (the hashbrown skit 47.3% skip; the steak face intro 60.4%).
    from the book word for word, then the book page (utm_medium=dm, utm_campaign = the keyword) and «تابعني للوصفة
    الجاية». The buyer downloads on the site after paying (Whop is the payment only).
 Checked before delivery, every reel: the crinkle camera and THE SIGNATURE for 0-3.0 s; the hook whole at frame one;
-the loudest onset of the first 3 s in 0.1-0.4 s; the finished dish
+the signature matching the original take from 1.208 s (correlation 0.95 or more); the finished dish
 absent before the last quarter (frames at 25, 50 and 75%); the end at most 1.5 s after the payoff; the cards on dark.
 
 ## What changes from reel to reel
