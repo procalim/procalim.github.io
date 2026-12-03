@@ -312,7 +312,7 @@ const HOME = {
   ar: {
     h1: "ذا إديبل كودكس — اطبخ كأنك شيف مطعم",
     paras: [
-      "ذا إديبل كودكس كتاب طبخ رقمي من تأليف الشيف أحمد سلامة، فيه ٣٩٥ وصفة في أكثر من ٤٤٠ صفحة: ٢٦١ وصفة من المطبخ المحترف، و١٠٠ وصفة من أشهر الوصفات التي اجتاحت الإنترنت، و٣٤ طبقاً جديداً من فيديوهات المطبخ، ثم ٢٧ صفحة من علم المطبخ تشرح لماذا تنجح الوصفات والخرافات التي تفسدها. لكل وصفة صفحتها الخاصة، بصورتها، ومقاديرها المضبوطة، وخطواتها، وملاحظة الشيف — مكتوبة كما تُطبخ فعلاً في مطبخ مطعم، لا كما تُكتب في الكتب.",
+      "ذا إديبل كودكس كتاب وصفات PDF بالعربي والإنجليزي من تأليف الشيف أحمد سلامة، فيه ٣٩٥ وصفة في أكثر من ٤٤٠ صفحة: ٢٦١ وصفة من المطبخ المحترف، و١٠٠ وصفة من أشهر الوصفات التي اجتاحت الإنترنت، و٣٤ طبقاً جديداً من فيديوهات المطبخ، ثم ٢٧ صفحة من علم المطبخ تشرح لماذا تنجح الوصفات والخرافات التي تفسدها. لكل وصفة صفحتها الخاصة، بصورتها، ومقاديرها المضبوطة، وخطواتها، وملاحظة الشيف — مكتوبة كما تُطبخ فعلاً في مطبخ مطعم، لا كما تُكتب في الكتب.",
       "الصلصة هي الفرق بين طبق جيّد وطبق لا يُنسى. لذلك في الكتاب فصل كامل عن الصلصات الملوّنة: البنجر، الكركم، الأعشاب، الفلفل المشوي، والبلسمك المركّز، بنِسَب بالجرام وطريقة رسمها على الطبق.",
       "الكتاب ملف رقمي يُقرأ على الجوال واللوح والحاسوب، بتحميل فوري بعد الدفع، وسعره ١٤٫٩٩ دولار — أقل من سعر وجبة واحدة في مطعم — مع ضمان استرداد كامل خلال ٣٠ يوماً.",
       "على الموقع ٥٨ وصفة كاملة من الكتاب مجاناً، ومقاطع قصيرة لتقنيات المطبخ مثل شيبس ورق الأرز الذي ينتفخ في ثانية واحدة، وصوص الهولنديز، والأرز المقرمش.",
@@ -321,7 +321,7 @@ const HOME = {
   en: {
     h1: "The Edible Codex — Cook Like a Fine-Dining Chef",
     paras: [
-      "The Edible Codex is a digital cookbook by Chef Ahmet Salameh: 395 recipes over 440 pages — 261 from a professional kitchen, 100 of the internet's most-cooked dishes and 34 new dishes from the kitchen videos, followed by 27 pages of kitchen science on why recipes work and the myths that ruin them. Every recipe has its own page, its own photograph, exact measurements, a step-by-step method and a chef's note, written the way a restaurant kitchen actually cooks it.",
+      "The Edible Codex is a recipe book PDF, in English and Arabic, by Chef Ahmet Salameh: 395 recipes over 440 pages — 261 from a professional kitchen, 100 of the internet's most-cooked dishes and 34 new dishes from the kitchen videos, followed by 27 pages of kitchen science on why recipes work and the myths that ruin them. Every recipe has its own page, its own photograph, exact measurements, a step-by-step method and a chef's note, written the way a restaurant kitchen actually cooks it.",
       "Sauce is the difference between a good plate and one people remember, so the book gives a whole chapter to colour sauces — beetroot, turmeric, herb, roasted pepper and reduced balsamic — with ratios in grams and how to draw each one on the plate.",
       "The book is a digital file that reads on phone, tablet and desktop, with instant download after payment. It costs $14.99 — less than one restaurant meal — with a full 30-day money-back guarantee.",
       "The site also publishes 58 complete recipes from the book for free, and short technique videos such as rice-paper chips that puff up in one second, hollandaise and crispy rice.",
@@ -689,7 +689,7 @@ for (const [from, to] of moved) {
   const lines = [
     "# The Edible Codex — full text",
     "",
-    "> A digital cookbook by Chef Ahmet Salameh: 395 recipes over 440 pages (261 chef recipes, 100 viral dishes and 34 from the kitchen videos) plus 27 pages of kitchen science. This file holds the complete text of every free recipe and cooking guide published on ediblecodex.com, in English. Each recipe links to its English page and its Arabic twin.",
+    "> A recipe book PDF, in English and Arabic, by Chef Ahmet Salameh: 395 recipes over 440 pages (261 chef recipes, 100 viral dishes and 34 from the kitchen videos) plus 27 pages of kitchen science. This file holds the complete text of every free recipe and cooking guide published on ediblecodex.com, in English. Each recipe links to its English page and its Arabic twin.",
     "",
     "## The book",
     "",

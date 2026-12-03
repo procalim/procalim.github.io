@@ -1,6 +1,6 @@
 # The Edible Codex
 
-> A digital cookbook by Chef Ahmet Salameh: 395 recipes over 440 pages (261 chef recipes, 100 viral dishes and 34 from the kitchen videos), each with its own photograph, exact measurements, step-by-step method and a chef's note, plus 27 pages of kitchen science on why recipes work and the myths that ruin them. The site is bilingual: Arabic at the root, English under /en/. It publishes 58 complete recipes from the book for free, short technique videos, and a free guide to five colour sauces.
+> A recipe book PDF, in English and Arabic, by Chef Ahmet Salameh: 395 recipes over 440 pages (261 chef recipes, 100 viral dishes and 34 from the kitchen videos), each with its own photograph, exact measurements, step-by-step method and a chef's note, plus 27 pages of kitchen science on why recipes work and the myths that ruin them. The site is bilingual: Arabic at the root, English under /en/. It publishes 58 complete recipes from the book for free, and short technique videos.
 
 ## Products
 

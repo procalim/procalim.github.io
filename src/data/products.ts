@@ -68,8 +68,8 @@ export const products: Product[] = [
     seo: {
       title: { ar: "كتاب طبخ PDF: ٣٩٥ وصفة مصوّرة بالعربي والإنجليزي", en: "Cookbook PDF: 395 Photographed Recipes, Arabic & International" },
       description: {
-        ar: "كتاب وصفات PDF من الشيف أحمد سلامة: ٣٩٥ وصفة مصوّرة خطوة بخطوة و٢٧ صفحة من علم المطبخ، بنسختين عربية وإنجليزية. تحميل فوري واسترداد خلال ٣٠ يوماً.",
-        en: "Recipe book PDF by Chef Ahmet Salameh: 395 photographed recipes, Arabic classics to world favourites, plus kitchen science. Arabic & English, instant download.",
+        ar: "كتاب طبخ بصيغة PDF من الشيف أحمد سلامة: ٣٩٥ وصفة مصوّرة خطوة بخطوة و٢٧ صفحة من علم المطبخ، بنسختين عربية وإنجليزية. تحميل فوري واسترداد خلال ٣٠ يوماً.",
+        en: "A cookbook PDF by Chef Ahmet Salameh: 395 photographed recipes, Arabic classics to world favourites, plus kitchen science. Arabic & English, instant download.",
       },
     },
     features: [

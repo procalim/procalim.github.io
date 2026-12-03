@@ -576,10 +576,10 @@ export const dictionary = {
      what a searcher is looking for and closes with the reason to click —
      price, delivery, refund. Kept short enough to survive Google's truncation.
      عناوين مكتوبة لنتيجة البحث لا للصفحة نفسها. */
-  "seo.home.title": { ar: "📖 كتاب طبخ رقمي: ٣٩٥ وصفة تجعلك تطبخ كالمطاعم 👨‍🍳", en: "👨‍🍳 Cook Like a Chef: 395-Recipe Digital Cookbook 📖" },
+  "seo.home.title": { ar: "📖 كتاب وصفات PDF: ٣٩٥ وصفة تجعلك تطبخ كالمطاعم 👨‍🍳", en: "👨‍🍳 Recipe Book PDF: 395 Recipes to Cook Like a Chef 📖" },
   "seo.home.desc": {
-    ar: "🍽️ تخيّل عائلتك تسكت من أول لقمة… ثم تسألك: «من وين تعلّمتها؟» ٣٩٥ وصفة مصوّرة خطوة بخطوة، وعلم المطبخ الذي يشرح لماذا تنجح. ✨ ابدأ الليلة، تحميل فوري.",
-    en: "🍽️ Imagine the table going quiet at the first bite, then: “Where did you learn this?” 395 photographed recipes + the science behind them. ✨ Start tonight.",
+    ar: "🍽️ تخيّل عائلتك تسكت من أول لقمة… ثم تسألك: «من وين تعلّمتها؟» كتاب وصفات PDF بالعربي والإنجليزي: ٣٩٥ وصفة مصوّرة خطوة بخطوة وعلم المطبخ. ✨ تحميل فوري.",
+    en: "🍽️ The table goes quiet at the first bite, then: “Where did you learn this?” A recipe book PDF in English & Arabic: 395 photographed recipes + the science. ✨",
   },
   "seo.shop.title": { ar: "ذا إديبل كودكس: كتاب الطبخ الكامل", en: "The Edible Codex: The Complete Cookbook" },
   "seo.shop.desc": {
