@@ -330,7 +330,9 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
         />
       )}
 
-      {!viaDigistore && <ProductReviews product={product.slug} data={reviews} onRated={setReviews} />}
+      {/* Only the paid book collects reviews: its stars are the ones Google
+          shows in search. The free guide has none. التقييم للكتاب المدفوع فقط. */}
+      {!viaDigistore && !isFree && <ProductReviews product={product.slug} data={reviews} onRated={setReviews} />}
 
       {related.length > 0 && (
         <section className="bg-navy-700/40 section">
