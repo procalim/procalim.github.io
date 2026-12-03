@@ -121,6 +121,22 @@ const productReviews = Object.fromEntries(
     }),
   ),
 );
+/**
+ * What this build saw of each book's reviews. The hourly check
+ * (scripts/check-reviews.mjs) compares it with the live figures and starts a
+ * new build as soon as a reader rates or a review is approved, so the page
+ * Google reads carries every review within the hour.
+ * ما رآه البناء من تقييمات كل كتاب؛ الفحص كل ساعة يعيد البناء عند أي تقييم جديد.
+ */
+const reviewStamp = (data) => ({
+  count: data?.rating?.count ?? 0,
+  average: data?.rating?.average ?? 0,
+  reviews: data?.reviews?.length ?? 0,
+});
+fs.writeFileSync(
+  path.join(dist, "reviews-stamp.json"),
+  `${JSON.stringify(Object.fromEntries(Object.entries(productReviews).map(([slug, data]) => [slug, reviewStamp(data)])))}\n`,
+);
 
 // A guide's picture is its cover recipe's photograph. صورة الدليل صورة وصفته.
 const guideCover = new Map(guides.map((g) => [g.slug, hashed(g.cover)]));
