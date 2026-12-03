@@ -27,3 +27,22 @@ The link sticker: https://ediblecodex.com/shop/the-edible-codex/?utm_source=inst
 3. اكتب إيميلك، وادفع بالبطاقة أو بالطريقة اللي بتطلعلك. أربعطعشر دولار وتسعة وتسعين سنت، مرة وحدة بس.
 4. وأول ما تدفع، بتفتحلك صفحة التحميل. اضغط «حمّل الكتاب بالعربي» أو بالإنجليزي، أو الاتنين. ونفس الروابط بتوصلك عالإيميل كمان.
 5. وإذا الكتاب ما عجبك، بترجعلك مصاريك خلال تلاتين يوم. وإذا علقت بأي خطوة، ابعتلي رسالة وأنا بساعدك.
+
+## With his voice (3 Dec)
+The owner sent the take as a phone video with nothing on it (46.7 s): «إذا بتقدر تسرعه تظبط الفويسينج». vo.py (Higgsfield
+sandbox /home/user/vo): high-pass 80 Hz, light denoise, -2 dB at 300 Hz, +2.5 dB at 3.2 kHz, gentle compression,
+1.12x with no pitch change, -16 LUFS / -1.5 dBTP; split into the six parts at the sentence ends (faster-whisper small),
+pauses over 0.32 s shortened to 0.2 s; each part on its story with a 3% push-in. 42.9 s in all (each part 4.7-9.8 s).
+Checked: every part re-transcribed starts and ends on its own sentence (the first cut caught the «ب» of «بس»; «بس» and
+«أول» run together, the real gap is the dip at 4.54 s).
+
+| Story | Media |
+|---|---|
+| 0 | b338cc04-3190-40c2-b5aa-599170328202 |
+| 1 | d115392b-645a-40f0-9492-ec7e8ecd306b |
+| 2 | b22c2e3a-2e5f-4548-8616-a4a6151b3d18 |
+| 3 | 62a0f9ee-5e71-48a8-a8d4-be234d0e6435 |
+| 4 | ba6eb0db-c06e-4549-8c51-cdd10f72f820 |
+| 5 | 491d1b88-5e40-487b-a915-4fda5d4af4a9 |
+| all six in one (42.9 s) | 3aa4acc0-8439-47b8-9537-248d950d6246 |
+The raw take: media 1e34c7ed (mp3).
