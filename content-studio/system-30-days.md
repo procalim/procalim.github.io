@@ -10,30 +10,46 @@ with no fixed shape gives it no fixed audience. Follows were 0.36 per 1,000 view
 for 30 days. Nothing below changes before 1 Jan, whatever one reel's curve says.
 
 ## The fixed parts (every reel, no exceptions)
-1. **The series:** «من كتابي», home and family food from the book (mains, salads, kids' food, food for guests). Every reel
-   is a book recipe with its number; a dessert only as food for guests, one a week at most.
-2. **The cook:** the face without glasses, the element char_ahmet-salameh-codex (fa420272): mustard t-shirt, black apron
-   with leather straps, black nitrile gloves, the permanent dark kitchen. Old takes where he wears glasses are used with
-   the glasses shots cut out, or re-made with this face.
-3. **The template:** 10-14 s.
-   - 0-3 s: the hook, a situation the buyer lives (a host, a parent), white text, no box.
-   - The middle: «اكتب «كلمة» / وببعتلك الوصفة».
-   - The reveal in the last quarter.
-   - The end, over the last moving shot: «وصفة رقم N من كتابي» in gold, then «احفظها وابعتها / لـ…» naming a person.
-   - The cards are placed on the dark part of each shot and checked frame by frame before delivery.
-4. **Posting:** one reel a day, public (not a Trial), at 19:00 UTC (22:00 Riyadh and Amman).
-5. **The caption and the DM:**
-   - The caption is 200 characters or fewer, Arabic first: «طريقة عمل …» / «الوصفة رقم N بكتابي 📕» / «اكتب «كلمة» وببعتلك الوصفة» / English.
-   - The pinned comment is the keyword only.
-   - The DM is the recipe from the book word for word, then the book link (utm_medium=dm, utm_campaign = the keyword)
-     and «تابعني للوصفة الجاية».
+Rewritten 3 Dec, night (the owner: «نبني سيستم نشتغل عليه. من الفيديوهات الناجحة ... إحنا حلينا مشكلة السكيب، بس إحنا
+بدنا نحل مشكلة الإكمال زي اللي كرينكل»), after the face-first reel 1 read skip 60.4%, the account's worst. The template
+is THE CRINKLE WAY (reels-director SKILL), the account's two measured completion wins:
+- the Crinkle Cake (1 Oct): about 537K views, skip 31.6%, average watch 10.2 s of 15, about 56% to the end;
+- the Honeycomb Pasta Pie in the crinkle way (13 Nov): skip 31.0%, average watch 74%, 39% at the end.
+What lost the end on the others: the finished dish shown early (the 2 Dec salad: the platter at 4.2 s, 25 points gone
+by 7 s), seconds after the payoff (the salad tower: 5 s of orbit and a save card after the reveal, 10% at the end), a
+person first (the hashbrown skit 47.3% skip; the steak face intro 60.4%).
+1. **The series:** «من كتابي», home and family food from the book; every reel is a book recipe with its number.
+2. **The gate, 0-1 s:** frame one is the food in a close shot doing something (a shape, a press, a crack, a pour of
+   the raw stage), no face, no context. The hook card whole from frame one (no typing), the loudest sound of the reel at
+   0.1-0.4 s.
+3. **The hook is the mistake:** the book's one step that goes against habit, said as the viewer's mistake («… هي
+   الغلطة» / «ليش … بيطلع …؟»). One question, opened here, answered only at the end.
+4. **The middle, the proof:** the book's steps in order; a physical event every 2-3 s; every cut changes angle and
+   height; sped calm shots or a slow push-in; nothing finished, golden or sauced on screen before the last quarter.
+   The keyword card in the middle: «اكتب «كلمة» / وببعتلك الوصفة».
+5. **The payoff is the end:** the finished dish (the pour, the cut, the bite) only in the last quarter; the reel ends
+   at most 1.5 s after it; no orbit, no end screen. The end card sits on the payoff: the question that echoes the hook,
+   «احفظها وابعتها», «وصفة رقم N من كتابي» in gold.
+6. **Length:** 12-15 s (the crinkle 15 s, the honeycomb about 12 s).
+7. **The cook:** his black-gloved hands; his face, if at all, only in the payoff's last second.
+8. **Sound and look:** real close-mic food sound, a J-cut on every cut, music at 10-15% under it if any; the black
+   kitchen, one warm 2700 K pool, deep blacks (crinkle-15s-v2-base.txt).
+9. **Posting:** one reel a day, public, at 19:00 UTC (22:00 Riyadh and Amman). A second version only as a Trial.
+10. **The caption and the DM:** the caption 200 characters or fewer, Arabic first: «طريقة عمل …» / «الوصفة رقم N
+   بكتابي 📕» / «اكتب «كلمة» وببعتلك الوصفة» / English. The pinned comment is the keyword only. The DM is the recipe
+   from the book word for word, then the book page (utm_medium=dm, utm_campaign = the keyword) and «تابعني للوصفة
+   الجاية». The buyer downloads on the site after paying (Whop is the payment only).
+Checked before delivery, every reel: the hook whole at frame one; the loudest onset in 0.1-0.4 s; the finished dish
+absent before the last quarter (frames at 25, 50 and 75%); the end at most 1.5 s after the payoff; the cards on dark.
 
 ## What changes from reel to reel
-Only the recipe, the keyword, the hook words and the send line.
+Only the recipe, the mistake (the hook), the keyword and the closing question.
 
 ## The reading
 Every Sunday, never per reel:
 - the 7-day reach;
+- skip (the target under 30%) and the share still watching at the last second (the target 35% or more; the crinkle 56%,
+  the honeycomb 39%);
 - new follows;
 - keyword comments;
 - DMs sent;
@@ -41,30 +57,14 @@ Every Sunday, never per reel:
 
 The decision on the system itself is taken on 1 Jan, from four weeks of these numbers.
 
-## The production line (the owner, 3 Dec: «في فيديوهات بدون وجه، وفي فيديوهات بوجهه، وفي فيديوهات بوجه النظارة ... ننزلهم مع
-## بعض؟ لا ... لازم نبحث عن سيستم بناء فيديوهات من الصفر»)
-No mixing inside the 30 days: every reel opens on his face without glasses. Our best takes are hands only (the steak
-bites) or show the old face only at the bite (the flatbreads, the patties), so each reel is built from three parts:
-1. **The face intro (0-4 s), his voice** (the owner, 3 Dec: «اكتب ستيك، انا بحكي ستيك بايتس، واو زي هيك يعني تكون
-   قوية. وبالصحن بكون ماسكه وبمسك الشغلة ... وبقدمها على الكاميرا»; «هاي الخطة نعتمدها على جميع شغلنا»):
-   - his face (the element's photos 24fe03ff and f24fa6c7, the no-glasses photo f62eda22) in the dark kitchen (325df734);
-   - he holds the plate, a frame of the finished dish from our own take as the food reference;
-   - a fast push-in from the first frame;
-   - at 0.3 s he picks up one piece and says the dish's name in English ("Steak bites..."), excited;
-   - at 1.5 s he pushes it to the lens until it fills the frame and says "Wow!";
-   - then a confident look into the camera.
-   The model is gemini_omni_flash_1_2, reference-to-video, 4 s, 1080p: 13 credits. Then voice_change to his voice
-   element «Chef-Ahmad--1» (d0a5674d-b81e-4113-998c-1bb3a4424ad4, voice_type element), 1 credit: 14 credits an intro
-   (the first, steak bites: video 541c9662, his voice 41ae59c9).
-   The first test (3 Dec, calm: he only lifted the plate, silent until a clack at 3.6 s) read "too calm" to the owner.
-   Confirmed for every recipe after reel 1 (the owner, 3 Dec: «هيك احنا راح نشتغل على جميع وصفاتنا بأول 4 ثواني بجميع
-   الفيديوهات. خلاص الشخص من أول ما يشوف الفيديو الخاص فيي راح يصير يعرفني»): the intro stays inside the first 4 s,
-   cut 0.4 s after "Wow!" so no second of it is silent (reel 1: 3.33 s).
-2. **The body:** the dish's own made take, hands in black gloves (his hands), the old face shots cut.
-3. **The end:** the reveal in the last quarter, the book number, save and send (the template above).
-From scratch, for comparison: seedance_2_5 15 s costs 105 credits at 720p and 240 at 1080p. A Magi re-face costs 2.5
-credits a second.
-Format A (1 Nov read of the winners' own files) backs the face first: 6 of the top 8 reels opened on the cook's face.
+## The production line
+1. A book recipe with three things: a shape or a stage nobody expects (frame one), one step against habit (the mistake),
+   a payoff to end on (a pour, a cut, a crack, the bite).
+2. The footage: our own takes re-cut on the template where they hold all three (no credits); otherwise a new 15 s take
+   generated by the owner on his plan from crinkle-15s-v2-base.txt, the shots in the book's order.
+3. The edit: the template above, then the checks.
+Retired 3 Dec: the face-first intro (gemini_omni_flash_1_2 face plus voice, 14 credits). Reel 1 (steak bites N° 370)
+opened on it and read skip 60.4% at 1 h. His voice clip may close a payoff, never open a reel.
 
 ## The video stock
 - Re-cut and posted under the system: the made videos whose recipe is in the book, the strongest first by their own
