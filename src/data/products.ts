@@ -8,6 +8,13 @@ export type Product = {
   subtitle: Localized;
   description: Localized;
   features: Localized[];
+  /**
+   * What Google shows for this page, written around the words people type
+   * («كتاب طبخ PDF», «كتاب وصفات», "cookbook PDF"). The page itself keeps
+   * `title` as its headline. Mirrored in scripts/routes.mjs.
+   * عنوان ووصف نتيجة البحث بكلمات البحث الأقوى؛ الصفحة تبقى بعنوانها.
+   */
+  seo?: { title: Localized; description: Localized };
   image: string;
   gallery: string[];
   price: number;
@@ -57,6 +64,13 @@ export const products: Product[] = [
     description: {
       ar: "افتح الكتاب، اختر صورة تشتهيها، وبعد ساعة يكون الطبق نفسه على سفرتك. ٢٦١ وصفة من المطبخ المحترف — مقبلات، خبز، سلطات، أطباق رئيسية، باستا وحلويات — ومعها ١٠٠ من أشهر وصفات الإنترنت هدية، و٣٤ طبقاً جديداً من فيديوهات المطبخ. مقادير دقيقة، خطوات مرقّمة، وملاحظة شيف تنبّهك للخطأ الذي يفسد الطبق قبل أن تقع فيه. كل وصفة على صفحة واحدة بصورتها، فتطبخ من جوالك دون تقليب، وتسمع من ضيوفك: «من وين هالوصفة؟». وفي آخر الكتاب ٢٧ صفحة من علم المطبخ تعلّمك ما لا تقوله الوصفات: متى تملّح اللحم (قبل المقلاة مباشرة أو قبلها بـ٤٠ دقيقة، لا بعشر دقائق)، وكيف تقرمش البطاطا برشّة بيكربونات في ماء السلق، وسرّ الحمّص الناعم كالحرير، وكيف تنقذ مايونيز أو ثومية انفصلت، ولماذا لا يُسقى القطر الحار على كنافة حارّة. وللمطبخ الحلال: لماذا لا «يتبخّر» الكحول بالطبخ، وما الذي تخفيه كلمة «منفحة» على علبة الجبنة. وإن لم يعجبك، تستردّ مالك كاملاً خلال ٣٠ يوماً.",
       en: "Open the book, pick a photo that makes you hungry, and an hour later that same dish is on your table. 261 recipes from a professional kitchen — starters, breads, salads, mains, pasta and desserts — plus 100 of the internet's most-cooked dishes as a gift, and 34 new dishes from the kitchen videos. Exact measurements, numbered steps, and a chef's note that warns you about the mistake that ruins a dish before you make it. Every recipe sits on one page with its own photograph, so you cook straight from your phone without flipping, and your guests ask where the recipe came from. At the back, 27 pages of kitchen science teach what recipes leave out: when to salt meat (right before the pan or 40 minutes ahead, never ten), how a pinch of baking soda in the boiling water makes potatoes crunch, the secret of silky hummus, how to rescue a split mayonnaise or toum, and why hot syrup never goes on hot kunafa. And for the halal kitchen: why alcohol does not “cook off”, and what the word “rennet” hides on a cheese label. And if it isn't for you, you get every cent back within 30 days.",
+    },
+    seo: {
+      title: { ar: "كتاب طبخ PDF: ٣٩٥ وصفة مصوّرة بالعربي والإنجليزي", en: "Cookbook PDF: 395 Photographed Recipes, Arabic & International" },
+      description: {
+        ar: "كتاب طبخ بصيغة PDF من الشيف أحمد سلامة: ٣٩٥ وصفة مصوّرة خطوة بخطوة و٢٧ صفحة من علم المطبخ، بنسختين عربية وإنجليزية. تحميل فوري واسترداد خلال ٣٠ يوماً.",
+        en: "A cookbook PDF by Chef Ahmet Salameh: 395 photographed recipes, Arabic classics to world favourites, plus kitchen science. Arabic & English, instant download.",
+      },
     },
     features: [
       { ar: "من الفطور إلى الحلو: مقبلات، خبز، سلطات، أطباق رئيسية، باستا وحلويات", en: "Breakfast to dessert: starters, breads, salads, mains, pasta and sweets" },

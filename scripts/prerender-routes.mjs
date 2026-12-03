@@ -76,7 +76,7 @@ const imageFor = (route) => {
  */
 const vite = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
 const load = (file) => vite.ssrLoadModule(file);
-const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }, { policies }, { guides }, { recipeSeo }] = await Promise.all([
+const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }, { policies }, { guides }, { recipeSeo }, bookGuide] = await Promise.all([
   load("/src/data/recipe-library.ts"),
   load("/src/data/products.ts"),
   load("/src/data/videos.ts"),
@@ -85,6 +85,7 @@ const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }
   load("/src/data/policies.ts"),
   load("/src/data/guides.ts"),
   load("/src/data/recipe-seo.ts"),
+  load("/src/data/book-guide.ts"),
 ]);
 /**
  * Visitors' star ratings as they stand at build time, written into each
@@ -272,13 +273,32 @@ const GUIDE_WORDS = {
 
 const WORDS = {
   ar: { people: "أشخاص", ingredients: "المكوّنات", method: "طريقة التحضير", tip: "نصيحة الشيف:",
-        fromBook: "الوصفة من كتاب ذا إديبل كودكس · ٢٦١ وصفة", free: "مجاناً · Free" },
+        fromBook: "الوصفة من كتاب ذا إديبل كودكس · ٣٩٥ وصفة", free: "مجاناً · Free" },
   en: { people: "servings", ingredients: "Ingredients", method: "Method", tip: "Chef's tip:",
-        fromBook: "From The Edible Codex · 261 recipes", free: "Free" },
+        fromBook: "From The Edible Codex · 395 recipes", free: "Free" },
 };
 
 const P = "max-width:620px;margin:0 auto 18px;line-height:1.8";
 const LINK = "color:#C9A227";
+
+/** The book explained several ways, as on its page (src/data/book-guide.ts). */
+const bookGuideText = (lang) => {
+  const { bookSections, bookSamples, bookFaqs, bookGuideText: words } = bookGuide;
+  const H2 = "font-size:22px;margin:28px 0 10px";
+  return (
+    "\n" +
+    bookSections
+      .map((part) =>
+        `<h2 style="${H2}">${escape(part.heading[lang])}</h2>\n<p style="${P}">${escape(part.body[lang])}</p>\n` +
+        (part.points ? `<ul style="${LIST}">${part.points.map((point) => `<li>${escape(point[lang])}</li>`).join("")}</ul>\n` : ""),
+      )
+      .join("") +
+    `<h2 style="${H2}">${escape(words.samplesHeading[lang])}</h2>\n` +
+    `<ul style="${LIST}">${bookSamples.map((r) => `<li><a href="${at(`/recipes/${r.slug}/`, lang)}" style="${LINK}">${escape(r.title[lang])}</a></li>`).join("")}</ul>\n` +
+    `<h2 style="${H2}">${escape(words.faqHeading[lang])}</h2>\n` +
+    bookFaqs.map((faq) => `<h3 style="font-size:17px;margin:14px 0 4px">${escape(faq.q[lang])}</h3><p style="${P}">${escape(faq.a[lang])}</p>`).join("\n")
+  );
+};
 
 /**
  * The home page's own text. The pinned, scroll-driven scenes say all this
@@ -292,7 +312,7 @@ const HOME = {
   ar: {
     h1: "ذا إديبل كودكس — اطبخ كأنك شيف مطعم",
     paras: [
-      "ذا إديبل كودكس كتاب طبخ رقمي من تأليف الشيف أحمد سلامة، فيه ٣٩٥ وصفة في أكثر من ٤٤٠ صفحة: ٢٦١ وصفة من المطبخ المحترف، و١٠٠ وصفة من أشهر الوصفات التي اجتاحت الإنترنت، و٣٤ طبقاً جديداً من فيديوهات المطبخ، ثم ٢٧ صفحة من علم المطبخ تشرح لماذا تنجح الوصفات والخرافات التي تفسدها. لكل وصفة صفحتها الخاصة، بصورتها، ومقاديرها المضبوطة، وخطواتها، وملاحظة الشيف — مكتوبة كما تُطبخ فعلاً في مطبخ مطعم، لا كما تُكتب في الكتب.",
+      "ذا إديبل كودكس كتاب وصفات PDF بالعربي والإنجليزي من تأليف الشيف أحمد سلامة، فيه ٣٩٥ وصفة في أكثر من ٤٤٠ صفحة: ٢٦١ وصفة من المطبخ المحترف، و١٠٠ وصفة من أشهر الوصفات التي اجتاحت الإنترنت، و٣٤ طبقاً جديداً من فيديوهات المطبخ، ثم ٢٧ صفحة من علم المطبخ تشرح لماذا تنجح الوصفات والخرافات التي تفسدها. لكل وصفة صفحتها الخاصة، بصورتها، ومقاديرها المضبوطة، وخطواتها، وملاحظة الشيف — مكتوبة كما تُطبخ فعلاً في مطبخ مطعم، لا كما تُكتب في الكتب.",
       "الصلصة هي الفرق بين طبق جيّد وطبق لا يُنسى. لذلك في الكتاب فصل كامل عن الصلصات الملوّنة: البنجر، الكركم، الأعشاب، الفلفل المشوي، والبلسمك المركّز، بنِسَب بالجرام وطريقة رسمها على الطبق.",
       "الكتاب ملف رقمي يُقرأ على الجوال واللوح والحاسوب، بتحميل فوري بعد الدفع، وسعره ١٤٫٩٩ دولار — أقل من سعر وجبة واحدة في مطعم — مع ضمان استرداد كامل خلال ٣٠ يوماً.",
       "على الموقع ٥٨ وصفة كاملة من الكتاب مجاناً، ومقاطع قصيرة لتقنيات المطبخ مثل شيبس ورق الأرز الذي ينتفخ في ثانية واحدة، وصوص الهولنديز، والأرز المقرمش.",
@@ -301,7 +321,7 @@ const HOME = {
   en: {
     h1: "The Edible Codex — Cook Like a Fine-Dining Chef",
     paras: [
-      "The Edible Codex is a digital cookbook by Chef Ahmet Salameh: 395 recipes over 440 pages — 261 from a professional kitchen, 100 of the internet's most-cooked dishes and 34 new dishes from the kitchen videos, followed by 27 pages of kitchen science on why recipes work and the myths that ruin them. Every recipe has its own page, its own photograph, exact measurements, a step-by-step method and a chef's note, written the way a restaurant kitchen actually cooks it.",
+      "The Edible Codex is a recipe book PDF, in English and Arabic, by Chef Ahmet Salameh: 395 recipes over 440 pages — 261 from a professional kitchen, 100 of the internet's most-cooked dishes and 34 new dishes from the kitchen videos, followed by 27 pages of kitchen science on why recipes work and the myths that ruin them. Every recipe has its own page, its own photograph, exact measurements, a step-by-step method and a chef's note, written the way a restaurant kitchen actually cooks it.",
       "Sauce is the difference between a good plate and one people remember, so the book gives a whole chapter to colour sauces — beetroot, turmeric, herb, roasted pepper and reduced balsamic — with ratios in grams and how to draw each one on the plate.",
       "The book is a digital file that reads on phone, tablet and desktop, with instant download after payment. It costs $14.99 — less than one restaurant meal — with a full 30-day money-back guarantee.",
       "The site also publishes 58 complete recipes from the book for free, and short technique videos such as rice-paper chips that puff up in one second, hollandaise and crispy rice.",
@@ -381,7 +401,8 @@ const ownBody = (route, lang) => {
       `<h1 style="${H1}">${escape(heading)}</h1>\n` +
       `<p style="max-width:620px;margin:0 auto 20px;line-height:1.8">${escape(product.description[lang])}</p>\n` +
       `<p style="color:#C9A227;font-size:20px">${price}</p>\n` +
-      `<p>${escape(say("seo.productSuffix", lang))}</p>`
+      `<p>${escape(say("seo.productSuffix", lang))}</p>` +
+      (product.price ? bookGuideText(lang) : "")
     );
   }
   const guide = section === "guides" && slug ? guideBySlug.get(slug) : null;
@@ -444,6 +465,7 @@ const englishMeta = (route) => {
   }
   if (section === "shop") {
     const p = productBySlug.get(slug);
+    if (p.seo) return { title: p.seo.title.en, description: p.seo.description.en };
     return { title: p.title.en, description: `${p.subtitle.en} · ${say("seo.productSuffix", "en")}` };
   }
   if (section === "videos") {
@@ -667,7 +689,7 @@ for (const [from, to] of moved) {
   const lines = [
     "# The Edible Codex — full text",
     "",
-    "> A digital cookbook by Chef Ahmet Salameh: 395 recipes over 440 pages (261 chef recipes, 100 viral dishes and 34 from the kitchen videos) plus 27 pages of kitchen science. This file holds the complete text of every free recipe and cooking guide published on ediblecodex.com, in English. Each recipe links to its English page and its Arabic twin.",
+    "> A recipe book PDF, in English and Arabic, by Chef Ahmet Salameh: 395 recipes over 440 pages (261 chef recipes, 100 viral dishes and 34 from the kitchen videos) plus 27 pages of kitchen science. This file holds the complete text of every free recipe and cooking guide published on ediblecodex.com, in English. Each recipe links to its English page and its Arabic twin.",
     "",
     "## The book",
     "",

@@ -100,8 +100,8 @@ const HomePage = () => {
 
             <dl className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-gold/20 pt-8">
               {[
-                { value: "261", label: t("hero.stat.recipes") },
-                { value: "100", label: t("hero.stat.bonus") },
+                { value: "395", label: t("hero.stat.recipes") },
+                { value: "27", label: t("hero.stat.science") },
                 { value: "12K+", label: t("hero.stat.readers") },
               ].map((stat) => (
                 <div key={stat.label}>
