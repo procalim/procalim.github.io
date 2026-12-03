@@ -144,7 +144,7 @@ export const recipes: Recipe[] = [
     serves: "2",
     tags: ["Pasta", "Viral", "Italian"],
     title: { ar: "باستا جيجي حديد الحارّة", en: "Gigi Hadid's Spicy Vodka Pasta" },
-    subtitle: { ar: "صلصة وردية كريمية جعلت الفودكا مكوّناً مشهوراً.", en: "A celebrity recipe that became a staple for spicy pasta lovers." },
+    subtitle: { ar: "صلصة طماطم وكريمة حارة بلون وردي، وسرّها معجون الطماطم المكرمل.", en: "A celebrity recipe that became a staple for spicy pasta lovers." },
     ingredients: [
       "250g Pasta (Shells or Penne)",
       "¼ cup Olive oil",
