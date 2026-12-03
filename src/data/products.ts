@@ -96,32 +96,6 @@ export const products: Product[] = [
     whopRating: { average: 5, count: 2 },
     digistoreUrl: "https://www.checkout-ds24.com/product/749266",
   },
-  {
-    id: 2,
-    slug: "the-five-sauces",
-    title: { ar: "الصلصات الخمس", en: "The Five Signature Sauces" },
-    subtitle: { ar: "خمس صلصات ملوّنة — السرّ خلف كل طبق، مجاناً", en: "Five colour sauces — the secret behind every plate, free" },
-    description: {
-      ar: "الصلصة هي الفرق بين طبق جيّد وطبق يُذكر. خمس صلصات — البنجر، الكركم، الأعشاب، الفلفل المشوي، والبلسمك المركّز — بنِسَب مضبوطة بالجرام، وخطوات مصوّرة، وطرق حفظ ومدد صلاحية واضحة. نفس الصلصات التي تراها في صور الأطباق.",
-      en: "Sauce is the difference between a good plate and a memorable one. Five sauces — beetroot, turmeric, herb, roasted pepper and reduced balsamic — with exact ratios in grams, photographed steps, storage methods and honest shelf lives. The same sauces you see on the plates.",
-    },
-    features: [
-      { ar: "خمس صلصات بنِسَب دقيقة بالجرام", en: "Five sauces with exact ratios in grams" },
-      { ar: "خطوات مصوّرة لكل صلصة", en: "Photographed steps for each sauce" },
-      { ar: "طريقة الرسم والتوزيع على الطبق", en: "How to draw and place them on the plate" },
-      { ar: "طرق الحفظ ومدد الصلاحية", en: "Storage methods and shelf lives" },
-    ],
-    image: brandImages.chefShrimp,
-    gallery: [brandImages.chefShrimp, brandImages.chefDuck, brandImages.chefBeef],
-    /** مجاني · free — a price of 0 renders as "مجاناً" everywhere */
-    price: 0,
-    badge: "free",
-    featured: true,
-    focus: "center 75%",
-    checkoutUrl: "https://whop.com/checkout/plan_yC2EH8kuwf8pi",
-    planId: "plan_yC2EH8kuwf8pi",
-    accessUrl: "https://whop.com/the-edible-codex-five-sauces",
-  },
 ];
 
 export const getProduct = (slug?: string) => products.find((p) => p.slug === slug);

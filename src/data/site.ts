@@ -108,7 +108,6 @@ export const brandImages = {
   kitchenPortrait: `${base}brand/kitchen-portrait.webp`,
   kitchenLandscape: `${base}brand/kitchen-landscape.webp`,
   /** The finished plate with all five sauces drawn across it */
-  fiveSauces: `${base}brand/email/five-sauces.jpg`,
 } as const;
 
 /**

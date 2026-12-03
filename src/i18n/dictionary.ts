@@ -197,27 +197,6 @@ export const dictionary = {
     en: "Coffee whipped into a cloud over cold milk — two minutes, and a whole café in your glass.",
   },
 
-  /* ── Home · the five sauces (free guide) ── */
-  "sauces.eyebrow": { ar: "هديّة مجانية · الصلصات الخمس", en: "Free Gift · The Five Sauces" },
-  "sauces.line1": { ar: "خمس صلصات", en: "Five Sauces" },
-  "sauces.line2": { ar: "تغيّر كل طبق", en: "That Change Every Plate" },
-  "sauces.body": {
-    ar: "نفس الصلصات التي تراها في صور الشيف، بالجرام وبالصور — مجاناً بالكامل. حمّلها الآن، وارسم الليلة أول طبق يليق بالكاميرا.",
-    en: "The same sauces you see in the chef's photos, to the gram and in pictures — completely free. Download them now and draw your first camera-ready plate tonight.",
-  },
-  "sauces.more": { ar: "تفاصيل الدليل", en: "See the guide" },
-  "sauces.alt": { ar: "طبق بالصلصات الخمس", en: "A plate drawn with the five sauces" },
-  "sauce.1.name": { ar: "البنجر", en: "Beetroot" },
-  "sauce.1.line": { ar: "الأحمر الذي يوقف التمرير.", en: "The red that stops the scroll." },
-  "sauce.2.name": { ar: "الكركم", en: "Turmeric" },
-  "sauce.2.line": { ar: "ذهب حقيقي على طبقك.", en: "Real gold on your plate." },
-  "sauce.3.name": { ar: "الأعشاب", en: "Herb" },
-  "sauce.3.line": { ar: "أخضر حيّ لا يبهت.", en: "A living green that never fades." },
-  "sauce.4.name": { ar: "الفلفل المشوي", en: "Roasted Pepper" },
-  "sauce.4.line": { ar: "دفء مدخّن بلون الغروب.", en: "Smoky warmth the colour of sunset." },
-  "sauce.5.name": { ar: "البلسمك المركّز", en: "Reduced Balsamic" },
-  "sauce.5.line": { ar: "اللمسة الأخيرة لكل شيف.", en: "Every chef's finishing stroke." },
-
   /* ── Value props ── */
   "value.title": { ar: "لماذا هذا الإصدار مختلف", en: "Why This Edition Is Different" },
   "value.subtitle": {
@@ -602,10 +581,10 @@ export const dictionary = {
     ar: "🍽️ تخيّل عائلتك تسكت من أول لقمة… ثم تسألك: «من وين تعلّمتها؟» ٣٩٥ وصفة مصوّرة خطوة بخطوة، وعلم المطبخ الذي يشرح لماذا تنجح. ✨ ابدأ الليلة، تحميل فوري.",
     en: "🍽️ Imagine the table going quiet at the first bite, then: “Where did you learn this?” 395 photographed recipes + the science behind them. ✨ Start tonight.",
   },
-  "seo.shop.title": { ar: "الكتاب الكامل والصلصات الخمس", en: "The Book & The Five Sauces" },
+  "seo.shop.title": { ar: "ذا إديبل كودكس: كتاب الطبخ الكامل", en: "The Edible Codex: The Complete Cookbook" },
   "seo.shop.desc": {
-    ar: "إصداران: ذا إديبل كودكس بـ ١٤٫٩٩ دولاراً، والصلصات الخمس المميّزة مجاناً. تحميل فوري، واسترداد خلال ٣٠ يوماً.",
-    en: "Two editions: The Edible Codex for $14.99, and The Five Signature Sauces free. Instant download, 30-day refund.",
+    ar: "كتاب ذا إديبل كودكس: ٣٩٥ وصفة مصوّرة و٢٧ صفحة من علم المطبخ بـ ١٤٫٩٩ دولاراً. تحميل فوري، واسترداد خلال ٣٠ يوماً.",
+    en: "The Edible Codex: 395 photographed recipes and 27 pages of kitchen science for $14.99. Instant download, 30-day refund.",
   },
   "seo.recipes.title": { ar: "٥٨ وصفة مجانية مصوّرة", en: "58 Free Recipes, Photographed" },
   "seo.recipes.desc": {
@@ -636,12 +615,6 @@ export const dictionary = {
     en: "The Edible Codex: 261 restaurant-kitchen recipes plus 100 of the internet's most famous, photographed and measured in grams — instant download, 30-day refund.",
   },
   "guides.cta.book.button": { ar: "احصل على الكتاب", en: "Get the book" },
-  "guides.cta.sauces.title": { ar: "الصلصات الخمس — مجاناً", en: "The Five Sauces — Free" },
-  "guides.cta.sauces.body": {
-    ar: "دليل الشيف للصلصات الخمس الملوّنة: نسب بالجرام، خطوات مصوّرة، وطريقة رسمها على الطبق. يصلك فوراً.",
-    en: "The chef's guide to five colour sauces: ratios in grams, photographed steps, and how to draw them on the plate. Arrives instantly.",
-  },
-  "guides.cta.sauces.button": { ar: "احصل عليه مجاناً", en: "Get it free" },
   "seo.faq.title": { ar: "الأسئلة الشائعة — الشراء والتحميل", en: "FAQ — Buying and Downloading" },
   "seo.faq.desc": {
     ar: "كل ما تحتاج معرفته قبل الشراء: صيغ الملفات، طريقة التحميل، اللغات، طرق الدفع، وسياسة الاسترداد خلال ٣٠ يوماً.",

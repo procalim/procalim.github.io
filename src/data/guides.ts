@@ -17,7 +17,7 @@ export type Guide = {
   /** The recipe whose photograph opens the page and stands for it in results. */
   cover: string;
   /** The product the guide sells. */
-  product: "the-edible-codex" | "the-five-sauces";
+  product: "the-edible-codex";
   eyebrow: Localized;
   title: Localized;
   description: Localized;
@@ -319,15 +319,15 @@ export const guides: Guide[] = [
   {
     slug: "sauces-for-plating",
     cover: "beet-and-pickled-ginger",
-    product: "the-five-sauces",
+    product: "the-edible-codex",
     eyebrow: { ar: "سرّ الطبق", en: "The Plate's Secret" },
     title: {
       ar: "صوصات ملوّنة لتزيين الأطباق مثل المطاعم",
       en: "Colourful Sauces for Plating — Make Food Look Restaurant-Made",
     },
     description: {
-      ar: "كيف تزيّن الطبق مثل مطاعم الفاين داينينغ: صوصات ملوّنة سهلة — البنجر، الأعشاب الخضراء، والبلسمك بالتمر — بنسب دقيقة وطريقة رسمها على الطبق، مع دليل الصلصات الخمس المجاني.",
-      en: "How to plate like a fine-dining restaurant: easy colour sauces — beetroot, green herb and balsamic-date — with exact ratios and how to draw them on the plate, plus the free Five Signature Sauces guide.",
+      ar: "كيف تزيّن الطبق مثل مطاعم الفاين داينينغ: صوصات ملوّنة سهلة — البنجر، الأعشاب الخضراء، والبلسمك بالتمر — بنسب دقيقة وطريقة رسمها على الطبق، والخمس كلها في كتاب ذا إديبل كودكس.",
+      en: "How to plate like a fine-dining restaurant: easy colour sauces — beetroot, green herb and balsamic-date — with exact ratios and how to draw them on the plate. All five are in The Edible Codex.",
     },
     intro: [
       {
@@ -335,8 +335,8 @@ export const guides: Guide[] = [
         en: "Why does restaurant food look better than home cooking even when it tastes the same? Usually it's a dot or a swoosh of colour sauce. Sauce gives a plate colour, acidity to cut through richness, and a look that makes the photo worth posting.",
       },
       {
-        ar: "هذه الصوصات من مطبخ الشيف أحمد سلامة، وهي نفسها التي تراها في صور أطباقه. ثلاث منها منشورة هنا كاملة، والخمس كلها في دليل الصلصات الخمس المجاني.",
-        en: "These are Chef Ahmet Salameh's own sauces — the ones you see in his plate photos. Three are published here in full; all five are in the free Five Signature Sauces guide.",
+        ar: "هذه الصوصات من مطبخ الشيف أحمد سلامة، وهي نفسها التي تراها في صور أطباقه. ثلاث منها منشورة هنا كاملة، والخمس كلها في كتاب ذا إديبل كودكس.",
+        en: "These are Chef Ahmet Salameh's own sauces — the ones you see in his plate photos. Three are published here in full; all five are in The Edible Codex.",
       },
     ],
     picks: [
@@ -366,8 +366,8 @@ export const guides: Guide[] = [
         a: { ar: "معظمها من ٣ إلى ٧ أيام في علبة محكمة، وتفاصيل كل صلصة مكتوبة في صفحتها.", en: "Most keep 3 to 7 days in an airtight container; each sauce page gives its own shelf life." },
       },
       {
-        q: { ar: "هل دليل الصلصات الخمس مجاني؟", en: "Is the Five Signature Sauces guide free?" },
-        a: { ar: "نعم، دليل الصلصات الخمس مجاني بالكامل، ويصلك فوراً.", en: "Yes — the Five Signature Sauces guide is completely free and arrives instantly." },
+        q: { ar: "أين أجد الصلصات الخمس كاملة؟", en: "Where do I find all five sauces?" },
+        a: { ar: "الخمس كلها في كتاب ذا إديبل كودكس: البنجر، الكركم، الأعشاب، الفلفل المشوي، والبلسمك المركّز، بنِسَب بالجرام وطريقة رسمها على الطبق.", en: "All five are in The Edible Codex: beetroot, turmeric, herb, roasted pepper and reduced balsamic, with ratios in grams and how to draw them on the plate." },
       },
     ],
   },

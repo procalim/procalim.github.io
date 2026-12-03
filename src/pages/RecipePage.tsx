@@ -42,7 +42,7 @@ const RecipePage = () => {
   const accent = accentHex[recipe.accent];
   const photo = recipePhoto(recipe);
   // The sauce chapter sells the free booklet; everything else sells the book.
-  const product = getProduct(recipe.source === "sauces" ? "the-five-sauces" : "the-edible-codex")!;
+  const product = getProduct("the-edible-codex")!;
   // The three recipes after this one, wrapping round the list. Taking the first
   // three for every page put the same three photographs under every recipe, and
   // Google showed recipes in search with a neighbour's picture. It also meant
