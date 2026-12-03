@@ -57,6 +57,9 @@ bites) or show the old face only at the bite (the flatbreads, the patties), so e
    element «Chef-Ahmad--1» (d0a5674d-b81e-4113-998c-1bb3a4424ad4, voice_type element), 1 credit: 14 credits an intro
    (the first, steak bites: video 541c9662, his voice 41ae59c9).
    The first test (3 Dec, calm: he only lifted the plate, silent until a clack at 3.6 s) read "too calm" to the owner.
+   Confirmed for every recipe after reel 1 (the owner, 3 Dec: «هيك احنا راح نشتغل على جميع وصفاتنا بأول 4 ثواني بجميع
+   الفيديوهات. خلاص الشخص من أول ما يشوف الفيديو الخاص فيي راح يصير يعرفني»): the intro stays inside the first 4 s,
+   cut 0.4 s after "Wow!" so no second of it is silent (reel 1: 3.33 s).
 2. **The body:** the dish's own made take, hands in black gloves (his hands), the old face shots cut.
 3. **The end:** the reveal in the last quarter, the book number, save and send (the template above).
 From scratch, for comparison: seedance_2_5 15 s costs 105 credits at 720p and 240 at 1080p. A Magi re-face costs 2.5
