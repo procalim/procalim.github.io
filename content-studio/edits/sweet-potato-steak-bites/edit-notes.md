@@ -38,3 +38,18 @@ Media 49242e08-246e-49bf-ba51-84954f7d9a02:
 https://d2ol7oe51mr4n9.cloudfront.net/user_2x0tp0odsOo92J2AkNG46XQD8Gw/49242e08-246e-49bf-ba51-84954f7d9a02.mp4
 
 Post: 14 Nov, 3 pm Amman time (12:00 UTC). Package: `../../week4/sweet-potato-steak-bites-{caption,pinned,dm-reply}.txt`.
+
+## THE 30-DAY SYSTEM, reel 1: the kitabi cut (edit_steak_kitabi.py, 3 Dec 2026)
+The owner: «ولد مع صوتي وبنفس الحركة ... وهاي الخطة نعتمدها على جميع شغلنا»; on the hook: «غير فكرة عندك عزومة لأنها ما
+نجحت» ... «ركّب الغلطة».
+- Built from the production line (system-30-days.md): the face intro with his voice (gemini_omni_flash_1_2 job 541c9662,
+  revoiced 41ae59c9: "Steak bites!" 0-1.7 s, "Wow!" 2.44-2.94 s, the bite pushed to the lens), cut at 3.33 s; then our
+  take bad11c77 (hands only), the prep at 1.6x and 1.3x, the steak, the toppings and the green sauce pour at 1.0x.
+- Cards: hook «ليش الستيك عندك / بيطلع قاسي؟» (0.12-3.13 s, y 1420); «اكتب «ستيك» / وببعتلك الوصفة» in the middle
+  (3.33-6.79 s); the answer from the book's step 6 «السر: مقلاية حامية كتير / دقيقة لدقيقتين كل جهة بس» (6.79-8.88 s);
+  the end over the pour: «وصفة رقم ٣٧٠ من كتابي» in gold, «احفظها وابعتها / لصاحبك اللي ستيكه بيطلع قاسي» (8.88-11.04 s).
+- Fixed after the checks: the gold line sat on the orange cups and the last line on the green sauce (a deeper soft glow
+  under the end card only, GLOW, no box); 3.0-4.0 s was silent (-49 dB) after "Wow!" (the intro cut from 4.0 to 3.33 s).
+- Out: 11.04 s, 1080x1920, 24 fps; -18.0 LUFS, -0.9 dBTP; sound range 30.0 dB; 6 onsets in 0-3 s.
+  Media 6d2d1a71 (md5 3441f728); cover (his face and the plate, intro frame 10) 71fe890b.
+- The package: sales-plan/plan-2026-12.md (title, caption, pinned) and sales-plan/steak-bites-370-dm.txt (utm_campaign=steak).
