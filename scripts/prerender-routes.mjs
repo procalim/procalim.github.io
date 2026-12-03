@@ -76,7 +76,7 @@ const imageFor = (route) => {
  */
 const vite = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
 const load = (file) => vite.ssrLoadModule(file);
-const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }, { policies }, { guides }, { recipeSeo }] = await Promise.all([
+const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }, { policies }, { guides }, { recipeSeo }, bookGuide] = await Promise.all([
   load("/src/data/recipe-library.ts"),
   load("/src/data/products.ts"),
   load("/src/data/videos.ts"),
@@ -85,6 +85,7 @@ const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }
   load("/src/data/policies.ts"),
   load("/src/data/guides.ts"),
   load("/src/data/recipe-seo.ts"),
+  load("/src/data/book-guide.ts"),
 ]);
 /**
  * Visitors' star ratings as they stand at build time, written into each
@@ -280,6 +281,25 @@ const WORDS = {
 const P = "max-width:620px;margin:0 auto 18px;line-height:1.8";
 const LINK = "color:#C9A227";
 
+/** The book explained several ways, as on its page (src/data/book-guide.ts). */
+const bookGuideText = (lang) => {
+  const { bookSections, bookSamples, bookFaqs, bookGuideText: words } = bookGuide;
+  const H2 = "font-size:22px;margin:28px 0 10px";
+  return (
+    "\n" +
+    bookSections
+      .map((part) =>
+        `<h2 style="${H2}">${escape(part.heading[lang])}</h2>\n<p style="${P}">${escape(part.body[lang])}</p>\n` +
+        (part.points ? `<ul style="${LIST}">${part.points.map((point) => `<li>${escape(point[lang])}</li>`).join("")}</ul>\n` : ""),
+      )
+      .join("") +
+    `<h2 style="${H2}">${escape(words.samplesHeading[lang])}</h2>\n` +
+    `<ul style="${LIST}">${bookSamples.map((r) => `<li><a href="${at(`/recipes/${r.slug}/`, lang)}" style="${LINK}">${escape(r.title[lang])}</a></li>`).join("")}</ul>\n` +
+    `<h2 style="${H2}">${escape(words.faqHeading[lang])}</h2>\n` +
+    bookFaqs.map((faq) => `<h3 style="font-size:17px;margin:14px 0 4px">${escape(faq.q[lang])}</h3><p style="${P}">${escape(faq.a[lang])}</p>`).join("\n")
+  );
+};
+
 /**
  * The home page's own text. The pinned, scroll-driven scenes say all this
  * in pictures; a reader that does not run the app (Bing, link previews, AI
@@ -381,7 +401,8 @@ const ownBody = (route, lang) => {
       `<h1 style="${H1}">${escape(heading)}</h1>\n` +
       `<p style="max-width:620px;margin:0 auto 20px;line-height:1.8">${escape(product.description[lang])}</p>\n` +
       `<p style="color:#C9A227;font-size:20px">${price}</p>\n` +
-      `<p>${escape(say("seo.productSuffix", lang))}</p>`
+      `<p>${escape(say("seo.productSuffix", lang))}</p>` +
+      (product.price ? bookGuideText(lang) : "")
     );
   }
   const guide = section === "guides" && slug ? guideBySlug.get(slug) : null;
@@ -444,6 +465,7 @@ const englishMeta = (route) => {
   }
   if (section === "shop") {
     const p = productBySlug.get(slug);
+    if (p.seo) return { title: p.seo.title.en, description: p.seo.description.en };
     return { title: p.title.en, description: `${p.subtitle.en} · ${say("seo.productSuffix", "en")}` };
   }
   if (section === "videos") {

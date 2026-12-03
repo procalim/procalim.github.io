@@ -16,22 +16,31 @@ export const origin = JSON.parse(
   fs.readFileSync(path.join(root, "site.config.json"), "utf8"),
 ).url.replace(/\/$/, "");
 
-/** Pulls slug, Arabic title and Arabic subtitle out of a catalogue file. */
+/**
+ * Pulls slug, Arabic title, subtitle and description out of a catalogue
+ * file, plus the search-result title and description (`seo`) when an entry
+ * has one.
+ */
 const readEntries = (file) => {
   const source = fs.readFileSync(path.join(root, file), "utf8");
   const entries = [];
-  for (const match of source.matchAll(/slug:\s*"([^"]+)"/g)) {
+  const slugs = [...source.matchAll(/slug:\s*"([^"]+)"/g)];
+  slugs.forEach((match, i) => {
     const rest = source.slice(match.index);
+    const own = source.slice(match.index, slugs[i + 1]?.index);
     const title = rest.match(/title:\s*\{\s*ar:\s*"([^"]+)"/);
     const subtitle = rest.match(/subtitle:\s*\{\s*\n?\s*ar:\s*"([^"]+)"/);
     const description = rest.match(/description:\s*\{\s*\n?\s*ar:\s*"([^"]+)"/);
+    const seo = own.match(/seo:\s*\{([\s\S]*?)\n {4}\},/)?.[1] ?? "";
     entries.push({
       slug: match[1],
       title: title?.[1] ?? "",
       subtitle: subtitle?.[1] ?? "",
       description: description?.[1] ?? "",
+      seoTitle: seo.match(/title:\s*\{\s*ar:\s*"([^"]+)"/)?.[1],
+      seoDescription: seo.match(/description:\s*\{\s*\n?\s*ar:\s*"([^"]+)"/)?.[1],
     });
-  }
+  });
   return entries;
 };
 
@@ -65,8 +74,8 @@ export const routes = [
     path: `/shop/${product.slug}`,
     priority: "0.9",
     changefreq: "weekly",
-    title: product.title,
-    description: `${product.subtitle} · ${productSuffix}`,
+    title: product.seoTitle ?? product.title,
+    description: product.seoDescription ?? `${product.subtitle} · ${productSuffix}`,
   })),
   {
     path: "/recipes",

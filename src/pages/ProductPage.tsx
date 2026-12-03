@@ -10,6 +10,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { formatPrice, useLang } from "@/i18n/LanguageContext";
 import BuyButton from "@/components/BuyButton";
+import BookGuide from "@/components/BookGuide";
 import CodexFooter from "@/components/CodexFooter";
 import ProductReviews from "@/components/ProductReviews";
 import RatingBadge from "@/components/RatingBadge";
@@ -80,8 +81,8 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
   return (
     <>
       <Seo
-        title={L(product.title)}
-        description={`${L(product.subtitle)} · ${t("seo.productSuffix")}`}
+        title={product.seo ? L(product.seo.title) : L(product.title)}
+        description={product.seo ? L(product.seo.description) : `${L(product.subtitle)} · ${t("seo.productSuffix")}`}
         image={product.image}
         noindex={viaDigistore}
         jsonLd={viaDigistore ? undefined : productGraph({
@@ -305,6 +306,10 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
             : "Payment is processed by Digistore24.com · 60-day money-back guarantee"}
         />
       )}
+
+      {/* The book explained several ways, each under a searched phrase.
+          الكتاب مشروحاً بأكثر من طريقة. */}
+      {!viaDigistore && !isFree && <BookGuide />}
 
       {/* Only the paid book collects reviews: its stars are the ones Google
           shows in search. The free guide has none. التقييم للكتاب المدفوع فقط. */}
