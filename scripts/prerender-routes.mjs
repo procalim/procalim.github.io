@@ -135,7 +135,7 @@ const reviewStamp = (data) => ({
 });
 fs.writeFileSync(
   path.join(dist, "reviews-stamp.json"),
-  `${JSON.stringify(Object.fromEntries(Object.entries(productReviews).map(([slug, data]) => [slug, reviewStamp(data)])))}\n`,
+  `${JSON.stringify(Object.fromEntries(products.filter((p) => p.price > 0).map((p) => [p.slug, reviewStamp(productReviews[p.slug])])))}\n`,
 );
 
 // A guide's picture is its cover recipe's photograph. صورة الدليل صورة وصفته.
