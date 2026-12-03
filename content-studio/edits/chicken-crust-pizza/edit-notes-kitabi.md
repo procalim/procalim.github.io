@@ -18,3 +18,13 @@ hit (+4 dB, then +6 dB). Library crackles (Epidemic Sound, crispbread) were down
 asked for the crinkle's own sound.
 Media: video e9541484-6b5d-42cf-a7b6-464723daa288, cover (the cheese pull, source frame 318) 5ad60f4a-6bb6-439a-a392-96abec02ecab.
 The DM: sales-plan/grid-pizza-377-dm.txt (utm_campaign=pizza).
+
+## v3, the signature's first half second (3 Dec 2026, night)
+The owner: «الصوت بأول نص ثانية مش مظبوط، في بطيء أو فيه هيك زي لسس». Measured on v2 (e9541484): the take's first
+0.1 s is near silence (the crackle built in over 0.08-0.16 s, «بطيء»), and the +6 dB lift drove it into the limiter
+(peaks pinned at -1 dBFS from 0.14 to 0.7 s, «سسس»). Fixed: the signature taken from 0.10 s of the take, no lift
+(the body's level +2 dB), highshelf -4 dB at 8 kHz, the tray hit (2.62-2.95 s) ducked 4 dB, a 4 ms fade-in.
+Checks: the crackle at -24 dB rms in the first 20 ms and -15 by 60 ms; peaks move between -1 and -12 dB (7 samples
+above -1.2 dBFS in 0-3 s, none above -0.5); the loudest 50 ms of 0-3 s is the crackle at 0.15 s (-13.7 dB; the tray
+hit -15.0); above 6 kHz 12.7% of 0-0.5 s; -18.0 LUFS, -1.0 dBTP; range 21.4 dB; the picture unchanged.
+Media: video d0ccb0ca-932b-4bf8-90c0-eec56901836b (md5 15b6264d), the cover unchanged (5ad60f4a).

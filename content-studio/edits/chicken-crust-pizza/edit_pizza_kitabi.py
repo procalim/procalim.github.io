@@ -88,17 +88,23 @@ mix = np.zeros(int(TOTAL * SR) + SR, np.float32)
 for off, a in pieces:
     a = a.copy(); f = int(0.006 * SR); a[:f] *= np.linspace(0, 1, f); a[-f:] *= np.linspace(1, 0, f)
     s = int(round(off * SR)); mix[s:s + len(a)] += a[:len(mix) - s]
-run(['ffmpeg', '-v', 'error', '-y', '-i', SIG, '-vn', '-af', f'atrim=0:{SIG_LEN + 0.12:.3f},asetpts=PTS-STARTPTS,aresample={SR},aformat=channel_layouts=mono',
-     '-c:a', 'pcm_s16le', 'sig.wav'])
+# the owner on the first render: «الصوت بأول نص ثانية مش مظبوط، في بطيء أو فيه هيك زي لسس». Measured: the crackle
+# ramped in over 0.08-0.16 s (the take's first 0.1 s is near silence), and the 6 dB lift drove it into the limiter
+# (peaks pinned at -1 dBFS from 0.14 to 0.7 s). Now: the signature starts at 0.10 s of the take so the crackle is on
+# frame one, no lift, a gentle shelf above 8 kHz (-4 dB) for the hiss, and the crinkle's tray hit at 2.7 s ducked 4 dB
+# so the opening stays the loudest of the first 3 s
+SIG_IN = 0.10
+run(['ffmpeg', '-v', 'error', '-y', '-i', SIG, '-vn', '-af', f'atrim={SIG_IN}:{SIG_IN + SIG_LEN + 0.12:.3f},asetpts=PTS-STARTPTS,'
+     f'highshelf=f=8000:g=-4,aresample={SR},aformat=channel_layouts=mono', '-c:a', 'pcm_s16le', 'sig.wav'])
 sig = rd('sig.wav')
 body = mix[int(SIG_LEN * SR):int(TOTAL * SR)]
 rms = lambda x: float(np.sqrt(np.mean(x ** 2)) + 1e-9)
 sig = sig * (rms(body) / rms(sig[:int(SIG_LEN * SR)])) * 10 ** (2 / 20)   # the signature 2 dB over the body
 fo = int(0.12 * SR); sig[-fo:] *= np.linspace(1, 0, fo)                     # crossfades into the fingertip shot
-# first render: the crinkle's tray hit at 2.7 s (-12.9 dB) beat its opening crackle (-15 dB at 0.2 s); the first 0.6 s
-# lifted 6 dB (4 dB left it 0.7 dB under the hit), easing back over 0.15 s, so the crackle is the loudest onset of the first 3 s
-lift = np.ones(len(sig), np.float32); e0, e1 = int(0.6 * SR), int(0.75 * SR)
-lift[:e0] = 10 ** (6 / 20); lift[e0:e1] = np.linspace(10 ** (6 / 20), 1, e1 - e0); sig = sig * lift
+duck = np.ones(len(sig), np.float32); d0, d1 = int((2.62 - SIG_IN) * SR), int((2.95 - SIG_IN) * SR)
+r = int(0.02 * SR); dg = 10 ** (-4 / 20)
+duck[d0:d1] = dg; duck[d0 - r:d0] = np.linspace(1, dg, r); duck[d1:d1 + r] = np.linspace(dg, 1, r); sig = sig * duck
+f0 = int(0.004 * SR); sig[:f0] *= np.linspace(0, 1, f0)   # no click on frame one
 fi = int(0.12 * SR); mix[int(SIG_LEN * SR):int(SIG_LEN * SR) + fi] *= np.linspace(0, 1, fi)
 mix[:len(sig)] += sig
 wr('mix2.wav', np.clip(mix[:int(TOTAL * SR)], -1, 1), SR)

@@ -24,8 +24,11 @@ person first (the hashbrown skit 47.3% skip; the steak face intro 60.4%).
    الكرينكل»): the crinkle camera (a locked top-down or close macro of the food being pressed or shaped by his hand, no
    face, no context) for exactly 3.0 s, and under it THE SIGNATURE: the first 3.0 s of the original Crinkle Cake take
    (Higgsfield job 9529bac4, 1 Oct, the 537K reel; the dry phyllo crackle, 2-8 kHz share 0.64-0.70 in its first
-   second), its first 0.6 s lifted 6 dB so the crackle is the loudest onset of the first 3 s, crossfaded into the
-   take's own sound over 0.12 s. The hook card whole from frame one.
+   second), taken from 0.10 s of the take (its first 0.1 s is near silence) so the crackle is on frame one, matched
+   to the body's level +2 dB with no lift, highshelf -4 dB at 8 kHz (no «سسس»), the tray hit at 2.62-2.95 s ducked
+   4 dB so the crackle stays the loudest onset of the first 3 s, a 4 ms fade-in, crossfaded into the take's own sound
+   over 0.12 s (the owner, 3 Dec: «الصوت بأول نص ثانية مش مظبوط، في بطيء أو فيه هيك زي لسس»: the +6 dB lift hit the
+   limiter). The hook card whole from frame one.
 3. **The hook is the mistake:** the book's one step that goes against habit, said as the viewer's mistake («… هي
    الغلطة» / «ليش … بيطلع …؟»). One question, opened here, answered only at the end.
 4. **The middle, the proof:** the book's steps in order; a physical event every 2-3 s; every cut changes angle and
