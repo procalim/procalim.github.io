@@ -55,7 +55,7 @@ export const dictionary = {
   "nav.language": { ar: "English", en: "العربية" },
 
   "announce.1": { ar: "تحميل فوري بعد الشراء · يعمل على كل الأجهزة", en: "Instant download · Works on every device" },
-  "announce.2": { ar: "هدية: ١٠٠ وصفة سريعة مجاناً مع كل نسخة", en: "Bonus: 100 free quick meals with every copy" },
+  "announce.2": { ar: "هدية: ١٠٠ من أشهر وصفات الإنترنت مع كل نسخة", en: "Bonus: 100 of the internet's most-cooked dishes with every copy" },
   "announce.3": { ar: "ضمان استرداد خلال ٣٠ يوماً", en: "30-day money-back guarantee" },
 
   /* ── Home · hero ── */
@@ -74,8 +74,8 @@ export const dictionary = {
   },
   "hero.cta.primary": { ar: "احصل على النسخة", en: "Get the Codex" },
   "hero.cta.secondary": { ar: "تصفّح المتجر", en: "Browse the Shop" },
-  "hero.stat.recipes": { ar: "وصفة منسّقة", en: "Curated recipes" },
-  "hero.stat.bonus": { ar: "وصفة سريعة مجاناً", en: "Free quick meals" },
+  "hero.stat.recipes": { ar: "وصفة مصوّرة", en: "Photographed recipes" },
+  "hero.stat.science": { ar: "صفحة من علم المطبخ", en: "Pages of kitchen science" },
   "hero.stat.readers": { ar: "قارئ حول العالم", en: "Readers worldwide" },
   "hero.portrait.line": {
     ar: "كتبتُ ٣٩٥ وصفة كما أطبخها فعلاً — لا كما تُكتب في الكتب.",
@@ -228,13 +228,13 @@ export const dictionary = {
   "featured.eyebrow": { ar: "الإصدار الرئيسي", en: "The Flagship" },
   "featured.title": { ar: "ذا إديبل كودكس", en: "The Edible Codex" },
   "featured.body": {
-    ar: "مجلّد رقمي من ٢٦١ وصفة مقسّمة إلى فصول: المقبلات، اللحوم، المأكولات البحرية، الصلصات، والتنسيق. مع فصل هدية من ١٠٠ وصفة سريعة تُنجز في ٢٠ دقيقة.",
-    en: "A digital volume of 261 recipes across chapters — starters, meats, seafood, sauces and plating — plus a bonus chapter of 100 quick meals you can finish in 20 minutes.",
+    ar: "٣٩٥ وصفة في كتاب PDF واحد: ٢٦١ من المطبخ المحترف — مقبلات، خبز، سلطات، أطباق رئيسية، باستا وحلويات — و١٠٠ من أشهر وصفات الإنترنت هدية، و٣٤ طبقاً جديداً من فيديوهات المطبخ، ثم ٢٧ صفحة من علم المطبخ.",
+    en: "395 recipes in one PDF cookbook: 261 from a professional kitchen — starters, breads, salads, mains, pasta and desserts — plus 100 of the internet's most-cooked dishes as a gift, 34 new dishes from the kitchen videos, and 27 pages of kitchen science.",
   },
-  "featured.bullet.1": { ar: "٢٦١ وصفة مع صور نهائية لكل طبق", en: "261 recipes, each with a finished plate photo" },
+  "featured.bullet.1": { ar: "٣٩٥ وصفة، لكل واحدة صورتها الخاصة", en: "395 recipes, each with its own photograph" },
   "featured.bullet.2": { ar: "فصل كامل عن الصلصات الملوّنة", en: "A full chapter on signature colour sauces" },
   "featured.bullet.3": { ar: "قوائم تسوّق جاهزة للطباعة", en: "Printable shopping lists" },
-  "featured.bullet.4": { ar: "هدية: ١٠٠ وصفة سريعة", en: "Bonus: 100 quick meals" },
+  "featured.bullet.4": { ar: "هدية: ١٠٠ من أشهر وصفات الإنترنت", en: "Bonus: 100 of the internet's most-cooked dishes" },
 
   /* ── Product grid ── */
   "shop.eyebrow": { ar: "المتجر", en: "The Shop" },
@@ -416,7 +416,7 @@ export const dictionary = {
   "about.v3.body": { ar: "الطبق يُؤكل بالعين أولاً — ولذلك التنسيق جزء من الوصفة لا إضافة عليها.", en: "We eat with the eyes first — so plating is part of the recipe, not an afterthought." },
   "about.cta": { ar: "ابدأ من الإصدار الرئيسي", en: "Start with the flagship edition" },
   "about.numbers.years": { ar: "سنوات في المطبخ", en: "Years in kitchens" },
-  "about.numbers.recipes": { ar: "وصفة مُختبرة", en: "Tested recipes" },
+  "about.numbers.recipes": { ar: "وصفة في الكتاب", en: "Recipes in the book" },
   "about.numbers.countries": { ar: "دولة وصلها الكتاب", en: "Countries reached" },
 
   /* ── Contact ── */
@@ -611,8 +611,8 @@ export const dictionary = {
   "guides.more": { ar: "أدلة أخرى", en: "More guides" },
   "guides.cta.book.title": { ar: "تريد ٣٩٥ وصفة مثل هذه؟", en: "Want 395 recipes like these?" },
   "guides.cta.book.body": {
-    ar: "كتاب ذا إديبل كودكس: ٢٦١ وصفة من مطبخ المطعم و١٠٠ من أشهر وصفات الإنترنت، مصوّرة ومضبوطة بالجرام، بتحميل فوري واسترداد خلال ٣٠ يوماً.",
-    en: "The Edible Codex: 261 restaurant-kitchen recipes plus 100 of the internet's most famous, photographed and measured in grams — instant download, 30-day refund.",
+    ar: "كتاب ذا إديبل كودكس: ٢٦١ وصفة من مطبخ المطعم، و١٠٠ من أشهر وصفات الإنترنت، و٣٤ من فيديوهات المطبخ، مصوّرة ومضبوطة بالجرام، بتحميل فوري واسترداد خلال ٣٠ يوماً.",
+    en: "The Edible Codex: 261 restaurant-kitchen recipes, 100 of the internet's most famous and 34 from the kitchen videos, photographed and measured in grams — instant download, 30-day refund.",
   },
   "guides.cta.book.button": { ar: "احصل على الكتاب", en: "Get the book" },
   "seo.faq.title": { ar: "الأسئلة الشائعة — الشراء والتحميل", en: "FAQ — Buying and Downloading" },
@@ -622,8 +622,8 @@ export const dictionary = {
   },
   "seo.about.title": { ar: "الشيف أحمد سلامة", en: "Chef Ahmet Salameh" },
   "seo.about.desc": {
-    ar: "قصة المطبخ الذي وُلد منه ذا إديبل كودكس — من الخدمة اليومية إلى ٢٦١ وصفة مُختبرة ومصوّرة.",
-    en: "The story of the kitchen behind The Edible Codex — from daily service to 261 tested, photographed recipes.",
+    ar: "قصة المطبخ الذي وُلد منه ذا إديبل كودكس — من الخدمة اليومية إلى كتاب من ٣٩٥ وصفة مصوّرة.",
+    en: "The story of the kitchen behind The Edible Codex — from daily service to a book of 395 photographed recipes.",
   },
   "seo.contact.title": { ar: "تواصل معنا", en: "Contact Us" },
   "seo.contact.desc": {

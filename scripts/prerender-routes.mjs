@@ -273,9 +273,9 @@ const GUIDE_WORDS = {
 
 const WORDS = {
   ar: { people: "أشخاص", ingredients: "المكوّنات", method: "طريقة التحضير", tip: "نصيحة الشيف:",
-        fromBook: "الوصفة من كتاب ذا إديبل كودكس · ٢٦١ وصفة", free: "مجاناً · Free" },
+        fromBook: "الوصفة من كتاب ذا إديبل كودكس · ٣٩٥ وصفة", free: "مجاناً · Free" },
   en: { people: "servings", ingredients: "Ingredients", method: "Method", tip: "Chef's tip:",
-        fromBook: "From The Edible Codex · 261 recipes", free: "Free" },
+        fromBook: "From The Edible Codex · 395 recipes", free: "Free" },
 };
 
 const P = "max-width:620px;margin:0 auto 18px;line-height:1.8";
