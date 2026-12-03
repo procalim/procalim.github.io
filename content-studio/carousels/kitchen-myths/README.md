@@ -18,3 +18,10 @@ Rendered with car3.js in the Higgsfield sandbox (/home/user/profile/car3), 1080x
 Images 2-7: the owner's Nano Banana Pro generations (unlimited plan), from the prompts in sales-plan/plan-2026-12.md.
 Fixed after the check: slide 2's gold line broke on one word (two balanced lines); slide 5 too dark and slides 4-5 showed
 dark bottles on shelves (cropped out).
+
+## Alt text and the captions (3 Dec)
+The owner, on Instagram's caption screen (Single caption / Multiple captions): «أعطيني الورايت alt text بتاع الكاروسيل،
+وفي single caption وفي multiple caption». Multiple captions recommended: slide 1 carries the full caption (199) with the
+keyword, slides 2-6 each carry the book's "why" for that myth (Part Seven, in Levantine words), 7-8 the turn and the book,
+9 the keyword, the send and the follow. Alt text one line a slide in Arabic, all under 100 characters. Texts in the reply
+of 3 Dec (playbook row).
