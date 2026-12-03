@@ -41,6 +41,19 @@ Every Sunday, never per reel:
 
 The decision on the system itself is taken on 1 Jan, from four weeks of these numbers.
 
+## The production line (the owner, 3 Dec: «في فيديوهات بدون وجه، وفي فيديوهات بوجهه، وفي فيديوهات بوجه النظارة ... ننزلهم مع
+## بعض؟ لا ... لازم نبحث عن سيستم بناء فيديوهات من الصفر»)
+No mixing inside the 30 days: every reel opens on his face without glasses. Our best takes are hands only (the steak
+bites) or show the old face only at the bite (the flatbreads, the patties), so each reel is built from three parts:
+1. **The face intro (0-3 s):** his face (photo f62eda22) in a medium shot in the dark kitchen, holding the finished dish
+   to the lens or doing its first strong action with a sound. A short generation per dish: 13 credits for 4 s
+   (gemini_omni_flash_1_2, 1080p) or 35 for 5 s (seedance_2_5, 720p), quoted 3 Dec; one test first.
+2. **The body:** the dish's own made take, hands in black gloves (his hands), the old face shots cut.
+3. **The end:** the reveal in the last quarter, the book number, save and send (the template above).
+From scratch, for comparison: seedance_2_5 15 s costs 105 credits at 720p and 240 at 1080p. A Magi re-face costs 2.5
+credits a second.
+Format A (1 Nov read of the winners' own files) backs the face first: 6 of the top 8 reels opened on the cook's face.
+
 ## The video stock
 - Re-cut and posted under the system: the made videos whose recipe is in the book, the strongest first by their own
   saves and sends per 1,000 (sales-plan/plan-2026-12.md).
