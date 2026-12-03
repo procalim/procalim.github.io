@@ -45,9 +45,18 @@ The decision on the system itself is taken on 1 Jan, from four weeks of these nu
 ## بعض؟ لا ... لازم نبحث عن سيستم بناء فيديوهات من الصفر»)
 No mixing inside the 30 days: every reel opens on his face without glasses. Our best takes are hands only (the steak
 bites) or show the old face only at the bite (the flatbreads, the patties), so each reel is built from three parts:
-1. **The face intro (0-3 s):** his face (photo f62eda22) in a medium shot in the dark kitchen, holding the finished dish
-   to the lens or doing its first strong action with a sound. A short generation per dish: 13 credits for 4 s
-   (gemini_omni_flash_1_2, 1080p) or 35 for 5 s (seedance_2_5, 720p), quoted 3 Dec; one test first.
+1. **The face intro (0-4 s), his voice** (the owner, 3 Dec: «اكتب ستيك، انا بحكي ستيك بايتس، واو زي هيك يعني تكون
+   قوية. وبالصحن بكون ماسكه وبمسك الشغلة ... وبقدمها على الكاميرا»; «هاي الخطة نعتمدها على جميع شغلنا»):
+   - his face (the element's photos 24fe03ff and f24fa6c7, the no-glasses photo f62eda22) in the dark kitchen (325df734);
+   - he holds the plate, a frame of the finished dish from our own take as the food reference;
+   - a fast push-in from the first frame;
+   - at 0.3 s he picks up one piece and says the dish's name in English ("Steak bites..."), excited;
+   - at 1.5 s he pushes it to the lens until it fills the frame and says "Wow!";
+   - then a confident look into the camera.
+   The model is gemini_omni_flash_1_2, reference-to-video, 4 s, 1080p: 13 credits. Then voice_change to his voice
+   element «Chef-Ahmad--1» (d0a5674d-b81e-4113-998c-1bb3a4424ad4, voice_type element), 1 credit: 14 credits an intro
+   (the first, steak bites: video 541c9662, his voice 41ae59c9).
+   The first test (3 Dec, calm: he only lifted the plate, silent until a clack at 3.6 s) read "too calm" to the owner.
 2. **The body:** the dish's own made take, hands in black gloves (his hands), the old face shots cut.
 3. **The end:** the reveal in the last quarter, the book number, save and send (the template above).
 From scratch, for comparison: seedance_2_5 15 s costs 105 credits at 720p and 240 at 1080p. A Magi re-face costs 2.5
