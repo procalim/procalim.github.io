@@ -3,9 +3,12 @@ import { formatPrice, useLang } from "@/i18n/LanguageContext";
 import BuyButton from "@/components/BuyButton";
 import { site } from "@/data/site";
 import type { Product } from "@/data/products";
+import RatingBadge from "@/components/RatingBadge";
+import { useProductReviews } from "@/lib/reviews";
 
 const ProductCard = ({ product }: { product: Product }) => {
   const { t, L, lang } = useLang();
+  const [reviews] = useProductReviews(product.slug);
 
   const isFree = product.price === 0;
 
@@ -47,7 +50,7 @@ const ProductCard = ({ product }: { product: Product }) => {
       </Link>
 
       <div className="flex flex-1 flex-col p-6">
-
+        <RatingBadge rating={reviews.rating} to={`/shop/${product.slug}/#reviews`} className="mb-3 self-start" />
         <h3 className="font-display text-lg leading-snug text-ivory">
           <Link to={`/shop/${product.slug}/`} className="transition-colors hover:text-gold">
             {L(product.title)}

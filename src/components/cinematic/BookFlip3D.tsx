@@ -2,6 +2,8 @@ import { useCallback, useRef, useState, type CSSProperties, type ReactNode } fro
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/components/LocalLink";
 import BuyButton from "@/components/BuyButton";
+import RatingBadge from "@/components/RatingBadge";
+import { useProductReviews } from "@/lib/reviews";
 import { useLang } from "@/i18n/LanguageContext";
 import { getProduct } from "@/data/products";
 import { bookPages, brandImages } from "@/data/site";
@@ -116,6 +118,7 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
   const Heading = headingLevel;
   const { t, L, lang } = useLang();
   const flagship = getProduct("the-edible-codex");
+  const [reviews] = useProductReviews("the-edible-codex");
   const rtl = lang === "ar";
   const section = useRef<HTMLElement>(null);
   const book = useRef<HTMLDivElement>(null);
@@ -391,7 +394,12 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
               <BuyButton product={flagship} withPrice className="mt-3" />
             </>
           ) : (
-            <p className="text-[13px] text-ivory/75">{t("flip.hint")}</p>
+            <>
+              {flagship && (
+                <RatingBadge rating={reviews.rating} to={`/shop/${flagship.slug}/#reviews`} scrollTo="reviews" className="mb-1" />
+              )}
+              <p className="text-[13px] text-ivory/75">{t("flip.hint")}</p>
+            </>
           )}
         </div>
       </div>

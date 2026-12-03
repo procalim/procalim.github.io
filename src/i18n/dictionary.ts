@@ -355,8 +355,8 @@ export const dictionary = {
 
   /* ── Testimonials ── */
   "reviews.eyebrow": { ar: "آراء القرّاء", en: "Reader Reviews" },
-  "reviews.title": { ar: "ماذا قالوا بعد أول أسبوع", en: "What They Said After Week One" },
-  "reviews.verified": { ar: "مشترٍ موثّق", en: "Verified buyer" },
+  "reviews.homeTitle": { ar: "ماذا يقول القرّاء عن الكتاب", en: "What Readers Say About the Book" },
+  "reviews.write": { ar: "اكتب رأيك في الكتاب", en: "Write your review" },
   "reviews.count": { ar: "تقييم", en: "reviews" },
 
   /* ── Offer strip ── */
