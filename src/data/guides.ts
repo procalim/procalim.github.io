@@ -429,7 +429,7 @@ export const guides: Guide[] = [
       },
       {
         q: { ar: "هل الوصفات حلال؟", en: "Are the recipes halal?" },
-        a: { ar: "نعم، كل وصفات الموقع والكتاب حلال، بدون لحم خنزير وبدون كحول.", en: "Yes — every recipe on the site and in the book is halal, with no pork and no alcohol." },
+        a: { ar: "نعم، كل وصفات الموقع والكتاب حلال، بدون لحم خنزير وبدون كحول.", en: "No pork anywhere on the site or in the book. The one exception for alcohol is Gigi Hadid's pasta in the English edition, which lists a tablespoon of vodka as optional: leave it out and the recipe is halal." },
       },
     ],
   },
