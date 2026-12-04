@@ -79,8 +79,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
   const related = viaDigistore ? [] : products.filter((p) => p.slug !== product.slug);
 
   // The book's own page leads with the words people search for ("cookbook
-  // PDF"): the same line Google shows, so the two never disagree. Shop
-  // cards and the cart keep the product's shorter title.
+  // PDF"): the same line Google shows, so the two never disagree.
   // عنوان الصفحة نفسه عنوان البحث، حتى لا يختلف ما يراه الزائر عمّا يعرضه جوجل.
   const heading = product.seo ? L(product.seo.title) : L(product.title);
 
