@@ -10,9 +10,9 @@ export type Product = {
   features: Localized[];
   /**
    * What Google shows for this page, written around the words people type
-   * («كتاب طبخ PDF», «كتاب وصفات», "cookbook PDF"). The page itself keeps
-   * `title` as its headline. Mirrored in scripts/routes.mjs.
-   * عنوان ووصف نتيجة البحث بكلمات البحث الأقوى؛ الصفحة تبقى بعنوانها.
+   * («كتاب طبخ PDF», «كتاب وصفات», "cookbook PDF"). The product page uses
+   * this title as its headline too. Mirrored in scripts/routes.mjs.
+   * عنوان ووصف نتيجة البحث بكلمات البحث الأقوى، وهو نفسه عنوان صفحة المنتج.
    */
   seo?: { title: Localized; description: Localized };
   image: string;

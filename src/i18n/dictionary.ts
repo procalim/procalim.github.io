@@ -581,7 +581,7 @@ export const dictionary = {
     ar: "🍽️ تخيّل عائلتك تسكت من أول لقمة… ثم تسألك: «من وين تعلّمتها؟» كتاب وصفات PDF بالعربي والإنجليزي: ٣٩٥ وصفة مصوّرة خطوة بخطوة وعلم المطبخ. ✨ تحميل فوري.",
     en: "🍽️ The table goes quiet at the first bite, then: “Where did you learn this?” A recipe book PDF in English & Arabic: 395 photographed recipes + the science. ✨",
   },
-  "seo.shop.title": { ar: "ذا إديبل كودكس: كتاب الطبخ الكامل", en: "The Edible Codex: The Complete Cookbook" },
+  "seo.shop.title": { ar: "المتجر: كتاب الطبخ الكامل، ٣٩٥ وصفة", en: "Shop: The Complete Cookbook, 395 Recipes" },
   "seo.shop.desc": {
     ar: "كتاب ذا إديبل كودكس: ٣٩٥ وصفة مصوّرة و٢٧ صفحة من علم المطبخ بـ ١٤٫٩٩ دولاراً. تحميل فوري، واسترداد خلال ٣٠ يوماً.",
     en: "The Edible Codex: 395 photographed recipes and 27 pages of kitchen science for $14.99. Instant download, 30-day refund.",

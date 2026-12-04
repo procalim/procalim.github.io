@@ -23,9 +23,11 @@ const ShopPage = () => {
 
       <TrustStrip />
 
-      {/* Two products — a grid needs no search, filters or sorting. */}
+      {/* A handful of products needs no search, filters or sorting. One
+          product sits centred on its own; two or more share a grid.
+          منتج واحد في المنتصف، وأكثر من منتج في شبكة. */}
       <section className="section container-luxe">
-        <div className="mx-auto grid max-w-4xl gap-7 sm:grid-cols-2">
+        <div className={products.length > 1 ? "mx-auto grid max-w-4xl gap-7 sm:grid-cols-2" : "mx-auto max-w-md"}>
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
