@@ -78,10 +78,16 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
   const isFree = product.price === 0;
   const related = viaDigistore ? [] : products.filter((p) => p.slug !== product.slug);
 
+  // The book's own page leads with the words people search for ("cookbook
+  // PDF"): the same line Google shows, so the two never disagree. Shop
+  // cards and the cart keep the product's shorter title.
+  // عنوان الصفحة نفسه عنوان البحث، حتى لا يختلف ما يراه الزائر عمّا يعرضه جوجل.
+  const heading = product.seo ? L(product.seo.title) : L(product.title);
+
   return (
     <>
       <Seo
-        title={product.seo ? L(product.seo.title) : L(product.title)}
+        title={heading}
         description={product.seo ? L(product.seo.description) : `${L(product.subtitle)} · ${t("seo.productSuffix")}`}
         image={product.image}
         noindex={viaDigistore}
@@ -89,9 +95,9 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
           trail: [
             { name: t("nav.home"), path: localePath("/", lang) },
             { name: t("nav.shop"), path: localePath("/shop", lang) },
-            { name: L(product.title), path: localePath(`/shop/${product.slug}`, lang) },
+            { name: heading, path: localePath(`/shop/${product.slug}`, lang) },
           ],
-          name: L(product.title),
+          name: heading,
           description: L(product.description),
           image: product.image,
           slug: product.slug,
@@ -118,7 +124,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
             {t("nav.shop")}
           </Link>
           <ChevronLeft className="h-3.5 w-3.5 rotate-180 flip-rtl" />
-          <span className="truncate text-ivory">{L(product.title)}</span>
+          <span className="truncate text-ivory">{heading}</span>
         </div>
       </div>
       )}
@@ -173,7 +179,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
               <RatingBadge rating={reviews.rating} to={`/shop/${product.slug}/#reviews`} scrollTo="reviews" className="mb-4" />
             )}
             <h1 className="font-display text-3xl leading-tight text-ivory md:text-[2.5rem]">
-              {L(product.title)}
+              {heading}
             </h1>
             <p className="mt-3 text-[15px] text-gold">{L(product.subtitle)}</p>
             {viaDigistore && (

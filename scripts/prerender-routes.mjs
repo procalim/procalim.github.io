@@ -182,9 +182,9 @@ for (const lang of LANGS) {
       trail: [
         home,
         { name: say("nav.shop", lang), path: at("/shop", lang) },
-        { name: product.title[lang], path: at(`/shop/${product.slug}`, lang) },
+        { name: (product.seo ?? product).title[lang], path: at(`/shop/${product.slug}`, lang) },
       ],
-      name: product.title[lang],
+      name: (product.seo ?? product).title[lang],
       description: product.description[lang],
       image: product.image,
       slug: product.slug,
@@ -396,7 +396,8 @@ const ownBody = (route, lang) => {
   const product = section === "shop" && slug ? productBySlug.get(slug) : null;
   if (product) {
     const price = product.price ? `$${product.price}` : w.free;
-    const heading = lang === "ar" ? `${product.title.ar} · ${product.title.en}` : product.title.en;
+    const title = (product.seo ?? product).title;
+    const heading = lang === "ar" ? `${title.ar} · ${title.en}` : title.en;
     return (
       `<h1 style="${H1}">${escape(heading)}</h1>\n` +
       `<p style="max-width:620px;margin:0 auto 20px;line-height:1.8">${escape(product.description[lang])}</p>\n` +
