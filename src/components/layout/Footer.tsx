@@ -52,7 +52,7 @@ const Footer = () => {
       <div className="border-b border-gold/15">
         <div className="container-luxe grid gap-8 py-14 lg:grid-cols-2 lg:items-center">
           <div>
-            <span className="eyebrow eyebrow-start">{site.brand.taglineEn}</span>
+            <span className="eyebrow eyebrow-start">{lang === "ar" ? site.brand.taglineAr : site.brand.taglineEn}</span>
             <h2 className="mt-4 font-display text-2xl text-ivory md:text-3xl">{t("news.title")}</h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-ivory/65">{t("news.body")}</p>
           </div>
