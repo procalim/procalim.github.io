@@ -44,3 +44,23 @@ changes, not cuts: one shot.
 ## Transfer note
 Local files reach the sandbox through media_upload: the PUT to upload.higgsfield.ai works from this session's machine
 (the CloudFront download host does not), then curl from the media URL inside the sandbox.
+
+## THE SYSTEM, the crinkle way (4 Dec 2026): edit_ribs_kitabi.py
+The owner: «شوف شو المناسب واعمل اي فيديو بدك اياه من الفيديوهات اللي عندنا. في فيديوهات ما نزلت اصلا»; the croissants:
+«غيرو». Chosen from the 14 unposted takes (a contact sheet of their first 2.5 s): the only one whose frame one is the
+crinkle camera and already looks delicious (glossy golden ribs, top-down, bare hands, no face). The v3 of 13 Nov was not
+posted. Recipe N° 376 (book-additions/part6/part6_new.py).
+
+| Out | Take frames | Shot | Card |
+|---|---|---|---|
+| 0.00-3.00 | 0-100 at 1.39x | the first bones pulled (the crinkle camera); THE SIGNATURE, its tray hit on the first bone set on the pile (frame 53, 2.208 s) | hook «الغلي عالنار القوية / هو الغلطة» |
+| 3.00-4.04 | 100-138 at 1.5x | the rest of the bones out (the five that go without a pull pass in 0.6 s) | «العظمة طلعت لحالها» |
+| 4.04-5.50 | 138-180 at 1.2x | both hands lift a block | «٣ ساعات بالفرن على ١٦٥ درجة» |
+| 5.50-7.62 | 180-246 at 1.3x | the squeeze | «اكتب «ريبس» / وببعتلك الوصفة» |
+| 7.62-11.42 | 246-337 at 1.0x | the block splits, the meat shreds into strands (the payoff, the end) | at the top: «بتغليها عالنار القوية؟ / احفظها وابعتها لأكبر محب لحمة / وصفة رقم ٣٧٦ من كتابي» |
+
+Checks: 11.42 s; -17.6 LUFS, -0.9 dBTP; the tray hit's onset at 2.206 s on frame 53; the shred lifted 8 dB from 9.6 s
+(it sat at -32 to -35 dB per half second); range 15.2 dB (under the 18 the pizza had: the price of hearing the payoff);
+the end card on the top of the tray, clear of the hands. Fixed on the way: «١٦٥°» read as «°١٦٥» in Arabic, now «١٦٥ درجة».
+Media: video 14aa8367-9327-4b2c-8e70-2c2699e3402d (md5 63cbbbb0), cover 9cee3367-8167-44ef-8a6f-af29d9030bbe (frame 2 of
+the take, «أضلاع اللحم بالفرن / وصفة رقم ٣٧٦ بالكتاب», the covers template). The DM: sales-plan/short-ribs-376-dm.txt.
