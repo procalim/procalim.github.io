@@ -96,7 +96,8 @@ STYLE = ('Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro 
          'linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a '
          'deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken '
          'a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never '
-         'greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.')
+         'greasy. The falafel never looks like bread, pita, tortilla or a bun: no smooth crust, no airy crumb, no flour '
+         'dusting. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.')
 
 COVER_PROMPT = ('Cookbook cover photograph, vertical 4:5, shot from directly above. On a matte dark charcoal stone '
                 'surface, an abundant but orderly spread of baked falafel creations filling the lower two thirds: '
@@ -233,7 +234,7 @@ add(n=3, slug='salmon-falafel-sushi-squares', ar='سوشي فلافل بالسل
               'Spicy yoghurt: mix the yoghurt with the chilli paste, lemon juice and salt.',
               'Lift the slab out by the paper, spread a thin layer of spicy yoghurt and arrange the salmon, avocado, cucumber and edamame, then the spring onion, sesame and nori strips.',
               'Cut into 16 squares with a sharp wet knife: one straight press down, no sawing. Serve the same day.'],
-    hero=('Sixteen neat 5 cm squares of baked falafel slab set in a grid on the stone, each topped with a swipe of '
+    hero=('Sixteen neat 5 cm squares cut from a thin, crisp 8 mm baked falafel slab (thin like a cracker, not a thick cake), set in a grid on the stone, each topped with a swipe of '
           'pale orange spicy yoghurt, glossy roasted salmon cubes, a thin fan of avocado, cucumber matchsticks, bright '
           'green edamame, black and white sesame and thin strips of nori. One square is lifted at an angle in front, '
           'showing its 8 mm crisp golden base with the green inside.'))
@@ -814,7 +815,7 @@ add(n=20, slug='shrimp-tacos-falafel-shells', ar='تاكو جمبري بقشرة
               'Avocado crema: blend the avocado, yoghurt, lemon juice and salt until smooth.',
               'Shrimp: toss with the paprika, chilli, garlic and salt. In a hot pan with the oil, 1½-2 minutes a side, to 63°C, then the lemon juice.',
               'Fill: cabbage, shrimp, avocado crema, pickled onion, coriander. Serve at once.'],
-    hero=('Four falafel taco shells in crisp golden U shapes lying on their sides in a row, packed with shredded purple '
+    hero=('Four thin, crisp falafel taco shells, only 3 mm thick and rigid like tostadas, with a rough pebbly golden surface, sesame and green herb flecks, in U shapes lying on their sides in a row, packed with shredded purple '
           'cabbage, smoky paprika-charred shrimp, pale green avocado-yoghurt crema piped in lines, bright pink pickled red '
           'onion and coriander leaves. Lemon wedges; the front taco has a bite taken.'))
 
@@ -845,7 +846,7 @@ add(n=21, slug='falafel-bun-beef-burger', ar='برغر لحمة خبزه فلا�
               'Burgers: 4 patties of 120 g, 11 cm wide (they shrink), with a thumb dimple in the middle. Salt, pepper and onion powder. In a hot pan with the oil, 3-4 minutes a side, to 71°C.',
               'Sauce: the yoghurt, tahini, lemon juice, paprika and salt.',
               'Build: disc, sauce, lettuce, patty, tomato, onion, pickles, sauce, and the sesame disc on top.'],
-    hero=('A tall burger on the stone: two golden sesame-crusted falafel discs as the bun, a juicy seared beef patty, crisp '
+    hero=('A burger on the stone whose bun is two flat baked falafel discs, 10 cm wide and only 8 mm thick, like large flat falafel patties with a rough sesame-studded golden surface (not a domed bread bun), holding a juicy seared beef patty, crisp '
           'lettuce, a thick tomato slice, red onion rings, pickles and a spill of creamy tahini-yoghurt sauce. A second '
           'burger behind is cut in half, showing the layers and the green inside of the bun.'))
 
@@ -882,7 +883,7 @@ add(n=22, slug='falafel-nachos-chicken', ar='ناتشوز فلافل بالدج�
               'Salsa: the tomato, onion, chilli, coriander, lemon juice and salt.',
               'On a tray: the triangles, chicken, beans and mozzarella. 4-5 minutes in the oven to melt the cheese.',
               'Top with the salsa, avocado and dollops of yoghurt.'],
-    hero=('A dark sheet tray of crisp triangular falafel chips, golden with sesame, layered with spiced shredded chicken, '
+    hero=('A dark sheet tray of thin, crisp triangular falafel chips, only 2-3 mm thin like tortilla chips, rough, deep golden and green-flecked with sesame, layered with spiced shredded chicken, '
           'black beans, melted light mozzarella in places, fresh tomato pico de gallo, diced avocado, dollops of thick white '
           'yoghurt, green chilli slices and coriander. One chip in front is lifted with a short stretch of cheese.'))
 
@@ -1084,11 +1085,10 @@ add(n=28, slug='falafel-crusted-chicken-tenders', ar='تندر دجاج بقشر
 add(n=29, slug='falafel-flatbread-tuna', ar='رقاقة فلافل بسلطة التونة', en='Falafel Flatbreads with Tuna Salad', family='flatbread', protein='tuna',
     hook='رقاقة فلافل بالتونة', hook_en='A falafel flatbread with tuna',
     send='ابعتها لزميلك اللي غداه تونة كل يوم',
-    shape='الخلطة بتنفرد رقيقة متل الخبز', bake='الرقاقة بتطلع طرية بالنص',
-    fill=['سلطة التونة', 'خس وبندورة وخيار', 'بتنطوي نصين'], end='القضمة',
+    shape='الخلطة الخشنة بتنفرد رقيقة بين ورقتين', bake='رقاقة فلافل ذهبية مقرمشة',
+    fill=['سلطة التونة', 'خس وبندورة وخيار', 'السكين بتقطعها أربع شقف'], end='الشقفة بتنرفع والقضمة',
     serves=4, makes_ar='4 رقاقات (18 سم)', makes_en='4 flatbreads (18 cm)', mix=400,
     ing=[I('egg', 50, 'بيضة (50 غ)', '1 egg (50 g)'),
-         I('water', 30, '30 غ مي', '30 g water'),
          I('tuna_can', 320, '2 علبة تونة بالمي، مصفّاة (320 غ)', '2 tins tuna in water, drained (320 g)'),
          I('yogurt0', 100, '100 غ لبن يوناني خالي الدسم', '100 g fat-free Greek yoghurt'),
          I('lemon', 15, '15 غ عصير ليمون', '15 g lemon juice'),
@@ -1103,20 +1103,23 @@ add(n=29, slug='falafel-flatbread-tuna', ar='رقاقة فلافل بسلطة ا
          I('spice', 1, 'فلفل أسود', 'Black pepper'),
          I('salt', 2, 'رشة ملح', 'A pinch of salt')],
     steps_ar=['سخّن الفرن على 200° (180° مروحة) وبطّن صينيتين بورق زبدة.',
-              'بالمحضّرة: 400 غ خلطة مع البيضة والمي، 30–40 ثانية لعجينة سميكة بتنفرد.',
-              'افرد 4 دوائر 18 سم بسماكة 4 مم بسكين أو ملعقة مبلولة. رشّ السمسم وادهن بالزيت.',
-              'اخبز 12–14 دقيقة لحد ما تتماسك وتتحمّر الأطراف ويضل النص بينطوي. بردها 3 دقائق على الورق.',
+              'اخلط 400 غ خلطة مع البيضة بإيدك، بدون محضّرة: الخلطة لازم تضل خشنة متل الفلافل، مش عجينة ناعمة متل الخبز.',
+              'لكل رقاقة: 100 غ خلطة بين ورقتين زبدة، افردها بالشوبك لدائرة 18 سم بسماكة 4–5 مم. شيل الورقة الفوقانية، رشّ السمسم وادهن بالزيت.',
+              'اخبز 16–18 دقيقة لحد ما تتحمّر الأطراف وتتماسك كلها. اقلبها مع الورق، شيل الورق، ورجّعها 3 دقائق لتقرمش من تحت.',
               'سلطة التونة: التونة واللبن والليمون والبصل والكرفس والبقدونس والقبار والذرة والفلفل.',
-              'عبّي: خس، بندورة، خيار، تونة، واطويها نصين متل التاكو.'],
+              'على كل رقاقة: خس، بندورة وخيار، وكومة سلطة تونة. قطّعها 4 شقف متل البيتزا بسكين حادة: بتتقدّم مفتوحة، ما بتنطوي، لأنها فلافل مش خبز.'],
     steps_en=['Heat the oven to 200°C (180°C fan) and line two trays with baking paper.',
-              'In the processor blend 400 g of mix with the egg and water for 30-40 seconds into a thick spreadable paste.',
-              'Spread 4 rounds of 18 cm, 4 mm thick, with a wet knife or spoon. Sprinkle sesame and brush with oil.',
-              'Bake 12-14 minutes until set and golden at the edges but still bendable in the middle. Cool 3 minutes on the paper.',
+              'Mix 400 g of the mix with the egg by hand, not in the processor: it must stay coarse like falafel, not a smooth dough like bread.',
+              'For each flatbread put 100 g of mix between two sheets of baking paper and roll into an 18 cm round, 4-5 mm thick. Peel off the top sheet, sprinkle sesame and brush with oil.',
+              'Bake 16-18 minutes until the edges are golden and the whole round is set. Flip it with the paper, peel the paper off and bake 3 more minutes to crisp the underside.',
               'Tuna salad: the tuna, yoghurt, lemon juice, onion, celery, parsley, capers, sweetcorn and pepper.',
-              'Fill: lettuce, tomato, cucumber, tuna, and fold in half like a taco.'],
-    hero=('Two round falafel flatbreads folded in half like soft tacos, golden with sesame and lightly blistered, on the '
-          'stone, generously filled with crisp lettuce, tomato and cucumber slices and a creamy tuna salad flecked with '
-          'parsley, sweetcorn and capers. A third flatbread lies open behind, showing its thin green-flecked texture.'))
+              'Top each flatbread with lettuce, tomato and cucumber and a mound of tuna salad. Cut into 4 wedges like a pizza with a sharp knife: it is served open, not folded, because it is falafel, not bread.'],
+    hero=('Two round open-faced falafel flatbreads, 18 cm across and only 5 mm thin, on the stone. The flatbread itself is '
+          'pressed baked falafel: a rough, pebbly, deep-golden surface studded with sesame seeds and tiny flecks of green '
+          'herbs, crisp darker edges, and where a wedge is cut away a coarse bright-green crumbly falafel interior shows. '
+          'Each is topped with crisp lettuce, sliced tomato and cucumber and a generous mound of creamy tuna salad flecked '
+          'with parsley, sweetcorn and capers. One is cut into four wedges like a pizza and one wedge is lifted slightly. '
+          'It must read as falafel, not bread: no smooth crust, no airy crumb, no pita, no tortilla, no flour dusting.'))
 
 add(n=30, slug='kofta-falafel-heart-tahini', ar='كفتة قلبها فلافل بصوص الطحينة', en='Kofta with a Falafel Heart in Tahini Sauce',
     family='reverse', protein='beef',
