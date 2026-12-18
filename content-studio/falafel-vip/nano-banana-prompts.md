@@ -1,185 +1,191 @@
-# Falafel VIP: 30 image prompts for Nano Banana Pro
+# Falafel VIP: 31 image prompts for Nano Banana Pro (the cover + the 30 recipes)
 
-In posting order (the same order as the strategy page). Settings: Nano Banana Pro, 4:5, 2K. One image per recipe;
-it goes on the recipe page of the Falafel VIP PDF and can serve as the reel cover reference.
-Check every image before use: no bottles or glasses that could read as wine, no pork, the falafel green inside and golden outside.
+Settings: Nano Banana Pro, 4:5, 2K. One image per recipe, in posting order (the same numbers as the PDF).
+Each prompt = the dish (what is on the plate, exactly as the recipe makes it) + the house style (the same light, stone and lens for the whole book).
+Check every image before use: no bottle or glass that could read as a drink, falafel golden outside and green inside, the dish matches its recipe.
 
-## 1. فلافلة عملاقة محشية / Giant Stuffed Falafel (recipe 1)
-
-```
-A giant golden baked falafel the size of a cake on a dark slate board, one wedge lifted out showing chicken shawarma and stretchy mozzarella inside, tahini drizzle, chopped parsley, sesame seeds, warm low light, 45-degree angle, photorealistic food photography, no text
-```
-
-## 2. فلافل محشية لحمة على طريقة الكبة / Kibbeh-Style Falafel Stuffed with Spiced Beef (recipe 2)
+## Cover
 
 ```
-Baked green falafel shaped like kibbeh footballs on a white plate, one broken open showing spiced minced beef and pine nuts, a bowl of cucumber yoghurt, mint leaves, warm low light, close 45-degree food photo, photorealistic, no text
+Cookbook cover photograph, vertical 4:5, shot from directly above. On a matte dark charcoal stone surface, an abundant but orderly spread of baked falafel creations filling the lower two thirds: boat-shaped falafel shells filled with pink seared shrimp and avocado salsa, fluted falafel tarts with flaked salmon and dill yoghurt, crisp falafel cups with sliced chicken and romaine, a square falafel waffle with a fried egg, a falafel bowl of poke with seared tuna, small bowls of tahini, lemon halves and fresh parsley between them. Every falafel deep golden and sesame-studded, one broken to show the bright herb-green inside. The top third is clean dark stone left empty for the title. Soft warm daylight from the left, rich true colours. No text, no logos, no hands, no cutlery, no bottles or glasses.
 ```
 
-## 3. قنابل فلافل محشية جبنة / Cheese-Stuffed Falafel Bombs (recipe 4)
+## 1. قوارب فلافل بالجمبري / Shrimp Falafel Boats
 
 ```
-Golden baked falafel balls with sesame on a white plate, one pulled apart by hand with a long mozzarella cheese pull, a bowl of hummus, warm light, close-up, photorealistic food photography, no text
+Four boat-shaped baked falafel shells, 13 cm long with pointed ends, laid diagonally across the frame. Each is filled with a spoon of white garlic yoghurt, a bright salsa of diced avocado, tomato and red onion, and three glossy pan-seared pink shrimp with lightly charred edges, finished with chopped parsley and a small lemon wedge. The front boat has one bite taken from its end, showing the crisp golden wall and the green inside. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 4. تاكو قشرته فلافل بشاورما الدجاج / Falafel Taco Shells with Chicken Shawarma (recipe 3)
+## 2. فلافلة عملاقة محشية شاورما / Giant Falafel Stuffed with Chicken Shawarma
 
 ```
-Four crispy golden falafel taco shells standing in a row on dark slate, filled with chicken shawarma, lettuce, tomato, sumac onions and garlic yoghurt sauce, warm light, side angle, photorealistic food photography, no text
+A whole cake-sized baked falafel, 20 cm across and 6 cm tall, with a golden sesame top, on the stone. One wedge has been cut and pulled out towards the camera, revealing a 1 cm herb-green falafel wall around juicy chicken shawarma strips and a soft stretch of melted mozzarella. Tahini sauce zig-zags over the wedge, chopped parsley, and a small bowl of bright pink pickled turnip at the side. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 5. بيضة مخبّاية جوّا الفلافل / Falafel Scotch Eggs (recipe 7)
+## 3. سوشي فلافل بالسلمون / Falafel Sushi Squares with Salmon
 
 ```
-Baked falafel scotch eggs on a wooden board, one cut in half showing a jammy yellow yolk inside the green falafel layer, tahini drizzle and dukkah, warm light, close-up, photorealistic food photography, no text
+Sixteen neat 5 cm squares of baked falafel slab set in a grid on the stone, each topped with a swipe of pale orange spicy yoghurt, glossy roasted salmon cubes, a thin fan of avocado, cucumber matchsticks, bright green edamame, black and white sesame and thin strips of nori. One square is lifted at an angle in front, showing its 8 mm crisp golden base with the green inside. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 6. وافل فلافل مع بيضة وأفوكادو / Falafel Waffles with Egg & Avocado (recipe 5)
+## 4. فلافل محشية لحمة على طريقة الكبة / Kibbeh-Style Falafel Stuffed with Lean Beef
 
 ```
-A crispy golden falafel waffle with grid pattern on a plate, topped with a sunny-side-up egg with runny yolk and sliced avocado, sumac sprinkled, warm morning light, top-down, photorealistic food photography, no text
+Ten kibbeh-shaped baked falafel with pointed ends, deep golden and sesame-studded, piled on a white stoneware plate. One at the front is broken in half, showing a thin herb-green falafel shell around spiced minced beef and toasted pine nuts. A bowl of thick cucumber-mint yoghurt beside it, a few mint leaves and a pinch of sumac. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 7. كرانش راب الفلافل / Falafel Crunchwrap (recipe 9)
+## 5. تاكو فلافل بالسمك / Fish Tacos in Falafel Shells
 
 ```
-A falafel crunchwrap cut in half on a board, showing layers of grilled chicken, a crispy falafel disc, lettuce, tomato and melted cheese inside a golden folded wholewheat tortilla, warm light, photorealistic food photography, no text
+Four crisp U-shaped taco shells made of baked falafel, golden and sesame-flecked, standing in a row. Each holds shredded purple cabbage and carrot slaw, a golden spice-crusted white fish finger, bright diced mango salsa and coriander leaves. Lemon wedges at the side; the nearest shell is cracked at its rim, showing the thin green interior. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 8. كاسات فلافل قوس قزح / Rainbow Falafel Cups (recipe 10)
+## 6. كاسات فلافل بسلطة سيزر الدجاج / Falafel Cups with Chicken Caesar
 
 ```
-Pink, orange and green baked falafel cups in a row on a white plate, filled with hummus and colourful diced vegetables, tahini drizzle, bright natural light, top-down, photorealistic food photography, no text
+Eight round baked falafel cups with crisp ridged rims on the stone, each overflowing with chopped romaine in a creamy white yoghurt Caesar dressing, sliced golden-seared chicken breast fanned on top, halved cherry tomatoes, thin parmesan shavings and cracked black pepper. One cup in front is split open to show its green interior. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 9. بيتزا قاعدتها فلافل / Falafel-Crust Pizza with Labneh & Za'atar (recipe 6)
+## 7. جمبري بقشرة فلافل / Falafel-Crusted Shrimp
 
 ```
-A round pizza with a golden green falafel crust on dark slate, topped with dollops of labneh, roasted cherry tomatoes, olives, grated halloumi and fresh za'atar leaves, one slice lifted, warm light, photorealistic food photography, no text
+Fourteen jumbo shrimp in a craggy green-gold falafel crust, tails bare and pink, piled on the stone beside a bowl of thick dill-garlic yoghurt. One shrimp in front has a bite taken, showing white-pink flesh inside the crisp herb-green crust. Lemon wedges and a small fresh cucumber-tomato salad behind. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 10. برغر خبزته فلافل / Falafel-Bun Chicken Burger (recipe 11)
+## 8. وافل فلافل بالستيك والبيض / Falafel Waffles with Steak and Egg
 
 ```
-A chicken burger where both buns are golden sesame-topped falafel discs, layers of grilled chicken patty, lettuce, tomato and red onion, tahini sauce dripping, dark background, warm light, photorealistic food photography, no text
+A thick square falafel waffle with deep golden grid pockets and a torn corner showing the green inside, on the stone. On top: peppery rocket, thin slices of seared beef with a rosy centre, a fried egg with a glossy runny yolk just starting to spill, halved cherry tomatoes and a drizzle of bright green tahini sauce. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 11. تاج فلافل للعزايم / Falafel Wreath for Guests (recipe 12)
+## 9. عش فلافل بالبيض والسبانخ / Falafel Nests with Eggs and Spinach
 
 ```
-A wreath of golden baked falafel balls arranged in a ring on a round platter, a bowl of hummus with olive oil in the centre, pomegranate seeds and parsley scattered, festive warm light, top-down, photorealistic food photography, no text
+Six round falafel nests with crisp golden sesame rims on a dark baking tray, each cradling a baked egg with a glossy sunny yolk on a bed of dark green spinach and white crumbled feta, dusted with red Aleppo pepper and parsley. A bowl of thick yoghurt with Aleppo pepper and a few cherry tomatoes at the side. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 12. أقماع فلافل بالشاورما / Falafel Cones with Shawarma (recipe 14)
+## 10. صحن فلافل بيتاكل مع بوكي التونة / Edible Falafel Bowl with Tuna Poke
 
 ```
-Golden baked falafel cones held upright in a stand, filled with chicken shawarma, roasted potato cubes, pickles and white garlic sauce, dark background, warm light, photorealistic food photography, no text
+A deep golden bowl made entirely of baked falafel, 14 cm wide with a crisp rippled rim, on the stone. It is filled poke-style in neat sections: sesame-crusted seared tuna slices with deep red centres, cubed mango, cucumber, bright edamame, shredded purple cabbage, a fan of avocado and spring onion. A piece of the rim lies broken beside it, showing the green interior. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 13. أعشاش فلافل بالبيض / Falafel Nests with Baked Eggs (recipe 8)
+## 11. تارت فلافل بشيش طاووق / Falafel Tarts with Shish Tawook
 
 ```
-Golden baked falafel nests on a baking tray, each holding a baked egg with a glossy yolk, Aleppo pepper and parsley on top, warm light, top-down, photorealistic food photography, no text
+Four 10 cm falafel tarts with fluted golden edges on the stone, each filled with a layer of white garlic yoghurt, charred orange-red shish tawook chicken cubes, thin pickle slices, diced tomato, parsley and a dusting of deep red sumac. One tart is cut in half at the front, showing the crisp green tart wall. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 14. لازانيا الفلافل / Falafel Lasagna (recipe 15)
+## 12. بيض مخبّى بقلب الفلافل / Falafel Scotch Eggs
 
 ```
-A square of falafel lasagna lifted from a baking dish showing layers of golden falafel sheets, beef tomato sauce and creamy yoghurt sauce, melted cheese on top, warm light, photorealistic food photography, no text
+Five round falafel Scotch eggs, sesame-crusted and deep golden, on the stone. Two are cut in half facing the camera, each showing a thin bright-green falafel layer around a firm white and a jammy orange yolk. A small bowl of tahini-yoghurt dip, rocket leaves and halved cherry tomatoes around them. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 15. قوارب فلافل بالكفتة / Falafel Boats with Kofta & Salsa (recipe 26)
+## 13. تارت فلافل بالسلمون والشبت / Falafel Tarts with Salmon and Dill
 
 ```
-Long golden falafel boats filled with grilled beef kofta, fresh tomato parsley salsa and tahini drizzle, on dark slate, warm light, photorealistic food photography, no text
+Four 10 cm falafel tarts with fluted golden edges, each filled with a smooth layer of white dill yoghurt, large flakes of pink oven-baked salmon, thin cucumber ribbons folded in waves, pink quick-pickled red onion, capers and feathery dill. One tart is cut open, showing crisp green walls; lemon wedges nearby. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 16. تارت فلافل بالسلمون / Falafel Tarts with Salmon & Dill Yoghurt (recipe 13)
+## 14. كورنيه فلافل بسلطة الجمبري / Falafel Cones with Shrimp Salad
 
 ```
-Wide baked falafel tarts on dark slate filled with dill yoghurt, flaked roasted salmon and pink pickled onions, lemon wedges, warm light, 45-degree angle, photorealistic food photography, no text
+Five golden falafel cones standing upright in a rustic wooden cone stand, each filled high with a creamy shrimp salad of pink shrimp, finely diced red pepper, celery and avocado in lemon yoghurt, topped with a whole curled shrimp, a dusting of paprika and chives, a frill of lettuce peeking from the rim. One cone lies on the stone with a bite taken, showing the crisp green wall. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 17. شكشوكة بكاسات فلافل / Shakshuka Falafel Cups (recipe 23)
+## 15. صدر دجاج قلبه فلافل / Chicken Breast with a Falafel Heart
 
 ```
-Baked falafel cups filled with red shakshuka sauce and a baked egg with runny yolk, fresh coriander, on a dark plate, warm light, top-down, photorealistic food photography, no text
+A roasted stuffed chicken breast sliced into thick 2 cm spirals, fanned on the stone over a smear of smoky red pepper sauce. Each slice shows a swirl of white juicy chicken around a green falafel and dark spinach centre, with golden seared edges. Parsley leaves and a pinch of chilli flakes; a small chopped salad behind. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 18. أصابع فلافل فرايز / Falafel Fries with Garlic Yoghurt (recipe 17)
+## 16. أسياخ فلافل وكفتة / Falafel and Kofta Skewers
 
 ```
-Golden falafel fries standing in a paper fries cup next to a bowl of garlic yoghurt dip with paprika, one fry being dipped, warm light, photorealistic food photography, no text
+Six long skewers laid diagonally on the stone, alternating crisp golden falafel balls, charred cylinders of beef kofta, blistered cherry tomatoes, red onion petals and green pepper squares, with light grill marks. A small bowl of tahini-yoghurt sauce and a scatter of parsley and deep red sumac. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 19. مناقيش فلافل بالزعتر / Falafel Manakish with Za'atar (recipe 22)
+## 17. كاسات فلافل بالشكشوكة / Shakshuka Falafel Cups
 
 ```
-Round falafel manakish topped with za'atar and olive oil, one folded with labneh, cucumber, tomato and mint, on a wooden board, morning light, photorealistic food photography, no text
+Six jumbo falafel cups with crisp golden rims on a dark baking tray, each holding thick red shakshuka sauce with a baked egg on top, the white just set and the yolk glossy, crumbled white feta, coriander leaves and a dusting of cumin. One cup on a small plate in front is cut open, the yolk running into the sauce. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 20. سيجار فلافل مقرمش / Crispy Falafel Cigars (recipe 24)
+## 18. سمك بقشرة فلافل / Falafel-Crusted White Fish
 
 ```
-Crispy golden filo cigars filled with green falafel, one broken in half, a bowl of lemon tahini, Ramadan table setting, warm light, photorealistic food photography, no text
+A thick white fish fillet with a craggy golden-green falafel crust on top, resting on roasted courgette half-moons, blistered cherry tomatoes and red onion on the stone. One corner of the fillet is flaked open, showing moist white flakes under the 5 mm crisp crust. A drizzle of tahini-lemon sauce and parsley. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 21. مصاصات فلافل للولاد / Falafel Lollipops for Lunch Boxes (recipe 18)
+## 19. بيتزا قاعدتها فلافل بالدجاج والخضار / Falafel-Crust Pizza with Chicken and Vegetables
 
 ```
-Small golden falafel balls on wooden sticks like lollipops in a kids lunch box with hummus, cucumber and carrot sticks, bright natural light, top-down, photorealistic food photography, no text
+A 26 cm round pizza on a thin crisp golden falafel crust with sesame on the rim, topped with bright tomato sauce, patches of melted light mozzarella, sliced grilled chicken, mushrooms, red and yellow pepper strips, red onion, black olives and fresh rocket. One slice is pulled slightly away, showing the green-edged crust. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 22. فلفل محشي فلافل / Falafel-Stuffed Peppers (recipe 19)
+## 20. تاكو جمبري بقشرة فلافل / Shrimp Tacos in Falafel Shells
 
 ```
-Colourful bell pepper halves stuffed with golden baked falafel mix, crumbled feta, yoghurt and parsley on top, in a baking dish, warm light, photorealistic food photography, no text
+Four falafel taco shells in crisp golden U shapes lying on their sides in a row, packed with shredded purple cabbage, smoky paprika-charred shrimp, pale green avocado-yoghurt crema piped in lines, bright pink pickled red onion and coriander leaves. Lemon wedges; the front taco has a bite taken. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 23. راب خبزه فلافل / Falafel Flatbread Wraps with Chicken (recipe 20)
+## 21. برغر لحمة خبزه فلافل / Lean Beef Burger in a Falafel Bun
 
 ```
-A soft green falafel flatbread wrap rolled around grilled chicken, lettuce, tomato and cucumber, cut in half showing the layers, tahini drizzle, warm light, photorealistic food photography, no text
+A tall burger on the stone: two golden sesame-crusted falafel discs as the bun, a juicy seared beef patty, crisp lettuce, a thick tomato slice, red onion rings, pickles and a spill of creamy tahini-yoghurt sauce. A second burger behind is cut in half, showing the layers and the green inside of the bun. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 24. دونات فلافل / Falafel Donuts with Tahini Glaze (recipe 29)
+## 22. ناتشوز فلافل بالدجاج / Falafel Nachos with Chicken
 
 ```
-Savoury falafel donuts with a white tahini glaze dripping, sprinkled with sumac and parsley, stacked on a plate, warm light, photorealistic food photography, no text
+A dark sheet tray of crisp triangular falafel chips, golden with sesame, layered with spiced shredded chicken, black beans, melted light mozzarella in places, fresh tomato pico de gallo, diced avocado, dollops of thick white yoghurt, green chilli slices and coriander. One chip in front is lifted with a short stretch of cheese. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 25. شيبس فلافل مع حمص / Falafel Chips with Hummus (recipe 16)
+## 23. قوارب فلافل بالسلمون والأفوكادو / Falafel Boats with Salmon and Avocado
 
 ```
-Crispy thin falafel chips triangles piled next to a bowl of hummus with olive oil and sumac, one chip dipped, dark slate, warm light, photorealistic food photography, no text
+Six small boat-shaped baked falafel shells, 11 cm long with pointed ends, in two neat rows on the stone. Each is filled with white dill yoghurt, diced avocado and cucumber, large flakes of pink roasted salmon, pink pickled onion and dill fronds. The front boat is broken at one end, showing the crisp golden wall and the green inside. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 26. بيغل فلافل باللبنة / Falafel Bagels with Labneh (recipe 25)
+## 24. كيش قاعدته فلافل / Falafel-Crust Quiche
 
 ```
-Sesame-crusted falafel bagels on a board, one split and filled with labneh, cucumber, tomato and za'atar, morning light, photorealistic food photography, no text
+A 23 cm quiche in a deep golden falafel crust with a fluted sesame rim, on the stone, with one slice cut and lifted out: a light set filling of egg and cottage cheese flecked with dark spinach, white feta and spring onion, halved cherry tomatoes baked on top. The cut edge of the crust shows the green inside. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 27. كيش قاعدته فلافل / Falafel-Crust Quiche with Spinach (recipe 21)
+## 25. قوارب كوسا بالجمبري وغطا فلافل / Courgette Boats with Shrimp and a Falafel Crust
 
 ```
-A falafel-crust quiche with spinach and feta in a tart tin, one slice lifted out, golden crust edge, warm light, 45-degree angle, photorealistic food photography, no text
+Four courgette halves as boats on a dark baking tray, filled with tomato-garlic shrimp and topped with a crunchy golden falafel crumble crust, small crumbs of feta and parsley. One boat on a plate in front is cut across, showing juicy pink shrimp and tender green courgette under the crisp green-gold crust. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 28. مافن فلافل بالسبانخ والفيتا / Falafel Muffins with Spinach & Feta (recipe 27)
+## 26. صحن فلافل بيتاكل مع فتوش الشاورما / Edible Falafel Bowl with Shawarma Fattoush
 
 ```
-Savoury falafel muffins in a muffin tin, one broken open showing spinach and feta inside, warm light, close-up, photorealistic food photography, no text
+A deep golden bowl made of baked falafel, 14 cm wide with a crisp rippled rim, overflowing with fresh fattoush: romaine, tomato, cucumber, pink radish slices, mint and parsley glistening with dressing, topped with sliced golden shawarma chicken, ruby pomegranate seeds and a dusting of deep red sumac. A broken piece of the rim leans against it, showing the green inside. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 29. لفائف فلافل بالخضار / Falafel Pinwheels with Vegetables (recipe 28)
+## 27. فليفلة محشية كفتة بغطا فلافل / Peppers Stuffed with Kofta under a Falafel Lid
 
 ```
-Sliced falafel pinwheels showing a spiral of green falafel, pink beetroot hummus, cucumber and carrot, arranged on a white platter, bright light, top-down, photorealistic food photography, no text
+Eight halves of red, yellow and orange sweet peppers in a dark baking dish, each topped with a golden sesame-studded falafel lid, sitting in a little bubbling tomato sauce. One half on a plate in front is cut across, showing juicy spiced beef kofta under the crisp green-gold lid, with a spoon of garlic yoghurt beside it. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```
 
-## 30. صحن فلافل بينأكل مع فتوش / Edible Falafel Bowl with Fattoush (recipe 30)
+## 28. تندر دجاج بقشرة فلافل / Falafel-Crusted Chicken Tenders
 
 ```
-A large edible golden falafel bowl filled with fattoush salad, grilled chicken slices and pomegranate molasses drizzle, a piece broken from the rim, warm light, 45-degree angle, photorealistic food photography, no text
+A pile of chicken tenders in a craggy green-gold falafel crust on the stone, one broken open to show juicy white chicken inside the crisp herb-green coat. A bowl of pale orange spicy tahini-yoghurt dip, and bright carrot and cucumber sticks standing in a small stoneware cup. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
+```
+
+## 29. رقاقة فلافل بسلطة التونة / Falafel Flatbreads with Tuna Salad
+
+```
+Two round falafel flatbreads folded in half like soft tacos, golden with sesame and lightly blistered, on the stone, generously filled with crisp lettuce, tomato and cucumber slices and a creamy tuna salad flecked with parsley, sweetcorn and capers. A third flatbread lies open behind, showing its thin green-flecked texture. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
+```
+
+## 30. كفتة قلبها فلافل بصوص الطحينة / Kofta with a Falafel Heart in Tahini Sauce
+
+```
+A dark baking dish of browned beef kofta balls nestled in creamy bubbling tahini-yoghurt sauce, scattered with toasted pine nuts and parsley. One meatball in front is cut in half, revealing a bright herb-green falafel heart inside the juicy beef, a surprise colour against the cream sauce. Editorial cookbook food photography, vertical 4:5 frame. 100 mm macro lens at f/4, camera about 40 degrees above the table, crisp focus on the front piece with a soft creamy background. Soft warm daylight from a window on the left, gentle natural shadows, a faint wisp of steam. Matte dark charcoal stone surface, a sand-coloured linen napkin and small ceramic bowls of tahini and chopped parsley softly out of focus behind. The falafel has a deep golden-brown, crisp, slightly craggy crust dotted with toasted sesame seeds, and wherever it is cut or broken a bright herb-green, coarse interior. Fresh and appetising, true-to-life colours and textures, moist but never greasy. No text, no logos, no hands, no people, no cutlery, no bottles or drinking glasses.
 ```

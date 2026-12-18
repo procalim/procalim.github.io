@@ -111,7 +111,7 @@ Make [dish name] with me! 🧆🔥😍
 All falafel recipes in Falafel VIP, free with my cookbook. Link in bio 📖🔗</pre>
 </div></section>
 <section class="band" id="ideas"><div class="wrap"><h2>الـ٣٠ فكرة بترتيب النشر</h2>
-<p style="color:var(--mut);margin:-8px 0 18px">العلامة من ١٠ حسب مختبر الأفكار. كلها بالفرن، حلال، ووصفاتها بكتاب Falafel VIP.</p>
+<p style="color:var(--mut);margin:-8px 0 18px">كلها بالفرن، حلال، ٦٠٠ سعرة أو أقل و٢٥ غ بروتين أو أكتر للحصة. العلامة من ١٠ حسب مختبر الأفكار. وصفاتها بالغرام بكتاب Falafel VIP.</p>
 <div class="ideas">{cards()}</div></div></section>
 <section class="band next" id="next" style="background:var(--card)"><div class="wrap"><h2>الجاي</h2><ol>
 <li><b>الصور:</b> ٣٠ برومت جاهزين لنانو بنانا، واحد لكل وصفة، بنفس شكل الرابحين.</li>
