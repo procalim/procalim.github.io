@@ -1,0 +1,436 @@
+# Falafel VIP: the data for the strategy page, the 30 reels and the PDF (2026-12-18).
+# The owner, 18 Dec: «بدنا نبني استراتيجية جديدة، كونتنت استراتيجي بصيغة فلافل، وتعطيني 30 فكرة فيديو فلافل بنفس الفكرة
+# ونفس الطريقة، ستيب باي ستيب. ونبني PDF جديد اسمه فلافل VIP ... كلها تكون هيلثي، ونحطها بالواجهة مع الكتاب الجديد».
+# Evidence: Falafel Tenderloin Cups (13 Dec) 213,815 views, 7,588 shares, 6,426 saves, skip 34.7%, 9.0 s average;
+# Chicken Shawarma-Stuffed Falafel (17 Dec) 371,941 views, 9,166 shares, 8,136 saves, skip 36.7%, 7.8 s average.
+# The other «حضّر معي» reels of the same weeks: 1,600-26,000 views. Both come from @fiteat.rima's falafel cups (3.5M)
+# and tarts (2.59M), read frame by frame on 13 and 15 Nov (book-additions/falafel-*.md).
+# Every recipe: baked or air-fried, never deep-fried; halal (halal meat, halal-certified cheese); quantities are the
+# chef's starting points for his kitchen test before the PDF goes out; kcal and protein per serving are estimates.
+
+BASE = dict(
+    ar='عجينة الفلافل الأساسية (بالفرن)', en='The Base: Baked Falafel Mix',
+    makes_ar='بتعمل ٤ كاسات كبار أو ١٢ قرص', makes_en='Makes 4 large cups or 12 patties',
+    ing_ar=['٢٥٠ غ حمص ناشف منقوع ليلة كاملة (مش معلّب)', 'حفنة بقدونس وحفنة كزبرة خضرا', 'نص بصلة حمرا و٢ فص ثوم',
+            '٢ ملعقة كبيرة طحينة', '٤٠ غ طحين حمص (أو طحين عادي) ونص ملعقة صغيرة بيكنج باودر',
+            'ملعقة صغيرة كمون، ملعقة صغيرة كزبرة ناشفة، ملح', 'ملعقة كبيرة سمسم وملعقة كبيرة زيت زيتون'],
+    ing_en=['250 g dried chickpeas, soaked overnight (not tinned)', 'A handful each of parsley and coriander',
+            '½ red onion and 2 garlic cloves', '2 tbsp tahini', '40 g chickpea flour (or plain flour) and ½ tsp baking powder',
+            '1 tsp cumin, 1 tsp ground coriander, salt', '1 tbsp sesame seeds and 1 tbsp olive oil'],
+    steps_ar=['صفّي الحمص ونشّفه منيح بفوطة.', 'اطحن الحمص مع البقدونس والكزبرة والبصل والثوم لخلطة خضرا خشنة.',
+              'ضيف الطحينة والطحين والبيكنج باودر والبهارات والملح، واخلط.', 'برّد الخلطة ٢٠ دقيقة بالتلاجة، بتتماسك أكتر.',
+              'شكّلها حسب الوصفة، رش السمسم ورش أو ادهن بزيت الزيتون، واخبزها على ٢٠٠° لحد ما تتحمّر وتقرمش.'],
+    steps_en=['Drain the chickpeas and dry them well in a towel.',
+              'Blitz the chickpeas with the herbs, onion and garlic into a coarse green mix.',
+              'Mix in the tahini, flour, baking powder, spices and salt.', 'Chill the mix 20 minutes; it holds its shape better.',
+              'Shape it as the recipe says, sprinkle the sesame, brush or spray with the olive oil and bake at 200°C until golden and crisp.'],
+    note_ar='السر: حمص منقوع مش مسلوق، ومنشّف منيح. المسلوق أو المعلّب بيتفتت بالفرن.',
+    note_en='The secret: soaked, never boiled, chickpeas, dried well. Boiled or tinned chickpeas fall apart in the oven.',
+)
+
+COLORS = dict(
+    beet=dict(ar='وردي: ضيف ١٠٠ غ شمندر مسلوق مبشور ومعصور، وزيد ١٠ غ طحين', en='Pink: add 100 g grated cooked beetroot, squeezed dry, and 10 g more flour'),
+    sweet=dict(ar='برتقالي: ضيف ١٠٠ غ بطاطا حلوة مشوية مهروسة، وزيد ١٠ غ طحين', en='Orange: add 100 g mashed roasted sweet potato and 10 g more flour'),
+    spinach=dict(ar='أخضر غامق: ضيف حفنتين سبانخ طازة مع الطحن', en='Deep green: blitz in two handfuls of fresh spinach'),
+)
+
+# Each reel: the Rima shot order that the two winners used (10-12 s):
+# 1 الحمص والأعشاب بالمحضّرة / 2 الخلطة الخضرا مع الطحينة والبهارات / 3 التشكيل (shape) / 4 طالعة من الفرن (bake) /
+# 5-7 الحشوة (fill, three beats) / 8 الختام (end): the drizzle, the cut or the bite.
+# hook: the on-screen line over the opening, 6 words or fewer, in the winners' «فلافل بحياتك ما شفتها هيك» family.
+# send: the send sentence (idea-lab): a real person and a reason. score: idea-lab out of 10.
+R = []
+def add(**k): R.append(k)
+
+add(n=1, slug='giant-stuffed-falafel', ar='فلافلة عملاقة محشية', en='Giant Stuffed Falafel',
+    hook='أكبر فلافلة بحياتك', hook_en='The biggest falafel of your life',
+    send='ابعتها لأبوك لأنو بيقول الفلافل ما بتشبّع', score=10,
+    shape='نص الخلطة بقالب كيك دائري، بالنص دجاج شاورما وموزاريلا، والنص التاني فوقه وبيتسكّر بالإيد',
+    bake='قرص فلافل ذهبي كبير طالع من الفرن', fill=['بيتقطّع متل الكيكة', 'الجبنة بتمطّ مع الشاورما', 'رشة طحينة وبقدونس'],
+    end='الشقفة بتنرفع والجبنة بتمطّ (الختام)',
+    ing_ar=['٢ عجينة فلافل أساسية', '٣٠٠ غ صدر دجاج حلال شرايح، مع ملعقة صغيرة بهار شاورما وليمون وثوم', '١٠٠ غ موزاريلا قليلة الدسم بشهادة حلال', 'صوص طحينة وبقدونس'],
+    ing_en=['2 batches base falafel mix', '300 g halal chicken breast strips with 1 tsp shawarma spice, lemon and garlic', '100 g light mozzarella (halal-certified)', 'Tahini sauce and parsley'],
+    steps_ar=['احمّر الدجاج مع البهار والليمون والثوم بمقلاة حامية.', 'بطّن قالب ٢٠ سم بورق زبدة، وافرد نص الخلطة بالقاع وعلى الجوانب.', 'حط الدجاج والجبنة بالنص، وغطّيهم بباقي الخلطة وسكّر الأطراف.', 'سمسم وزيت، واخبزها على ٢٠٠° ٣٥–٤٠ دقيقة.', 'ريّحها ٥ دقايق، وقطّعها متل الكيكة مع الطحينة.'],
+    steps_en=['Sear the chicken with the spice, lemon and garlic in a hot pan.', 'Line a 20 cm tin with paper and press half the mix over the base and up the sides.', 'Fill with the chicken and cheese, cover with the rest of the mix and seal the edges.', 'Sesame and oil; bake at 200°C for 35-40 minutes.', 'Rest 5 minutes and slice like a cake, with the tahini sauce.'],
+    serves=6, kcal=520, protein=38,
+    img='A giant golden baked falafel the size of a cake on a dark slate board, one wedge lifted out showing chicken shawarma and stretchy mozzarella inside, tahini drizzle, chopped parsley, sesame seeds, warm low light, 45-degree angle, photorealistic food photography, no text')
+
+add(n=2, slug='kibbeh-style-falafel-beef', ar='فلافل محشية لحمة على طريقة الكبة', en='Kibbeh-Style Falafel Stuffed with Spiced Beef',
+    hook='فلافل وكبة بنفس القضمة', hook_en='Falafel and kibbeh in one bite',
+    send='ابعتها لستّك لأنو كبّتها أحلى شي بس هاي أخف', score=10,
+    shape='كرة خلطة بتنفتح بالإصبع متل الكبة، بتنحشى لحمة وبتتسكّر على شكل رغيف',
+    bake='أقراص كبة خضرا محمّرة بالفرن', fill=['وحدة بتنقسم بالنص', 'اللحمة والصنوبر جوّا', 'جنب لبن بالخيار'],
+    end='القضمة مع اللبن (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '٢٥٠ غ لحمة بقر حلال قليلة الدهن مفرومة', 'بصلة صغيرة مفرومة وملعقة صغيرة سبع بهارات', '٢ ملعقة كبيرة صنوبر محمّص', 'لبن يوناني مع خيار ونعنع'],
+    ing_en=['1 batch base falafel mix', '250 g lean minced halal beef', '1 small onion, chopped, and 1 tsp seven spices', '2 tbsp toasted pine nuts', 'Greek yoghurt with cucumber and mint'],
+    steps_ar=['شوّح البصل، ضيف اللحمة والبهارات لحد ما تستوي، وبعدها الصنوبر.', 'قسّم الخلطة ١٠ كرات، افتح كل وحدة بإصبعك متل الكبة.', 'احشيها ملعقة لحمة، سكّرها وشكّلها رغيف.', 'سمسم وزيت، واخبزها على ٢٠٠° ٢٥ دقيقة وقلّبها بالنص.', 'قدّمها مع اللبن بالخيار.'],
+    steps_en=['Soften the onion, cook the beef with the spices, then stir in the pine nuts.', 'Divide the mix into 10 balls and hollow each with a finger, like kibbeh.', 'Fill with a spoon of beef, close and shape into a football.', 'Sesame and oil; bake at 200°C for 25 minutes, turning halfway.', 'Serve with the cucumber yoghurt.'],
+    serves=4, kcal=560, protein=36,
+    img='Baked green falafel shaped like kibbeh footballs on a white plate, one broken open showing spiced minced beef and pine nuts, a bowl of cucumber yoghurt, mint leaves, warm low light, close 45-degree food photo, photorealistic, no text')
+
+add(n=3, slug='falafel-taco-shells-shawarma', ar='تاكو قشرته فلافل بشاورما الدجاج', en='Falafel Taco Shells with Chicken Shawarma',
+    hook='التاكو صار فلافل', hook_en='The taco turned falafel',
+    send='ابعتها لصاحبك اللي بيحب التاكو والشاورما سوا', score=9,
+    shape='دوائر رقيقة من الخلطة على ورق زبدة، وبعد ٨ دقايق بالفرن بتتعلّق على شبك الفرن متل التاكو',
+    bake='قشور تاكو ذهبية مقرمشة', fill=['شاورما دجاج', 'خس وبندورة وبصل بالسماق', 'صوص ثوم باللبن'],
+    end='القضمة بصوت قرمشة (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '٣٠٠ غ صدر دجاج حلال بهار شاورما', 'خس، بندورة، بصل بسماق', 'صوص: لبن يوناني وثوم وليمون'],
+    ing_en=['1 batch base falafel mix', '300 g halal chicken breast with shawarma spice', 'Lettuce, tomato, onion with sumac', 'Sauce: Greek yoghurt, garlic, lemon'],
+    steps_ar=['افرد ٨ دوائر رقيقة (٣ مم) على ورق زبدة.', 'اخبزها على ٢٠٠° ٨ دقايق، وعلّقها على شبك الفرن مقلوبة ٨ دقايق كمان لحد ما تقرمش.', 'احمّر الدجاج بالبهار.', 'عبّي كل قشرة دجاج وسلطة وصوص.'],
+    steps_en=['Spread 8 thin (3 mm) rounds on baking paper.', 'Bake at 200°C for 8 minutes, then drape them over the oven rack for 8 more until crisp.', 'Sear the chicken with the spice.', 'Fill each shell with chicken, salad and sauce.'],
+    serves=4, kcal=540, protein=40,
+    img='Four crispy golden falafel taco shells standing in a row on dark slate, filled with chicken shawarma, lettuce, tomato, sumac onions and garlic yoghurt sauce, warm light, side angle, photorealistic food photography, no text')
+
+add(n=4, slug='cheese-stuffed-falafel-bombs', ar='قنابل فلافل محشية جبنة', en='Cheese-Stuffed Falafel Bombs',
+    hook='مطّة الجبنة جوّا الفلافل', hook_en='The cheese pull inside the falafel',
+    send='ابعتها لأختك لأنها بتحط جبنة على كل شي', score=10,
+    shape='مكعب جبنة بيتسكّر جوّا كرة فلافل',
+    bake='كرات ذهبية مع سمسم', fill=['وحدة بتنقسم بالإيدين', 'الجبنة بتمطّ طويلة', 'تغميسة بالحمص'],
+    end='المطّة لآخرها (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '١٢ مكعب موزاريلا قليلة الدسم بشهادة حلال', 'حمص للتغميس'],
+    ing_en=['1 batch base falafel mix', '12 cubes of light mozzarella (halal-certified)', 'Hummus to dip'],
+    steps_ar=['قسّم الخلطة ١٢ كرة.', 'حط مكعب جبنة بنص كل كرة وسكّرها منيح.', 'برّدها ١٥ دقيقة، سمسم وزيت.', 'اخبزها على ٢١٠° ٢٠ دقيقة.', 'قدّمها سخنة مع الحمص.'],
+    steps_en=['Divide the mix into 12 balls.', 'Seal a cheese cube in the middle of each.', 'Chill 15 minutes; sesame and oil.', 'Bake at 210°C for 20 minutes.', 'Serve hot with the hummus.'],
+    serves=4, kcal=470, protein=24,
+    img='Golden baked falafel balls with sesame on a white plate, one pulled apart by hand with a long mozzarella cheese pull, a bowl of hummus, warm light, close-up, photorealistic food photography, no text')
+
+add(n=5, slug='falafel-waffles-egg', ar='وافل فلافل مع بيضة وأفوكادو', en='Falafel Waffles with Egg & Avocado',
+    hook='الفلافل دخلت ماكينة الوافل', hook_en='Falafel went into the waffle iron',
+    send='ابعتها لحدا بيحب الفطور يكون مختلف', score=9,
+    shape='ملعقتين خلطة بماكينة الوافل وبتتسكّر',
+    bake='وافل فلافل مربعات ذهبية', fill=['بيضة عيون فوقه', 'شرايح أفوكادو', 'رشة سماق وفلفل'],
+    end='السكينة بتقطع والصفار بيسيل (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '٤ بيضات', 'حبة أفوكادو', 'سماق وفلفل أسود'],
+    ing_en=['1 batch base falafel mix', '4 eggs', '1 avocado', 'Sumac and black pepper'],
+    steps_ar=['سخّن ماكينة الوافل وادهنها بزيت خفيف.', 'حط ملعقتين كبار من الخلطة، سكّر ٦–٨ دقايق لحد ما تقرمش.', 'اقلي البيض عيون بمقلاة لا تلتصق بنقطة زيت.', 'حط البيضة والأفوكادو فوق الوافل والسماق.'],
+    steps_en=['Heat the waffle iron and brush it with a little oil.', 'Add 2 heaped spoons of mix and close for 6-8 minutes until crisp.', 'Fry the eggs sunny side up in a non-stick pan with a drop of oil.', 'Top each waffle with an egg, avocado and sumac.'],
+    serves=4, kcal=480, protein=22,
+    img='A crispy golden falafel waffle with grid pattern on a plate, topped with a sunny-side-up egg with runny yolk and sliced avocado, sumac sprinkled, warm morning light, top-down, photorealistic food photography, no text')
+
+add(n=6, slug='falafel-crust-pizza', ar='بيتزا قاعدتها فلافل', en='Falafel-Crust Pizza with Labneh & Za\'atar',
+    hook='البيتزا بلا ولا ذرة عجين', hook_en='Pizza with not one crumb of dough',
+    send='ابعتها لحدا عامل دايت وبيحلم بالبيتزا', score=9,
+    shape='الخلطة بتنفرد دائرة رقيقة على الصينية',
+    bake='قاعدة فلافل ذهبية', fill=['لبنة', 'بندورة كرزية وزيتون وحلوم مبشور', 'زعتر أخضر وزيت زيتون'],
+    end='الشقفة بتنرفع وبتقرمش (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '١٥٠ غ لبنة', '٨ حبات بندورة كرزية، زيتون', '٥٠ غ حلوم بشهادة حلال مبشور', 'زعتر أخضر، زيت زيتون'],
+    ing_en=['1 batch base falafel mix', '150 g labneh', '8 cherry tomatoes, olives', '50 g grated halloumi (halal-certified)', 'Fresh za\'atar, olive oil'],
+    steps_ar=['افرد الخلطة دائرة ٢٨ سم بسماكة ١ سم على ورق زبدة.', 'اخبزها لحالها على ٢٠٠° ٢٠ دقيقة لحد ما تنشف.', 'ضيف الحلوم والبندورة والزيتون ٨ دقايق كمان.', 'بعد الفرن: لبنة، زعتر، رشة زيت.'],
+    steps_en=['Spread the mix into a 28 cm round, 1 cm thick, on baking paper.', 'Bake bare at 200°C for 20 minutes until dry.', 'Add the halloumi, tomatoes and olives for 8 more minutes.', 'Out of the oven: labneh, za\'atar, a drizzle of oil.'],
+    serves=4, kcal=430, protein=20,
+    img='A round pizza with a golden green falafel crust on dark slate, topped with dollops of labneh, roasted cherry tomatoes, olives, grated halloumi and fresh za\'atar leaves, one slice lifted, warm light, photorealistic food photography, no text')
+
+add(n=7, slug='falafel-scotch-eggs', ar='بيضة مخبّاية جوّا الفلافل', en='Falafel Scotch Eggs',
+    hook='جوّا كل فلافلة مفاجأة', hook_en='A surprise inside every falafel',
+    send='ابعتها لأمك لأنو ولادك رح يحبوها بالسندويشة', score=9,
+    shape='بيضة مسلوقة بتتلف بطبقة خلطة',
+    bake='كرات كبار ذهبية', fill=['وحدة بتنقصّ بالسكينة', 'البيضة والصفار الطري', 'رشة دقة وطحينة'],
+    end='النصّين مفتوحين قدّام الكاميرا (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '٤ بيضات مسلوقة ٧ دقايق ومقشّرة', 'دقة (سمسم وكمون وملح)', 'صوص طحينة'],
+    ing_en=['1 batch base falafel mix', '4 eggs, boiled 7 minutes and peeled', 'Dukkah (sesame, cumin, salt)', 'Tahini sauce'],
+    steps_ar=['قسّم الخلطة ٤ أقسام وافردها بكفّك.', 'لف كل بيضة بطبقة كاملة وسكّرها.', 'رشّ الدقة وزيت.', 'اخبزها على ٢٠٠° ٢٥ دقيقة.', 'قصّها بالنص مع الطحينة.'],
+    steps_en=['Divide the mix in 4 and flatten each in your palm.', 'Wrap each egg completely and seal.', 'Roll in dukkah and brush with oil.', 'Bake at 200°C for 25 minutes.', 'Halve and serve with tahini.'],
+    serves=4, kcal=430, protein=24,
+    img='Baked falafel scotch eggs on a wooden board, one cut in half showing a jammy yellow yolk inside the green falafel layer, tahini drizzle and dukkah, warm light, close-up, photorealistic food photography, no text')
+
+add(n=8, slug='falafel-nests-eggs', ar='أعشاش فلافل بالبيض', en='Falafel Nests with Baked Eggs',
+    hook='عش فلافل وجوّاته بيضة', hook_en='A falafel nest with an egg inside',
+    send='ابعتها لحدا بيكره الفطور الممل', score=9,
+    shape='كرة بتنضغط بقعر كاسة وبتصير عش بحرف عالي',
+    bake='أعشاش ذهبية', fill=['بيضة بتنكسر بنص كل عش', 'بتدخل الفرن تاني لحد ما يستوي البياض', 'شطة حلبية وبقدونس'],
+    end='الصفار بيسيل مع أول قضمة (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '٦ بيضات', 'فلفل حلبي، بقدونس'],
+    ing_en=['1 batch base falafel mix', '6 eggs', 'Aleppo pepper, parsley'],
+    steps_ar=['قسّم الخلطة ٦، واكبس كل كرة بقعر كاسة لتصير عش.', 'اخبزها على ٢٠٠° ١٥ دقيقة.', 'اكسر بيضة بكل عش.', 'رجّعها ٨–١٠ دقايق لحد ما يستوي البياض.'],
+    steps_en=['Divide the mix in 6 and press each ball with the base of a glass into a nest.', 'Bake at 200°C for 15 minutes.', 'Crack an egg into each nest.', 'Bake 8-10 more minutes until the white is set.'],
+    serves=3, kcal=470, protein=26,
+    img='Golden baked falafel nests on a baking tray, each holding a baked egg with a glossy yolk, Aleppo pepper and parsley on top, warm light, top-down, photorealistic food photography, no text')
+
+add(n=9, slug='falafel-crunchwrap', ar='كرانش راب الفلافل', en='Falafel Crunchwrap',
+    hook='سندويشة بتنطوي سداسية', hook_en='A wrap that folds into a hexagon',
+    send='ابعتها لصاحبك اللي بيطلب كرانش راب كل أسبوع', score=9,
+    shape='قرص فلافل مخبوز بالنص، وحواليه تورتيلا بتنطوي ٦ طيّات',
+    bake='على المقلاة بتتحمّر من الوجهين', fill=['دجاج مشوي', 'خس وبندورة وجبنة خفيفة', 'التورتيلا بتنطوي'],
+    end='القصّ بالنص وصوت القرمشة (الختام)',
+    ing_ar=['نص عجينة فلافل أساسية', '٤ تورتيلا قمح كامل', '٢٥٠ غ صدر دجاج حلال مشوي', 'خس، بندورة، ٤ شرايح جبنة خفيفة بشهادة حلال', 'لبن بالثوم'],
+    ing_en=['½ batch base falafel mix', '4 wholewheat tortillas', '250 g grilled halal chicken breast', 'Lettuce, tomato, 4 slices light cheese (halal-certified)', 'Garlic yoghurt'],
+    steps_ar=['اخبز ٤ أقراص فلافل رقيقة على ٢٠٠° ١٥ دقيقة.', 'بنص كل تورتيلا: دجاج، قرص فلافل، جبنة، خس، بندورة، لبن.', 'اطوي الأطراف للنص ٦ طيّات.', 'حمّرها على مقلاة ناشفة دقيقتين لكل وجه.'],
+    steps_en=['Bake 4 thin falafel rounds at 200°C for 15 minutes.', 'On each tortilla: chicken, a falafel round, cheese, lettuce, tomato, yoghurt.', 'Fold the edges to the middle in 6 pleats.', 'Toast in a dry pan 2 minutes a side.'],
+    serves=4, kcal=520, protein=38,
+    img='A falafel crunchwrap cut in half on a board, showing layers of grilled chicken, a crispy falafel disc, lettuce, tomato and melted cheese inside a golden folded wholewheat tortilla, warm light, photorealistic food photography, no text')
+
+add(n=10, slug='rainbow-falafel-cups', ar='كاسات فلافل قوس قزح', en='Rainbow Falafel Cups',
+    hook='فلافل بثلاث ألوان طبيعية', hook_en='Falafel in three natural colours',
+    send='ابعتها لأم بتحاول تطعمي ولادها خضرا', score=9,
+    shape='ثلاث خلطات (شمندر، بطاطا حلوة، سبانخ) بتنكبس كاسات',
+    bake='كاسات وردي وبرتقالي وأخضر', fill=['حمص', 'خضار ملوّنة مقطّعة', 'رشة طحينة'],
+    end='الولد بياخد الوردي أول (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية مقسومة ٣', 'ألوان: شمندر، بطاطا حلوة، سبانخ (صفحة الألوان)', '٢٠٠ غ حمص', 'خيار، جزر، ذرة'],
+    ing_en=['1 batch base falafel mix, split in 3', 'Colours: beetroot, sweet potato, spinach (colours page)', '200 g hummus', 'Cucumber, carrot, sweetcorn'],
+    steps_ar=['قسّم الخلطة ٣ وضيف لكل قسم لونه.', 'شكّل كاسات واكبسها بقعر كاسة.', 'اخبزها على ٢٠٠° ٢٥ دقيقة.', 'عبّيها حمص وخضار.'],
+    steps_en=['Split the mix in 3 and work a colour into each.', 'Shape cups and press with the base of a glass.', 'Bake at 200°C for 25 minutes.', 'Fill with hummus and vegetables.'],
+    serves=4, kcal=430, protein=18,
+    img='Pink, orange and green baked falafel cups in a row on a white plate, filled with hummus and colourful diced vegetables, tahini drizzle, bright natural light, top-down, photorealistic food photography, no text')
+
+add(n=11, slug='falafel-bun-chicken-burger', ar='برغر خبزته فلافل', en='Falafel-Bun Chicken Burger',
+    hook='البرغر بلا خبز', hook_en='The burger with no bun',
+    send='ابعتها لحدا بيقول البرغر ما بيصير هيلثي', score=9,
+    shape='قرصين فلافل كبار مكان الخبز، فوقهم سمسم',
+    bake='خبزتين فلافل ذهبيات', fill=['قرص دجاج مشوي', 'خس وبندورة وبصل', 'صوص طحينة بالشطة'],
+    end='القضمة بإيدين التنين (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '٤ أقراص صدر دجاج حلال مفروم ومتبّل', 'خس، بندورة، بصل أحمر', 'طحينة مع شطة وليمون'],
+    ing_en=['1 batch base falafel mix', '4 patties of minced halal chicken breast, seasoned', 'Lettuce, tomato, red onion', 'Tahini with chilli and lemon'],
+    steps_ar=['شكّل ٨ أقراص فلافل بقطر الخبز، سمسم فوق ٤ منهم.', 'اخبزها على ٢٠٠° ٢٠ دقيقة.', 'اشوي أقراص الدجاج ٤ دقايق لكل وجه.', 'ركّب البرغر بالترتيب.'],
+    steps_en=['Shape 8 bun-sized falafel discs; sesame on 4 of them.', 'Bake at 200°C for 20 minutes.', 'Grill the chicken patties 4 minutes a side.', 'Build the burgers.'],
+    serves=4, kcal=560, protein=42,
+    img='A chicken burger where both buns are golden sesame-topped falafel discs, layers of grilled chicken patty, lettuce, tomato and red onion, tahini sauce dripping, dark background, warm light, photorealistic food photography, no text')
+
+add(n=12, slug='falafel-wreath', ar='تاج فلافل للعزايم', en='Falafel Wreath for Guests',
+    hook='صحن العزيمة اللي بيخطف', hook_en='The guest platter that steals the table',
+    send='ابعتها لحدا عنده عزيمة رمضان', score=9,
+    shape='كرات فلافل بتنرصّ دائرة على الصينية',
+    bake='تاج ذهبي', fill=['صحن حمص بالنص', 'رمان وبقدونس على التاج', 'رشة زيت زيتون'],
+    end='الإيدين بتاخد من كل جهة (الختام)',
+    ing_ar=['٢ عجينة فلافل أساسية', '٣٠٠ غ حمص', 'رمان، بقدونس، زيت زيتون'],
+    ing_en=['2 batches base falafel mix', '300 g hummus', 'Pomegranate, parsley, olive oil'],
+    steps_ar=['شكّل ٢٤ كرة ورصّها دائرة متلاصقة على صينية مدوّرة.', 'سمسم وزيت، واخبزها على ٢٠٠° ٣٠ دقيقة.', 'حط صحن الحمص بالنص.', 'زيّن بالرمان والبقدونس.'],
+    steps_en=['Shape 24 balls and set them in a touching ring on a round tray.', 'Sesame and oil; bake at 200°C for 30 minutes.', 'Set the hummus bowl in the middle.', 'Finish with pomegranate and parsley.'],
+    serves=8, kcal=380, protein=16,
+    img='A wreath of golden baked falafel balls arranged in a ring on a round platter, a bowl of hummus with olive oil in the centre, pomegranate seeds and parsley scattered, festive warm light, top-down, photorealistic food photography, no text')
+
+add(n=13, slug='falafel-tarts-salmon', ar='تارت فلافل بالسلمون', en='Falafel Tarts with Salmon & Dill Yoghurt',
+    hook='فلافل وسلمون؟ جرّب', hook_en='Falafel and salmon? Try it',
+    send='ابعتها لحدا بيحب السمك ومليان من نفس الطبخة', score=8,
+    shape='كرة بتنكبس تارت عريض بحرف',
+    bake='تارتات ذهبية', fill=['لبن بالشبت', 'سلمون مشوي مفتّت', 'بصل مخلل وليمون'],
+    end='القضمة (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '٣٠٠ غ فيليه سلمون', 'لبن يوناني وشبت وليمون', 'بصل أحمر مخلل بالليمون'],
+    ing_en=['1 batch base falafel mix', '300 g salmon fillet', 'Greek yoghurt, dill, lemon', 'Red onion pickled in lemon'],
+    steps_ar=['شكّل ٤ تارتات واكبسها بقعر كاسة.', 'اخبزها على ٢٠٠° ٢٥ دقيقة.', 'اشوي السلمون ١٢ دقيقة وفتّته.', 'لبن بالشبت، سلمون، بصل.'],
+    steps_en=['Shape 4 tarts and press with the base of a glass.', 'Bake at 200°C for 25 minutes.', 'Roast the salmon 12 minutes and flake it.', 'Dill yoghurt, salmon, onion.'],
+    serves=4, kcal=520, protein=36,
+    img='Wide baked falafel tarts on dark slate filled with dill yoghurt, flaked roasted salmon and pink pickled onions, lemon wedges, warm light, 45-degree angle, photorealistic food photography, no text')
+
+add(n=14, slug='falafel-cones-shawarma', ar='أقماع فلافل بالشاورما', en='Falafel Cones with Shawarma',
+    hook='الشاورما بقمع فلافل', hook_en='Shawarma in a falafel cone',
+    send='ابعتها لصاحبك اللي بياكل الشاورما ماشي', score=8,
+    shape='الخلطة بتنلف على أقماع ألمنيوم',
+    bake='أقماع ذهبية بتطلع من القوالب', fill=['شاورما دجاج', 'مخلل وبطاطا مشوية', 'ثومية خفيفة'],
+    end='القمع بالإيد والقضمة (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '٣٠٠ غ صدر دجاج حلال بهار شاورما', 'مخلل خيار، مكعبات بطاطا مشوية', 'ثومية باللبن'],
+    ing_en=['1 batch base falafel mix', '300 g halal chicken breast with shawarma spice', 'Pickles, roasted potato cubes', 'Light garlic sauce with yoghurt'],
+    steps_ar=['لف ورق زبدة على ٦ أقماع ألمنيوم (أو كرتون بورق ألمنيوم).', 'افرد طبقة خلطة رقيقة حوالي كل قمع.', 'اخبزها على ٢٠٠° ٢٠ دقيقة واسحب القوالب.', 'عبّيها شاورما وبطاطا ومخلل وثومية.'],
+    steps_en=['Wrap 6 metal cone moulds (or foil-covered card) in baking paper.', 'Press a thin layer of mix around each.', 'Bake at 200°C for 20 minutes and slide the moulds out.', 'Fill with shawarma, potato, pickles and garlic sauce.'],
+    serves=3, kcal=560, protein=40,
+    img='Golden baked falafel cones held upright in a stand, filled with chicken shawarma, roasted potato cubes, pickles and white garlic sauce, dark background, warm light, photorealistic food photography, no text')
+
+add(n=15, slug='falafel-lasagna', ar='لازانيا الفلافل', en='Falafel Lasagna',
+    hook='لازانيا طبقاتها فلافل', hook_en='Lasagna with falafel layers',
+    send='ابعتها لمرتك لأنو بدها لازانيا بلا معكرونة', score=8,
+    shape='طبقات فلافل رقيقة مخبوزة بتنرصّ بالصينية',
+    bake='طبقات ذهبية', fill=['صلصة لحمة بالبندورة', 'صوص لبن مكان البشاميل', 'جبنة وفرن'],
+    end='الشقفة بتطلع بطبقاتها (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '٣٠٠ غ لحمة حلال قليلة الدهن مع صلصة بندورة', '٣٠٠ غ لبن يوناني مع بيضة وجوزة الطيب', '٦٠ غ موزاريلا خفيفة بشهادة حلال'],
+    ing_en=['1 batch base falafel mix', '300 g lean halal beef in tomato sauce', '300 g Greek yoghurt with 1 egg and nutmeg', '60 g light mozzarella (halal-certified)'],
+    steps_ar=['افرد الخلطة ٣ مستطيلات رقيقة واخبزها ١٥ دقيقة.', 'بالصينية: فلافل، لحمة، لبن، وكرر.', 'جبنة فوق، واخبزها على ١٩٠° ٢٠ دقيقة.', 'ريّحها ١٠ دقايق قبل القص.'],
+    steps_en=['Spread the mix into 3 thin rectangles and bake 15 minutes.', 'In the dish: falafel, beef, yoghurt, repeat.', 'Cheese on top; bake at 190°C for 20 minutes.', 'Rest 10 minutes before cutting.'],
+    serves=6, kcal=480, protein=34,
+    img='A square of falafel lasagna lifted from a baking dish showing layers of golden falafel sheets, beef tomato sauce and creamy yoghurt sauce, melted cheese on top, warm light, photorealistic food photography, no text')
+
+add(n=16, slug='falafel-chips-hummus', ar='شيبس فلافل مع حمص', en='Falafel Chips with Hummus',
+    hook='شيبس بلا ولا نقطة زيت', hook_en='Chips without a drop of frying oil',
+    send='ابعتها لحدا بياكل شيبس كل سهرة', score=8,
+    shape='الخلطة بتنفرد رقيقة كتير وبتنقص مثلثات',
+    bake='مثلثات مقرمشة', fill=['بتتكسّر بصوت', 'تغميسة بحمص', 'رشة سماق'],
+    end='صوت الكسرة قريب من المايك (الختام)',
+    ing_ar=['نص عجينة فلافل أساسية + ٢ ملعقة كبيرة طحين زيادة', 'حمص، سماق'],
+    ing_en=['½ batch base falafel mix + 2 tbsp extra flour', 'Hummus, sumac'],
+    steps_ar=['افرد الخلطة بين ورقتين زبدة لسماكة ٢ مم.', 'قصّها مثلثات بالسكينة.', 'اخبزها على ١٨٠° ٢٠–٢٥ دقيقة لحد ما تقرمش.', 'برّدها، بتقرمش أكتر.'],
+    steps_en=['Roll the mix between two sheets of paper to 2 mm.', 'Score into triangles.', 'Bake at 180°C for 20-25 minutes until crisp.', 'Cool; they crisp further.'],
+    serves=4, kcal=260, protein=10,
+    img='Crispy thin falafel chips triangles piled next to a bowl of hummus with olive oil and sumac, one chip dipped, dark slate, warm light, photorealistic food photography, no text')
+
+add(n=17, slug='falafel-fries', ar='أصابع فلافل فرايز', en='Falafel Fries with Garlic Yoghurt',
+    hook='الفرايز صار فلافل', hook_en='Fries, made of falafel',
+    send='ابعتها لولادك لأنهم بيطلبوا بطاطا مقلية', score=8,
+    shape='الخلطة بتنفرد مربع وبتنقص أصابع',
+    bake='أصابع ذهبية', fill=['بتنرصّ بعلبة فرايز', 'صوص ثوم باللبن', 'رشة بابريكا'],
+    end='الإصبع بيتغمّس والقضمة (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', 'لبن يوناني مع ثوم وليمون', 'بابريكا'],
+    ing_en=['1 batch base falafel mix', 'Greek yoghurt with garlic and lemon', 'Paprika'],
+    steps_ar=['افرد الخلطة مربع بسماكة ١.٥ سم.', 'قصّها أصابع وباعدها على الصينية.', 'رش زيت واخبزها على ٢١٠° ٢٠ دقيقة وقلّبها بالنص.', 'قدّمها مع صوص الثوم.'],
+    steps_en=['Spread the mix into a 1.5 cm thick square.', 'Cut into fries and space them on the tray.', 'Spray with oil and bake at 210°C for 20 minutes, turning halfway.', 'Serve with the garlic yoghurt.'],
+    serves=4, kcal=350, protein=15,
+    img='Golden falafel fries standing in a paper fries cup next to a bowl of garlic yoghurt dip with paprika, one fry being dipped, warm light, photorealistic food photography, no text')
+
+add(n=18, slug='falafel-lollipops', ar='مصاصات فلافل للولاد', en='Falafel Lollipops for Lunch Boxes',
+    hook='لانش بوكس ما رح يرجع', hook_en='The lunch box that comes back empty',
+    send='ابعتها لأم عندها ولاد بالمدرسة', score=8,
+    shape='كرات صغار على عيدان',
+    bake='مصاصات ذهبية', fill=['بتنغمّس بحمص', 'شوية سمسم ملوّن', 'بتنحط بلانش بوكس'],
+    end='الإيد الصغيرة بتاخد وحدة (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '١٦ عود خشب', 'حمص وخضار للعلبة'],
+    ing_en=['1 batch base falafel mix', '16 wooden sticks', 'Hummus and vegetables for the box'],
+    steps_ar=['شكّل ١٦ كرة صغيرة وغرّز بكل وحدة عود.', 'سمسم وزيت.', 'اخبزها على ٢٠٠° ١٨ دقيقة.', 'رصّها بالعلبة مع الحمص والخضار.'],
+    steps_en=['Shape 16 small balls and push a stick into each.', 'Sesame and oil.', 'Bake at 200°C for 18 minutes.', 'Pack them with hummus and vegetables.'],
+    serves=4, kcal=330, protein=14,
+    img='Small golden falafel balls on wooden sticks like lollipops in a kids lunch box with hummus, cucumber and carrot sticks, bright natural light, top-down, photorealistic food photography, no text')
+
+add(n=19, slug='falafel-stuffed-peppers', ar='فلفل محشي فلافل', en='Falafel-Stuffed Peppers',
+    hook='المحشي صار فلافل', hook_en='Stuffed peppers, falafel inside',
+    send='ابعتها لستّك لأنها ملكة المحاشي', score=8,
+    shape='الخلطة بتنكبس جوّا فلفل ملوّن مقسوم',
+    bake='فلفل مشوي والفلافل محمّرة فوقه', fill=['رشة فيتا', 'لبن', 'بقدونس'],
+    end='الملعقة بتقطع (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '٤ حبات فلفل ملوّن مقسومة', '٥٠ غ فيتا بشهادة حلال', 'لبن وبقدونس'],
+    ing_en=['1 batch base falafel mix', '4 bell peppers, halved', '50 g feta (halal-certified)', 'Yoghurt and parsley'],
+    steps_ar=['نظّف الفلفل واحشيه بالخلطة.', 'زيت فوق، واخبزه على ١٩٠° ٣٠ دقيقة.', 'فيتا ولبن وبقدونس فوق.'],
+    steps_en=['Clean the peppers and fill them with the mix.', 'Oil on top; bake at 190°C for 30 minutes.', 'Feta, yoghurt and parsley on top.'],
+    serves=4, kcal=390, protein=17,
+    img='Colourful bell pepper halves stuffed with golden baked falafel mix, crumbled feta, yoghurt and parsley on top, in a baking dish, warm light, photorealistic food photography, no text')
+
+add(n=20, slug='falafel-flatbread-wraps', ar='راب خبزه فلافل', en='Falafel Flatbread Wraps with Chicken',
+    hook='الخبزة نفسها فلافل', hook_en='The bread itself is falafel',
+    send='ابعتها لحدا بطّل الخبز', score=8,
+    shape='الخلطة مع بيضة بتنفرد رقيقة متل الخبز',
+    bake='خبزة فلافل لينة', fill=['دجاج مشوي', 'خضار وطحينة', 'بتنلف وبتنقص'],
+    end='الرول مقصوص بالنص (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية + بيضتين', '٣٠٠ غ صدر دجاج حلال مشوي', 'خس، بندورة، خيار، طحينة'],
+    ing_en=['1 batch base falafel mix + 2 eggs', '300 g grilled halal chicken breast', 'Lettuce, tomato, cucumber, tahini'],
+    steps_ar=['اخلط البيض مع الخلطة لتصير أطرى.', 'افرد ٤ دوائر رقيقة (٢ مم) على ورق زبدة.', 'اخبزها على ١٩٠° ١٢ دقيقة، بتضل لينة.', 'لفّها بالدجاج والخضار.'],
+    steps_en=['Mix the eggs into the base so it loosens.', 'Spread 4 thin (2 mm) rounds on baking paper.', 'Bake at 190°C for 12 minutes; they stay soft.', 'Roll them around the chicken and vegetables.'],
+    serves=4, kcal=470, protein=40,
+    img='A soft green falafel flatbread wrap rolled around grilled chicken, lettuce, tomato and cucumber, cut in half showing the layers, tahini drizzle, warm light, photorealistic food photography, no text')
+
+add(n=21, slug='falafel-quiche', ar='كيش قاعدته فلافل', en='Falafel-Crust Quiche with Spinach',
+    hook='كيش بلا عجينة زبدة', hook_en='Quiche without a butter crust',
+    send='ابعتها لحدا بيعمل فطور الجمعة', score=7,
+    shape='الخلطة بتنكبس بقالب تارت',
+    bake='قاعدة ذهبية', fill=['بيض وسبانخ', 'فيتا', 'فرن لحد ما يتماسك'],
+    end='الشقفة بتطلع نظيفة (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '٥ بيضات و١٠٠ مل حليب قليل الدسم', 'حفنتين سبانخ', '٥٠ غ فيتا بشهادة حلال'],
+    ing_en=['1 batch base falafel mix', '5 eggs and 100 ml skimmed milk', '2 handfuls spinach', '50 g feta (halal-certified)'],
+    steps_ar=['اكبس الخلطة بقالب تارت ٢٣ سم، واخبزها لحالها ١٥ دقيقة.', 'اخفق البيض والحليب، ضيف السبانخ والفيتا.', 'صب الحشوة، واخبزها على ١٨٠° ٢٥ دقيقة.'],
+    steps_en=['Press the mix into a 23 cm tart tin and bake it bare for 15 minutes.', 'Whisk the eggs and milk; add the spinach and feta.', 'Pour in and bake at 180°C for 25 minutes.'],
+    serves=6, kcal=330, protein=19,
+    img='A falafel-crust quiche with spinach and feta in a tart tin, one slice lifted out, golden crust edge, warm light, 45-degree angle, photorealistic food photography, no text')
+
+add(n=22, slug='falafel-manakish', ar='مناقيش فلافل بالزعتر', en='Falafel Manakish with Za\'atar',
+    hook='منقوشة الصبح، بس فلافل', hook_en='Morning manoushe, made of falafel',
+    send='ابعتها لحدا ما بيقدر يعيش بلا مناقيش', score=8,
+    shape='دوائر بتنفرد بالأصابع متل المنقوشة',
+    bake='مناقيش ذهبية', fill=['زعتر وزيت', 'لبنة وخيار وبندورة', 'نعنع'],
+    end='المنقوشة بتنطوي (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '٣ ملاعق كبيرة زعتر مع ٢ ملعقة زيت زيتون', 'لبنة، خيار، بندورة، نعنع'],
+    ing_en=['1 batch base falafel mix', '3 tbsp za\'atar mixed with 2 tbsp olive oil', 'Labneh, cucumber, tomato, mint'],
+    steps_ar=['افرد ٤ دوائر بأطراف أصابعك.', 'ادهنها زعتر وزيت.', 'اخبزها على ٢٠٠° ١٨ دقيقة.', 'لبنة وخضار ونعنع.'],
+    steps_en=['Press 4 rounds with your fingertips.', 'Spread with the za\'atar oil.', 'Bake at 200°C for 18 minutes.', 'Labneh, vegetables and mint.'],
+    serves=4, kcal=420, protein=16,
+    img='Round falafel manakish topped with za\'atar and olive oil, one folded with labneh, cucumber, tomato and mint, on a wooden board, morning light, photorealistic food photography, no text')
+
+add(n=23, slug='shakshuka-falafel-cups', ar='شكشوكة بكاسات فلافل', en='Shakshuka Falafel Cups',
+    hook='الشكشوكة بكاسة فلافل', hook_en='Shakshuka inside a falafel cup',
+    send='ابعتها لحدا بيعمل شكشوكة كل يوم', score=8,
+    shape='كاسات بحرف عالي',
+    bake='كاسات ذهبية', fill=['صلصة بندورة وفلفل', 'بيضة بتنكسر فوقها', 'فرن وكزبرة'],
+    end='الصفار بيسيل على الصلصة (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '٢٠٠ غ صلصة شكشوكة (بندورة، فلفل، بصل، كمون)', '٤ بيضات', 'كزبرة'],
+    ing_en=['1 batch base falafel mix', '200 g shakshuka sauce (tomato, pepper, onion, cumin)', '4 eggs', 'Coriander'],
+    steps_ar=['شكّل ٤ كاسات واخبزها ١٥ دقيقة.', 'عبّيها صلصة واكسر بيضة بكل وحدة.', 'رجّعها ١٠ دقايق.', 'كزبرة فوق.'],
+    steps_en=['Shape 4 cups and bake 15 minutes.', 'Fill with the sauce and crack an egg into each.', 'Bake 10 more minutes.', 'Coriander on top.'],
+    serves=4, kcal=430, protein=22,
+    img='Baked falafel cups filled with red shakshuka sauce and a baked egg with runny yolk, fresh coriander, on a dark plate, warm light, top-down, photorealistic food photography, no text')
+
+add(n=24, slug='falafel-cigars', ar='سيجار فلافل مقرمش', en='Crispy Falafel Cigars',
+    hook='سيجار رمضان، بس فلافل', hook_en='Ramadan cigars, falafel inside',
+    send='ابعتها لحدا مسؤول عن سفرة رمضان', score=8,
+    shape='الخلطة بتنلف بورق فيلو أصابع',
+    bake='سيجار ذهبي بالفرن', fill=['بيتكسّر بالنص', 'تغميسة بصوص طحينة', 'رشة بقدونس'],
+    end='صوت الفيلو (الختام)',
+    ing_ar=['نص عجينة فلافل أساسية', '٨ أوراق فيلو', 'بخاخ زيت', 'طحينة بالليمون'],
+    ing_en=['½ batch base falafel mix', '8 filo sheets', 'Oil spray', 'Lemon tahini'],
+    steps_ar=['حط خط خلطة على طرف ورقة الفيلو ولفّها أصابع.', 'رش زيت.', 'اخبزها على ٢٠٠° ١٨ دقيقة.', 'قدّمها مع الطحينة.'],
+    steps_en=['Lay a line of mix along a filo sheet and roll into cigars.', 'Spray with oil.', 'Bake at 200°C for 18 minutes.', 'Serve with the tahini.'],
+    serves=4, kcal=360, protein=12,
+    img='Crispy golden filo cigars filled with green falafel, one broken in half, a bowl of lemon tahini, Ramadan table setting, warm light, photorealistic food photography, no text')
+
+add(n=25, slug='falafel-bagels', ar='بيغل فلافل باللبنة', en='Falafel Bagels with Labneh',
+    hook='بيغل بلا طحين ولا خميرة', hook_en='A bagel with no flour, no yeast',
+    send='ابعتها لحدا بيحب البيغل وعامل دايت', score=7,
+    shape='حلقات بتنعمل بإصبع بالنص، وسمسم فوقها',
+    bake='بيغل ذهبي', fill=['بتنقص بالعرض', 'لبنة وخيار', 'زعتر وبندورة'],
+    end='القضمة (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', 'سمسم', 'لبنة، خيار، بندورة، زعتر'],
+    ing_en=['1 batch base falafel mix', 'Sesame seeds', 'Labneh, cucumber, tomato, za\'atar'],
+    steps_ar=['شكّل ٤ حلقات واعمل فتحة بالنص بإصبعك.', 'غطّيها سمسم.', 'اخبزها على ٢٠٠° ٢٥ دقيقة.', 'قصّها وعبّيها.'],
+    steps_en=['Shape 4 rings, opening the middle with a finger.', 'Coat with sesame.', 'Bake at 200°C for 25 minutes.', 'Split and fill.'],
+    serves=4, kcal=410, protein=17,
+    img='Sesame-crusted falafel bagels on a board, one split and filled with labneh, cucumber, tomato and za\'atar, morning light, photorealistic food photography, no text')
+
+add(n=26, slug='falafel-boats-kofta', ar='قوارب فلافل بالكفتة', en='Falafel Boats with Kofta & Salsa',
+    hook='قارب فلافل محمّل كفتة', hook_en='A falafel boat loaded with kofta',
+    send='ابعتها لأخوك اللي بيحب الكفتة', score=8,
+    shape='الخلطة بتنشكّل قوارب طويلة بحرف',
+    bake='قوارب ذهبية', fill=['كفتة مشوية قليلة الدهن', 'سالسا بندورة وبقدونس', 'طحينة'],
+    end='القضمة بالطول (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', '٣٠٠ غ كفتة لحمة حلال قليلة الدهن', 'بندورة، بصل، بقدونس، ليمون', 'طحينة'],
+    ing_en=['1 batch base falafel mix', '300 g lean halal beef kofta', 'Tomato, onion, parsley, lemon', 'Tahini'],
+    steps_ar=['شكّل ٤ قوارب طويلة، واكبس النص بملعقة.', 'اخبزها على ٢٠٠° ٢٢ دقيقة.', 'اشوي الكفتة.', 'عبّي القوارب كفتة وسالسا وطحينة.'],
+    steps_en=['Shape 4 long boats and press the middle with a spoon.', 'Bake at 200°C for 22 minutes.', 'Grill the kofta.', 'Fill with kofta, salsa and tahini.'],
+    serves=4, kcal=560, protein=36,
+    img='Long golden falafel boats filled with grilled beef kofta, fresh tomato parsley salsa and tahini drizzle, on dark slate, warm light, photorealistic food photography, no text')
+
+add(n=27, slug='falafel-muffins', ar='مافن فلافل بالسبانخ والفيتا', en='Falafel Muffins with Spinach & Feta',
+    hook='مافن مالح بالفلافل', hook_en='Savoury falafel muffins',
+    send='ابعتها لحدا بيحضّر أكل الأسبوع يوم الأحد', score=7,
+    shape='الخلطة بقوالب مافن، وبالنص سبانخ وفيتا',
+    bake='مافن ذهبي', fill=['بيتقسم بالنص', 'السبانخ والفيتا جوّا', 'تغميسة لبن'],
+    end='القضمة (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية + بيضة', 'حفنة سبانخ مفرومة', '٥٠ غ فيتا بشهادة حلال', 'لبن'],
+    ing_en=['1 batch base falafel mix + 1 egg', 'A handful of chopped spinach', '50 g feta (halal-certified)', 'Yoghurt'],
+    steps_ar=['اخلط البيضة مع الخلطة.', 'نص الخلطة بقوالب مافن مدهونة، سبانخ وفيتا، وباقي الخلطة فوق.', 'اخبزها على ١٩٠° ٢٥ دقيقة.'],
+    steps_en=['Mix the egg into the base.', 'Half the mix into greased muffin cups, spinach and feta, then the rest on top.', 'Bake at 190°C for 25 minutes.'],
+    serves=6, kcal=280, protein=13,
+    img='Savoury falafel muffins in a muffin tin, one broken open showing spinach and feta inside, warm light, close-up, photorealistic food photography, no text')
+
+add(n=28, slug='falafel-pinwheels', ar='لفائف فلافل بالخضار', en='Falafel Pinwheels with Vegetables',
+    hook='رول فلافل بيتقص دواليب', hook_en='A falafel roll sliced into wheels',
+    send='ابعتها لحدا عنده سهرة وبده شي جديد', score=7,
+    shape='الخلطة بتنفرد مستطيل رقيق، بتنخبز، وبتنلف',
+    bake='مستطيل فلافل لين', fill=['حمص بالشمندر', 'خيار وجزر وخس', 'بيتلف وبيتقص دواليب'],
+    end='الدواليب مرصوصة (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية + بيضتين', 'حمص بالشمندر', 'خيار وجزر شرايح طويلة، خس'],
+    ing_en=['1 batch base falafel mix + 2 eggs', 'Beetroot hummus', 'Long cucumber and carrot strips, lettuce'],
+    steps_ar=['اخلط البيض مع الخلطة وافردها مستطيل ٢٥×٣٥ سم على ورق زبدة.', 'اخبزها على ١٩٠° ١٥ دقيقة.', 'وهي دافية: حمص وخضار، ولفّها بالورق.', 'برّدها وقصّها دواليب.'],
+    steps_en=['Mix the eggs into the base and spread a 25 x 35 cm rectangle on baking paper.', 'Bake at 190°C for 15 minutes.', 'While warm: hummus and vegetables, then roll it with the paper.', 'Chill and slice into wheels.'],
+    serves=6, kcal=300, protein=14,
+    img='Sliced falafel pinwheels showing a spiral of green falafel, pink beetroot hummus, cucumber and carrot, arranged on a white platter, bright light, top-down, photorealistic food photography, no text')
+
+add(n=29, slug='falafel-donuts', ar='دونات فلافل', en='Falafel Donuts with Tahini Glaze',
+    hook='دونات… بس مالحة', hook_en='Donuts… but savoury',
+    send='ابعتها لحدا بيقلب كل شي دونات', score=8,
+    shape='الخلطة بقوالب دونات سيليكون',
+    bake='دونات ذهبية', fill=['غطسة بصوص طحينة متل التغليف', 'رشة سماق وبقدونس', 'بتنرصّ'],
+    end='القضمة (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', 'طحينة مع لبن وليمون (تغليف)', 'سماق، بقدونس'],
+    ing_en=['1 batch base falafel mix', 'Tahini with yoghurt and lemon (the glaze)', 'Sumac, parsley'],
+    steps_ar=['اكبس الخلطة بقوالب دونات مدهونة.', 'اخبزها على ٢٠٠° ٢٠ دقيقة واقلبها.', 'غطّس وجّها بصوص الطحينة.', 'سماق وبقدونس.'],
+    steps_en=['Press the mix into greased donut moulds.', 'Bake at 200°C for 20 minutes and turn out.', 'Dip the tops in the tahini glaze.', 'Sumac and parsley.'],
+    serves=4, kcal=370, protein=15,
+    img='Savoury falafel donuts with a white tahini glaze dripping, sprinkled with sumac and parsley, stacked on a plate, warm light, photorealistic food photography, no text')
+
+add(n=30, slug='edible-falafel-bowl-fattoush', ar='صحن فلافل بينأكل مع فتوش', en='Edible Falafel Bowl with Fattoush',
+    hook='بتاكل السلطة وبتاكل الصحن', hook_en='Eat the salad, then eat the bowl',
+    send='ابعتها لحدا بيقول السلطة ما بتشبّع', score=8,
+    shape='الخلطة بتنكبس على ظهر وعاء مقلوب',
+    bake='صحن فلافل ذهبي', fill=['فتوش بالسماق', 'دجاج مشوي', 'دبس رمان'],
+    end='كسرة من حرف الصحن (الختام)',
+    ing_ar=['١ عجينة فلافل أساسية', 'فتوش: خس، بندورة، خيار، فجل، نعنع، سماق، ليمون', '٢٥٠ غ صدر دجاج حلال مشوي', 'دبس رمان'],
+    ing_en=['1 batch base falafel mix', 'Fattoush: lettuce, tomato, cucumber, radish, mint, sumac, lemon', '250 g grilled halal chicken breast', 'Pomegranate molasses'],
+    steps_ar=['اقلب ٢ وعاء فرن على الصينية وغطّيهم ورق زبدة.', 'اكبس الخلطة عليهم بسماكة ١ سم.', 'اخبزها على ٢٠٠° ٢٥ دقيقة، وطلّعها عن الوعاء.', 'عبّيها فتوش ودجاج ودبس رمان.'],
+    steps_en=['Turn 2 ovenproof bowls upside down on the tray and cover with paper.', 'Press the mix over them, 1 cm thick.', 'Bake at 200°C for 25 minutes and lift off.', 'Fill with fattoush, chicken and molasses.'],
+    serves=2, kcal=640, protein=46,
+    img='A large edible golden falafel bowl filled with fattoush salad, grilled chicken slices and pomegranate molasses drizzle, a piece broken from the rim, warm light, 45-degree angle, photorealistic food photography, no text')
+
+# Posting order: the strongest first, never two of the same type in a row (cups, stuffed, flat, rolled).
+ORDER = [1, 2, 4, 3, 7, 5, 9, 10, 6, 11, 12, 14, 8, 15, 26, 13, 23, 17, 22, 24, 18, 19, 20, 29, 16, 25, 21, 27, 28, 30]
