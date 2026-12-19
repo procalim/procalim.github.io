@@ -141,16 +141,22 @@ export const dictionary = {
   },
 
   /* ── Home · the book reveal ── */
-  // The line over the 3D book. While the Falafel VIP offer is on, the gold
-  // half names the bonus; when it ends, it goes back to "in your pocket".
-  // سطر العنوان فوق الكتاب؛ بعد انتهاء العرض يرجع النصف الذهبي إلى «في جيبك».
+  // The line over the 3D book. While the Falafel VIP offer is on it is the
+  // offer's hook (two books for one price); when the offer ends it goes back
+  // to the book alone, "in your pocket". "PDF" is shown in gold.
+  // سطر العنوان فوق الكتاب: خطاف العرض (كتابين بسعر واحد) والعرض قائم، وبعد
+  // انتهائه يرجع إلى الكتاب وحده «في جيبك».
   "reveal.line1": {
-    ar: "كتاب PDF بـ395 وصفة",
-    en: "A 395-recipe PDF cookbook",
+    ar: "كتابين PDF بسعر واحد",
+    en: "Two PDF books, one price",
   },
   "reveal.line2": {
-    ar: "+ فلافل VIP الصحي",
-    en: "+ healthy Falafel VIP",
+    ar: "395 وصفة + 28 فلافل\u00a0VIP",
+    en: "395 recipes + 28 Falafel\u00a0VIP",
+  },
+  "reveal.line1.after": {
+    ar: "كتاب PDF بـ395 وصفة",
+    en: "A 395-recipe PDF cookbook",
   },
   "reveal.line2.after": {
     ar: "في جيبك",
