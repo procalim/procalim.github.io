@@ -23,3 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 .claude/settings.local.json
+
+# Book PDFs are paid content and this repository is public: never commit them.
+# Buyers get them from the Worker's private store (webhook/src/downloads.ts).
+content-studio/**/*.pdf
