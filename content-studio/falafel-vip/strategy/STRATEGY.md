@@ -22,8 +22,8 @@ Falafel VIP. This file adds the 19 Dec read of the numbers and turns the plan in
 
 ## 2. The rules
 1. **Every reel is a falafel episode** in the posting order below. Another dish only when the owner asks for one.
-2. **One falafel reel a day, never two** (the Shawarma Cups went out 5 h after the Tenderloin on 13 Dec: 23 views).
-   Posting times of the winners: 11:00 and 20:24 Amman.
+2. **One falafel reel a day, never two** (the approved plan). The Shawarma Cups of 13 Dec (23 views) was a Trial Reel
+   Instagram never showed, not a failure (the owner, 19 Dec). Posting times of the winners: 11:00 and 20:24 Amman.
 3. **A new shape every episode**; never two of the same family in a row. The base never changes: it is the identity.
    (This replaces idea-lab's «never more than 3 episodes of one base» for falafel.)
 4. **The method is the winners'**: the closer winner's prompt line for line, its RAW take as @Video1, Chef-Ahmad on,
@@ -37,30 +37,15 @@ Falafel VIP. This file adds the 19 Dec read of the numbers and turns the plan in
    - 1.5 or more (half the winners): the shape stays; its family can come back with another filling.
    - Under 1.5: the shape leaves the plan. Two episodes in a row under 1.5: stop and re-read before the next one.
    - Every 7 episodes: the read in the playbook (shares, saves, follows, sales per episode).
-9. **Arab fillings vs global fillings is the open question.** Both winners had an Arab filling with hummus or tahini.
-   The first 7 mix them so the first read answers it (order below).
+9. **Arab fillings vs global fillings is a question for the 7-episode read.** Both winners had an Arab filling with
+   hummus or tahini; the read compares the two kinds as they come in the agreed order.
 
-## 3. The posting order (book numbers in brackets; the book's own numbering does not change)
-First 7, proposed 19 Dec for the owner's OK (4 Arab, 3 global; shape families and proteins alternate):
-1. Shrimp Falafel Boats [1], global. Prompt: prompts/falafel-vip-01-shrimp-boats-ref.txt.
-2. Giant Falafel Stuffed with Chicken Shawarma [2], Arab.
-3. Kibbeh-Style Falafel Stuffed with Lean Beef [4], Arab.
-4. Falafel Tarts with Shish Tawook [11], Arab: the Tenderloin's own shape with a Shawarma-like filling, the safest.
-5. Falafel Sushi Squares with Salmon [3], global.
-6. Falafel and Kofta Skewers [15], Arab.
-7. Fish Tacos in Falafel Shells [5], global.
-Then the rest in book order, the read deciding which families come back first: 6, 7, 8, 9, 10, 12, 13, 14, 16-28.
+## 3. The posting order: the book's order, 1 to 28, as agreed (the owner, 19 Dec: «الأفكار خليها زي ما احنا متفقين»)
+1. Shrimp Falafel Boats (prompt: prompts/falafel-vip-01-shrimp-boats-ref.txt), then 2 to 28 in recipes.py order.
 Spare: Salmon and Dill Tarts, Kofta with a Falafel Heart (recipes.py SPARE).
 
-## 4. The profile says falafel (ig-profile: the name field is what search reads)
-Now (19 Dec): name «أحمد سلامة | وصفات حلال سهلة»; bio «Chef, 11 years in global cuisines / I decode the science
-behind perfect dish / Name a dish, I'll send the recipe / My book + Falafel VIP». Neither says falafel first.
-Proposed (the owner edits; nothing is changed from here):
-- Name (30 characters): «أحمد سلامة | فلافل صحية بالفرن».
-- Bio: «فلافل بالفرن بأشكال ما شفتها 🧆 / Healthy baked falafel, a new shape every day / 28 وصفة Falafel VIP هدية مع
-  كتابي، 395 وصفة 👇».
-- Pinned three: the Shawarma winner, the Tenderloin winner, the newest episode or the Falafel VIP offer.
-- Highlights: «Falafel VIP», «الكتاب», «كيف تشتري».
+## 4. The profile stays as it is (the owner, 19 Dec: «خلي الاسم والبايو زي ما هو»)
+Name «أحمد سلامة | وصفات حلال سهلة»; the bio already ends on «My book + Falafel VIP 👇». No profile changes are proposed.
 
 ## 5. After the 28
 When two reads in a row fall under 1.5 shares per 100 views, the identity widens with the same method to the next Arab
