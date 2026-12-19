@@ -464,7 +464,10 @@ const ownBody = (route, lang) => {
 
 /** The headline the first screen shows before the app arrives. */
 const shellTitle = (route, lang) => {
-  if (route.path === "/") return `${say("reveal.line1", lang)} ${say(bonus ? "reveal.line2" : "reveal.line2.after", lang)}`;
+  if (route.path === "/")
+    return bonus
+      ? `${say("reveal.line1", lang)}: ${say("reveal.line2", lang)}`
+      : `${say("reveal.line1.after", lang)} ${say("reveal.line2.after", lang)}`;
   if (lang === "en") return englishMeta(route).title;
   return route.title;
 };

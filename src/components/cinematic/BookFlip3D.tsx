@@ -13,6 +13,10 @@ import { falafel, type FalafelRecipe } from "@/data/offer";
 import { useOfferOpen } from "@/hooks/use-offer";
 import { OfferCountdown } from "@/components/FalafelOffer";
 
+/** The headline with the word "PDF" in gold, so a visitor sees at once that the book is a PDF. */
+const goldPdf = (text: string) =>
+  text.split("PDF").flatMap((part, i) => (i ? [<span key={i} className="gold-text">PDF</span>, part] : [part]));
+
 /**
  * The book, in three dimensions, turned by the reader's own scroll.
  *
@@ -373,14 +377,14 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
           <span className="eyebrow">{t("flip.eyebrow")}</span>
           <Heading
             className={`font-poster mt-2 uppercase leading-[0.95] text-ivory ${
-              bonus ? "text-[clamp(1.9rem,7.6vw,3.4rem)]" : "text-[clamp(2.1rem,8.5vw,5rem)]"
+              bonus ? "text-[clamp(1.7rem,7.6vw,3.4rem)] lg:text-[clamp(2rem,3.2vw,3rem)]" : "text-[clamp(2.1rem,8.5vw,5rem)]"
             }`}
           >
             <span className="rise-line">
               <span>
-                {t("reveal.line1")}{" "}
+                {goldPdf(t(bonus ? "reveal.line1" : "reveal.line1.after"))}{" "}
                 {bonus ? (
-                  <span className="gold-text block lg:inline">{t("reveal.line2")}</span>
+                  <span className="gold-text block text-[0.8em] lg:inline lg:text-[1em]">{t("reveal.line2")}</span>
                 ) : (
                   <span className="gold-text">{t("reveal.line2.after")}</span>
                 )}
