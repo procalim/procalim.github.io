@@ -17,6 +17,8 @@ Instagram reels, Higgsfield video prompts and ChatPlace automations.
   stays; its living-room skit and prep run do not (the crunchwrap: 47.3% skip). THE PACE AND THE STORY (same file):
   a relatable situation line in frame one, 2 cuts a second at real speed (slow motion only on 1-2 hero moments), warm light. A reference video is read by
   Higgsfield's video analysis, not by still frames.
-- New reel ideas from `content-studio/idea-lab/invention-bank.md` only when the owner asks for one.
+- The page is the falafel page (the owner, 19 Dec: «صفحتنا ... صارت فلافل ... الناس ... صارت تعرفني»): every reel is a
+  falafel episode from `content-studio/falafel-vip/strategy/STRATEGY.md` (its order, its rules, its measure: shares per
+  100 views at 24 h). Another dish, or an idea from `idea-lab/invention-bank.md`, only when the owner asks for one.
 - Every reel follows `content-studio/playbook.md`: its steps and checks in order, and every step logged there.
 - Video editing tools live in `content-studio/` (installed by the SessionStart hook).

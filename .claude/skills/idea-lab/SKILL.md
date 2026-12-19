@@ -10,6 +10,13 @@ that distribution is decided when the idea is chosen: 16 of 17 reels stayed at 1
 the two breakouts were the ones people sent (sweet potato patties 221 sends, 8.7 per 1,000 reach). So no prompt is
 written for an idea that has not passed this gate. reels-director takes over after the gate.
 
+## 00. The falafel page comes first (the owner, 19 Dec 2026: «صفحتنا ... صارت فلافل»)
+The next reel is the next falafel episode in `content-studio/falafel-vip/strategy/STRATEGY.md`, not a new idea. This
+gate scores only a new falafel shape (a new episode beyond the 28) or a dish the owner asks for. For falafel the base
+never changes and the shape changes every episode, never two of one family in a row; the «3 episodes of one base»
+rule below does not apply to it. The measure after posting is shares per 100 views at 24 h: 1.5 or more keeps the
+shape (the winners: 2.95 and 3.53; the account's normal: 0.14).
+
 ## 0. Start from the invention bank (owner, 2026-11-21: «حطو منارة لترجع الها»)
 `content-studio/idea-lab/invention-bank.md`: our own inventions on book recipes, in families of 3-4 tricks, each with
 its frame one, its open question, its last second, its silhouette and its Instagram check terms. Take the next row

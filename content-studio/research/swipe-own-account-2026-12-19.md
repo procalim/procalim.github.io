@@ -30,6 +30,6 @@ SAMPLE AND CONFIDENCE
   every episode will. The send rate held in two separate posts four days apart, so it is not one lucky push.
 
 NEXT TO WATCH
-  Each falafel episode's shares per 1,000 reach at 24 h: over 20 = the series holds; under 10 twice in a row = change
-  the base or the filling. The Crispy Stuffed Eggplant Burger (16 Dec) had 15.2 shares/1k but skip 49.9: a sendable
+  Each falafel episode's shares per 100 views at 24 h (STRATEGY.md): 1.5 or more keeps the shape; the winners 2.95 and
+  3.53, the account's normal 0.14. The Crispy Stuffed Eggplant Burger (16 Dec) had 15.2 shares/1k but skip 49.9: a sendable
   idea lost in the first second.

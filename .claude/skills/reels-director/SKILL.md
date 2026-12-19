@@ -12,7 +12,9 @@ description: >
 
 ## THE FALAFEL WINNERS come before everything (owner, 19 Dec 2026: «اسحب فيديوهين الفلافل واشتغلهم كمرجع دائم في جامع شغلنا»)
 Read `content-studio/references/falafel-winners/README.md` before any reel. The two winners (Tenderloin Cups 214,033
-views, Shawarma-Stuffed 374,973) are the account's only reels past 30,000 views. Their structure: the finished shape on
+views, Shawarma-Stuffed 374,973) are the account's only reels with both the views and the sends (2.95 and 3.53 shares
+per 100 views; the account's normal 0.14). The page is now the falafel page: the next reel is the next episode in
+`content-studio/falafel-vip/strategy/STRATEGY.md`, judged by its shares per 100 views at 24 h, not by skip alone. Their structure: the finished shape on
 baking paper in frame one with «فلافل بحياتك ما شفتها هيك», the filling (0.5-5.5 s), the making from the processor
 (5.5-10 s), the shaping that loops to frame one; four text lines; black gloves, black marble with gold veins, the
 gold-rim plate. The generation runs step by step: copy the closer winner's own prompt (prompts/w4-falafel-steak-tarts-ref.txt or

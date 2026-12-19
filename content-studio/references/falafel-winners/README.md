@@ -91,5 +91,5 @@ Full read: research/swipe-own-account-2026-12-19.md.
 - The sends: 39.3 and 53.6 shares per 1,000 reach against 1.8 for the account; saves 30.7 and 46.2 against 4.0. The
   Crinkle Cake (553K views) had 2.8 shares per 1,000 and sold nothing: views without sends are not the goal.
 - The hook text alone scores 52 (unclassified): it works because frame one shows the shape it promises.
-- The pass mark for every falafel episode: shares per 1,000 reach at 24 h. Over 20 the series holds; under 10 twice in
-  a row, change the base or the filling.
+- The pass mark for every falafel episode (falafel-vip/strategy/STRATEGY.md): shares per 100 views at 24 h; 1.5 or
+  more keeps the shape (the winners 2.95 and 3.53, the account's normal 0.14).
