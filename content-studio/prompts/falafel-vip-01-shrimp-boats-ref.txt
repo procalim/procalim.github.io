@@ -1,70 +1,87 @@
 Falafel VIP N° 1, Shrimp Falafel Boats: the first reel on the two falafel winners (19 Dec 2026).
-The owner: «بلش بأول فيديو تاع القوارب وصار في متوفر سيدانس 2.6 ... ستعطيك فيديو الفلافل وتشتغل بنفس الطريقة عشان نحافظ
-على الجودة وما نخسر كريدت ونخسر أخطاء. واسحب فيديوهين الفلافل واشتغلهم كمرجع دائم».
-Reference: content-studio/references/falafel-winners/README.md (the after-then-before loop).
-Recipe: falafel-vip/recipes.py N° 1 (the buyers' book, page 5). Status: NOT generated (the owner generates).
+The owner: «بلش بأول فيديو تاع القوارب ... ستعطيك فيديو الفلافل وتشتغل بنفس الطريقة عشان نحافظ على الجودة وما نخسر
+كريدت ونخسر أخطاء»; then, sending the two raw takes: «هاي الفيديوهات اللي تولدت زي ما هي، واعطيني الصور وهسه بولد واحد
+بنفس المرجع هيك».
+Reference: content-studio/references/falafel-winners/README.md. Recipe: falafel-vip/recipes.py N° 1 (the buyers' book,
+page 5) and the base. Status: NOT generated (the owner generates).
 
-SETTINGS:
-- Seedance 2.6, Omni reference, 11 s, 9:16, 1080p, bitrate High, audio On (the music is added in Instagram).
-- To test on Wan 3.0 instead: the same prompt, 11 s, 9:16, 1080p, "thinking" on, the same two references.
+HOW THE WINNERS WERE MADE (their jobs, read 19 Dec): Seedance 2.5, Omni reference, 14 s, 9:16, 720p, the Chef-Ahmad
+element on, @Video1 = fiteat.rima's falafel cups reel (media 170e706a), @Image1 = the kitchen (66c2248f). Prompts:
+prompts/w4-falafel-cups-ref.txt (shawarma, job 39c6ecd7, 14 Nov) and prompts/w4-falafel-steak-tarts-ref.txt
+(tenderloin, job 4057c430, 15 Nov). This prompt is the tenderloin prompt line for line, with the same timings; only the
+shape (boats) and the filling (the book's yoghurt, salsa and shrimp) change, and @Video1 is now our own raw winner.
 
-THE WAY (the owner, 19 Dec: «بالتوليد بدنا نولد الفيديو عادي ... نحط فيديو الفلافل كمرجعي زي ما هو ستيب باي ستيب، وبالتعديل
-بنعمل نفس المرجع اللي عملناه قبل وبعد»): the generation runs step by step, in cooking order; the edit then opens on the
-baked boats (5.2 s of the take), runs the filling, then the making, and ends on the sesame, which joins the opening frame.
+SETTINGS (the winners' settings; the model is now 2.6):
+- Seedance 2.6, Omni reference, 14 s, 9:16, 720p, bitrate High, audio On.
+- Element: Chef-Ahmad on (his face is in the last shot only).
 
-References:
-- @Video1 = the owner's own winner, Falafel Tenderloin Cups, put back in cooking order (the making 6.0-10.96 s, then the
-  filling 0-5.69 s), media 0a672b92-94b5-49af-ab8c-cdad9ce13ec6 (his Higgsfield uploads:
-  falafel-winner-tenderloin-step-by-step.mp4, 10.58 s). If the raw generation of the winner is found, it replaces this.
-- @Image1 = the finished boats (his Nano Banana image for the book), media 7f8b424a-294c-4144-8d1d-aa120985e548
-  (falafel-boats-ref.jpg).
+References (all in his Higgsfield uploads):
+- @Video1 = falafel-winner-tenderloin-RAW.mp4, media dd0e1766-512f-4fb8-b10e-b61f9def8e9f: the raw take of the
+  tenderloin winner as generated (job 4057c430, 14.08 s, the cooking in order, his bite at the end). Flat pressed tarts
+  are the nearest shape to a boat, so the tenderloin, not the shawarma, is the reference.
+- @Image1 = the kitchen, media 66c2248f-e130-4a3c-83df-1a715f172d69 (content-studio/brand/kitchen.jpg).
+- @Image2 = the finished boats, media 7f8b424a-294c-4144-8d1d-aa120985e548 (falafel-boats-ref.jpg =
+  falafel-vip/images/shrimp-falafel-boats.jpg). Named in the FOOD block only, for the boat shape.
 
-THE EDIT (after the take, the winners' order): take 5.2-11.0 s (the baked boats, the lift, the yoghurt, the shrimp, the
-salsa, the parsley, the wide, the drizzle, a whip blur on its last frames), then take 0-5.2 s (the processor to the
-sesame). Frame one of the reel = the 4 baked empty boats on baking paper, as in both winners.
+THE EDIT (the winners' posted order, after then before): take 7.05-12.85 s (the 4 baked boats empty on the tray, the
+lift, the yoghurt, the salsa, the coriander, the wide, the shrimp, the drizzle, a whip blur on its last frames), then
+take 0-6.5 s (the processor to the sesame and oil), which joins the opening frame. The bite (12.85-14) stays out, as in
+both winners. Frame one of the reel = the 4 baked empty boats on baking paper.
 
 ON SCREEN (added in the edit, the winners' four lines):
-- 0.0-2.5 s: «فلافل بحياتك ما شفتها هيك» / Falafel like you've never seen
-- 2.5-5.5 s: «قوارب فلافل بالجمبري» / Shrimp falafel boats
-- 5.5-8.0 s: «فلافل وجمبري؟ أيوا» / Falafel and shrimp? Yes.
-- 8.0-11.0 s: «عمرك شفت جمبري وفلافل مع بعض هيك؟» / Ever seen shrimp and falafel together like this?
+- «فلافل بحياتك ما شفتها هيك» / Falafel like you've never seen
+- «قوارب فلافل بالجمبري» / Shrimp falafel boats
+- «فلافل وجمبري؟ أيوا» / Falafel and shrimp? Yes.
+- «عمرك شفت جمبري وفلافل مع بعض هيك؟» / Ever seen shrimp and falafel together like this?
 
 PRE-FLIGHT (prompt_check.py questions):
-1. Nothing shows before the action that makes it: the raw boats follow the spoon, the baked boats follow the sesame, the
-   filled boats follow the yoghurt and the shrimp. (The edit, not the take, opens on the baked boats.)
-2. Placements are named by the food: the yoghurt "into the hollow of the boat", the shrimp "in a row along the top of
-   the boat", the spoon "presses a long hollow along the length of each oval".
+1. Nothing shows before the action that makes it: the boats follow the spoon, the baked boats follow the sesame, the
+   wide at 10.4 s shows yoghurt and salsa only, and the shrimp come at 10.9 s. (The edit, not the take, opens on the
+   baked boats.)
+2. Placements are named by the food: the yoghurt "into the hollow of the falafel boat", the salsa "onto the yoghurt",
+   the shrimp "in a row along the top of the boat".
 3. Read in Arabic: each sentence is one picture (checked).
-4. One action per shot; the processor shot is one push-in with the ingredients falling in, as in @Video1's first 1.4 s.
-5. @Image1 (filled boats) is named in the FOOD block only, for the boat shape; @Video1 gives every shot's motion,
-   framing and pace. No shot copies the still.
+4. One action per shot, on the reference's own cuts (the tenderloin take's timings, kept to the hundredth).
+5. @Image2 (the boats) is named in the FOOD block only; @Image1 is the kitchen, as in both winners; @Video1 gives every
+   shot's motion, framing and pace. No shot copies a still.
+The book's fill order is kept: yoghurt in the hollow, salsa, 2-3 shrimp, a line of yoghurt on top (steps_en 7).
 WARN "the cliff" (prep in the first half) is answered by the edit: the making plays in the second half of the reel.
+WARN "same surfaces at 7.05 s" is the point: the raw boats turn into the baked boats on the same tray, as in @Video1.
+WARN "the last shot has a bite" is the winners' take; the edit ends on the sesame, not the bite.
 
 ===== PROMPT =====
-A vertical 9:16 photoreal cooking reel of Shrimp Falafel Boats, exactly 11 seconds, fast cuts, no text.
+A vertical 9:16 photoreal cooking reel of Baked Falafel Boats with Garlic Yoghurt, Avocado Salsa and Shrimp, exactly 14 seconds, fast cuts, no text.
 
-REFERENCE VIDEO (@Video1): this is our own reel, step by step in cooking order. Copy its shot order, timing, camera framing, gloved hand moves, cut rhythm, kitchen, marble, plate and lighting: the processor, the green mix, the shaping, the sesame, the baked shapes, then the filling. Change only the shape and the filling: boat-shaped falafel instead of round cups, shrimp instead of steak. Do not copy any of its on-screen text: no letters, no captions, no subtitles anywhere.
+REFERENCE VIDEO (@Video1): this is our own falafel reel. Copy its exact shots, timing, camera framing, gloved hand moves and cut rhythm, its kitchen, marble, tray, plate and light, the same steps in the same order. Change only the shape and the filling: long falafel boats instead of round tarts; yoghurt, salsa and shrimp instead of hummus and steak.
 
-PLACE: the same dark kitchen as @Video1: a black marble counter with fine gold veins, warm low light from camera left, macro close-ups with a soft dark background. A clear glass food processor bowl; a white bowl; a black baking tray lined with white baking paper; a white plate with a thin gold rim. Photoreal, real food, real physics, food tack sharp.
+PLACE: the dark kitchen of @Image1: a black marble counter with fine gold veins, warm 2700 K light from camera left, the background falling to black. A glass food processor bowl; a white bowl; a black baking tray lined with baking paper; a white plate with a thin gold rim. Photoreal, real food, real physics, food tack sharp.
 
-COOK: his hands and forearms in black nitrile gloves in every shot. No face, no sunglasses.
+COOK: his hands and forearms in black nitrile gloves in every shot. His face appears only in the last shot, in his sunglasses, the lenses solid matte black with no glow.
 
-FOOD (the same in every shot, never change): soaked dried chickpeas, pale beige; half a red onion; fresh parsley and coriander; a coarse bright-green falafel mix; pale tahini; ground cumin. Exactly 4 boat-shaped falafel shells, 13 cm long with pointed ends and a long hollow down their length, the boat shape exactly as in @Image1: raw they are bright green and coarse; baked they are deep golden-brown and crisp, white sesame on the rim, bright herb-green inside where broken. Smooth white garlic yoghurt sauce; 12 glossy pan-seared pink shrimp with lightly charred edges; a salsa of small cubes of avocado, tomato and red onion; chopped parsley.
+FOOD (the same in every shot, never change): soaked dried chickpeas, pale beige; fresh parsley and coriander; half a red onion and 2 garlic cloves; a coarse bright-green falafel mix; pale tahini; chickpea flour; ground cumin and coriander; exactly 4 long green falafel ovals; exactly 4 falafel boats 13 cm long and 6 cm wide, with pointed ends and a long hollow down their length, the boat shape of @Image2, white sesame seeds on top, baked deep golden-brown and crisp; smooth white garlic yoghurt; a salsa of small cubes of avocado, tomato and red onion; chopped coriander; glossy pan-seared pink shrimp with lightly charred edges and flecks of parsley.
 
-0.0-1.6s: One slow push-in on the clear glass food processor on the marble: soaked chickpeas pour in, then half a red onion and a handful of parsley and coriander drop in.
-1.6-2.0s: In the white bowl: pale tahini pours onto the coarse bright-green falafel mix.
-2.0-2.8s: A small steel shaker sprinkles ground cumin over the green mix in the white bowl.
-2.8-3.4s: His gloved hands knead the green mix into a firm dough.
-3.4-3.9s: On the black tray lined with baking paper: his gloved hand sets the fourth green oval beside three others.
-3.9-4.6s: The back of a wet spoon presses a long hollow along the length of a green oval, its ends pinched into points.
-4.6-5.2s: Top-down on the tray: white sesame falls over the 4 raw green boats and a thin drop of olive oil lands on each.
-5.2-5.7s: Top-down on the same tray: the 4 boats baked deep golden-brown, empty, side by side.
-5.7-6.2s: His gloved hand lifts one baked boat toward the lens, crisp and golden, sesame on its rim.
-6.2-7.3s: On the white plate with the gold rim: a spoon lays white garlic yoghurt into the hollow of the boat and swirls it.
-7.3-8.5s: Tongs lay glossy pink seared shrimp in a row along the top of the boat.
-8.5-9.0s: A spoon drops the avocado, tomato and red onion salsa between the shrimp.
-9.0-9.5s: Close: chopped parsley falls over the shrimp.
-9.5-10.0s: Wide on the black marble: the 4 filled shrimp boats on the white plate with the gold rim.
-10.0-11.0s: His gloved hand holds one boat close to the lens as a thin stream of yoghurt sauce drizzles along it.
+0.0-0.5s: Close, frame one already moving: his gloved hand sets the glass food processor bowl down as soaked chickpeas start pouring in.
+0.5-1.45s: The soaked chickpeas pour into the processor bowl until it is full.
+1.45-1.8s: A handful of fresh parsley and coriander drops in.
+1.8-2.15s: His gloved hand drops in half a red onion and 2 garlic cloves.
+2.15-2.5s: The coarse bright-green falafel mix scraped into a white bowl.
+2.5-2.95s: Pale tahini pours onto the green mix.
+2.95-3.3s: Chickpea flour and ground cumin and coriander shake over it from a steel shaker.
+3.3-4.35s: His gloved hand mixes it all into a firm green dough.
+4.35-5.0s: Top-down: exactly 4 long green falafel ovals set one by one on the black tray lined with baking paper.
+5.0-6.1s: The back of a wet spoon presses down along each green oval, leaving a long hollow and two pointed ends: a falafel boat.
+6.1-6.5s: White sesame seeds fall over a boat and a thin stream of olive oil drizzles on.
+6.5-7.05s: Top-down: the 4 green falafel boats on the tray.
+7.05-7.55s: Baked: the 4 falafel boats deep golden-brown and crisp on the tray, empty.
+7.55-8.1s: His gloved hand lifts one falafel boat toward the lens, the underside crisp and brown.
+8.1-9.2s: On the white gold-rim plate, a spoon lays smooth white garlic yoghurt into the hollow of the falafel boat.
+9.2-9.95s: A spoon of the avocado, tomato and red onion salsa goes onto the yoghurt.
+9.95-10.4s: Chopped coriander falls over the salsa.
+10.4-10.9s: The 4 falafel boats on the plate, filled with yoghurt and salsa.
+10.9-12.0s: His gloved hand holds one boat while tongs lay 3 glossy pink seared shrimp in a row along the top of the boat.
+12.0-12.85s: A thin line of white garlic yoghurt drizzles along the whole falafel boat.
+12.85-14.0s: Medium shot of him in his dark kitchen holding the plate of falafel boats: he takes one big crunchy bite of a boat and chews with his mouth closed, satisfied. No cut to black.
 
-AVOID: any text, letters, captions or subtitles; round cups instead of boats; a different number of boats; bread, pita or tortilla; a face; sunglasses; a bite; deep frying or a pot of oil; bare hands; plastic-looking food; pork; alcohol, wine or any bottle or drinking glass on the counter.
+AUDIO: loud close-mic sound of what is on screen on every cut: the bowl on the marble, the chickpeas pouring, the herbs, the onion, the thick mix, the tahini, the flour, the mixing, the ovals set down, the spoon pressing, the sesame, the crisp underside, the yoghurt, the salsa, the coriander, the shrimp, the drizzle, and the big crunch of the bite, the loudest. No music, no voice, no talking.
+
+AVOID: text, logos, labelled jars, a drink in the glass, wine, alcohol, pork, deep frying oil, more or fewer than 4 boats, round tarts, round cups, round falafel balls served as balls, bread, pita or tortilla, raw grey shrimp, burnt food, bare hands, extra fingers, deformed hands, sunglasses off, glowing sunglasses, a distorted face.

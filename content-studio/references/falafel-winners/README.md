@@ -12,7 +12,10 @@ crinkle way of system-30-days.md), the two winners win: they are the account's o
 | Numbers (18 Dec) | 214,033 views, 7,588 shares, 6,433 saves, skip 34.7%, average watch 9.0 s | 374,973 views, 11,004 shares, 8,217 saves, skip 36.7%, average watch 7.8 s |
 | File | 10.96 s, 1080x1920, 24 fps | 12.49 s, 1080x1920, 24 fps |
 | Higgsfield media, as posted | 204c18a6-0995-4b62-bfb3-93db531bb19b | a04dd02c-c1b6-4fc8-861d-c32c8f47d09f |
-| Higgsfield media, step by step (use as @Video1) | 0a672b92-94b5-49af-ab8c-cdad9ce13ec6 (10.58 s) | a75c8244-dbd6-4e32-8e7a-fad4cb238fe4 (12.17 s) |
+| The raw take, as generated (use as @Video1) | job 4057c430-0f38-4ef4-a1c6-10b9c80251f3 (15 Nov); upload falafel-winner-tenderloin-RAW.mp4, media dd0e1766-512f-4fb8-b10e-b61f9def8e9f | job 39c6ecd7-4d77-4ea3-8b76-2aec53878363 (14 Nov); upload falafel-winner-shawarma-RAW.mp4, media 31a58e26-9aee-433f-8f03-3294976e0d2e |
+| How the raw take was made | Seedance 2.5 Omni, 14 s, 9:16, 720p, Chef-Ahmad element, @Video1 = fiteat.rima's reel (170e706a), @Image1 = kitchen (66c2248f); prompts/w4-falafel-steak-tarts-ref.txt | the same; prompts/w4-falafel-cups-ref.txt |
+| Raw take, 14.08 s, 720x1280, 24 fps, frames every 0.5 s | sheet-tenderloin-raw.jpg | sheet-shawarma-raw.jpg |
+| Higgsfield media, posted cut put back in order (fallback only) | 0a672b92-94b5-49af-ab8c-cdad9ce13ec6 (10.58 s) | a75c8244-dbd6-4e32-8e7a-fad4cb238fe4 (12.17 s) |
 | Frames every 0.5 s | sheet-tenderloin-cups.jpg | sheet-shawarma-stuffed.jpg |
 
 The files: pulled from the reels on 19 Dec (the API gives no link for reels with licensed music) into the Higgsfield
@@ -72,10 +75,11 @@ crispy falafel», «فلافل وشاورما؟ أيوا / Falafel and shawarma?
 9. **The caption:** «حضّر معي X! 🧆🔥😍 / Make X with me! 🧆🔥😍 / #asmrmukbang #foodie #mukbang #eatwithme
    #asmreating / the book line», 200 characters or fewer.
 10. **The generation runs step by step; the edit makes the loop** (the owner, 19 Dec: «بالتوليد بدنا نولد الفيديو عادي
-    ... نحط فيديو الفلافل كمرجعي زي ما هو ستيب باي ستيب، وبالتعديل بنعمل نفس المرجع اللي عملناه قبل وبعد»). @Video1 is
-    the closer winner put back in cooking order (the step-by-step media above: the making, then the filling; Tenderloin
-    for an open shape, Shawarma for a deep one), copied for its shots, camera, hands, pace and kitchen, never its
-    burned-in text or its filling. The new shape gets a reference image (@Image1), named in the shape block only
-    (PROMPT MISTAKES rule 11). The edit then opens on the baked shapes, plays the filling, then the making, and ends on
-    the sesame that joins frame one. The winners' raw generations replace the step-by-step cuts once found (the
-    Higgsfield history this session reaches ends on 5 Dec 2026).
+    ... نحط فيديو الفلافل كمرجعي زي ما هو ستيب باي ستيب، وبالتعديل بنعمل نفس المرجع اللي عملناه قبل وبعد»; then, sending
+    the raw takes: «هاي الفيديوهات اللي تولدت زي ما هي ... بولد واحد بنفس المرجع هيك»). The winners were generated a
+    month before they were posted (14-15 Nov), as 14 s takes in cooking order that end on his bite. A new reel copies the
+    closer winner's prompt line for line, with the same timings and settings (Chef-Ahmad on, @Image1 = the kitchen), and
+    @Video1 = that winner's RAW take (Tenderloin for an open or long shape, Shawarma for a deep one). Only the shape and
+    the filling change; the new shape gets a reference image (@Image2), named in the FOOD block only. The edit then
+    opens on the baked shapes, plays the filling, then the making, and ends on the sesame that joins frame one; the bite
+    stays out, as in both posted winners.
