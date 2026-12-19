@@ -11,7 +11,8 @@ crinkle way of system-30-days.md), the two winners win: they are the account's o
 | Instagram | instagram.com/reel/Dg4Zm6pNgXP | instagram.com/reel/DhDsSimt3BL |
 | Numbers (18 Dec) | 214,033 views, 7,588 shares, 6,433 saves, skip 34.7%, average watch 9.0 s | 374,973 views, 11,004 shares, 8,217 saves, skip 36.7%, average watch 7.8 s |
 | File | 10.96 s, 1080x1920, 24 fps | 12.49 s, 1080x1920, 24 fps |
-| Higgsfield media (use as @Video1) | 204c18a6-0995-4b62-bfb3-93db531bb19b | a04dd02c-c1b6-4fc8-861d-c32c8f47d09f |
+| Higgsfield media, as posted | 204c18a6-0995-4b62-bfb3-93db531bb19b | a04dd02c-c1b6-4fc8-861d-c32c8f47d09f |
+| Higgsfield media, step by step (use as @Video1) | 0a672b92-94b5-49af-ab8c-cdad9ce13ec6 (10.58 s) | a75c8244-dbd6-4e32-8e7a-fad4cb238fe4 (12.17 s) |
 | Frames every 0.5 s | sheet-tenderloin-cups.jpg | sheet-shawarma-stuffed.jpg |
 
 The files: pulled from the reels on 19 Dec (the API gives no link for reels with licensed music) into the Higgsfield
@@ -70,6 +71,11 @@ crispy falafel», «فلافل وشاورما؟ أيوا / Falafel and shawarma?
    added in the edit, never in the generation.
 9. **The caption:** «حضّر معي X! 🧆🔥😍 / Make X with me! 🧆🔥😍 / #asmrmukbang #foodie #mukbang #eatwithme
    #asmreating / the book line», 200 characters or fewer.
-10. **The prompt:** @Video1 is the closer winner (Tenderloin Cups for an open shape, Shawarma-Stuffed for a deep one),
-    copied for its shots, order, camera, hands, pace and kitchen; its burned-in text and its filling are never copied.
-    The new shape gets a reference image (@Image1), named in the shape block only (PROMPT MISTAKES rule 11).
+10. **The generation runs step by step; the edit makes the loop** (the owner, 19 Dec: «بالتوليد بدنا نولد الفيديو عادي
+    ... نحط فيديو الفلافل كمرجعي زي ما هو ستيب باي ستيب، وبالتعديل بنعمل نفس المرجع اللي عملناه قبل وبعد»). @Video1 is
+    the closer winner put back in cooking order (the step-by-step media above: the making, then the filling; Tenderloin
+    for an open shape, Shawarma for a deep one), copied for its shots, camera, hands, pace and kitchen, never its
+    burned-in text or its filling. The new shape gets a reference image (@Image1), named in the shape block only
+    (PROMPT MISTAKES rule 11). The edit then opens on the baked shapes, plays the filling, then the making, and ends on
+    the sesame that joins frame one. The winners' raw generations replace the step-by-step cuts once found (the
+    Higgsfield history this session reaches ends on 5 Dec 2026).

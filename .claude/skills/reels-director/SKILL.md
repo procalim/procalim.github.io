@@ -15,8 +15,8 @@ Read `content-studio/references/falafel-winners/README.md` before any reel. The 
 views, Shawarma-Stuffed 374,973) are the account's only reels past 30,000 views. Their structure: the finished shape on
 baking paper in frame one with «فلافل بحياتك ما شفتها هيك», the filling (0.5-5.5 s), the making from the processor
 (5.5-10 s), the shaping that loops to frame one; four text lines; black gloves, black marble with gold veins, the
-gold-rim plate. @Video1 in every prompt is the closer winner (Higgsfield media 204c18a6 or a04dd02c), without its
-burned-in text. Where the 30-day system, THE DOOR or the completion engine below differ, the winners win. First prompt
+gold-rim plate. The generation runs step by step, with @Video1 = the closer winner put back in cooking order
+(Higgsfield media 0a672b92 or a75c8244), without its burned-in text; the edit makes the after-then-before loop. Where the 30-day system, THE DOOR or the completion engine below differ, the winners win. First prompt
 on it: `content-studio/prompts/falafel-vip-01-shrimp-boats-ref.txt`.
 
 ## THE 30-DAY SYSTEM (3 Dec 2026 – 1 Jan 2027) comes first
