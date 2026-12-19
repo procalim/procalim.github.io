@@ -1,0 +1,455 @@
+{
+ "book": "Falafel VIP",
+ "recipes": 28,
+ "note": "kcal and protein per serving, calculated from the gram amounts (USDA values)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "shrimp-falafel-boats",
+   "title": {
+    "ar": "قوارب فلافل بالجمبري",
+    "en": "Shrimp Falafel Boats"
+   },
+   "kcal": 560,
+   "protein_g": 43,
+   "serves": 4,
+   "makes": {
+    "ar": "8 قوارب",
+    "en": "8 boats"
+   },
+   "photo": "content-studio/falafel-vip/images/shrimp-falafel-boats.jpg"
+  },
+  {
+   "n": 2,
+   "slug": "giant-stuffed-falafel-shawarma",
+   "title": {
+    "ar": "فلافلة عملاقة محشية شاورما",
+    "en": "Giant Falafel Stuffed with Chicken Shawarma"
+   },
+   "kcal": 485,
+   "protein_g": 43,
+   "serves": 6,
+   "makes": {
+    "ar": "فلافلة وحدة 20 سم، 6 شقف",
+    "en": "One 20 cm falafel, 6 wedges"
+   },
+   "photo": "content-studio/falafel-vip/images/giant-stuffed-falafel-shawarma.jpg"
+  },
+  {
+   "n": 3,
+   "slug": "salmon-falafel-sushi-squares",
+   "title": {
+    "ar": "سوشي فلافل بالسلمون",
+    "en": "Falafel Sushi Squares with Salmon"
+   },
+   "kcal": 485,
+   "protein_g": 34,
+   "serves": 4,
+   "makes": {
+    "ar": "16 مربع (5 سم)",
+    "en": "16 squares (5 cm)"
+   },
+   "photo": "content-studio/falafel-vip/images/salmon-falafel-sushi-squares.jpg"
+  },
+  {
+   "n": 4,
+   "slug": "kibbeh-style-falafel-beef",
+   "title": {
+    "ar": "فلافل محشية لحمة على طريقة الكبة",
+    "en": "Kibbeh-Style Falafel Stuffed with Lean Beef"
+   },
+   "kcal": 560,
+   "protein_g": 41,
+   "serves": 4,
+   "makes": {
+    "ar": "12 حبة",
+    "en": "12 pieces"
+   },
+   "photo": "content-studio/falafel-vip/images/kibbeh-style-falafel-beef.jpg"
+  },
+  {
+   "n": 5,
+   "slug": "fish-tacos-falafel-shells",
+   "title": {
+    "ar": "تاكو فلافل بالسمك",
+    "en": "Fish Tacos in Falafel Shells"
+   },
+   "kcal": 455,
+   "protein_g": 39,
+   "serves": 4,
+   "makes": {
+    "ar": "8 تاكو",
+    "en": "8 tacos"
+   },
+   "photo": "content-studio/falafel-vip/images/fish-tacos-falafel-shells.jpg"
+  },
+  {
+   "n": 6,
+   "slug": "falafel-cups-chicken-caesar",
+   "title": {
+    "ar": "كاسات فلافل بسلطة سيزر الدجاج",
+    "en": "Falafel Cups with Chicken Caesar"
+   },
+   "kcal": 505,
+   "protein_g": 47,
+   "serves": 4,
+   "makes": {
+    "ar": "8 كاسات",
+    "en": "8 cups"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-cups-chicken-caesar.jpg"
+  },
+  {
+   "n": 7,
+   "slug": "falafel-crusted-shrimp",
+   "title": {
+    "ar": "جمبري بقشرة فلافل",
+    "en": "Falafel-Crusted Shrimp"
+   },
+   "kcal": 400,
+   "protein_g": 47,
+   "serves": 4,
+   "makes": {
+    "ar": "24 حبة",
+    "en": "24 pieces"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-crusted-shrimp.jpg"
+  },
+  {
+   "n": 8,
+   "slug": "falafel-waffle-steak-egg",
+   "title": {
+    "ar": "وافل فلافل بالستيك والبيض",
+    "en": "Falafel Waffles with Steak and Egg"
+   },
+   "kcal": 515,
+   "protein_g": 40,
+   "serves": 4,
+   "makes": {
+    "ar": "4 وافل",
+    "en": "4 waffles"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-waffle-steak-egg.jpg"
+  },
+  {
+   "n": 9,
+   "slug": "falafel-nests-eggs-spinach",
+   "title": {
+    "ar": "عش فلافل بالبيض والسبانخ",
+    "en": "Falafel Nests with Eggs and Spinach"
+   },
+   "kcal": 560,
+   "protein_g": 38,
+   "serves": 4,
+   "makes": {
+    "ar": "8 أعشاش",
+    "en": "8 nests"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-nests-eggs-spinach.jpg"
+  },
+  {
+   "n": 10,
+   "slug": "falafel-bowl-tuna-poke",
+   "title": {
+    "ar": "صحن فلافل بيتاكل مع بوكي التونة",
+    "en": "Edible Falafel Bowl with Tuna Poke"
+   },
+   "kcal": 590,
+   "protein_g": 52,
+   "serves": 2,
+   "makes": {
+    "ar": "صحنين",
+    "en": "2 bowls"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-bowl-tuna-poke.jpg"
+  },
+  {
+   "n": 11,
+   "slug": "falafel-tarts-shish-tawook",
+   "title": {
+    "ar": "تارت فلافل بشيش طاووق",
+    "en": "Falafel Tarts with Shish Tawook"
+   },
+   "kcal": 425,
+   "protein_g": 44,
+   "serves": 4,
+   "makes": {
+    "ar": "4 تارتات (10 سم)",
+    "en": "4 tarts (10 cm)"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-tarts-shish-tawook.jpg"
+  },
+  {
+   "n": 12,
+   "slug": "falafel-scotch-eggs",
+   "title": {
+    "ar": "بيض مخبّى بقلب الفلافل",
+    "en": "Falafel Scotch Eggs"
+   },
+   "kcal": 560,
+   "protein_g": 35,
+   "serves": 4,
+   "makes": {
+    "ar": "8 بيضات",
+    "en": "8 eggs"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-scotch-eggs.jpg"
+  },
+  {
+   "n": 13,
+   "slug": "falafel-cones-shrimp-salad",
+   "title": {
+    "ar": "كورنيه فلافل بسلطة الجمبري",
+    "en": "Falafel Cones with Shrimp Salad"
+   },
+   "kcal": 400,
+   "protein_g": 40,
+   "serves": 4,
+   "makes": {
+    "ar": "8 أقماع",
+    "en": "8 cones"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-cones-shrimp-salad.jpg"
+  },
+  {
+   "n": 14,
+   "slug": "chicken-roulade-falafel-heart",
+   "title": {
+    "ar": "صدر دجاج قلبه فلافل",
+    "en": "Chicken Breast with a Falafel Heart"
+   },
+   "kcal": 395,
+   "protein_g": 48,
+   "serves": 4,
+   "makes": {
+    "ar": "4 رولات",
+    "en": "4 rolls"
+   },
+   "photo": "content-studio/falafel-vip/images/chicken-roulade-falafel-heart.jpg"
+  },
+  {
+   "n": 15,
+   "slug": "falafel-kofta-skewers",
+   "title": {
+    "ar": "أسياخ فلافل وكفتة",
+    "en": "Falafel and Kofta Skewers"
+   },
+   "kcal": 475,
+   "protein_g": 41,
+   "serves": 4,
+   "makes": {
+    "ar": "8 أسياخ",
+    "en": "8 skewers"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-kofta-skewers.jpg"
+  },
+  {
+   "n": 16,
+   "slug": "shakshuka-falafel-cups",
+   "title": {
+    "ar": "كاسات فلافل بالشكشوكة",
+    "en": "Shakshuka Falafel Cups"
+   },
+   "kcal": 590,
+   "protein_g": 33,
+   "serves": 3,
+   "makes": {
+    "ar": "6 كاسات كبار",
+    "en": "6 large cups"
+   },
+   "photo": "content-studio/falafel-vip/images/shakshuka-falafel-cups.jpg"
+  },
+  {
+   "n": 17,
+   "slug": "falafel-crusted-white-fish",
+   "title": {
+    "ar": "سمك بقشرة فلافل",
+    "en": "Falafel-Crusted White Fish"
+   },
+   "kcal": 365,
+   "protein_g": 39,
+   "serves": 4,
+   "makes": {
+    "ar": "4 قطع",
+    "en": "4 fillets"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-crusted-white-fish.jpg"
+  },
+  {
+   "n": 18,
+   "slug": "falafel-crust-pizza-chicken",
+   "title": {
+    "ar": "بيتزا قاعدتها فلافل بالدجاج والخضار",
+    "en": "Falafel-Crust Pizza with Chicken and Vegetables"
+   },
+   "kcal": 460,
+   "protein_g": 40,
+   "serves": 4,
+   "makes": {
+    "ar": "بيتزا 26 سم، 8 شقف",
+    "en": "One 26 cm pizza, 8 slices"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-crust-pizza-chicken.jpg"
+  },
+  {
+   "n": 19,
+   "slug": "shrimp-tacos-falafel-shells",
+   "title": {
+    "ar": "تاكو جمبري بقشرة فلافل",
+    "en": "Shrimp Tacos in Falafel Shells"
+   },
+   "kcal": 480,
+   "protein_g": 42,
+   "serves": 4,
+   "makes": {
+    "ar": "8 تاكو",
+    "en": "8 tacos"
+   },
+   "photo": "content-studio/falafel-vip/images/shrimp-tacos-falafel-shells.jpg"
+  },
+  {
+   "n": 20,
+   "slug": "falafel-bun-beef-burger",
+   "title": {
+    "ar": "برغر لحمة خبزه فلافل",
+    "en": "Lean Beef Burger in a Falafel Bun"
+   },
+   "kcal": 425,
+   "protein_g": 39,
+   "serves": 4,
+   "makes": {
+    "ar": "4 برغر",
+    "en": "4 burgers"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-bun-beef-burger.jpg"
+  },
+  {
+   "n": 21,
+   "slug": "falafel-nachos-chicken",
+   "title": {
+    "ar": "ناتشوز فلافل بالدجاج",
+    "en": "Falafel Nachos with Chicken"
+   },
+   "kcal": 485,
+   "protein_g": 44,
+   "serves": 4,
+   "makes": {
+    "ar": "صينية وحدة",
+    "en": "1 tray"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-nachos-chicken.jpg"
+  },
+  {
+   "n": 22,
+   "slug": "falafel-boats-salmon-avocado",
+   "title": {
+    "ar": "قوارب فلافل بالسلمون والأفوكادو",
+    "en": "Falafel Boats with Salmon and Avocado"
+   },
+   "kcal": 550,
+   "protein_g": 37,
+   "serves": 4,
+   "makes": {
+    "ar": "8 قوارب صغار",
+    "en": "8 small boats"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-boats-salmon-avocado.jpg"
+  },
+  {
+   "n": 23,
+   "slug": "falafel-crust-quiche",
+   "title": {
+    "ar": "كيش قاعدته فلافل",
+    "en": "Falafel-Crust Quiche"
+   },
+   "kcal": 410,
+   "protein_g": 35,
+   "serves": 4,
+   "makes": {
+    "ar": "كيش 23 سم، 8 شقف",
+    "en": "One 23 cm quiche, 8 slices"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-crust-quiche.jpg"
+  },
+  {
+   "n": 24,
+   "slug": "zucchini-boats-shrimp-falafel-crust",
+   "title": {
+    "ar": "قوارب كوسا بالجمبري وغطا فلافل",
+    "en": "Courgette Boats with Shrimp and a Falafel Crust"
+   },
+   "kcal": 295,
+   "protein_g": 30,
+   "serves": 4,
+   "makes": {
+    "ar": "8 أنصاف كوسا",
+    "en": "8 courgette halves"
+   },
+   "photo": "content-studio/falafel-vip/images/zucchini-boats-shrimp-falafel-crust.jpg"
+  },
+  {
+   "n": 25,
+   "slug": "falafel-bowl-shawarma-fattoush",
+   "title": {
+    "ar": "صحن فلافل بيتاكل مع فتوش الشاورما",
+    "en": "Edible Falafel Bowl with Shawarma Fattoush"
+   },
+   "kcal": 585,
+   "protein_g": 51,
+   "serves": 2,
+   "makes": {
+    "ar": "صحنين",
+    "en": "2 bowls"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-bowl-shawarma-fattoush.jpg"
+  },
+  {
+   "n": 26,
+   "slug": "peppers-kofta-falafel-lid",
+   "title": {
+    "ar": "فليفلة محشية كفتة بغطا فلافل",
+    "en": "Peppers Stuffed with Kofta under a Falafel Lid"
+   },
+   "kcal": 345,
+   "protein_g": 33,
+   "serves": 4,
+   "makes": {
+    "ar": "8 أنصاف فليفلة",
+    "en": "8 pepper halves"
+   },
+   "photo": "content-studio/falafel-vip/images/peppers-kofta-falafel-lid.jpg"
+  },
+  {
+   "n": 27,
+   "slug": "falafel-crusted-chicken-tenders",
+   "title": {
+    "ar": "تندر دجاج بقشرة فلافل",
+    "en": "Falafel-Crusted Chicken Tenders"
+   },
+   "kcal": 440,
+   "protein_g": 49,
+   "serves": 4,
+   "makes": {
+    "ar": "12 قطعة",
+    "en": "12 tenders"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-crusted-chicken-tenders.jpg"
+  },
+  {
+   "n": 28,
+   "slug": "falafel-flatbread-tuna",
+   "title": {
+    "ar": "رقاقة فلافل بسلطة التونة",
+    "en": "Falafel Flatbreads with Tuna Salad"
+   },
+   "kcal": 350,
+   "protein_g": 35,
+   "serves": 4,
+   "makes": {
+    "ar": "4 رقاقات (18 سم)",
+    "en": "4 flatbreads (18 cm)"
+   },
+   "photo": "content-studio/falafel-vip/images/falafel-flatbread-tuna.jpg"
+  }
+ ]
+}

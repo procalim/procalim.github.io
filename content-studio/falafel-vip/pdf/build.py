@@ -159,8 +159,8 @@ def cover():
 <div class="kicker">The Edible Codex · Bonus Book</div>
 <h1>FALAFEL <b>VIP</b></h1>
 <div class="arh">فلافل VIP</div>
-<div class="sub">{ar('30 وصفة فلافل صحية بالفرن، بأشكال ما حدا عملها')}</div>
-<div class="suben">30 healthy baked falafel recipes, in shapes nobody has made</div>
+<div class="sub">{ar('28 وصفة فلافل صحية بالفرن، بأشكال ما حدا عملها')}</div>
+<div class="suben">28 healthy baked falafel recipes, in shapes nobody has made</div>
 <div class="shapes">قوارب · كاسات · تارت · تاكو · صحون بتنأكل · وافل · سوشي · كورنيه</div>
 <div class="work">{ar('ملف العمل: الوصفة بالغرام، برومت الصورة، وخطة الفيديو لكل وصفة · 18 كانون الأول 2026')}</div>
 <div class="site">ediblecodex.com</div></section>'''
@@ -174,7 +174,7 @@ def index_page():
                     f'<td>{ar(FAM_AR[r["family"]])}</td><td>{ar(PROT_AR[r["protein"]])}</td>'
                     f'<td class="num">{k}</td><td class="num">{p} g</td><td class="num">{page_of(r["n"])}</td></tr>')
     return f'''<section class="page"><div class="inner rtl">
-<h2>الوصفات الثلاثين، بترتيب النشر<small>The 30 recipes, in posting order</small></h2>
+<h2>الوصفات الـ28، بترتيب النشر<small>The 28 recipes, in posting order</small></h2>
 <table class="idx"><tr><th>#</th><th>الوصفة</th><th></th><th>الشكل</th><th>البروتين</th><th>سعرات</th><th>بروتين</th><th>صفحة</th></tr>
 {''.join(rows)}</table>
 <p class="lead" style="font-size:8.6pt;color:var(--muted);margin-top:2.5mm">{ar('السعرات والبروتين للحصة الوحدة، محسوبة من الغرامات بقيم وزارة الزراعة الأمريكية (USDA). كلها 600 سعرة أو أقل، و25 غ بروتين أو أكتر.')}</p>
@@ -232,11 +232,11 @@ def base_pages():
     st_en = ''.join(f'<li>{e(s)}</li>' for s in V.BASE['steps_en'])
     k, p, fi = V.PER_G[0] * 100, V.PER_G[1] * 100, V.PER_G[4] * 100
     nut_ar = (f'<div class="nut"><div><b>{round(k)}</b><span>سعرة / ١٠٠ غ</span></div><div><b>{p:.1f}</b><span>بروتين غ</span></div>'
-              f'<div><b>{fi:.1f}</b><span>ألياف غ</span></div><div><b>{round(V.PER_G[3]*100)}</b><span>دهون غ</span></div>'
-              f'<div><b>{round(V.PER_G[2]*100)}</b><span>كربوهيدرات غ</span></div></div>')
+              f'<div><b>{fi:.1f}</b><span>ألياف غ</span></div><div><b>{round(V.PER_G[2]*100)}</b><span>دهون غ</span></div>'
+              f'<div><b>{round(V.PER_G[3]*100)}</b><span>كربوهيدرات غ</span></div></div>')
     nut_en = (f'<div class="nut ltr"><div><b>{round(k)}</b><span>kcal / 100 g</span></div><div><b>{p:.1f}</b><span>protein g</span></div>'
-              f'<div><b>{fi:.1f}</b><span>fibre g</span></div><div><b>{round(V.PER_G[3]*100)}</b><span>fat g</span></div>'
-              f'<div><b>{round(V.PER_G[2]*100)}</b><span>carbs g</span></div></div>')
+              f'<div><b>{fi:.1f}</b><span>fibre g</span></div><div><b>{round(V.PER_G[2]*100)}</b><span>fat g</span></div>'
+              f'<div><b>{round(V.PER_G[3]*100)}</b><span>carbs g</span></div></div>')
     a = f'''<section class="page rtl" dir="rtl"><header class="rh"><div class="num">الأساس</div><h2>{ar(V.BASE["ar"])}</h2>
 <div class="alt">{e(V.BASE["en"])}</div><div class="meta">{ar(V.BASE["makes_ar"])}</div></header>{nut_ar}
 <div class="body"><div class="ing"><h3>المكوّنات</h3><ul>{ing_ar}</ul></div><div class="steps"><h3>الطريقة</h3><ol>{st_ar}</ol>
@@ -284,17 +284,17 @@ def recipe_pages(r):
 
 
 def last_page():
-    n = FIRST + 60
+    n = FIRST + 2 * len(V.R)
     return f'''<section class="page"><div class="inner rtl">
 <h2>صورة الغلاف والخطوة الجاية<small>The cover image and what comes next</small></h2>
 <div class="boxes">
 <div class="box wide ltr" style="direction:ltr;text-align:left;font-family:Inter;font-size:8.6pt;line-height:1.55"><h3 style="font-family:Inter;font-size:9pt;letter-spacing:.12em;text-transform:uppercase">Cover prompt · Nano Banana Pro · 4:5 · 2K</h3>{e(V.COVER_PROMPT)}</div>
 <div class="box wide"><h3>بالترتيب</h3><ul>
-<li>{ar('1. ولّد الـ30 صورة والغلاف على نانو بنانا برو (4:5، 2K)، وارفعهم على هيجسفيلد أو ابعتهم هون.')}</li>
+<li>{ar('1. الصور: الـ28 صورة والغلاف جاهزين، من نانو بنانا برو.')}</li>
 <li>{ar('2. افحص كل صورة: ولا قنينة أو كاسة ممكن تنقرا مشروب، والفلافل خضرا من جوّا وذهبية من برّا.')}</li>
 <li>{ar('3. جرّب الوصفات بمطبخك، وقلّي أي تعديل بالكمية أو الوقت.')}</li>
 <li>{ar('4. ببني كتاب Falafel VIP للمشترين بالصور (بدون البرومتات وخطة الفيديو).')}</li>
-<li>{ar('5. الموقع: الكتاب بملف التحميل مع الكتاب الأساسي، وعلى الواجهة: «احصل على 30 وصفة فلافل صحية VIP»، وكلمة PDF واضحة.')}</li>
+<li>{ar('5. الموقع: الكتاب بملف التحميل مع الكتاب الأساسي، وعلى الواجهة: «احصل على 28 وصفة فلافل صحية VIP»، وكلمة PDF واضحة.')}</li>
 <li>{ar('6. الفيديوهات: واحد باليوم بالترتيب، أولهم الليلة (الوصفة 1).')}</li></ul></div>
 </div></div>{folio(n)}</section>'''
 

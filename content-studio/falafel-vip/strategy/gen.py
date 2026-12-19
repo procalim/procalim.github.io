@@ -17,7 +17,7 @@ def cards():
 <p class="cap"><span>الكابشن</span>حضّر معي {e(r['ar'])}! 🧆🔥😍<br><bdi dir="ltr">Make {e(r['en'])} with me! 🧆🔥😍</bdi></p></article>''')
     return '\n'.join(out)
 page = f'''<title>استراتيجية الفلافل</title>
-<meta name="claude:search" content="صفحة استراتيجية محتوى بالعربي لحساب طبخ: تحليل ريلزين فلافل نجحوا وأرقامهم، قاعدة تصوير ثابتة من ٨ لقطات، و٣٠ فكرة فيديو فلافل بأشكال جديدة مع الخطوات والكابشن وترتيب النشر. بطاقات على خلفية لون الطحينة وصورتين للفلافل. خطة محتوى، تقويم نشر، بنك أفكار ريلز.">
+<meta name="claude:search" content="صفحة استراتيجية محتوى بالعربي لحساب طبخ: تحليل ريلزين فلافل نجحوا وأرقامهم، قاعدة تصوير ثابتة من ٨ لقطات، و٢٨ فكرة فيديو فلافل بأشكال جديدة مع الخطوات والكابشن وترتيب النشر. بطاقات على خلفية لون الطحينة وصورتين للفلافل. خطة محتوى، تقويم نشر، بنك أفكار ريلز.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
@@ -70,9 +70,9 @@ pre{{unicode-bidi:plaintext;background:var(--card);border:1px solid var(--line);
 <div dir="rtl" lang="ar">
 <section class="band hero" style="margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)"><div class="wrap">
 <div><h1>ريلزين فلافل جابوا ٥٨٩ ألف مشاهدة بأسبوع، والباقي ما وصل ٢٧ ألف</h1>
-<p class="lead">الفلافل هي الصيغة. الخطة: ٣٠ فيديو فلافل جاي بنفس الطريقة، كل واحد بشكل جديد، وكل وصفاتهم بكتاب Falafel VIP هدية مع الكتاب.</p>
+<p class="lead">الفلافل هي الصيغة. الخطة: ٢٨ فيديو فلافل جاي بنفس الطريقة، كل واحد بشكل جديد، وكل وصفاتهم بكتاب Falafel VIP هدية مع الكتاب.</p>
 <div class="figs"><div><b>٥٨٩,٠٠٦</b><span>مشاهدة</span></div><div><b>١٨,٥٩٢</b><span>شير</span></div><div><b>١٤,٦٥٠</b><span>حفظ</span></div><div><b>٢,٦٤٨</b><span>متابع جديد</span></div><div><b>١٠</b><span>مبيعات</span></div></div>
-<nav class="scroll"><a href="#why">ليش نجحت</a><a href="#rule">القاعدة</a><a href="#ideas">الـ٣٠ فكرة</a><a href="#next">الجاي</a></nav></div>
+<nav class="scroll"><a href="#why">ليش نجحت</a><a href="#rule">القاعدة</a><a href="#ideas">الـ٢٨ فكرة</a><a href="#next">الجاي</a></nav></div>
 <div class="pics"><figure><img src="{b64('shawarma.jpg')}" alt="كاسات فلافل محشية شاورما دجاج"><figcaption><b>فلافل محشية بشاورما الدجاج</b>١٧ ديسمبر، ٨:٢٤ المسا: ٣٧٤,٩٧٣ مشاهدة، ١١,٠٠٤ شير، ٨,٢١٧ حفظ</figcaption></figure>
 <figure><img src="{b64('tender.jpg')}" alt="كاسة فلافل بالحمص"><figcaption><b>كاسات فلافل التندرلوين</b>١٣ ديسمبر، ١١ الصبح: ٢١٤,٠٣٣ مشاهدة، ٧,٥٨٨ شير، ٦,٤٣٣ حفظ</figcaption></figure></div>
 </div></section>
@@ -110,12 +110,12 @@ Make [dish name] with me! 🧆🔥😍
 كل وصفات الفلافل بكتاب Falafel VIP، هدية مع كتابي، بالرابط بالبايو 📖🔗
 All falafel recipes in Falafel VIP, free with my cookbook. Link in bio 📖🔗</pre>
 </div></section>
-<section class="band" id="ideas"><div class="wrap"><h2>الـ٣٠ فكرة بترتيب النشر</h2>
+<section class="band" id="ideas"><div class="wrap"><h2>الـ٢٨ فكرة بترتيب النشر</h2>
 <p style="color:var(--mut);margin:-8px 0 18px">كلها بالفرن، حلال، ٦٠٠ سعرة أو أقل و٢٥ غ بروتين أو أكتر للحصة. العلامة من ١٠ حسب مختبر الأفكار. وصفاتها بالغرام بكتاب Falafel VIP.</p>
 <div class="ideas">{cards()}</div></div></section>
 <section class="band next" id="next" style="background:var(--card)"><div class="wrap"><h2>الجاي</h2><ol>
-<li><b>الصور:</b> ٣٠ برومت جاهزين لنانو بنانا، واحد لكل وصفة، بنفس شكل الرابحين.</li>
-<li><b>كتاب Falafel VIP:</b> العجينة الأساسية، الألوان الثلاثة، و٣٠ وصفة بالعربي والإنجليزي، مع السعرات والبروتين التقديرية.</li>
+<li><b>الصور:</b> ٢٨ صورة جاهزة من نانو بنانا، واحد لكل وصفة، بنفس شكل الرابحين.</li>
+<li><b>كتاب Falafel VIP:</b> العجينة الأساسية، الألوان الثلاثة، و٢٨ وصفة بالعربي والإنجليزي، مع السعرات والبروتين التقديرية.</li>
 <li><b>الموقع:</b> Falafel VIP هدية مع الكتاب على الواجهة، تقليب صفحات الكتاب، وكلمة PDF واضحة.</li>
 <li><b>الفيديوهات:</b> نبلش من الفكرة ١ و٢، وبرومت الفيديو لكل وحدة على مرجع ريما.</li></ol></div></section>
 </div>'''

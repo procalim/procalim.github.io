@@ -1159,6 +1159,15 @@ add(n=30, slug='kofta-falafel-heart-tahini', ar='كفتة قلبها فلافل 
           'inside the juicy beef, a surprise colour against the cream sauce.'))
 
 
+# The owner, 19 Dec: «2 الباقيات نانو بنانا. وقف بطلت اقدر اولد، خلص امشي على 28 وصفة». No image for 13 (salmon tarts)
+# or 30 (kofta with a falafel heart), so both wait in SPARE and the other 28 are numbered 1-28 in the same order.
+SPARE = [r for r in R if r['n'] in (13, 30)]
+R = [r for r in R if r['n'] not in (13, 30)]
+for _i, _r in enumerate(R, 1):
+    _r['was'] = _r['n']
+    _r['n'] = _i
+
+
 # ---------- calculations ----------
 def _sum(items):
     t = [0.0] * 5
@@ -1199,8 +1208,8 @@ ORDER = [r['n'] for r in R]
 
 
 def check():
-    assert [r['n'] for r in R] == list(range(1, 31)), 'numbers'
-    assert len({r['slug'] for r in R}) == 30
+    assert [r['n'] for r in R] == list(range(1, len(R) + 1)), 'numbers'
+    assert len({r['slug'] for r in R}) == len(R) == 28
     for a, b in zip(R, R[1:]):
         assert a['protein'] != b['protein'], (a['n'], 'protein twice')
         assert a['family'] != b['family'], (a['n'], 'shape twice')
