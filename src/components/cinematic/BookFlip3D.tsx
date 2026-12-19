@@ -11,6 +11,7 @@ import { recipePhoto, recipes, recipeText, type Recipe } from "@/data/recipes";
 import { clamp01, easeOut, prefersReducedMotion, useScrollProgress } from "@/hooks/use-scroll-progress";
 import { falafel, type FalafelRecipe } from "@/data/offer";
 import { useOfferOpen } from "@/hooks/use-offer";
+import { OfferCountdown } from "@/components/FalafelOffer";
 
 /**
  * The book, in three dimensions, turned by the reader's own scroll.
@@ -386,9 +387,19 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
               </span>
             </span>
           </Heading>
-          {/* The way to buy, there from the first second, not only after the
-              last page; it steps aside with the headline as the cover opens. */}
-          {flagship && <BuyButton product={flagship} withPrice className="mt-4 min-h-[44px] px-6 py-2.5 text-[12px]" />}
+          {/* The time left on the Falafel VIP offer and the way to buy, both
+              there from the first second (not only after the last page),
+              between the headline and the book; side by side on wide screens
+              so the book keeps its room. They step aside with the headline as
+              the cover opens. */}
+          <div className="mt-3 flex flex-col items-center gap-2.5 lg:mt-4 lg:flex-row lg:justify-center lg:gap-4">
+            {bonus && (
+              <p className="rounded-full border border-gold/50 bg-black/60 px-3.5 py-1.5 text-[12px] text-ivory backdrop-blur-sm">
+                <OfferCountdown className="[&_bdi]:text-gold" compact />
+              </p>
+            )}
+            {flagship && <BuyButton product={flagship} withPrice className="min-h-[44px] px-6 py-2.5 text-[12px]" />}
+          </div>
         </div>
 
         {/* The book */}
