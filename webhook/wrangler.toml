@@ -21,6 +21,10 @@ workers_dev = true
 EMAIL_FROM = "The Edible Codex <hello@ediblecodex.com>"
 # Days between the thank-you email and the review request.
 REVIEW_DELAY_DAYS = "4"
+# Falafel VIP, the bonus book, comes with books paid before this moment
+# (UTC). The same moment as OFFER_ENDS in src/data/offer.ts, which the site
+# counts down to; a test keeps the two equal. هدية فلافل VIP حتى هذه اللحظة.
+BONUS_ENDS = "2026-12-20T13:00:00Z"
 
 # Remembers which payments were emailed (so a retried webhook sends nothing
 # twice) and holds review emails until they are due.

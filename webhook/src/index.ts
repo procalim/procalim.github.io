@@ -35,6 +35,8 @@ export interface Env {
   EMAIL_FROM: string;
   EMAIL_REPLY_TO?: string;
   REVIEW_DELAY_DAYS?: string;
+  /** When Falafel VIP stops coming with the book (ISO time); see ./downloads. */
+  BONUS_ENDS?: string;
   /** Tests only: send to a local stand-in instead of Resend. */
   RESEND_API_URL?: string;
 }

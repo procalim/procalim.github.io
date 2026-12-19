@@ -55,5 +55,20 @@ for (const [slug, was] of Object.entries(built ?? {})) {
   }
 }
 
-console.log(changed ? "new reviews: rebuilding the site" : "no new reviews");
+/* The Falafel VIP offer has ended, but the pages Google reads still show it:
+   rebuild once, so they drop it (src/data/offer.ts). The site itself hides
+   the offer in the browser at the very second it ends.
+   انتهى عرض فلافل VIP والصفحات المبنية ما زالت تذكره: يُعاد البناء مرة. */
+try {
+  const offer = await get(`${site}/offer-stamp.json?t=${Date.now()}`);
+  if (offer?.shown && Date.now() >= Date.parse(offer.ends)) {
+    console.log(`the Falafel VIP offer ended at ${offer.ends}: rebuilding without it`);
+    changed = true;
+  }
+} catch (error) {
+  // No stamp (a build from before the offer) or the site is unreachable for a moment.
+  if (error.status !== 404) console.log(`offer stamp: ${error.message}`);
+}
+
+console.log(changed ? "rebuilding the site" : "no new reviews");
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);

@@ -22,6 +22,12 @@
  * email, which only the buyer has. Each link works
  * for 30 days after the payment and for 10 downloads per edition, so a link
  * posted somewhere cannot give the book away for long.
+ *
+ * Falafel VIP, a free bonus book, comes with every cookbook paid before
+ * BONUS_ENDS: two more files of the same product, handed out with the
+ * book's links. A payment made after that time gets the book alone, and a
+ * bonus link is refused for it even though its signature is good.
+ * كتاب فلافل VIP هدية مع كل كتاب مدفوع قبل BONUS_ENDS، وبعدها الكتاب وحده.
  * Whop يستلم الدفع فقط، والمشتري يحمّل الكتاب من الموقع مباشرة.
  * الرابط موقّع لكل دفعة، يعمل ٣٠ يوماً ولعشر تحميلات لكل نسخة.
  * صفحة الشكر تعطي الروابط لمتصفح المشتري وحده؛ من يفتح رابطها المنسوخ يُحال إلى الإيميل.
@@ -32,10 +38,14 @@ export interface DownloadsEnv {
   ORDERS: KVNamespace;
   /** Keys the link signatures. The Resend key is secret already, so no new secret is needed. */
   EMAIL_API_KEY: string;
+  /** When Falafel VIP stops coming with the book, as an ISO time. Unset or invalid: no bonus. */
+  BONUS_ENDS?: string;
 }
 
-export type Edition = "ar" | "en";
-export const EDITIONS: readonly Edition[] = ["ar", "en"];
+export type Edition = "ar" | "en" | "falafel-ar" | "falafel-en";
+export const EDITIONS: readonly Edition[] = ["ar", "en", "falafel-ar", "falafel-en"];
+/** The Falafel VIP files, given only with books paid before BONUS_ENDS. */
+export const BONUS: readonly Edition[] = ["falafel-ar", "falafel-en"];
 export type Links = Partial<Record<Edition, string>>;
 
 /** `claim` marks the browser the thank-you page handed the links to. */
@@ -78,11 +88,23 @@ export const recordPaid = (env: DownloadsEnv, payment: string, product: string) 
     expirationTtl: KEEP,
   });
 
-/** The signed links for one payment, for the editions that are uploaded. */
-export const downloadLinks = async (env: DownloadsEnv, payment: string, product: string): Promise<Links> => {
+/** Whether a book paid at `at` comes with Falafel VIP. */
+export const withBonus = (env: DownloadsEnv, at: string) => {
+  const ends = Date.parse(env.BONUS_ENDS ?? "");
+  return Number.isFinite(ends) && Date.parse(at) < ends;
+};
+
+/**
+ * The signed links for one payment, for the editions that are uploaded.
+ * `at` is when it was paid; left out, it is read from the payment's record.
+ */
+export const downloadLinks = async (env: DownloadsEnv, payment: string, product: string, at?: string): Promise<Links> => {
   const sig = await sign(env, payment);
+  const paidAt = at ?? (await env.ORDERS.get<Paid>(paidKey(payment), "json"))?.at ?? new Date().toISOString();
+  const bonus = withBonus(env, paidAt);
   const links: Links = {};
   for (const lang of EDITIONS) {
+    if (BONUS.includes(lang) && !bonus) continue;
     if (await env.ORDERS.get(bookKey(product, lang))) {
       links[lang] = `${SITE}/api/download/file?payment=${payment}&lang=${lang}&sig=${sig}`;
     }
@@ -124,7 +146,7 @@ export const handleDownloads = async (request: Request, env: DownloadsEnv, ctx: 
       await env.ORDERS.put(paidKey(payment), JSON.stringify({ ...paid, claim } satisfies Paid), { expirationTtl: KEEP });
       extra["set-cookie"] = `${cookie}=${claim}; Path=/api/download; Max-Age=86400; Secure; HttpOnly; SameSite=Lax`;
     }
-    const files = await downloadLinks(env, payment, paid.product);
+    const files = await downloadLinks(env, payment, paid.product, paid.at);
     return json(Object.keys(files).length ? { status: "ready", files } : { status: "unavailable" }, 200, extra);
   }
 
@@ -136,6 +158,9 @@ export const handleDownloads = async (request: Request, env: DownloadsEnv, ctx: 
   const paid = await env.ORDERS.get<Paid>(paidKey(payment), "json");
   if (!paid || age(paid) > LINK_DAYS * DAY) {
     return page("انتهى الرابط", "<h1>⏰ انتهت صلاحية الرابط</h1><p>روابط التحميل تعمل ٣٠ يوماً بعد الشراء. راسلنا ونرسل لك نسختك من جديد.</p><p dir=\"ltr\">Download links work for 30 days after purchase. Message us and we'll send your copy again.</p>", 410);
+  }
+  if (BONUS.includes(lang) && !withBonus(env, paid.at)) {
+    return page("غير متاح", "<h1>🔒 هذا الملف ليس ضمن طلبك</h1><p>كتاب فلافل VIP كان هدية مع الطلبات قبل انتهاء العرض. كتابك نفسه يتحمّل من الأزرار في إيميل الشكر.</p><p dir=\"ltr\">Falafel VIP came free with orders placed before the offer ended. Your book downloads from the buttons in your thank-you email.</p>", 403);
   }
   const manifest = await env.ORDERS.get<Manifest>(bookKey(paid.product, lang), "json");
   if (!manifest) {

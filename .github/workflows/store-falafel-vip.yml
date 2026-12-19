@@ -1,0 +1,70 @@
+name: Store Falafel VIP for buyers
+
+# Runs once, when this file reaches main: copies the two Falafel VIP PDFs
+# into the Worker's private ORDERS store, next to the book, so every buyer
+# downloads them after paying exactly like the book (webhook/src/downloads.ts).
+# The PDFs are read from the branch they were made on and checked against
+# their fingerprints; they never go on the site.
+# ينسخ ملفّي فلافل VIP إلى مخزن الكتاب الخاص، فيحمّلهما المشتري بعد الدفع مثل الكتاب.
+#
+# A later version of the files is uploaded from /api/books, like the book.
+#
+# Repository secrets it reads: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/store-falafel-vip.yml"]
+
+concurrency:
+  group: store-falafel-vip
+  cancel-in-progress: false
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: webhook
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: webhook/package-lock.json
+
+      - run: npm ci
+
+      - name: Take the PDFs from their branch, exactly as approved
+        run: |
+          git fetch --depth=1 origin claude/professional-website-visual-identity-66xerw
+          mkdir -p "$RUNNER_TEMP/falafel"
+          git show FETCH_HEAD:content-studio/falafel-vip/book/Falafel-VIP-AR.pdf > "$RUNNER_TEMP/falafel/ar.pdf"
+          git show FETCH_HEAD:content-studio/falafel-vip/book/Falafel-VIP-EN.pdf > "$RUNNER_TEMP/falafel/en.pdf"
+          cd "$RUNNER_TEMP/falafel"
+          sha256sum -c - <<'SUMS'
+          95aa3169ae5bb5a121c8b15ca136e57a34847f648d06ce688ae944d9e6001caf  ar.pdf
+          6989c28f4b2f7509270126402eb5c526f907fbab3ce6257740ef9b7c60efe1a9  en.pdf
+          SUMS
+
+      - name: Find the ORDERS store
+        run: |
+          npx wrangler kv namespace list > kv.json
+          ID=$(node -e '
+            const s=require("fs").readFileSync("kv.json","utf8");
+            const at=s.indexOf("[");
+            if (at<0) { console.error(s); process.exit(1); }
+            const hit=JSON.parse(s.slice(at)).find(n=>n.title==="edible-codex-orders");
+            process.stdout.write(hit?hit.id:"");')
+          test -n "$ID" || { echo "::error::The ORDERS store does not exist yet; deploy the Worker first."; exit 1; }
+          echo "ORDERS_ID=$ID" >> "$GITHUB_ENV"
+
+      - name: Store both files next to the book
+        run: bash scripts/store-falafel-vip.sh "$RUNNER_TEMP/falafel/ar.pdf" "$RUNNER_TEMP/falafel/en.pdf" --namespace-id "$ORDERS_ID" --remote

@@ -13,6 +13,10 @@ import BuyButton from "@/components/BuyButton";
 import BookGuide from "@/components/BookGuide";
 import CodexFooter from "@/components/CodexFooter";
 import ProductReviews from "@/components/ProductReviews";
+import FalafelOffer, { OfferCountdown } from "@/components/FalafelOffer";
+import PdfLabel from "@/components/PdfLabel";
+import { falafel } from "@/data/offer";
+import { useOfferOpen } from "@/hooks/use-offer";
 import RatingBadge from "@/components/RatingBadge";
 import { useProductReviews } from "@/lib/reviews";
 import { faqs, getProduct, products } from "@/data/products";
@@ -25,6 +29,7 @@ const THUMB_COLS: Record<number, string> = {
   4: "grid-cols-4",
   5: "grid-cols-5",
   6: "grid-cols-3 sm:grid-cols-6",
+  7: "grid-cols-4 sm:grid-cols-7",
 };
 
 type Props = {
@@ -48,6 +53,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
       : catalogued;
   const [active, setActive] = useState(0);
   const [reviews, setReviews] = useProductReviews(slug ?? "");
+  const offerOn = useOfferOpen();
 
   useEffect(() => {
     setActive(0);
@@ -77,6 +83,12 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
   const onWhop = Boolean(whopUrl) && !viaDigistore;
   const isFree = product.price === 0;
   const related = viaDigistore ? [] : products.filter((p) => p.slug !== product.slug);
+  // Falafel VIP comes with the book bought here, while the offer lasts. The
+  // Digistore24 page delivers Digistore's own file, so it never promises it.
+  // الهدية مع الشراء من الموقع فقط، وصفحة Digistore24 لا تَعِد بها.
+  const bonus = offerOn && product.directDownload === true && !viaDigistore;
+  const features = product.features.filter((feature) => feature !== falafel.feature || bonus);
+  const gallery = bonus ? [L(falafel.offerImage), ...product.gallery] : product.gallery;
 
   // The book's own page leads with the words people search for ("cookbook
   // PDF"): the same line Google shows, so the two never disagree.
@@ -97,7 +109,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
             { name: heading, path: localePath(`/shop/${product.slug}`, lang) },
           ],
           name: heading,
-          description: L(product.description),
+          description: bonus ? `${L(product.description)} ${L(falafel.description)}` : L(product.description),
           image: product.image,
           slug: product.slug,
           price: product.price,
@@ -134,10 +146,11 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
           <div>
             <div className="relative overflow-hidden rounded-sm border border-gold/20 bg-navy-800">
               <img
-                src={product.gallery[active]}
+                src={gallery[active] ?? gallery[0]}
                 alt={L(product.title)}
                 style={{ objectPosition: product.focus ?? "center" }}
-                className="aspect-[4/5] w-full object-cover"
+                // The square offer image is shown whole, its words uncut.
+                className={`aspect-[4/5] w-full ${gallery[active] === L(falafel.offerImage) ? "bg-[#0b0b0b] object-contain" : "object-cover"}`}
                 fetchPriority="high"
               />
               {savePct > 0 && (
@@ -147,9 +160,9 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
               )}
             </div>
 
-            {product.gallery.length > 1 && (
-              <div className={`mt-4 grid gap-3 ${THUMB_COLS[product.gallery.length] ?? "grid-cols-4"}`}>
-                {product.gallery.map((image, i) => (
+            {gallery.length > 1 && (
+              <div className={`mt-4 grid gap-3 ${THUMB_COLS[gallery.length] ?? "grid-cols-4"}`}>
+                {gallery.map((image, i) => (
                   <button
                     key={image + i}
                     type="button"
@@ -198,7 +211,18 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
                   {formatPrice(compareAt, lang, site.currency.symbol)}
                 </span>
               )}
+              {!isFree && <PdfLabel className="self-center" />}
             </div>
+
+            {bonus && (
+              <a
+                href="#falafel-vip"
+                className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-sm border border-gold/40 bg-gold/10 px-4 py-3 text-[13px] text-ivory transition-colors hover:border-gold"
+              >
+                <span className="font-semibold text-gold">🎁 {L(falafel.feature)}</span>
+                <OfferCountdown compact className="text-ivory/80" />
+              </a>
+            )}
 
             <p className="mt-6 text-[15px] leading-relaxed text-ivory/80">{L(product.description)}</p>
 
@@ -251,7 +275,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
             <div className="mt-9 rounded-sm border border-gold/25 bg-ink p-7">
               <h2 className="text-[11px] font-semibold uppercase tracking-luxe text-gold">{t("product.includes")}</h2>
               <ul className="mt-5 space-y-3">
-                {product.features.map((feature) => (
+                {features.map((feature) => (
                   <li key={L(feature)} className="flex items-start gap-3 text-[14px] text-ivory/85">
                     <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold/15 text-gold">
                       <Check className="h-3 w-3" />
@@ -311,6 +335,9 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
             : "Payment is processed by Digistore24.com · 60-day money-back guarantee"}
         />
       )}
+
+      {/* Falafel VIP, the free bonus book, while the offer is on. */}
+      {bonus && <FalafelOffer product={product} />}
 
       {/* The book explained several ways, each under a searched phrase.
           الكتاب مشروحاً بأكثر من طريقة. */}

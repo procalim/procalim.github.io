@@ -13,6 +13,7 @@ import BuyButton from "@/components/BuyButton";
 import { bookPages, brandImages, site } from "@/data/site";
 import PlateStory from "@/components/cinematic/PlateStory";
 import BookFlip3D from "@/components/cinematic/BookFlip3D";
+import FalafelOffer from "@/components/FalafelOffer";
 import ChipsFilm from "@/components/cinematic/ChipsFilm";
 import Deferred from "@/components/Deferred";
 import GoldBand from "@/components/cinematic/GoldBand";
@@ -44,6 +45,9 @@ const HomePage = () => {
 
       {/* ── HERO · the book in 3D, opened and turned by the scroll ── */}
       <BookFlip3D headingLevel="h1" />
+
+      {/* ── FALAFEL VIP · the free bonus book, while the offer is on ── */}
+      <FalafelOffer product={flagship} />
 
       {/* ── READERS · their stars and words, live, right under the book ── */}
       <HomeReviews product={flagship.slug} />

@@ -4,6 +4,10 @@ import BuyButton from "@/components/BuyButton";
 import { site } from "@/data/site";
 import type { Product } from "@/data/products";
 import RatingBadge from "@/components/RatingBadge";
+import PdfLabel from "@/components/PdfLabel";
+import Picture from "@/components/Picture";
+import { falafel } from "@/data/offer";
+import { useOfferOpen } from "@/hooks/use-offer";
 import { useProductReviews } from "@/lib/reviews";
 
 const ProductCard = ({ product }: { product: Product }) => {
@@ -11,6 +15,8 @@ const ProductCard = ({ product }: { product: Product }) => {
   const [reviews] = useProductReviews(product.slug);
 
   const isFree = product.price === 0;
+  // While the Falafel VIP offer is on, the card shows the offer: both books and the price.
+  const offer = useOfferOpen() && product.directDownload === true;
 
   const badgeLabel =
     product.badge === "bestseller"
@@ -28,16 +34,28 @@ const ProductCard = ({ product }: { product: Product }) => {
   return (
     <article className="card-luxe group flex h-full flex-col">
       <Link to={`/shop/${product.slug}/`} className="relative block overflow-hidden bg-navy-800">
-        <img
-          src={product.image}
-          alt={L(product.title)}
-          loading="lazy"
-          style={{ objectPosition: product.focus ?? "center" }}
-          className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
+        {offer ? (
+          <Picture
+            src={L(falafel.offerImage)}
+            alt={`${L(product.title)} + Falafel VIP`}
+            loading="lazy"
+            width={960}
+            height={960}
+            className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+        ) : (
+          <img
+            src={product.image}
+            alt={L(product.title)}
+            loading="lazy"
+            style={{ objectPosition: product.focus ?? "center" }}
+            className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+        )}
         <div className="pointer-events-none absolute inset-0 bg-ink-fade opacity-60" />
 
-        {badgeLabel && (
+        {/* The offer image carries its own "free" tag. */}
+        {badgeLabel && !offer && (
           <span className="absolute top-4 start-4 rounded-sm bg-gold-gradient px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink">
             {badgeLabel}
           </span>
@@ -67,6 +85,7 @@ const ProductCard = ({ product }: { product: Product }) => {
               {formatPrice(product.compareAt, lang, site.currency.symbol)}
             </span>
           )}
+          {!isFree && <PdfLabel className="self-center" />}
         </div>
 
         <BuyButton product={product} className="mt-5 w-full" />

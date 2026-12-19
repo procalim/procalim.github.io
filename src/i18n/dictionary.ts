@@ -46,6 +46,12 @@ export const dictionary = {
   "flip.counter": { ar: "وصفة من داخل الكتاب", en: "recipes from inside the book" },
   "flip.serves": { ar: "لـ", en: "Serves" },
   "flip.end.title": { ar: "وصفة أخرى بانتظارك في الكتاب", en: "more recipes waiting inside the book" },
+  "flip.falafel.eyebrow": { ar: "فلافل VIP · هدية مع الكتاب", en: "Falafel VIP · free with the book" },
+  "flip.falafel.intro": { ar: "28 وصفة فلافل صحية بالفرن", en: "28 healthy baked falafel recipes" },
+  "flip.falafel.kcal": { ar: "سعرة", en: "kcal" },
+  "flip.falafel.protein": { ar: "غ بروتين", en: "g protein" },
+  "flip.falafel.perServing": { ar: "للحصة الواحدة", en: "per serving" },
+  "flip.falafel.end": { ar: "وصفة فلافل صحية بالفرن", en: "healthy baked falafel recipes" },
   "flip.end.body": {
     ar: "هذه ٢٨ وصفة فقط. الكتاب كاملاً: ٣٩٥ وصفة و٢٧ صفحة من علم المطبخ، في أكثر من ٤٤٠ صفحة، بتحميل فوري.",
     en: "That was just 28. The full book: 395 recipes and 27 pages of kitchen science, over 440 pages, instant download.",
@@ -135,13 +141,20 @@ export const dictionary = {
   },
 
   /* ── Home · the book reveal ── */
+  // The line over the 3D book. While the Falafel VIP offer is on, the gold
+  // half names the bonus; when it ends, it goes back to "in your pocket".
+  // سطر العنوان فوق الكتاب؛ بعد انتهاء العرض يرجع النصف الذهبي إلى «في جيبك».
   "reveal.line1": {
-    ar: "مطبخ محترف",
-    en: "A Pro Kitchen",
+    ar: "كتاب PDF بـ395 وصفة",
+    en: "A 395-recipe PDF cookbook",
   },
   "reveal.line2": {
+    ar: "+ فلافل VIP الصحي",
+    en: "+ healthy Falafel VIP",
+  },
+  "reveal.line2.after": {
     ar: "في جيبك",
-    en: "In Your Pocket",
+    en: "in your pocket",
   },
   "reveal.body": {
     ar: "٣٩٥ وصفة في أكثر من ٤٤٠ صفحة — لكل طبق صورته ومقاديره وملاحظة الشيف، و٢٧ صفحة من علم المطبخ تشرح لماذا ينجح. افتحه على جوالك وأنت أمام الموقد، وابدأ الليلة.",
@@ -527,6 +540,10 @@ export const dictionary = {
   },
   "done.dl.ar": { ar: "حمّل الكتاب بالعربي", en: "Download the Arabic edition" },
   "done.dl.en": { ar: "حمّل النسخة الإنجليزية", en: "Download in English" },
+  // Falafel VIP, the bonus book, when it came with the order. كتاب الهدية.
+  "done.dl.falafel.title": { ar: "🎁 هديتك مع الكتاب: Falafel VIP", en: "🎁 Your gift with the book: Falafel VIP" },
+  "done.dl.falafel-ar": { ar: "تحميل فلافل VIP بالعربي", en: "Download Falafel VIP (Arabic)" },
+  "done.dl.falafel-en": { ar: "تحميل فلافل VIP بالإنجليزي", en: "Download Falafel VIP (English)" },
   "done.dl.email": {
     ar: "📧 أرسلنا روابط التحميل إلى بريدك الإلكتروني، بالعربي والإنجليزي. لم تجدها؟ افحص مجلد الرسائل غير المرغوبة (Spam).",
     en: "📧 Your download links, Arabic and English, are in your email. Can't find it? Check your spam folder.",
@@ -548,6 +565,12 @@ export const dictionary = {
     ar: "🔐 الروابط شخصية لك: تعمل ٣٠ يوماً ولعشر تحميلات لكل نسخة. احفظ الملف على جهازك، فهو لك مدى الحياة.",
     en: "🔐 These links are yours: they work for 30 days and 10 downloads per edition. Keep the file on your device — it's yours for life.",
   },
+
+  /* ── Falafel VIP offer · عرض فلافل VIP ── */
+  "falafel.endsIn": { ar: "العرض بينتهي خلال", en: "Offer ends in" },
+  "falafel.hours": { ar: "ساعة", en: "hrs" },
+  "falafel.minutes": { ar: "دقيقة", en: "min" },
+  "falafel.seconds": { ar: "ثانية", en: "sec" },
 
   /* ── Technique videos · مقاطع التقنيات ── */
   "videos.eyebrow": { ar: "من المطبخ", en: "From the kitchen" },
