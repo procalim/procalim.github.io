@@ -1,3 +1,7 @@
 preview/
 preview-book/
 book-img/
+# the generated books are paid content and the repository is public: rebuild them with book.py / build.py
+book-ar.html
+book-en.html
+falafel-vip.html
