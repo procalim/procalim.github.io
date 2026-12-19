@@ -1,9 +1,9 @@
 # The permanent reference: the two falafel winners
 
 The owner, 19 Dec 2026: «اسحب فيديوهين الفلافل واشتغلهم كمرجع دائم في جامع شغلنا ... عشان نحافظ على الجودة وما نخسر
-كريدت ونخسر أخطاء». Every reel prompt and every edit starts from these two. Where they differ from an older rule (THE
-DOOR's "reveal in the last quarter", the completion engine's "the finished food never whole before the last 25%", the
-crinkle way of system-30-days.md), the two winners win: they are the account's only reels past 30,000 views.
+كريدت ونخسر أخطاء». Every reel prompt and every edit starts from these two. The old content rules were retired on
+19 Dec (the owner: «امحي القواعد القديمة ... ونمشي كونتنت استراتيجي بالفلافل»); the strategy is
+`content-studio/falafel-vip/strategy/STRATEGY.md`.
 
 | | Falafel Tenderloin Cups | Chicken Shawarma-Stuffed Falafel |
 |---|---|---|

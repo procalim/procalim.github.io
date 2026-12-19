@@ -3,7 +3,8 @@
 The owner, 19 Dec 2026: «عملنا فلافل ال VIP عشان نمشي على خطة بالفلافل نفسها ... صفحتنا مثلا صارت فلافل ... عشان
 احنا نضرب انه الناس هيك مبدئيا صارت تعرفني». The page is the falafel page: people now know him for falafel, and every
 reel builds that. Approved plan of 18 Dec: falafel-strategy.html (gen.py), the 28 recipes in recipes.py, the book
-Falafel VIP. This file adds the 19 Dec read of the numbers and turns the plan into rules.
+Falafel VIP. This file adds the 19 Dec read of the numbers and turns the plan into rules. It is the only content strategy: the
+rules from before 19 Dec are retired (the owner: «امحي القواعد القديمة اللي كنا ماشيين عليها ونمشي كونتنت استراتيجي بالفلافل»).
 
 ## 1. Why: the evidence (Instagram API, 58 reels, 19 Dec; research/swipe-own-account-2026-12-19.md)
 | | Views | x median (6,184) | Shares per 100 views | Saves per 100 views | Skip | Watch |
@@ -25,7 +26,6 @@ Falafel VIP. This file adds the 19 Dec read of the numbers and turns the plan in
 2. **One falafel reel a day, never two** (the approved plan). The Shawarma Cups of 13 Dec (23 views) was a Trial Reel
    Instagram never showed, not a failure (the owner, 19 Dec). Posting times of the winners: 11:00 and 20:24 Amman.
 3. **A new shape every episode**; never two of the same family in a row. The base never changes: it is the identity.
-   (This replaces idea-lab's «never more than 3 episodes of one base» for falafel.)
 4. **The method is the winners'**: the closer winner's prompt line for line, its RAW take as @Video1, Chef-Ahmad on,
    the kitchen as @Image1, the shape's image as @Image2, 14 s, 720p; the edit opens on the baked empty shape, plays the
    filling, then the making, ends on the sesame that loops (references/falafel-winners/README.md).
