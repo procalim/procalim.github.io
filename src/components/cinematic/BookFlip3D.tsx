@@ -9,6 +9,8 @@ import { getProduct } from "@/data/products";
 import { bookPages, brandImages } from "@/data/site";
 import { recipePhoto, recipes, recipeText, type Recipe } from "@/data/recipes";
 import { clamp01, easeOut, prefersReducedMotion, useScrollProgress } from "@/hooks/use-scroll-progress";
+import { falafel, type FalafelRecipe } from "@/data/offer";
+import { useOfferOpen } from "@/hooks/use-offer";
 
 /**
  * The book, in three dimensions, turned by the reader's own scroll.
@@ -24,6 +26,10 @@ import { clamp01, easeOut, prefersReducedMotion, useScrollProgress } from "@/hoo
  * spine; its rotation is a pure function of the scroll position, so it can
  * be scrubbed forwards and back. The book opens left-to-right in English and
  * right-to-left in Arabic, as a printed book would.
+ *
+ * While the Falafel VIP offer is on, a short chapter follows the last page:
+ * the bonus book's cover, then four of its recipes, each a photograph and a
+ * card with its calories and protein per serving.
  *
  * الكتاب ثلاثي الأبعاد: يصل مغلقاً ومائلاً، يستدير، يُفتح الغلاف، ثم تُقلَّب
  * الصفحات مع السحب — صورة الطبق يساراً ووصفته يميناً. يُفتح من اليمين
@@ -103,6 +109,78 @@ const ImagePage = ({ src, alt }: { src: string; alt: string }) => (
   </picture>
 );
 
+// ── Falafel VIP, the bonus book's chapter · فصل كتاب الهدية ──
+
+const FalafelCoverPage = () => {
+  const { L } = useLang();
+  // The bonus book is A4, a little taller than these pages: shown whole, on its own black.
+  return (
+    <picture className="contents">
+      <source type="image/webp" srcSet={L(falafel.cover).replace(/\.jpe?g$/i, ".webp")} />
+      <img src={L(falafel.cover)} alt="Falafel VIP" decoding="async" className="h-full w-full bg-[#141414] object-contain" />
+    </picture>
+  );
+};
+
+const FalafelPhotoPage = ({ recipe, load }: { recipe: FalafelRecipe; load: boolean }) => {
+  const { L } = useLang();
+  return (
+    <div className="relative h-full w-full bg-ink">
+      {load && (
+        <picture className="contents">
+          <source type="image/webp" srcSet={recipe.photo.replace(/\.jpe?g$/i, ".webp")} />
+          <img src={recipe.photo} alt={L(recipe.title)} loading="lazy" decoding="async" fetchPriority="low" className="h-full w-full object-cover" />
+        </picture>
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 p-[7%]">
+        <p className="text-[0.62em] uppercase tracking-[0.2em] text-gold">Falafel VIP · N° {recipe.n}</p>
+        <p className="mt-[0.3em] font-display text-[1.15em] leading-tight text-ivory">{L(recipe.title)}</p>
+      </div>
+    </div>
+  );
+};
+
+const FalafelCardPage = ({ recipe }: { recipe: FalafelRecipe }) => {
+  const { L, t } = useLang();
+  return (
+    <div className="flex h-full w-full flex-col p-[8%] text-navy-800" style={{ background: paper }}>
+      <p className="text-[0.55em] uppercase tracking-[0.2em] text-gold-600">Falafel VIP · N° {recipe.n}</p>
+      <p className="mt-[0.4em] font-display text-[1.15em] leading-tight text-navy-700">{L(recipe.title)}</p>
+      <p className="mt-[0.3em] text-[0.55em] uppercase tracking-[0.12em] text-navy-700/70">{L(recipe.makes)}</p>
+      <div className="my-[0.8em] h-px bg-gold/50" />
+      <div className="grid grid-cols-2 gap-[0.6em]">
+        {[
+          { value: recipe.kcal, label: t("flip.falafel.kcal") },
+          { value: recipe.protein, label: t("flip.falafel.protein") },
+        ].map(({ value, label }) => (
+          <div key={label} className="rounded-[0.2em] border border-gold/40 bg-white/40 py-[0.5em] text-center">
+            <span className="block font-poster text-[1.9em] leading-none text-[#3f6b35]">{value}</span>
+            <span className="mt-[0.3em] block text-[0.55em] uppercase tracking-[0.12em] text-navy-700/80">{label}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-[0.5em] text-center text-[0.55em] text-navy-700/70">{t("flip.falafel.perServing")}</p>
+      <div className="flex-1" />
+      <p className="mx-auto rounded-full bg-gold-gradient px-[1em] py-[0.35em] text-[0.62em] font-semibold text-ink">
+        🎁 {L(falafel.gift)}
+      </p>
+    </div>
+  );
+};
+
+const FalafelEndPage = () => {
+  const { t, L } = useLang();
+  return (
+    <div className="texture-navy flex h-full w-full flex-col items-center justify-center p-[10%] text-center">
+      <span className="font-poster text-[2.6em] leading-none text-gold">28</span>
+      <p className="mt-[0.5em] font-display text-[0.95em] leading-snug text-ivory">{t("flip.falafel.end")}</p>
+      <p className="mt-[0.6em] rounded-full border border-gold/60 px-[1em] py-[0.3em] text-[0.6em] text-gold">{L(falafel.gift)}</p>
+      <p className="mt-[0.6em] text-[0.6em] leading-relaxed text-ivory/75">{L(falafel.price)} · PDF</p>
+    </div>
+  );
+};
+
 const EndPage = () => {
   const { t } = useLang();
   return (
@@ -120,6 +198,7 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
   const flagship = getProduct("the-edible-codex");
   const [reviews] = useProductReviews("the-edible-codex");
   const rtl = lang === "ar";
+  const bonus = useOfferOpen();
   const section = useRef<HTMLElement>(null);
   const book = useRef<HTMLDivElement>(null);
   const leafEls = useRef<(HTMLDivElement | null)[]>([]);
@@ -164,6 +243,26 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
           : { key: "end", node: <EndPage /> },
     })),
   ];
+  // Falafel VIP: its cover faces the last page, then each leaf carries one
+  // recipe's card on its front and the next recipe's photograph on its back,
+  // so its spreads read photograph | card like the book's.
+  const main = leaves.length;
+  if (bonus) {
+    const items = falafel.preview;
+    leaves.push(
+      {
+        front: { key: "falafel-cover", node: <FalafelCoverPage /> },
+        back: { key: `falafel-photo-${items[0].n}`, node: <FalafelPhotoPage recipe={items[0]} load={nearPhoto(main)} /> },
+      },
+      ...items.map((recipe, i) => ({
+        front: { key: `falafel-card-${recipe.n}`, node: <FalafelCardPage recipe={recipe} /> },
+        back:
+          i + 1 < items.length
+            ? { key: `falafel-photo-${items[i + 1].n}`, node: <FalafelPhotoPage recipe={items[i + 1]} load={nearPhoto(main + i + 1)} /> }
+            : { key: "falafel-end", node: <FalafelEndPage /> },
+      })),
+    );
+  }
   const count = leaves.length;
 
   const render = useCallback(
@@ -230,8 +329,11 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
   useScrollProgress(section, render);
 
   // The open spread shows recipe (turned − 2); past the last page, the offer.
-  const current = turned >= count ? recipes.length : turned >= 2 ? turned - 2 : -1;
+  const current = turned >= main ? recipes.length : turned >= 2 ? turned - 2 : -1;
   const shown = current >= 0 && current < recipes.length ? recipes[current] : null;
+  // In the Falafel VIP chapter: -1 on its cover, then the recipe on the spread.
+  const falafelAt = bonus && turned >= main && turned < count ? turned - main - 1 : null;
+  const falafelShown = falafelAt !== null && falafelAt >= 0 ? falafel.preview[falafelAt] : null;
   const pageStyle = {
     // One page: never wider than a little under half the screen, never
     // taller than the screen leaves room for, never larger than print size.
@@ -268,10 +370,19 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
         {/* Headline over the closed book; it steps aside as the cover opens */}
         <div ref={words} className="container-luxe relative z-20 text-center">
           <span className="eyebrow">{t("flip.eyebrow")}</span>
-          <Heading className="font-poster mt-2 text-[clamp(2.1rem,8.5vw,5rem)] uppercase leading-[0.95] text-ivory">
+          <Heading
+            className={`font-poster mt-2 uppercase leading-[0.95] text-ivory ${
+              bonus ? "text-[clamp(1.9rem,7.6vw,3.4rem)]" : "text-[clamp(2.1rem,8.5vw,5rem)]"
+            }`}
+          >
             <span className="rise-line">
               <span>
-                {t("reveal.line1")} <span className="gold-text">{t("reveal.line2")}</span>
+                {t("reveal.line1")}{" "}
+                {bonus ? (
+                  <span className="gold-text block lg:inline">{t("reveal.line2")}</span>
+                ) : (
+                  <span className="gold-text">{t("reveal.line2.after")}</span>
+                )}
               </span>
             </span>
           </Heading>
@@ -388,9 +499,23 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
                 <ArrowRight className="h-3.5 w-3.5 flip-rtl" />
               </Link>
             </>
+          ) : falafelAt !== null && flagship ? (
+            <>
+              <p className="text-[12px] uppercase tracking-[0.16em] text-gold/90">{t("flip.falafel.eyebrow")}</p>
+              <p className="mt-1 font-display text-lg text-ivory">
+                {falafelShown ? L(falafelShown.title) : t("flip.falafel.intro")}
+              </p>
+              {falafelShown && (
+                <p className="mt-0.5 text-[12px] text-ivory/70">
+                  <bdi dir="ltr">{falafelShown.kcal}</bdi> {t("flip.falafel.kcal")} ·{" "}
+                  <bdi dir="ltr">{falafelShown.protein}</bdi> {t("flip.falafel.protein")} · {t("flip.falafel.perServing")}
+                </p>
+              )}
+              <BuyButton product={flagship} withPrice className="mt-2 min-h-[44px] px-6 py-2.5 text-[12px]" />
+            </>
           ) : current >= recipes.length && flagship ? (
             <>
-              <p className="text-[13px] text-ivory/80">{t("flip.end.body")}</p>
+              <p className="text-[13px] text-ivory/80">{bonus ? L(falafel.line) : t("flip.end.body")}</p>
               <BuyButton product={flagship} withPrice className="mt-3" />
             </>
           ) : (

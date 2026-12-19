@@ -1,5 +1,13 @@
 import type { Localized } from "@/i18n/LanguageContext";
 import { bookPages, brandImages } from "./site";
+import { falafel, offerOpen } from "./offer";
+
+/**
+ * Falafel VIP comes with the book until the offer ends (./offer): its line
+ * on the list of what is included and its question lead while it lasts.
+ * كتاب فلافل VIP هدية حتى نهاية العرض: يظهر في المميزات والأسئلة طوال العرض.
+ */
+const bonus = offerOpen();
 
 export type Product = {
   id: number;
@@ -76,6 +84,7 @@ export const products: Product[] = [
       },
     },
     features: [
+      ...(bonus ? [falafel.feature] : []),
       { ar: "من الفطور إلى الحلو: مقبلات، خبز، سلطات، أطباق رئيسية، باستا وحلويات", en: "Breakfast to dessert: starters, breads, salads, mains, pasta and sweets" },
       { ar: "٢٧ صفحة من علم المطبخ: لماذا تنجح الوصفة، والخرافات التي تفسدها", en: "27 pages of kitchen science: why recipes work, and the myths that ruin them" },
       { ar: "صورة خاصة لكل وصفة — ٣٩٥ صورة، لا تتكرّر", en: "Its own photograph for every recipe — 395, none repeated" },
@@ -109,6 +118,7 @@ export const getProduct = (slug?: string) => products.find((p) => p.slug === slu
 
 
 export const faqs: { q: Localized; a: Localized }[] = [
+  ...(bonus ? [falafel.faq] : []),
   {
     q: { ar: "كيف أستلم الكتاب بعد الشراء؟", en: "How do I receive the book after buying?" },
     a: {

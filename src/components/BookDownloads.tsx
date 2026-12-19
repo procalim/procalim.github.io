@@ -3,7 +3,8 @@ import { Download, Loader2, Mail } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 import { whatsappLink } from "@/data/site";
 
-type Files = Partial<Record<"ar" | "en", string>>;
+/** The book's two editions, and Falafel VIP's when the bonus came with the order. */
+type Files = Partial<Record<"ar" | "en" | "falafel-ar" | "falafel-en", string>>;
 type State = { status: "waiting" } | { status: "ready"; files: Files } | { status: "email" };
 
 /** Asks every 3 seconds for two minutes: Whop's webhook usually lands within seconds. */
@@ -15,7 +16,9 @@ const TRIES = 40;
  * until Whop's webhook has recorded the payment, then hands out signed links
  * (webhook/src/downloads.ts). If it takes too long, or the page is opened a
  * day later, the buyer is pointed to the same links in their email.
- * أزرار تحميل الكتاب بالعربي والإنجليزي بعد الدفع مباشرة.
+ * Falafel VIP's two buttons follow the book's when the Worker hands them out
+ * (books paid before the offer ended).
+ * أزرار تحميل الكتاب بالعربي والإنجليزي بعد الدفع مباشرة، وتحتها كتاب الهدية.
  */
 const BookDownloads = ({ payment }: { payment: string }) => {
   const { t } = useLang();
@@ -46,6 +49,7 @@ const BookDownloads = ({ payment }: { payment: string }) => {
   }, [payment]);
 
   const editions = state.status === "ready" ? (["ar", "en"] as const).filter((lang) => state.files[lang]) : [];
+  const bonus = state.status === "ready" ? (["falafel-ar", "falafel-en"] as const).filter((file) => state.files[file]) : [];
 
   return (
     <div className="mt-9 w-full max-w-md rounded-sm border border-gold/40 bg-black p-6 shadow-gold-glow">
@@ -69,6 +73,19 @@ const BookDownloads = ({ payment }: { payment: string }) => {
               </a>
             ))}
           </div>
+          {bonus.length > 0 && (
+            <div className="mt-6 border-t border-gold/20 pt-5">
+              <p className="text-[14px] font-semibold text-gold">{t("done.dl.falafel.title")}</p>
+              <div className="mt-4 flex flex-col gap-3">
+                {bonus.map((file) => (
+                  <a key={file} href={state.files[file]} className="btn-outline-gold w-full" download>
+                    <Download className="h-4 w-4" aria-hidden />
+                    {t(file === "falafel-ar" ? "done.dl.falafel-ar" : "done.dl.falafel-en")}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
         </>
       )}
 

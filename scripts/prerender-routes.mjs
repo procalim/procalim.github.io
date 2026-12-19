@@ -76,7 +76,7 @@ const imageFor = (route) => {
  */
 const vite = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
 const load = (file) => vite.ssrLoadModule(file);
-const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }, { policies }, { guides }, { recipeSeo }, bookGuide] = await Promise.all([
+const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }, { policies }, { guides }, { recipeSeo }, bookGuide, { falafel, offerOpen, OFFER_ENDS }] = await Promise.all([
   load("/src/data/recipe-library.ts"),
   load("/src/data/products.ts"),
   load("/src/data/videos.ts"),
@@ -86,7 +86,17 @@ const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }
   load("/src/data/guides.ts"),
   load("/src/data/recipe-seo.ts"),
   load("/src/data/book-guide.ts"),
+  load("/src/data/offer.ts"),
 ]);
+/**
+ * Whether Falafel VIP, the bonus book, still comes with the book at build
+ * time (src/data/offer.ts). Its mention in the pages Google reads goes with
+ * it; scripts/check-reviews.mjs rebuilds within the hour after it ends.
+ * هل عرض فلافل VIP قائم وقت البناء؟ ذكره في الصفحات يتبعه.
+ */
+const bonus = offerOpen();
+const withBonus = (product, lang) =>
+  bonus && product.directDownload ? `${product.description[lang]} ${falafel.description[lang]}` : product.description[lang];
 /**
  * Visitors' star ratings as they stand at build time, written into each
  * recipe's structured data so Google sees them without running the app. The
@@ -138,6 +148,13 @@ fs.writeFileSync(
   `${JSON.stringify(Object.fromEntries(products.filter((p) => p.price > 0).map((p) => [p.slug, reviewStamp(productReviews[p.slug])])))}\n`,
 );
 
+/**
+ * When the Falafel VIP offer ends, and whether this build still showed it.
+ * The hourly check rebuilds once the end has passed on a build that showed it.
+ * موعد نهاية العرض وهل ظهر في هذا البناء؛ الفحص كل ساعة يعيد البناء بعد انتهائه.
+ */
+fs.writeFileSync(path.join(dist, "offer-stamp.json"), `${JSON.stringify({ ends: OFFER_ENDS, shown: bonus })}\n`);
+
 // A guide's picture is its cover recipe's photograph. صورة الدليل صورة وصفته.
 const guideCover = new Map(guides.map((g) => [g.slug, hashed(g.cover)]));
 await vite.close();
@@ -185,7 +202,7 @@ for (const lang of LANGS) {
         { name: (product.seo ?? product).title[lang], path: at(`/shop/${product.slug}`, lang) },
       ],
       name: (product.seo ?? product).title[lang],
-      description: product.description[lang],
+      description: withBonus(product, lang),
       image: product.image,
       slug: product.slug,
       price: product.price,
@@ -400,7 +417,7 @@ const ownBody = (route, lang) => {
     const heading = lang === "ar" ? `${title.ar} · ${title.en}` : title.en;
     return (
       `<h1 style="${H1}">${escape(heading)}</h1>\n` +
-      `<p style="max-width:620px;margin:0 auto 20px;line-height:1.8">${escape(product.description[lang])}</p>\n` +
+      `<p style="max-width:620px;margin:0 auto 20px;line-height:1.8">${escape(withBonus(product, lang))}</p>\n` +
       `<p style="color:#C9A227;font-size:20px">${price}</p>\n` +
       `<p>${escape(say("seo.productSuffix", lang))}</p>` +
       (product.price ? bookGuideText(lang) : "")
@@ -447,7 +464,7 @@ const ownBody = (route, lang) => {
 
 /** The headline the first screen shows before the app arrives. */
 const shellTitle = (route, lang) => {
-  if (route.path === "/") return lang === "en" ? "A Pro Kitchen In Your Pocket" : "مطبخ محترف في جيبك";
+  if (route.path === "/") return `${say("reveal.line1", lang)} ${say(bonus ? "reveal.line2" : "reveal.line2.after", lang)}`;
   if (lang === "en") return englishMeta(route).title;
   return route.title;
 };
@@ -695,7 +712,7 @@ for (const [from, to] of moved) {
     "## The book",
     "",
     `- [${book.title.en}](${en("/shop/the-edible-codex/")}): $${book.price}, instant digital download (PDF).`,
-    `- ${book.description.en}`,
+    `- ${withBonus(book, "en")}`,
     "",
     "## Free recipes",
     "",
@@ -743,6 +760,11 @@ for (const [from, to] of moved) {
     );
   }
   fs.writeFileSync(path.join(dist, "llms-full.txt"), `${lines.join("\n").trim()}\n`);
+  // llms.txt names Falafel VIP only while the offer is on. الهدية تُذكر طوال العرض فقط.
+  if (!bonus) {
+    const index = path.join(dist, "llms.txt");
+    fs.writeFileSync(index, fs.readFileSync(index, "utf8").split("\n").filter((line) => !line.includes("Falafel VIP")).join("\n"));
+  }
 }
 
 /**

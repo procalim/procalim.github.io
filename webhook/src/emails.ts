@@ -158,13 +158,44 @@ const shell = (preheader: string, rows: string) => `<!doctype html>
 </td></tr></table>
 </body></html>`;
 
-/** The download buttons, Arabic edition first; or the one button to the content. */
+const LABELS = {
+  ar: {
+    ar: "⬇️ حمّل الكتاب بالعربي",
+    en: "⬇️ حمّل النسخة الإنجليزية",
+    "falafel-ar": "🧆 تحميل فلافل VIP بالعربي",
+    "falafel-en": "🧆 تحميل فلافل VIP بالإنجليزي",
+    open: "افتح المحتوى الآن ←",
+    gift: "🎁 وهديتك مع الكتاب: Falafel VIP، ٢٨ وصفة فلافل صحية بالفرن",
+  },
+  en: {
+    ar: "⬇️ Download the Arabic edition",
+    en: "⬇️ Download in English",
+    "falafel-ar": "🧆 Download Falafel VIP (Arabic)",
+    "falafel-en": "🧆 Download Falafel VIP (English)",
+    open: "Open your content →",
+    gift: "🎁 Your gift with the book: Falafel VIP, 28 healthy baked falafel recipes",
+  },
+} as const;
+const BOOK_FILES = ["ar", "en"] as const;
+const BONUS_FILES = ["falafel-ar", "falafel-en"] as const;
+const gap = `<div style="height:12px;line-height:12px;font-size:12px">&nbsp;</div>`;
+
+/**
+ * The download buttons, Arabic edition first, then Falafel VIP when it came
+ * with the order; or the one button to the content.
+ */
 const access = (product: Product, links: Links | undefined, lang: Lang) => {
-  const labels = lang === "ar"
-    ? { ar: "⬇️ حمّل الكتاب بالعربي", en: "⬇️ حمّل النسخة الإنجليزية", open: "افتح المحتوى الآن ←" }
-    : { ar: "⬇️ Download the Arabic edition", en: "⬇️ Download in English", open: "Open your content →" };
-  const buttons = (["ar", "en"] as const).filter((edition) => links?.[edition]).map((edition) => button(links![edition]!, labels[edition]));
-  return buttons.length ? buttons.join(`<div style="height:12px;line-height:12px;font-size:12px">&nbsp;</div>`) : button(product.url, labels.open);
+  const labels = LABELS[lang];
+  const book = BOOK_FILES.filter((edition) => links?.[edition]).map((edition) => button(links![edition]!, labels[edition]));
+  if (!book.length) return button(product.url, labels.open);
+  const bonus = BONUS_FILES.filter((edition) => links?.[edition]).map((edition) => button(links![edition]!, labels[edition]));
+  return (
+    book.join(gap) +
+    (bonus.length
+      ? `<p dir="${lang === "ar" ? "rtl" : "ltr"}" style="margin:24px 0 12px;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:${GOLD};text-align:center">${labels.gift}</p>` +
+        bonus.join(gap)
+      : "")
+  );
 };
 
 export const thankYouEmail = (product: Product, reference: string, links?: Links): Email => {
@@ -174,6 +205,8 @@ export const thankYouEmail = (product: Product, reference: string, links?: Links
       ? [
           links!.ar ? `${lang === "ar" ? "حمّل الكتاب بالعربي" : "Arabic edition"}: ${links!.ar}` : "",
           links!.en ? `${lang === "ar" ? "النسخة الإنجليزية" : "English edition"}: ${links!.en}` : "",
+          links!["falafel-ar"] ? `${lang === "ar" ? "فلافل VIP بالعربي (هدية)" : "Falafel VIP, Arabic (gift)"}: ${links!["falafel-ar"]}` : "",
+          links!["falafel-en"] ? `${lang === "ar" ? "فلافل VIP بالإنجليزي (هدية)" : "Falafel VIP, English (gift)"}: ${links!["falafel-en"]}` : "",
         ].filter(Boolean)
       : [lang === "ar" ? `افتح المحتوى: ${product.url}` : `Open your content: ${product.url}`];
   const html = shell(

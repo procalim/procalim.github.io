@@ -7,6 +7,8 @@
  *   PUT  /api/books/piece?t&sig&lang&version&n   one piece of a PDF (≤ 25 MB)
  *   POST /api/books/finish?t&sig&lang&version&chunks&size   switches downloads to it
  *
+ * Four files: the book in Arabic and English, and Falafel VIP, the bonus
+ * book, in Arabic and English.
  * Only the owner can upload: the form opens from a signed link that goes to
  * the store inbox (EMAIL_REPLY_TO) and expires after an hour. The phone cuts
  * each PDF into 20 MB pieces, because one stored value cannot pass 25 MB;
@@ -30,8 +32,18 @@ const SITE = "https://ediblecodex.com";
 const PRODUCT = "the-edible-codex";
 const HOUR = 60 * 60 * 1000;
 const MAX_PIECE = 25 * 1024 * 1024;
-const FILENAMES: Record<Edition, string> = { ar: "The-Edible-Codex-Arabic.pdf", en: "The-Edible-Codex-English.pdf" };
-const NAMES: Record<Edition, string> = { ar: "📕 النسخة العربية", en: "📗 النسخة الإنجليزية" };
+const FILENAMES: Record<Edition, string> = {
+  ar: "The-Edible-Codex-Arabic.pdf",
+  en: "The-Edible-Codex-English.pdf",
+  "falafel-ar": "Falafel-VIP-Arabic.pdf",
+  "falafel-en": "Falafel-VIP-English.pdf",
+};
+const NAMES: Record<Edition, string> = {
+  ar: "📕 النسخة العربية",
+  en: "📗 النسخة الإنجليزية",
+  "falafel-ar": "🧆 فلافل VIP بالعربي (هدية)",
+  "falafel-en": "🧆 فلافل VIP بالإنجليزي (هدية)",
+};
 const pieceKey = (lang: Edition, version: string, n: number) => `book:${PRODUCT}:${lang}:${version}:${n}`;
 
 const sign = async (env: BooksEnv, expires: string) => {
@@ -137,7 +149,7 @@ document.getElementById("go").onclick=async(e)=>{
   e.target.disabled=true; log.textContent="";
   try{
     let any=false;
-    for(const lang of ["ar","en"]){const f=document.getElementById(lang).files[0]; if(f){any=true; await send(lang,f);}}
+    for(const lang of ${JSON.stringify(EDITIONS)}){const f=document.getElementById(lang).files[0]; if(f){any=true; await send(lang,f);}}
     say(any?"🎉 انتهى. المشترون يحمّلون النسخة الجديدة من الآن.":"اختر ملفاً أولاً.");
   }catch(err){ say("❌ "+err.message+" — حاول مرة أخرى."); }
   e.target.disabled=false;

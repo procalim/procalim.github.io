@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
 import { createHmac } from "node:crypto";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -61,6 +61,10 @@ const payment = (id, plan, email = "buyer@example.com") => ({
 const PIECES = ["%PDF-1.4 the edible ", "codex %%EOF"];
 const BOOK = PIECES.join("");
 const store = mkdtempSync(join(tmpdir(), "kv-"));
+/* Falafel VIP comes with books paid in the next hour. pay_late1 is recorded
+   as paid after that, so it gets the book alone. */
+const HOUR = 60 * 60 * 1000;
+const BONUS_ENDS = new Date(Date.now() + HOUR).toISOString();
 
 before(async () => {
   const seed = join(store, "seed.json");
@@ -68,6 +72,7 @@ before(async () => {
     { key: "book:the-edible-codex:ar", value: JSON.stringify({ version: "t1", chunks: 2, size: Buffer.byteLength(BOOK), filename: "The-Edible-Codex-Arabic.pdf" }) },
     { key: "book:the-edible-codex:ar:t1:0", value: PIECES[0] },
     { key: "book:the-edible-codex:ar:t1:1", value: PIECES[1] },
+    { key: "paid:pay_late1", value: JSON.stringify({ product: "the-edible-codex", at: new Date(Date.now() + 2 * HOUR).toISOString() }) },
   ]));
   execFileSync("npx", ["wrangler", "kv", "bulk", "put", seed, "--binding", "ORDERS", "--local", "--persist-to", store],
     { stdio: "ignore", env: { ...process.env, WRANGLER_SEND_METRICS: "false" } });
@@ -93,7 +98,8 @@ before(async () => {
     ["wrangler", "dev", "--port", "8799", "--ip", "127.0.0.1", "--test-scheduled", "--persist-to", store,
      "--var", `WHOP_WEBHOOK_SECRET:${SECRET}`, "--var", "EMAIL_API_KEY:re_test", "--var", "EMAIL_REPLY_TO:support@example.com",
      "--var", "RESEND_API_URL:http://127.0.0.1:8798",
-     "--var", "WHOP_API_URL:http://127.0.0.1:8798", "--var", "WHOP_API_KEY:apik_test", "--var", "REVIEW_DELAY_DAYS:0"],
+     "--var", "WHOP_API_URL:http://127.0.0.1:8798", "--var", "WHOP_API_KEY:apik_test", "--var", "REVIEW_DELAY_DAYS:0",
+     "--var", `BONUS_ENDS:${BONUS_ENDS}`],
     // Its own process group, so stopping it also stops the runtime it starts.
     { stdio: ["ignore", "pipe", "pipe"], detached: true, env: { ...process.env, WRANGLER_SEND_METRICS: "false" } },
   );
@@ -440,4 +446,58 @@ test("an uploaded edition is offered and downloads whole; a new upload replaces 
   await upload("en", ["%PDF-1.7 second edition %%EOF"]);
   const again = await fetch(files.en.replace("https://ediblecodex.com", WORKER));
   assert.equal(await again.text(), "%PDF-1.7 second edition %%EOF");
+});
+
+/* ── Falafel VIP, the bonus book · كتاب فلافل VIP الهدية ── */
+
+test("the Worker, the site's countdown and llms.txt end the offer at the same moment", () => {
+  const read = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
+  const worker = read("../wrangler.toml").match(/^BONUS_ENDS = "([^"]+)"$/m)?.[1];
+  const site = read("../../src/data/offer.ts").match(/export const OFFER_ENDS = "([^"]+)";/)?.[1];
+  assert.ok(worker && Number.isFinite(Date.parse(worker)), "BONUS_ENDS is a valid time");
+  assert.equal(site, worker);
+  assert.match(read("../../public/llms.txt"), new RegExp(`Falafel VIP, free with the book until ${worker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}:`));
+});
+
+test("Falafel VIP uploads as two more files and comes with books paid before the offer ends", async () => {
+  const form = await (await fetch(`${WORKER}/api/books?${uploadQuery}`)).text();
+  assert.match(form, /id="falafel-ar"/);
+  assert.match(form, /id="falafel-en"/);
+  assert.match(form, /\["ar","en","falafel-ar","falafel-en"\]/);
+  await upload("falafel-ar", ["%PDF-1.7 falafel ", "vip ar %%EOF"]);
+  await upload("falafel-en", ["%PDF-1.7 falafel vip en %%EOF"]);
+
+  const { files } = await linksFor("pay_book1");
+  assert.deepEqual(Object.keys(files), ["ar", "en", "falafel-ar", "falafel-en"]);
+  assert.match(files["falafel-ar"], /^https:\/\/ediblecodex\.com\/api\/download\/file\?payment=pay_book1&lang=falafel-ar&sig=[0-9a-f]{64}$/);
+  const res = await fetch(files["falafel-ar"].replace("https://ediblecodex.com", WORKER));
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("content-disposition"), /attachment; filename="Falafel-VIP-Arabic\.pdf"/);
+  assert.equal(await res.text(), "%PDF-1.7 falafel vip ar %%EOF");
+});
+
+test("a book paid after the offer ends gets the book alone, and a made-up bonus link is refused", async () => {
+  const late = await linksFor("pay_late1");
+  assert.equal(late.status, "ready");
+  assert.deepEqual(Object.keys(late.files), ["ar", "en"]);
+  const bonus = late.files.ar.replace("https://ediblecodex.com", WORKER).replace("lang=ar", "lang=falafel-ar");
+  const res = await fetch(bonus);
+  assert.equal(res.status, 403);
+  assert.match(await res.text(), /Falafel VIP came free with orders placed before the offer ended/);
+  // The book itself still downloads.
+  assert.equal((await fetch(late.files.ar.replace("https://ediblecodex.com", WORKER))).status, 200);
+});
+
+test("the thank-you email carries the Falafel VIP links under the book's", async () => {
+  const before = sent.length;
+  const res = await deliver(payment("pay_book2", "plan_em9IY2N3WR5Je", "second@example.com"));
+  assert.equal(res.status, 200);
+  const mail = sent.slice(before).find((m) => m.key === "thanks/pay_book2");
+  assert.ok(mail);
+  assert.match(mail.html, /payment=pay_book2&amp;lang=falafel-ar&amp;sig=[0-9a-f]{64}/);
+  assert.match(mail.html, /payment=pay_book2&amp;lang=falafel-en&amp;sig=[0-9a-f]{64}/);
+  assert.match(mail.html, /تحميل فلافل VIP بالعربي/);
+  assert.match(mail.html, /Download Falafel VIP \(English\)/);
+  assert.ok(mail.html.indexOf("lang=en&amp;") < mail.html.indexOf("lang=falafel-ar"), "the book's buttons come first");
+  assert.match(mail.text, /Falafel VIP, Arabic \(gift\): https:\/\/ediblecodex\.com\/api\/download\/file\?payment=pay_book2&lang=falafel-ar&sig=/);
 });
