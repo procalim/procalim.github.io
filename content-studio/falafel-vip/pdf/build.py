@@ -205,17 +205,18 @@ def system_page():
 
 
 def video_page():
-    beats = [('0–1', 'قبل: الحمص المنقوع والأعشاب بالمحضّرة، والسطر على الشاشة'), ('1–2', 'الخلطة الخضرا مع الطحينة والبهارات'),
-             ('2–4', 'الشكل الجديد بيتشكّل (القارب، الكاسة، التارت…)'), ('4–5', 'طالع من الفرن ذهبي، ونقرة قرمشة'),
-             ('5–6', 'البروتين بيطش بالمقلاة أو بيطلع من الفرن'), ('6–7.5', 'الحشوة الأولى'), ('7.5–9', 'الحشوة التانية'),
-             ('9–11', 'بعد: الطبق كامل والقضمة')]
+    beats = [('0–0.5', 'بعد: الشكل الجديد مخبوز وفاضي على ورق الزبدة، والسطر على الشاشة'),
+             ('0.5–1', 'إيد بالكفوف بترفع وحدة لقدّام الكاميرا'), ('1–2', 'الصوص الأساسي بينحط جوّاها'),
+             ('2–3.5', 'البروتين والتزيين'), ('3.5–5.5', 'السلطة وخيط الصوص بلقطة سريعة'),
+             ('5.5–7.5', 'قبل: الحمص والبصل والأعشاب بالمحضّرة'), ('7.5–9.5', 'الخلطة الخضرا والطحينة والبهارات والعجن'),
+             ('9.5–11', 'التشكيل والسمسم والزيت، وبترجع لأول لقطة')]
     bb = ''.join(f'<div><b>{t} s</b>{ar(x)}</div>' for t, x in beats)
     cap = ('حضّر معي [اسم الأكلة]! 🧆🔥😍\nMake [dish name] with me! 🧆🔥😍\n#asmrmukbang #foodie #mukbang #eatwithme #asmreating\n'
            'كل وصفات الفلافل الصحية بكتاب Falafel VIP، هدية مع كتابي، بالرابط بالبايو 📖🔗\n'
            'All the healthy falafel recipes are in Falafel VIP, free with my cookbook. Link in bio 📖🔗')
     return f'''<section class="page"><div class="inner rtl">
-<h2>الفيديو: قبل ← بعد، متل الفيديوهين اللي ضربوا<small>The video: before → after, the winners' way</small></h2>
-<p class="lead">{ar('كل فيديو 10–11 ثانية بنفس الترتيب. «قبل» هو الحمص والأعشاب بالمحضّرة، و«بعد» هو الطبق الكامل والقضمة. الطبق الكامل ما بيبيّن قبل آخر ربع.')}</p>
+<h2>الفيديو: بعد، وبعدين قبل، متل الفيديوهين اللي ضربوا<small>The video: after, then before, the winners' loop</small></h2>
+<p class="lead">{ar('كل فيديو 11 ثانية بنفس ترتيب الفيديوهين: بيفتح على الشكل الجديد مخبوز، بعدين الحشوة، بعدين طريقة العمل من المحضّرة، وبيسكّر على التشكيل اللي بيرجع لأول لقطة، فبينعاد الفيديو. المرجع الدائم: references/falafel-winners.')}</p>
 <div class="beatsbig">{bb}</div>
 <div class="boxes">
 <div class="box"><h3>السطر على الشاشة</h3>{ar('6 كلمات أو أقل، عربي فوق وإنجليزي تحت، فوق أول لقطة، من عائلة «فلافل بحياتك ما شفتها هيك». كل وصفة إلها سطرها بصفحتها.')}</div>
@@ -260,9 +261,8 @@ def recipe_pages(r):
     st_en = ''.join(f'<li>{e(s)}</li>' for s in r['steps_en'])
     meta_ar = f'{r["makes_ar"]} · {r["serves"]} حصص · الشكل: {FAM_AR[r["family"]]} · البروتين: {PROT_AR[r["protein"]]}'
     meta_en = f'{r["makes_en"]} · serves {r["serves"]} · shape: {FAM_EN[r["family"]]} · protein: {PROT_EN[r["protein"]]}'
-    beats = [(t, x) for t, x, _ in V.BEATS] + list(zip(V.TIMES, [r['shape'], r['bake']] + r['fill'] + [r['end']]))
-    bt = ''.join(f'<div class="{"ba" if i in (0, 7) else ""}"><b>{t} s</b>{ar(("بعد: " if i == 7 else "") + x)}</div>'
-                 for i, (t, x) in enumerate(beats))
+    beats = V.video_beats(r)
+    bt = ''.join(f'<div class="{"ba" if i in (0, 5) else ""}"><b>{t} s</b>{ar(x)}</div>' for i, (t, x) in enumerate(beats))
     nut_ar = (f'<div class="nut"><div><b>{k}</b><span>سعرة للحصة</span></div><div><b>{p}</b><span>بروتين غ</span></div>'
               f'<div><b>{fi}</b><span>ألياف غ</span></div><div><b>{f}</b><span>دهون غ</span></div><div><b>{c}</b><span>كربوهيدرات غ</span></div></div>')
     nut_en = (f'<div class="nut ltr"><div><b>{k}</b><span>kcal / serving</span></div><div><b>{p}</b><span>protein g</span></div>'
@@ -271,7 +271,7 @@ def recipe_pages(r):
 <div class="alt">{e(r["en"])}</div><div class="meta">{ar(meta_ar)}</div></header>{nut_ar}
 <div class="body"><div class="ing"><h3>المكوّنات</h3><ul>{ing_ar}</ul></div>
 <div class="steps"><h3>الطريقة</h3><p class="pre">{ar("قبل: حضّر العجينة الأساسية (صفحة 5) وبرّدها 30 دقيقة.")}</p><ol>{st_ar}</ol></div></div>
-<div class="video"><h4>{ar("الفيديو: قبل ← بعد (11 ثانية)")}</h4>
+<div class="video"><h4>{ar("الفيديو: بعد، وبعدين قبل (11 ثانية)")}</h4>
 <p class="hk">على الشاشة: <b>«{ar(r["hook"])}»</b> <bdi dir="ltr">({e(r["hook_en"])})</bdi></p><p class="hk">ليش بيبعتوها: {ar(r["send"])}</p><div class="beats">{bt}</div></div>
 {folio(pg)}</section>'''
     b = f'''<section class="page ltr" dir="ltr" data-n="{n}"><header class="rh ltr"><div class="num">N° {n}</div><h2>{e(r["en"])}</h2>

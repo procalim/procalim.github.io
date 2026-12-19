@@ -10,6 +10,15 @@ description: >
 
 # Reels Director
 
+## THE FALAFEL WINNERS come before everything (owner, 19 Dec 2026: «اسحب فيديوهين الفلافل واشتغلهم كمرجع دائم في جامع شغلنا»)
+Read `content-studio/references/falafel-winners/README.md` before any reel. The two winners (Tenderloin Cups 214,033
+views, Shawarma-Stuffed 374,973) are the account's only reels past 30,000 views. Their structure: the finished shape on
+baking paper in frame one with «فلافل بحياتك ما شفتها هيك», the filling (0.5-5.5 s), the making from the processor
+(5.5-10 s), the shaping that loops to frame one; four text lines; black gloves, black marble with gold veins, the
+gold-rim plate. @Video1 in every prompt is the closer winner (Higgsfield media 204c18a6 or a04dd02c), without its
+burned-in text. Where the 30-day system, THE DOOR or the completion engine below differ, the winners win. First prompt
+on it: `content-studio/prompts/falafel-vip-01-shrimp-boats-ref.txt`.
+
 ## THE 30-DAY SYSTEM (3 Dec 2026 – 1 Jan 2027) comes first
 Read `content-studio/system-30-days.md` before any reel. For these 30 days it fixes the series, the cook (the face
 without glasses, fa420272), the template, the posting hour and the weekly reading, and it overrides every format rule

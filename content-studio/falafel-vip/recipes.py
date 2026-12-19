@@ -108,12 +108,19 @@ COVER_PROMPT = ('Cookbook cover photograph, vertical 4:5, shot from directly abo
                 'bright herb-green inside. The top third is clean dark stone left empty for the title. Soft warm '
                 'daylight from the left, rich true colours. No text, no logos, no hands, no cutlery, no bottles or glasses.')
 
-# The video for every recipe, the before/after of the two winners (about 11 s, @fiteat.rima's shot order):
-# BEFORE: the soaked chickpeas and herbs in the processor, then the green mix; the middle: the new shape, out of the
-# oven, the protein cooking, the filling; AFTER: the finished dish and the bite. The hook sits over the first shot.
-BEATS = [('0–1', 'قبل: الحمص المنقوع والأعشاب بالمحضّرة', 'Before: soaked chickpeas and herbs in the processor'),
-         ('1–2', 'الخلطة الخضرا مع الطحينة والبهارات', 'The green mix with tahini and spices')]
-TIMES = ['2–4', '4–5', '5–6', '6–7.5', '7.5–9', '9–11']
+# The video for every recipe, on the two falafel winners (references/falafel-winners/README.md, the owner's permanent
+# reference since 19 Dec): the finished shape first, the filling, then the making, and the shaping that loops back to
+# frame one. About 11 s; the four text lines go on in the edit.
+def video_beats(r):
+    return [('0–0.5', 'بعد: ' + r['bake'] + '، فاضية على ورق الزبدة'),
+            ('0.5–1', 'إيد بالكفوف السودا بترفع وحدة لقدّام الكاميرا'),
+            ('1–2', r['fill'][0]),
+            ('2–3.5', r['fill'][1]),
+            ('3.5–5.5', r['fill'][2] + '، وخيط الصوص بلقطة سريعة'),
+            ('5.5–7.5', 'قبل: الحمص والبصل والأعشاب بتنزل بالمحضّرة'),
+            ('7.5–9.5', 'الخلطة الخضرا: طحينة وبهارات وطحين، والإيد بتعجن'),
+            ('9.5–11', r['shape'] + '، سمسم وزيت، وبترجع لأول لقطة')]
+
 
 R = []
 

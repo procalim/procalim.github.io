@@ -1,0 +1,75 @@
+# The permanent reference: the two falafel winners
+
+The owner, 19 Dec 2026: «اسحب فيديوهين الفلافل واشتغلهم كمرجع دائم في جامع شغلنا ... عشان نحافظ على الجودة وما نخسر
+كريدت ونخسر أخطاء». Every reel prompt and every edit starts from these two. Where they differ from an older rule (THE
+DOOR's "reveal in the last quarter", the completion engine's "the finished food never whole before the last 25%", the
+crinkle way of system-30-days.md), the two winners win: they are the account's only reels past 30,000 views.
+
+| | Falafel Tenderloin Cups | Chicken Shawarma-Stuffed Falafel |
+|---|---|---|
+| Posted | 13 Dec 2026, 11:00 Amman | 17 Dec 2026, 20:24 Amman |
+| Instagram | instagram.com/reel/Dg4Zm6pNgXP | instagram.com/reel/DhDsSimt3BL |
+| Numbers (18 Dec) | 214,033 views, 7,588 shares, 6,433 saves, skip 34.7%, average watch 9.0 s | 374,973 views, 11,004 shares, 8,217 saves, skip 36.7%, average watch 7.8 s |
+| File | 10.96 s, 1080x1920, 24 fps | 12.49 s, 1080x1920, 24 fps |
+| Higgsfield media (use as @Video1) | 204c18a6-0995-4b62-bfb3-93db531bb19b | a04dd02c-c1b6-4fc8-861d-c32c8f47d09f |
+| Frames every 0.5 s | sheet-tenderloin-cups.jpg | sheet-shawarma-stuffed.jpg |
+
+The files: pulled from the reels on 19 Dec (the API gives no link for reels with licensed music) into the Higgsfield
+sandbox (~/fref) and uploaded to the owner's Higgsfield media above. This session's network cannot reach the CDN, so the
+repo keeps the frame sheets and the IDs.
+
+## The structure: after first, then before, and a loop
+
+The finished shape opens the reel, the filling is the first half, the making is the second half, and the last shot joins
+the first one, so the reel plays again.
+
+**Falafel Tenderloin Cups (cuts measured with ffmpeg scdet):**
+
+| s | Shot | Text on screen |
+|---|---|---|
+| 0.00-0.42 | Top-down: 4 baked round falafel cups on baking paper | «فلافل بحياتك ما شفتها هيك» / Falafel like you've never seen |
+| 0.42-1.00 | A gloved hand lifts one cup to the lens | " |
+| 1.00-2.08 | On a white plate with a gold rim: hummus spooned in and swirled | " |
+| 2.08-3.29 | A fork lays sliced rare tenderloin; flaked almonds fall | «فلافل مع لحم التندرلوين» / Falafel with tenderloin (from 2.5) |
+| 3.29-3.83 | Parsley falls, macro | " |
+| 3.83-4.33 | Wide: the 4 filled cups on the plate, black marble with gold veins | " |
+| 4.33-5.50 | A hand holds one cup: red onion, tomato, then a tahini drizzle with a whip blur | " |
+| 5.50-7.38 | One shot: chickpeas pour into the glass processor, half a red onion and the herbs drop in | «فلافل وتندرلوين؟ أيوا» / Falafel and tenderloin? Yes. |
+| 7.38-7.67 | Tahini pours onto the green mix in a white bowl | " |
+| 7.67-8.67 | Salt and spices shaken over | «عمرك شفت تندرلوين وفلافل مع بعض هيك؟» / Ever seen tenderloin and falafel together like this? (from 8) |
+| 8.67-9.33 | Gloved hands mix | " |
+| 9.33-9.83 | Green balls set on baking paper | " |
+| 9.83-10.33 | A glass presses a ball into a cup | " |
+| 10.33-10.96 | Sesame and a drop of olive oil in the raw cup: the next frame is frame one again | " |
+
+**Chicken Shawarma-Stuffed Falafel:** the same order. 0-0.63 the 4 baked deep cups on baking paper; 0.63-1.96 tahini
+spooned in on the gold-rim plate; 1.96-3.67 shawarma chicken, flaked almonds, parsley; 3.67-5.5 the tomato and onion salad
+and the tahini drizzle; 5.5-7.5 the processor (empty bowl, chickpeas, onion, herbs thrown in); 7.5-9.2 the green mix, the
+tahini, the cumin, the flour sifted; 9.2-10.67 a ball rolled, the balls on the paper; 10.67-11.29 a steel tamper in a
+ring presses a cup; 11.29-12.29 sesame falls into the raw cups; then frame one. Texts: «فلافل بحياتك ما شفتها هيك»,
+«روميجانات الفلافل بالشاورما الشهية / Delicious shawarma falafel rolls», «فلافل محشية شاورما ومقرمشة / Shawarma-stuffed
+crispy falafel», «فلافل وشاورما؟ أيوا / Falafel and shawarma? Yes», «عمرك شفت شاورما وفلافل مع بعض هيك؟».
+
+## The rules for every reel from now
+
+1. **Frame one is the finished shape, empty, on baking paper** (4 of them, top-down), with «فلافل بحياتك ما شفتها هيك» /
+   "Falafel like you've never seen". The new shape is the hook.
+2. **0.5-5.5 s, the AFTER:** one is lifted to the lens; the sauce base is spooned in; the protein is laid on; the
+   garnish falls; the salad; the drizzle with a whip blur. The second text names the dish («فلافل مع X»).
+3. **5.5-10 s, the BEFORE:** the glass processor (chickpeas pouring, onion, herbs), the green mix with tahini, spices and
+   flour, the gloved hands mixing, the balls on the paper. Third text «فلافل وX؟ أيوا» / "Falafel and X? Yes."; fourth
+   text, from about 8 s, «عمرك شفت X وفلافل مع بعض هيك؟» / "Ever seen X and falafel together like this?".
+4. **10-11 s, the loop:** the shape is pressed or formed, sesame and oil go on, and the cut goes back to frame one.
+   No bite and no face at the end.
+5. **The look, every shot:** black nitrile gloves; black marble with fine gold veins; a white plate with a thin gold
+   rim; baking paper on a dark tray; a clear glass processor; a white bowl; low warm light, macro close-ups. The surface
+   changes from shot to shot (paper, plate, processor, bowl), the kitchen stays the same.
+6. **The pace:** a cut every 0.4-1.2 s, one longer processor shot of about 2 s; 11-12.5 s in all; 24 fps; 1080x1920.
+7. **The sound:** a licensed trending track added in Instagram; no voice.
+8. **The text:** white, small, bold, Arabic above English, centred a little below the middle; four lines as above,
+   added in the edit, never in the generation.
+9. **The caption:** «حضّر معي X! 🧆🔥😍 / Make X with me! 🧆🔥😍 / #asmrmukbang #foodie #mukbang #eatwithme
+   #asmreating / the book line», 200 characters or fewer.
+10. **The prompt:** @Video1 is the closer winner (Tenderloin Cups for an open shape, Shawarma-Stuffed for a deep one),
+    copied for its shots, order, camera, hands, pace and kitchen; its burned-in text and its filling are never copied.
+    The new shape gets a reference image (@Image1), named in the shape block only (PROMPT MISTAKES rule 11).

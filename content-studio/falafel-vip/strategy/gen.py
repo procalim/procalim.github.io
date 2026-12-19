@@ -9,8 +9,8 @@ def cards():
     out = []
     for i, n in enumerate(R.ORDER, 1):
         r = byn[n]
-        steps = ['الحمص والبقدونس والكزبرة بالمحضّرة', 'الخلطة الخضرا مع الطحينة والبهارات', r['shape'], r['bake']] + r['fill'] + [r['end'].replace(' (الختام)', '').replace('(الختام)', '').strip()]
-        times = ['٠–١ ث', '١–٢ ث', '٢–٤ ث', '٤–٥ ث', '٥–٦ ث', '٦–٧.٥ ث', '٧.٥–٩ ث', '٩–١١ ث']
+        steps = [x for _, x in R.video_beats(r)]
+        times = [t.translate(AR) + ' ث' for t, _ in R.video_beats(r)]
         li = ''.join(f'<li><b>{t}</b><span>{e(s)}</span></li>' for t, s in zip(times, steps))
         out.append(f'''<article class="idea"><header><span class="no">{str(i).translate(AR)}</span><div><h3>{e(r['ar'])}</h3><p class="en">{e(r['en'])}</p></div><span class="sc">{str(r['score']).translate(AR)}/١٠</span></header>
 <p class="hook"><span>على الشاشة</span>«{e(r['hook'])}»</p><p class="send"><span>ليش بيبعتوها</span>{e(r['send'])}</p><ol class="shots">{li}</ol>
@@ -95,7 +95,7 @@ pre{{unicode-bidi:plaintext;background:var(--card);border:1px solid var(--line);
 <p style="color:var(--mut);font-size:14px;margin:8px 0 0">المصدر: إنستغرام، ١٨ ديسمبر. آخر سطر فلافل كمان، بس نزلت بنفس يوم التندرلوين. المبيعات والمتابعين من شاشاتك.</p></div>
 </div></section>
 <section class="band" id="rule" style="background:var(--card)"><div class="wrap"><h2>القاعدة: نفس الطريقة بكل فيديو</h2>
-<ol class="steps"><li><b>٠–١ ث</b>الحمص والأعشاب بالمحضّرة</li><li><b>١–٢ ث</b>الخلطة الخضرا مع الطحينة والبهارات</li><li><b>٢–٤ ث</b>التشكيل: الشكل الجديد</li><li><b>٤–٥ ث</b>طالعة من الفرن ذهبية</li><li><b>٥–٩ ث</b>الحشوة بثلاث لقطات</li><li><b>٩–١١ ث</b>الختام: صوص، قصّ، أو قضمة</li></ol>
+<ol class="steps"><li><b>٠–١ ث</b>بعد: الشكل الجديد مخبوز وفاضي، وبيترفع لقدّام الكاميرا</li><li><b>١–٥٫٥ ث</b>الحشوة: الصوص، البروتين، التزيين، السلطة وخيط الصوص</li><li><b>٥٫٥–٧٫٥ ث</b>قبل: الحمص والبصل والأعشاب بالمحضّرة</li><li><b>٧٫٥–٩٫٥ ث</b>الخلطة الخضرا والطحينة والبهارات والعجن</li><li><b>٩٫٥–١١ ث</b>التشكيل والسمسم والزيت</li><li><b>↺</b>بترجع لأول لقطة، فبينعاد الفيديو</li></ol>
 <div class="rules">
 <div><h3>سطر واحد على الشاشة</h3>من عائلة «فلافل بحياتك ما شفتها هيك»: ٦ كلمات أو أقل، عربي فوق وإنجليزي تحت، فوق أول لقطة.</div>
 <div><h3>كل فيديو شكل جديد</h3>كاسة، محشية، مفرودة، ملفوفة: ما في نوعين ورا بعض من نفس الفئة. الترتيب تحت مرتّب هيك.</div>
