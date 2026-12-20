@@ -241,7 +241,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
               </a>
             )}
 
-            <p className="mt-6 text-[15px] leading-relaxed text-ivory/80">{L(product.description)}</p>
+            <p className="mt-6 whitespace-pre-line text-[15px] leading-relaxed text-ivory/80">{L(product.description)}</p>
 
             <div className="my-8 gold-rule" />
 

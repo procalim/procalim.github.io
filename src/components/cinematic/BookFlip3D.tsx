@@ -411,19 +411,28 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
             {bundleOn && bundle && (
               <Link
                 to={`/shop/${bundle.slug}/`}
-                className="flex flex-col items-center gap-0.5 rounded-2xl border border-gold/60 bg-black/65 px-4 py-1.5 text-center text-ivory backdrop-blur-sm transition-colors hover:border-gold lg:min-h-[44px] lg:flex-row lg:gap-3 lg:rounded-full lg:px-5"
+                className="flex flex-col items-center gap-0.5 rounded-2xl border border-gold/60 bg-black/65 px-4 py-2 text-center text-ivory backdrop-blur-sm transition-colors hover:border-gold lg:px-5"
               >
-                <span className="text-[12.5px] font-semibold text-gold">
-                  🧆{" "}
-                  {fillValues(t("bundle.strip"), {
-                    price: formatPrice(bundle.price, "en", site.currency.symbol),
-                    was: formatPrice(bundle.compareAt ?? bundle.price, "en", site.currency.symbol),
-                  })}
+                <span className="text-[14px] font-bold leading-snug text-ivory">{t("bundle.hook")}</span>
+                <span className="flex flex-col items-center gap-0.5 lg:flex-row lg:gap-3">
+                  <span className="text-[12.5px] font-semibold text-gold">
+                    🧆{" "}
+                    {fillValues(t("bundle.strip"), {
+                      price: formatPrice(bundle.price, "en", site.currency.symbol),
+                      was: <s className="opacity-70">{formatPrice(bundle.compareAt ?? bundle.price, "en", site.currency.symbol)}</s>,
+                    })}
+                  </span>
+                  <OfferCountdown compact ends={bundle.until} className="text-[11.5px] text-ivory/85 [&_bdi]:text-gold" />
                 </span>
-                <OfferCountdown compact ends={bundle.until} className="text-[11.5px] text-ivory/85 [&_bdi]:text-gold" />
               </Link>
             )}
-            {flagship && <BuyButton product={flagship} withPrice className="min-h-[44px] px-6 py-2.5 text-[12px]" />}
+            {/* While the two-book offer runs, the button under it buys both
+                books at the price it names; otherwise the cookbook. */}
+            {bundleOn && bundle ? (
+              <BuyButton product={bundle} withPrice label={t("bundle.buy")} className="min-h-[44px] px-6 py-2.5 text-[12px]" />
+            ) : (
+              flagship && <BuyButton product={flagship} withPrice className="min-h-[44px] px-6 py-2.5 text-[12px]" />
+            )}
           </div>
         </div>
 

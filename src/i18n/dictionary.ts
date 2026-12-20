@@ -292,8 +292,12 @@ export const dictionary = {
   "product.bundleUpsell": { ar: "أو خذ الكتابين معاً بـ {price} ووفّر {amount}", en: "Or get both books for {price} and save {amount}" },
   "product.bundleParts": { ar: "تعرّف على كل كتاب", en: "Meet each book" },
   "bundle.yearEnd": { ar: "عرض لآخر السنة", en: "Year-end offer" },
-  // The home page's strip under the headline. {price} and {was} are prices. سطر العرض تحت العنوان.
-  "bundle.strip": { ar: "الكتابين معاً بـ {price} بدل {was}", en: "Both books for {price} instead of {was}" },
+  // The home page's strip under the headline: the hook (the owner's pick, the
+  // outcome rather than "buy my book"), then the price. {price} and {was} are
+  // prices. سطر العرض تحت العنوان: الخطاف ثم السعر.
+  "bundle.hook": { ar: "خلّي العيلة تسألك: من وين هالوصفة؟", en: "Get your family asking: “Where's this recipe from?”" },
+  "bundle.strip": { ar: "الكتابين بـ {price} بدل {was}", en: "Both books for {price} instead of {was}" },
+  "bundle.buy": { ar: "اشترِ الكتابين", en: "Get both books" },
   "bundle.ended.title": { ar: "انتهى عرض الكتابين", en: "The two-book offer has ended" },
   "bundle.ended.body": {
     ar: "كان العرض لآخر سنة ٢٠٢٦. كل كتاب لسا متوفر لحاله تحت.",

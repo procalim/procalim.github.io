@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
  * Arabic sentence.
  * يضع القيم مكان {…} في الجملة، كل قيمة معزولة باتجاهها كي لا ينقلب السعر داخل النص العربي.
  */
-export const fillValues = (text: string, values: Record<string, string>): ReactNode[] =>
+export const fillValues = (text: string, values: Record<string, ReactNode>): ReactNode[] =>
   text.split(/(\{\w+\})/).map((part, i) => {
     const key = /^\{(\w+)\}$/.exec(part)?.[1];
     return key !== undefined && key in values ? (

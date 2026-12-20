@@ -191,9 +191,11 @@ export const products: Product[] = [
     slug: "falafel-vip",
     title: { ar: "فلافل VIP: ٢٨ وصفة فلافل صحية بالفرن", en: "Falafel VIP: 28 Healthy Baked Falafel Recipes" },
     subtitle: { ar: "قوارب، كاسات، تارت، تاكو، وصحون تؤكل: كلها بالفرن، وكل حصة ٦٠٠ سعرة أو أقل و٢٥ غ بروتين أو أكثر.", en: "Boats, cups, tarts, tacos and edible bowls: all baked, every serving 600 kcal or less with 25 g protein or more." },
+    // Felt, not sold: the owner's own pick. The facts live in "includes",
+    // the format row and the trust box. وصف عاطفي اختاره صاحب الموقع؛ الأرقام في قائمة «ماذا يتضمّن».
     description: {
-      ar: "الفلافل التي تعرفها، بأشكال لم يصنعها أحد: قوارب فلافل بالجمبري، كاسات فلافل بسلطة سيزر الدجاج، تارت بالطاووق، مربعات سوشي بالسلمون، وصحن فلافل يؤكل مع بوكي التونة. ٢٨ وصفة كلها بالفرن، لا وصفة مقلية واحدة، وكل حصة ٦٠٠ سعرة أو أقل و٢٥ غ بروتين أو أكثر، والسعرات والبروتين مطبوعة مع كل وصفة. كتاب PDF بالعربية والإنجليزية من الشيف أحمد سلامة، يُحمَّل فوراً بعد الدفع، وإن لم يعجبك تستردّ مالك كاملاً خلال ٣٠ يوماً.",
-      en: "The falafel you know, in shapes nobody has made: shrimp falafel boats, falafel cups with chicken Caesar, shish tawook tarts, salmon sushi squares and an edible falafel bowl with tuna poke. 28 recipes, all baked, not one fried, every serving 600 kcal or less with 25 g protein or more, with the calories and protein printed on every recipe. A PDF in Arabic and English by Chef Ahmet Salameh that downloads the moment you pay, and if it isn't for you, you get every cent back within 30 days.",
+      ar: "كلنا كبرنا على الفلافل.. بس ولا مرة شفناها هيك.\n٢٨ وصفة بتاخد الأكلة اللي بتعرفها من عمرك وبتعملها قارب، وكاسة، وتارت، وتاكو، وصحن بينوكل. الفلافل اللي بتحبها، من فرنك، ولا وصفة مقلية.",
+      en: "We all grew up on falafel… but we've never seen it like this.\n28 recipes that take the food you've known all your life and turn it into boats, cups, tarts, tacos and a bowl you can eat. The falafel you love, from your own oven, and not one recipe fried.",
     },
     seo: {
       title: { ar: "وصفات فلافل صحية PDF: ٢٨ وصفة فلافل بالفرن · فلافل VIP", en: "Healthy Falafel Recipes PDF: 28 Baked Falafel Recipes · Falafel VIP" },
