@@ -1,4 +1,4 @@
-// Tomorrow's teaser stories (1080x1920): node build.mjs (src-boats-blur.jpg: ffmpeg gblur sigma 34 of images/shrimp-falafel-boats.jpg)  (Playwright, local fonts; text kept between y=250 and y=1600)
+// Tomorrow's teaser stories (1080x1920): node build.mjs (src-boats-blur.jpg: images/shrimp-falafel-boats.jpg, gblur 110 then 60; src-boats-peek.jpg: its crop 320x320 at 930,1400, the crust and sesame only)  (Playwright, local fonts; text kept between y=250 and y=1600)
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'url';
 import path from 'path';
@@ -24,6 +24,8 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0d0b09;font-family:T
 .half{position:absolute;left:0;right:0;height:960px;background-size:cover;background-position:center}
 .lab{position:absolute;right:60px;font-weight:800;font-size:46px;background:rgba(0,0,0,.55);padding:12px 26px;border-radius:18px}
 .q{position:absolute;left:50%;transform:translateX(-50%);font-weight:800;font-size:520px;line-height:1;color:#f2c46d;text-shadow:0 10px 60px rgba(0,0,0,.7)}
+.peek{position:absolute;left:360px;top:600px;width:360px;height:360px;border-radius:50%;background-size:cover;border:6px solid #f2c46d;box-shadow:0 12px 60px rgba(0,0,0,.7)}
+.badge{position:absolute;left:640px;top:560px;width:120px;height:120px;border-radius:50%;background:#f2c46d;color:#1a1208;font-weight:800;font-size:90px;line-height:120px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .slot{position:absolute;left:150px;right:150px;top:1120px;height:330px;border:5px dashed rgba(255,255,255,.75);border-radius:44px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:38px;opacity:.9}
 `;
 const page = (body) => `<!doctype html><html lang="ar"><head><meta charset="utf-8"><style>${css}</style></head><body>${body}</body></html>`;
@@ -37,9 +39,11 @@ const frames = {
     <div class="lab" style="top:1000px">المحشية بالشاورما</div>
     <div class="t" style="top:1390px"><div class="mid">بكرة في شكل <span class="gold">جديد</span>…</div><div class="en">Tomorrow: a brand-new falafel shape</div></div>`),
   'story-2-question': page(`
-    <div class="bg" style="background-image:url('${img('src-boats-blur.jpg')}')"></div><div class="bg" style="background:rgba(0,0,0,.25)"></div>
+    <div class="bg" style="background-image:url('${img('src-boats-blur.jpg')}')"></div><div class="bg" style="background:rgba(0,0,0,.3)"></div>
     <div class="t" style="top:290px"><div class="mid">فلافل بكرة بشكل</div><div class="mid gold">ما شفته بحياتك 👀</div><div class="en">Tomorrow's falafel: a shape you've never seen</div></div>
-    <div class="q" style="top:560px">؟</div>`),
+    <div class="peek" style="background-image:url('${img('src-boats-peek.jpg')}')"></div>
+    <div class="badge">؟</div>
+    <div class="t" style="top:1010px"><div class="sm">تلميح صغير…</div></div>`),
   'story-3-answer': page(`
     <div class="bg" style="background-image:url('${img('../images/shrimp-falafel-boats.jpg')}')"></div>
     <div class="shade"></div>
