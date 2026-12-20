@@ -85,10 +85,10 @@ BOOK_CSS = """
 T = dict(
     ar=dict(
         dir='rtl', cls='rtl', side='ar', other='en',
-        kicker='The Edible Codex · Bonus Book', sub='28 وصفة فلافل صحية بالفرن، بأشكال ما حدا عملها',
-        foot='هدية مع كتاب <bdi dir="ltr">The Edible Codex</bdi>',
+        kicker='The Edible Codex · VIP Edition', sub='28 وصفة فلافل صحية بالفرن، بأشكال ما حدا عملها',
+        foot='من مطبخ <bdi dir="ltr">The Edible Codex</bdi>',
         w_title='أهلاً فيك بنادي الـVIP', w_small='Welcome to the VIP club',
-        w_lead=('هالكتاب هدية إلك مع كتابي. جمعت فيه أكلة كل العرب، الفلافل، بأشكال ما حدا عملها قبل: قوارب، كاسات، تارت، '
+        w_lead=('بهالكتاب جمعت أكلة كل العرب، الفلافل، بأشكال ما حدا عملها قبل: قوارب، كاسات، تارت، '
                 'تاكو، صحون بتنأكل، وافل، وسوشي. وكل وصفة فيها بروتين حقيقي، ومخبوزة بالفرن بدون ولا نقطة قلي.'),
         boxes=[('ليش صحية', ['بالفرن أو الإير فراير، ولا وصفة مقلية.', 'كل حصة 600 سعرة أو أقل.', 'كل حصة فيها 25 غ بروتين أو أكتر.',
                             'لبن يوناني خالي الدسم بدل المايونيز والكريمة.', 'جبنة خفيفة، بكمية قليلة.']),
@@ -102,15 +102,15 @@ T = dict(
         prot='بروتين غ', fib='ألياف غ', fat='دهون غ', carb='كربوهيدرات غ',
         pre='قبل: حضّر العجينة الأساسية (صفحة 4) وبرّدها 30 دقيقة.',
         serves='{s} حصص', kcal='{k} سعرة', protein='{p} غ بروتين', baked='بالفرن',
-        end_t='شكراً إنك معي', end_p=('الكتاب الأساسي فيه 395 وصفة حلال بالعربي والإنجليزي، وFalafel VIP هديتك معه. '
-                                       'جرّب، صوّر، وابعتلي رأيك.'),
+        end_t='شكراً إنك معي', end_p=('جرّب، صوّر، وابعتلي رأيك. وإذا حبّيت تكمّل، كتابي الأساسي The Edible Codex '
+                                       'فيه 395 وصفة حلال بالعربي والإنجليزي.'),
     ),
     en=dict(
         dir='ltr', cls='ltr', side='en', other='ar',
-        kicker='The Edible Codex · Bonus Book', sub='28 healthy baked falafel recipes, in shapes nobody has made',
-        foot='Free with The Edible Codex',
+        kicker='The Edible Codex · VIP Edition', sub='28 healthy baked falafel recipes, in shapes nobody has made',
+        foot='From the kitchen of The Edible Codex',
         w_title='Welcome to the VIP club', w_small='أهلاً فيك بنادي الـVIP',
-        w_lead=('This book is my gift to you with my cookbook. It takes the food every Arab knows, falafel, into shapes nobody '
+        w_lead=('This book takes the food every Arab knows, falafel, into shapes nobody '
                 'has made before: boats, cups, tarts, tacos, edible bowls, waffles and sushi. Every recipe carries real '
                 'protein, and every one is baked, with not a drop of frying.'),
         boxes=[('Why it is healthy', ['Oven or air fryer: not one recipe is fried.', '600 kcal or less per serving.',
@@ -128,8 +128,8 @@ T = dict(
         prot='protein g', fib='fibre g', fat='fat g', carb='carbs g',
         pre='First: make the base mix (page 4) and chill it 30 minutes.',
         serves='serves {s}', kcal='{k} kcal', protein='{p} g protein', baked='baked',
-        end_t='Thank you for cooking with me', end_p=('The main book holds 395 halal recipes in Arabic and English, and Falafel VIP '
-                                                     'comes with it as my gift. Cook, take a photo, and tell me how it went.'),
+        end_t='Thank you for cooking with me', end_p=('Cook, take a photo, and tell me how it went. And if you want more, my main book, '
+                                                     'The Edible Codex, holds 395 halal recipes in Arabic and English.'),
     ),
 )
 
