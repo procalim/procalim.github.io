@@ -360,17 +360,19 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
         {/* The black-and-gold kitchen behind the book, held in place while the
             pages turn. Only the crop for the screen's shape is downloaded: a
             hidden element's background is never fetched. The shade keeps the
-            headline readable and melts the edges into the black page.
-            خلفية المطبخ خلف الكتاب، مع تظليل يحفظ وضوح العنوان. */}
+            headline readable and melts the edges into the black page. While
+            the two-book offer runs, the falafel photographs take its place, the
+            tall crop up to laptop width so tablets still see the photographs.
+            خلفية المطبخ خلف الكتاب (وصور الفلافل طول عرض الكتابين)، مع تظليل يحفظ وضوح العنوان. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${brandImages.kitchenPortrait})` }}
+          className={`absolute inset-0 bg-cover bg-center ${bundleOn ? "lg:hidden" : "md:hidden"}`}
+          style={{ backgroundImage: `url(${bundleOn ? brandImages.falafelPortrait : brandImages.kitchenPortrait})` }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 hidden bg-cover bg-center md:block"
-          style={{ backgroundImage: `url(${brandImages.kitchenLandscape})` }}
+          className={`absolute inset-0 hidden bg-cover bg-center ${bundleOn ? "lg:block" : "md:block"}`}
+          style={{ backgroundImage: `url(${bundleOn ? brandImages.falafelLandscape : brandImages.kitchenLandscape})` }}
         />
         <div
           aria-hidden="true"
