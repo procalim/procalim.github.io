@@ -59,3 +59,21 @@ export const trackCheckoutStart = (productSlug: string, price: number) => {
     /* analytics must never break the page */
   }
 };
+
+/**
+ * Tells Whop who this visitor is, once their sign-up email is confirmed.
+ * The pixel's own form capture is switched off in index.html: it copied
+ * every address typed on the page into Whop as a new user, typos included.
+ * Sent with the "form" source, the one that capture used, so Whop treats a
+ * confirmed subscriber exactly as it treated a captured one.
+ * يُعرّف Whop بالمشترك بعد تأكيد إيميله فقط، لا عند كتابته.
+ */
+export const identifyEmail = (email: string) => {
+  const pixel = getPixel();
+  if (!pixel) return;
+  try {
+    pixel.track("identify", { email, source: "form" });
+  } catch {
+    /* analytics must never break the page */
+  }
+};

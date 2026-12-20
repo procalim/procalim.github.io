@@ -23,6 +23,7 @@ const FaqPage = lazy(() => import("@/pages/FaqPage"));
 const PolicyPage = lazy(() => import("@/pages/PolicyPage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
 const CheckoutCompletePage = lazy(() => import("@/pages/CheckoutCompletePage"));
+const SubscribeConfirmPage = lazy(() => import("@/pages/SubscribeConfirmPage"));
 const CodexThanksPage = lazy(() => import("@/pages/CodexThanksPage"));
 const CodexLegalPage = lazy(() => import("@/pages/CodexLegalPage"));
 
@@ -85,6 +86,7 @@ const App = () => (
                       <Route path={`${prefix}/codex/privacy`} element={<PolicyPage bareSlug="privacy" />} />
                       <Route path={`${prefix}/codex/terms`} element={<PolicyPage bareSlug="terms" />} />
                       <Route path={`${prefix}/checkout/complete`} element={<CheckoutCompletePage />} />
+                      <Route path={`${prefix}/subscribe/confirm`} element={<SubscribeConfirmPage />} />
                     </Fragment>
                   ))}
                   <Route path="/index" element={<Navigate to="/" replace />} />

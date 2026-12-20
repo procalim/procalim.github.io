@@ -635,6 +635,23 @@ for (const lang of LANGS) {
 }
 
 /**
+ * Where the link in the sign-up confirmation email lands. It must answer 200,
+ * but it is a page for one person, so it stays out of the sitemap and says
+ * noindex.
+ * صفحة تأكيد الاشتراك: تُخدم بنجاح، لكنها خارج خريطة الموقع ومحجوبة عن الفهرسة.
+ */
+for (const lang of LANGS) {
+  const title = escape(`${say("sub.title", lang)} | ${lang === "en" ? "The Edible Codex" : "ذا إديبل كودكس"}`);
+  let html = template
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
+    .replace("</head>", `  <meta name="robots" content="noindex" />\n  </head>`);
+  if (lang === "en") html = html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
+  const target = path.join(dist, at("/subscribe/confirm/", lang), "index.html");
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, html);
+}
+
+/**
  * The Digistore24 sales page for the book: the book page with its buy button
  * pointed at the Digistore24 order form, so affiliate sales are credited. It
  * must answer 200, but it duplicates the shop page, so it stays out of the

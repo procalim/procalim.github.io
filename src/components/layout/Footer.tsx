@@ -1,9 +1,20 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { Link } from "@/components/LocalLink";
 import { Instagram, Mail, MapPin, Phone, Send } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { useLang } from "@/i18n/LanguageContext";
 import { site } from "@/data/site";
+import { fillValues } from "@/lib/fill-values";
+import { subscribe, type SubscribeError } from "@/lib/subscribe";
+
+/** Where the sign-up box stands. حالة خانة الاشتراك. */
+type NewsState =
+  | { kind: "idle" }
+  | { kind: "sending" }
+  | { kind: "sent"; email: string }
+  | { kind: "already" }
+  | { kind: "typo"; typed: string; suggestion: string }
+  | { kind: "error"; code: SubscribeError };
 
 const PaymentMark = ({ label }: { label: string }) => (
   <span className="grid h-8 min-w-[48px] place-items-center rounded-sm border border-gold/25 bg-white/5 px-2 text-[9px] font-semibold uppercase tracking-[0.08em] text-ivory/70">
@@ -23,7 +34,32 @@ const Footer = () => {
     { label: "Pinterest", href: `https://pinterest.com/pin/create/button/?url=${here}` },
   ];
   const [email, setEmail] = useState("");
-  const [done, setDone] = useState(false);
+  const [news, setNews] = useState<NewsState>({ kind: "idle" });
+
+  // The address is checked by the Worker and counts only once its owner
+  // clicks the link mailed to it, so a mistyped address never subscribes.
+  // الإيميل يُفحص ثم يُرسل له رابط تأكيد؛ الإيميل الخاطئ لا يشترك أبداً.
+  const send = async (value: string, keep = false) => {
+    const typed = value.trim();
+    if (!typed.includes("@")) {
+      setNews({ kind: "error", code: "invalid" });
+      return;
+    }
+    setNews({ kind: "sending" });
+    const result = await subscribe(typed, lang, pathname, keep);
+    if ("status" in result) {
+      setEmail("");
+      setNews(result.status === "sent" ? { kind: "sent", email: typed.toLowerCase() } : { kind: "already" });
+    } else if (result.error === "typo") {
+      setNews({ kind: "typo", typed, suggestion: result.suggestion });
+    } else {
+      setNews({ kind: "error", code: result.error });
+    }
+  };
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (news.kind !== "sending") void send(email);
+  };
 
   const explore = [
     { to: "/shop/", key: "nav.shop" as const },
@@ -57,30 +93,59 @@ const Footer = () => {
             <p className="mt-3 max-w-md text-sm leading-relaxed text-ivory/65">{t("news.body")}</p>
           </div>
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setDone(true);
-              setEmail("");
-            }}
-            className="lg:justify-self-end lg:w-full lg:max-w-md"
-          >
+          <form onSubmit={onSubmit} noValidate className="lg:justify-self-end lg:w-full lg:max-w-md">
             <div className="flex flex-col gap-3 sm:flex-row">
               <input
                 type="email"
                 required
+                autoComplete="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (news.kind === "error" || news.kind === "typo") setNews({ kind: "idle" });
+                }}
                 placeholder={t("news.placeholder")}
                 aria-label={t("news.placeholder")}
-                className="w-full rounded-sm border border-gold/30 bg-ink/40 px-4 py-3.5 text-sm text-ivory outline-none transition-colors placeholder:text-ivory/40 focus:border-gold"
+                aria-invalid={news.kind === "error" || news.kind === "typo"}
+                aria-describedby="news-status"
+                dir="ltr"
+                className="w-full rounded-sm border border-gold/30 bg-ink/40 px-4 py-3.5 text-sm text-ivory outline-none transition-colors placeholder:text-ivory/40 focus:border-gold rtl:text-right rtl:placeholder:text-right"
               />
-              <button type="submit" className="btn-gold shrink-0">
+              <button type="submit" disabled={news.kind === "sending"} className="btn-gold shrink-0 disabled:opacity-60">
                 <Send className="h-4 w-4 flip-rtl" />
-                {t("news.cta")}
+                {news.kind === "sending" ? t("news.sending") : t("news.cta")}
               </button>
             </div>
-            <p className="mt-3 text-[11px] text-ivory/45">{done ? t("news.success") : t("news.privacy")}</p>
+            <div id="news-status" aria-live="polite" className="mt-3 text-[12px] leading-relaxed">
+              {news.kind === "sent" && <p className="text-emerald-300">{fillValues(t("news.sent"), { email: news.email })}</p>}
+              {news.kind === "already" && <p className="text-emerald-300">{t("news.already")}</p>}
+              {news.kind === "error" && <p className="text-red-300">{t(`news.${news.code}`)}</p>}
+              {news.kind === "typo" && (
+                <div className="text-gold">
+                  <p>{fillValues(t("news.typo"), { email: news.suggestion })}</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEmail(news.suggestion);
+                        void send(news.suggestion);
+                      }}
+                      className="rounded-sm bg-gold px-3 py-1.5 text-[12px] font-semibold text-ink"
+                    >
+                      {t("news.typo.fix")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void send(news.typed, true)}
+                      className="rounded-sm border border-gold/40 px-3 py-1.5 text-[12px] text-ivory/80"
+                    >
+                      {t("news.typo.keep")}
+                    </button>
+                  </div>
+                </div>
+              )}
+              {(news.kind === "idle" || news.kind === "sending") && <p className="text-[11px] text-ivory/45">{t("news.privacy")}</p>}
+            </div>
           </form>
         </div>
       </div>

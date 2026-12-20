@@ -22,6 +22,13 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="/brand/logo-square.jpg" />
 
+    <!-- The pixel copies any email typed on the page into Whop as a new
+         user the moment it is typed, typos and dead addresses included
+         (its "forms" feature). It is switched off here, before the pixel
+         starts; the sign-up box tells Whop about an address only once its
+         owner confirms it (src/pages/SubscribeConfirmPage.tsx).
+         التقاط الإيميلات التلقائي في بكسل Whop موقوف؛ نبلّغ Whop بالمشترك بعد تأكيد إيميله فقط. -->
+    <script>window.__whopApp={forms:false};</script>
     <!-- Whop Pixel · Business ID biz_9eLjCbXTyya0ks
          Installed verbatim from Whop's "Set up our pixel" screen.
          This is the only HTML document in the app, so this single copy
