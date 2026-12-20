@@ -5,6 +5,7 @@ import { handleRatings } from "./ratings";
 import { handleReviews } from "./reviews";
 import { downloadLinks, handleDownloads, recordPaid } from "./downloads";
 import { handleBooks } from "./books";
+import { handleSubscribe } from "./subscribe";
 
 /**
  * Whop payment webhook → order emails · رسائل الطلب من Whop
@@ -39,6 +40,8 @@ export interface Env {
   BONUS_ENDS?: string;
   /** Tests only: send to a local stand-in instead of Resend. */
   RESEND_API_URL?: string;
+  /** Tests only: a stand-in for the DNS lookup the sign-up box makes. */
+  DNS_API_URL?: string;
 }
 
 /**
@@ -249,6 +252,11 @@ export default {
     if (pathname === "/api/download" || pathname.startsWith("/api/download/")) return handleDownloads(request, env, ctx);
     if (pathname === "/api/books" || pathname.startsWith("/api/books/")) {
       return handleBooks(request, env, (to, subject, html, text, key) => sendEmail(env, to, { subject, html, text }, key));
+    }
+    // Kitchen List sign-ups: counted only once the address is confirmed.
+    // الاشتراك في قائمة المطبخ: لا يُحسب قبل تأكيد الإيميل.
+    if (pathname === "/api/subscribe" || pathname.startsWith("/api/subscribe/")) {
+      return handleSubscribe(request, env, (to, subject, html, text, key) => sendEmail(env, to, { subject, html, text }, key));
     }
     if (pathname.startsWith("/api/")) return reply("not found", 404);
 

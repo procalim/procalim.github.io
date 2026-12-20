@@ -427,7 +427,36 @@ export const dictionary = {
   },
   "news.placeholder": { ar: "بريدك الإلكتروني", en: "Your email address" },
   "news.cta": { ar: "اشترك", en: "Subscribe" },
-  "news.success": { ar: "تم الاشتراك — تحقّق من بريدك.", en: "You're subscribed — check your inbox." },
+  "news.sending": { ar: "لحظة…", en: "One moment…" },
+  "news.sent": {
+    ar: "أرسلنا رسالة تأكيد إلى {email}. افتحها واضغط «أكّد اشتراكي». لم تصلك؟ تفقّد مجلد الرسائل غير المرغوب فيها (Spam).",
+    en: "We sent a confirmation email to {email}. Open it and tap “Confirm my email”. Not there? Check your spam folder.",
+  },
+  "news.already": { ar: "أنت مشترك معنا من قبل ✅", en: "You're already on the list ✅" },
+  "news.invalid": { ar: "الإيميل غير مكتوب بشكل صحيح. تأكّد منه وحاول مرة أخرى.", en: "That email doesn't look right. Check it and try again." },
+  "news.nomail": { ar: "هذا الإيميل لا يستقبل رسائل. تأكّد من الجزء بعد @.", en: "That address can't receive email. Check the part after the @." },
+  "news.typo": { ar: "هل تقصد {email}؟", en: "Did you mean {email}?" },
+  "news.typo.fix": { ar: "نعم، صحّحه", en: "Yes, fix it" },
+  "news.typo.keep": { ar: "لا، إيميلي صحيح", en: "No, mine is right" },
+  "news.limit": { ar: "محاولات كثيرة. حاول بعد قليل.", en: "Too many tries. Please try again in a while." },
+  "news.failed": { ar: "حدث خطأ، حاول مرة أخرى.", en: "Something went wrong. Please try again." },
+
+  /* ── Sign-up confirmation page ── */
+  "sub.title": { ar: "تأكيد الاشتراك", en: "Confirm your sign-up" },
+  "sub.checking": { ar: "نؤكّد اشتراكك…", en: "Confirming your sign-up…" },
+  "sub.done.title": { ar: "✅ تم تأكيد اشتراكك", en: "✅ You're on the Kitchen List" },
+  "sub.done.body": {
+    ar: "أهلاً بك في قائمة المطبخ! ستصلك الوصفات الجديدة والعروض الخاصة بالمشتركين على {email}.",
+    en: "Welcome to the Kitchen List! New recipes and subscriber-only offers will reach you at {email}.",
+  },
+  "sub.expired.title": { ar: "انتهت صلاحية الرابط", en: "This link has expired" },
+  "sub.expired.body": {
+    ar: "الرابط قديم أو ناقص. اشترك من جديد من الخانة أسفل الصفحة وسنرسل لك رابطاً جديداً.",
+    en: "The link is old or incomplete. Sign up again in the box at the bottom of the page and we'll send a new one.",
+  },
+  "sub.failed.title": { ar: "تعذّر التأكيد الآن", en: "We couldn't confirm just now" },
+  "sub.failed.body": { ar: "أعد فتح الرابط من الإيميل بعد قليل.", en: "Open the link from the email again in a moment." },
+  "sub.shop": { ar: "تصفّح المتجر", en: "Browse the shop" },
   "news.privacy": { ar: "لن نشارك بريدك مع أي جهة. إلغاء الاشتراك بنقرة.", en: "We never share your email. Unsubscribe in one click." },
 
   /* ── About ── */
