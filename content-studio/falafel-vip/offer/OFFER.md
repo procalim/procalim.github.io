@@ -62,3 +62,29 @@ The files are on branch claude/professional-website-visual-identity-66xerw in th
 
 Keep the site's RTL and LTR handling and its image formats (convert to webp if that is the convention). Show me the change on a preview before it goes live.
 ```
+
+## The two-book message, linking to the home page (20 Dec 2026)
+The owner: «أعطيني رسالة ... للأوفر الاثنين الكتاب للصفحة الرئيسية بدي، مش الصفحة اللي فيها جميع البوكات». The home page
+leads with the year-end bundle (BookFlip3D: the offer under the headline, the countdown, «اشترِ الكتابين»).
+Facts from origin/main: the bundle $24.99 instead of $34.98 until 2026-12-31T21:00Z (midnight Amman); the free bonus
+ended 2026-12-20T13:00Z.
+
+```
+عرض آخر السنة 🎁
+كتابين PDF بسعر واحد:
+📕 The Edible Codex: 395 وصفة حلال مصوّرة
+🧆 Falafel VIP: 28 وصفة فلافل صحية بالفرن
+بـ24.99$ بدل 34.98$، لحد ليلة رأس السنة بس
+عربي وإنجليزي · تحميل فوري 👇
+https://ediblecodex.com/
+```
+
+```
+Year-end offer 🎁
+Two PDF books, one price:
+📕 The Edible Codex: 395 photographed halal recipes
+🧆 Falafel VIP: 28 healthy baked falafel recipes
+$24.99 instead of $34.98, until New Year's Eve only
+Arabic & English · instant download 👇
+https://ediblecodex.com/
+```

@@ -66,8 +66,8 @@ the order, the filling, his gloves and the kitchen. Errors go to the owner first
 
 ## 5. The caption («البروتوكول»)
 «حضّر معي X! 🧆🔥😍 / Make X with me! 🧆🔥😍 / #asmrmukbang #foodie #mukbang #eatwithme #asmreating / the Falafel VIP
-line», Arabic first, 200 characters or fewer. The Falafel VIP line: «الوصفة بكتاب Falafel VIP، هدية مع كتابي، بالرابط
-بالبايو 📖🔗».
+line», Arabic first, 200 characters or fewer. The Falafel VIP line follows the offer on the site (STRATEGY.md rule 7);
+until 31 Dec: «الوصفة بكتاب Falafel VIP، والكتابين بعرض آخر السنة، بالرابط بالبايو 📖🔗».
 
 ## 6. The read
 At 24 h, from the Instagram API (Composio): views, shares, saves, follows, and shares per 100 views; a row in the step

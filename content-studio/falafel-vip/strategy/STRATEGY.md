@@ -32,7 +32,10 @@ rules from before 19 Dec are retired (the owner: «امحي القواعد ال�
 5. **Four lines on screen**, the first always «فلافل بحياتك ما شفتها هيك», over the shape in frame one.
 6. **The caption**: «حضّر معي X! 🧆🔥😍 / Make X with me! 🧆🔥😍 / #asmrmukbang #foodie #mukbang #eatwithme
    #asmreating / the Falafel VIP line», 200 characters or fewer.
-7. **The offer in every reel**: the recipe is in Falafel VIP, free with the 395-recipe book; caption, bio, site.
+7. **The offer in every reel**: the recipe is in Falafel VIP. The free bonus ended on 20 Dec, 13:00 UTC; until 31 Dec
+   (midnight Amman) the site sells both books together for $24.99 instead of $34.98 (Falafel VIP alone $19.99). The
+   caption line: «الوصفة بكتاب Falafel VIP، والكتابين بعرض آخر السنة، بالرابط بالبايو 📖🔗». Links go to the home page,
+   https://ediblecodex.com/, which leads with the two-book offer (the owner, 20 Dec).
 8. **The measure is the sends**, read at 24 h: shares per 100 views.
    - 1.5 or more (half the winners): the shape stays; its family can come back with another filling.
    - Under 1.5: the shape leaves the plan. Two episodes in a row under 1.5: stop and re-read before the next one.
