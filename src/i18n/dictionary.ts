@@ -154,13 +154,20 @@ export const dictionary = {
     ar: "395 وصفة + 28 فلافل\u00a0VIP",
     en: "395 recipes + 28 Falafel\u00a0VIP",
   },
+  // The home headline: the owner's pick, the outcome rather than the
+  // object. What the book is follows under it. العنوان الرئيسي: النتيجة لا المنتج.
   "reveal.line1.after": {
-    ar: "كتاب PDF بـ395 وصفة",
-    en: "A 395-recipe PDF cookbook",
+    ar: "خلّي العيلة تسألك:",
+    en: "Get your family asking:",
   },
   "reveal.line2.after": {
-    ar: "في جيبك",
-    en: "in your pocket",
+    ar: "من وين هالوصفة؟",
+    en: "“Where's this recipe from?”",
+  },
+  // Under the headline when no offer is running: what the book is. ما هو الكتاب، حين لا عرض.
+  "reveal.sub": {
+    ar: "كتاب طبخ PDF بـ395 وصفة مصوّرة",
+    en: "A 395-recipe PDF cookbook",
   },
   "reveal.body": {
     ar: "٣٩٥ وصفة في أكثر من ٤٤٠ صفحة — لكل طبق صورته ومقاديره وملاحظة الشيف، و٢٧ صفحة من علم المطبخ تشرح لماذا ينجح. افتحه على جوالك وأنت أمام الموقد، وابدأ الليلة.",
@@ -292,11 +299,10 @@ export const dictionary = {
   "product.bundleUpsell": { ar: "أو خذ الكتابين معاً بـ {price} ووفّر {amount}", en: "Or get both books for {price} and save {amount}" },
   "product.bundleParts": { ar: "تعرّف على كل كتاب", en: "Meet each book" },
   "bundle.yearEnd": { ar: "عرض لآخر السنة", en: "Year-end offer" },
-  // The home page's strip under the headline: the hook (the owner's pick, the
-  // outcome rather than "buy my book"), then the price. {price} and {was} are
-  // prices. سطر العرض تحت العنوان: الخطاف ثم السعر.
-  "bundle.hook": { ar: "خلّي العيلة تسألك: من وين هالوصفة؟", en: "Get your family asking: “Where's this recipe from?”" },
-  "bundle.strip": { ar: "الكتابين بـ {price} بدل {was}", en: "Both books for {price} instead of {was}" },
+  // The home page's strip under the headline: what the two books are, then
+  // the price. {price} and {was} are prices. سطر العرض تحت العنوان: ما هما الكتابان ثم السعر.
+  "bundle.what": { ar: "كتابين PDF: 395 وصفة + 28 فلافل\u00a0VIP", en: "Two PDF books: 395 recipes + 28 Falafel\u00a0VIP" },
+  "bundle.strip": { ar: "بـ {price} بدل {was}", en: "for {price} instead of {was}" },
   "bundle.buy": { ar: "اشترِ الكتابين", en: "Get both books" },
   "bundle.ended.title": { ar: "انتهى عرض الكتابين", en: "The two-book offer has ended" },
   "bundle.ended.body": {

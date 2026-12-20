@@ -383,7 +383,7 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
           <span className="eyebrow">{t("flip.eyebrow")}</span>
           <Heading
             className={`font-poster mt-2 uppercase leading-[0.95] text-ivory ${
-              bonus ? "text-[clamp(1.7rem,7.6vw,3.4rem)] lg:text-[clamp(2rem,3.2vw,3rem)]" : "text-[clamp(2.1rem,8.5vw,5rem)]"
+              bonus ? "text-[clamp(1.7rem,7.6vw,3.4rem)] lg:text-[clamp(2rem,3.2vw,3rem)]" : "text-[clamp(2.1rem,8.5vw,5rem)] lg:text-[clamp(2.6rem,4.4vw,4.4rem)]"
             }`}
           >
             <span className="rise-line">
@@ -392,7 +392,7 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
                 {bonus ? (
                   <span className="gold-text block text-[0.8em] lg:inline lg:text-[1em]">{t("reveal.line2")}</span>
                 ) : (
-                  <span className="gold-text">{t("reveal.line2.after")}</span>
+                  <span className="gold-text inline-block">{t("reveal.line2.after")}</span>
                 )}
               </span>
             </span>
@@ -402,6 +402,7 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
               between the headline and the book; side by side on wide screens
               so the book keeps its room. They step aside with the headline as
               the cover opens. */}
+          {!bonus && !bundleOn && <p className="mt-2 text-[14px] text-ivory/80 lg:text-[16px]">{goldPdf(t("reveal.sub"))}</p>}
           <div className="mt-3 flex flex-col items-center gap-2.5 lg:mt-4 lg:flex-row lg:justify-center lg:gap-4">
             {bonus && (
               <p className="rounded-full border border-gold/50 bg-black/60 px-3.5 py-1.5 text-[12px] text-ivory backdrop-blur-sm">
@@ -413,7 +414,7 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
                 to={`/shop/${bundle.slug}/`}
                 className="flex flex-col items-center gap-0.5 rounded-2xl border border-gold/60 bg-black/65 px-4 py-2 text-center text-ivory backdrop-blur-sm transition-colors hover:border-gold lg:px-5"
               >
-                <span className="text-[14px] font-bold leading-snug text-ivory">{t("bundle.hook")}</span>
+                <span className="text-[14px] font-bold leading-snug text-ivory">{goldPdf(t("bundle.what"))}</span>
                 <span className="flex flex-col items-center gap-0.5 lg:flex-row lg:gap-3">
                   <span className="text-[12.5px] font-semibold text-gold">
                     🧆{" "}
