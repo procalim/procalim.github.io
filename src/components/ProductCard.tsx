@@ -8,15 +8,17 @@ import PdfLabel from "@/components/PdfLabel";
 import Picture from "@/components/Picture";
 import { falafel } from "@/data/offer";
 import { useOfferOpen } from "@/hooks/use-offer";
+import { OfferCountdown } from "@/components/FalafelOffer";
 import { useProductReviews } from "@/lib/reviews";
+import { fillValues } from "@/lib/fill-values";
 
 const ProductCard = ({ product }: { product: Product }) => {
   const { t, L, lang } = useLang();
   const [reviews] = useProductReviews(product.slug);
 
   const isFree = product.price === 0;
-  // While the Falafel VIP offer is on, the card shows the offer: both books and the price.
-  const offer = useOfferOpen() && product.directDownload === true;
+  // While the Falafel VIP offer is on, the cookbook's card shows the offer: both books and the price.
+  const offer = useOfferOpen() && product.offerBonus === true;
 
   const badgeLabel =
     product.badge === "bestseller"
@@ -25,14 +27,20 @@ const ProductCard = ({ product }: { product: Product }) => {
         ? t("product.freeBadge")
         : product.badge === "new"
           ? t("product.new")
-          : null;
+          : product.badge === "bestvalue"
+            ? t("product.bestValue")
+            : null;
 
   const savePct = product.compareAt
     ? Math.round(((product.compareAt - product.price) / product.compareAt) * 100)
     : 0;
+  // A bundle's saving is real money: the books it holds, bought one by one.
+  const saved = product.includes && product.compareAt ? Math.round((product.compareAt - product.price) * 100) / 100 : 0;
 
   return (
-    <article className="card-luxe group flex h-full flex-col">
+    <article
+      className={`card-luxe group flex h-full flex-col ${product.highlight ? "relative ring-2 ring-gold shadow-gold-glow" : ""}`}
+    >
       <Link to={`/shop/${product.slug}/`} className="relative block overflow-hidden bg-navy-800">
         {offer ? (
           <Picture
@@ -87,6 +95,16 @@ const ProductCard = ({ product }: { product: Product }) => {
           )}
           {!isFree && <PdfLabel className="self-center" />}
         </div>
+        {saved > 0 && (
+          <p className="mt-1.5 text-[13px] font-semibold text-gold">
+            {fillValues(t("product.saveVs"), { amount: formatPrice(saved, "en", site.currency.symbol) })}
+          </p>
+        )}
+        {product.until && (
+          <p className="mt-3 rounded-sm border border-gold/30 bg-black/40 px-3 py-2 text-[12px] text-ivory/85">
+            <OfferCountdown compact ends={product.until} className="[&_bdi]:text-gold" />
+          </p>
+        )}
 
         <BuyButton product={product} className="mt-5 w-full" />
 

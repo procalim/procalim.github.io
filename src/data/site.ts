@@ -107,6 +107,11 @@ export const brandImages = {
    *  المطبخ الأسود والذهبي خلف الكتاب في الصفحة الرئيسية. */
   kitchenPortrait: `${base}brand/kitchen-portrait.webp`,
   kitchenLandscape: `${base}brand/kitchen-landscape.webp`,
+  /** The same place while the two-book offer runs: the book's own falafel
+   *  photographs over its dark cover photo, in the same two crops.
+   *  صور الفلافل من الكتاب نفسه خلف الكتاب طول فترة عرض الكتابين. */
+  falafelPortrait: `${base}brand/falafel-portrait.webp`,
+  falafelLandscape: `${base}brand/falafel-landscape.webp`,
   /** The finished plate with all five sauces drawn across it */
 } as const;
 

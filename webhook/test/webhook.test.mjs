@@ -459,6 +459,14 @@ test("the Worker, the site's countdown and llms.txt end the offer at the same mo
   assert.match(read("../../public/llms.txt"), new RegExp(`Falafel VIP, free with the book until ${worker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}:`));
 });
 
+test("llms.txt names the year-end bundle's real end, the one the site counts down to", () => {
+  const read = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
+  const ends = read("../../src/data/offer.ts").match(/export const BUNDLE_ENDS = "([^"]+)";/)?.[1];
+  assert.ok(ends && Number.isFinite(Date.parse(ends)), "BUNDLE_ENDS is a valid time");
+  assert.match(read("../../src/data/products.ts"), /until: BUNDLE_ENDS/);
+  assert.ok(read("../../public/llms.txt").includes(`a year-end offer until ${ends}`));
+});
+
 test("Falafel VIP uploads as two more files and comes with books paid before the offer ends", async () => {
   const form = await (await fetch(`${WORKER}/api/books?${uploadQuery}`)).text();
   assert.match(form, /id="falafel-ar"/);
@@ -500,4 +508,62 @@ test("the thank-you email carries the Falafel VIP links under the book's", async
   assert.match(mail.html, /Download Falafel VIP \(English\)/);
   assert.ok(mail.html.indexOf("lang=en&amp;") < mail.html.indexOf("lang=falafel-ar"), "the book's buttons come first");
   assert.match(mail.text, /Falafel VIP, Arabic \(gift\): https:\/\/ediblecodex\.com\/api\/download\/file\?payment=pay_book2&lang=falafel-ar&sig=/);
+});
+
+/* ── Falafel VIP alone, and the bundle · فلافل VIP وحده، والباقة ── */
+
+test("Falafel VIP bought alone gets its two files only, and a made-up book link is refused", async () => {
+  const before = sent.length;
+  assert.equal((await deliver(payment("pay_vip1", "plan_Vq8HAfkfsg2xZ", "vip@example.com"))).status, 200);
+  const mail = sent.slice(before).find((m) => m.key === "thanks/pay_vip1");
+  assert.ok(mail);
+  assert.match(mail.subject, /فلافل VIP/);
+  assert.match(mail.html, /payment=pay_vip1&amp;lang=falafel-ar&amp;sig=[0-9a-f]{64}/);
+  assert.match(mail.html, /payment=pay_vip1&amp;lang=falafel-en&amp;sig=[0-9a-f]{64}/);
+  assert.doesNotMatch(mail.html, /lang=ar&amp;|lang=en&amp;/);
+  assert.doesNotMatch(mail.html, /هديتك|Your gift|افتح المحتوى/);
+  assert.match(mail.html, /brand\/email\/falafel-vip\.jpg/);
+  assert.match(mail.html, /١٩٫٩٩ دولار/);
+  assert.doesNotMatch(mail.text, /\(gift\)|\(هدية\)/);
+
+  const { status, files } = await linksFor("pay_vip1");
+  assert.equal(status, "ready");
+  assert.deepEqual(Object.keys(files), ["falafel-ar", "falafel-en"]);
+  const vip = await fetch(files["falafel-en"].replace("https://ediblecodex.com", WORKER));
+  assert.equal(vip.status, 200);
+  assert.equal(await vip.text(), "%PDF-1.7 falafel vip en %%EOF");
+  const book = await fetch(files["falafel-ar"].replace("https://ediblecodex.com", WORKER).replace("lang=falafel-ar", "lang=ar"));
+  assert.equal(book.status, 403);
+  assert.match(await book.text(), /This file isn't part of your order/);
+});
+
+test("the bundle gets all four files, with Falafel VIP as its second book rather than a gift", async () => {
+  const before = sent.length;
+  assert.equal((await deliver(payment("pay_bundle1", "plan_xyiZjIGhtpcMN", "both@example.com"))).status, 200);
+  const mail = sent.slice(before).find((m) => m.key === "thanks/pay_bundle1");
+  assert.ok(mail);
+  for (const lang of ["ar", "en", "falafel-ar", "falafel-en"]) {
+    assert.match(mail.html, new RegExp(`payment=pay_bundle1&amp;lang=${lang}&amp;sig=[0-9a-f]{64}`));
+  }
+  assert.match(mail.html, /وكتابك الثاني: Falafel VIP/);
+  assert.match(mail.html, /And your second book: Falafel VIP/);
+  assert.doesNotMatch(mail.html, /هديتك|Your gift/);
+  assert.match(mail.html, /كتبك جاهزة للتحميل/);
+  assert.match(mail.html, /٢٤٫٩٩ دولار/);
+  assert.ok(mail.html.indexOf("lang=en&amp;") < mail.html.indexOf("lang=falafel-ar"), "the cookbook's buttons come first");
+  assert.match(mail.text, /Falafel VIP, Arabic: https:\/\/ediblecodex\.com\/api\/download\/file\?payment=pay_bundle1&lang=falafel-ar&sig=/);
+
+  const { files } = await linksFor("pay_bundle1");
+  assert.deepEqual(Object.keys(files), ["ar", "en", "falafel-ar", "falafel-en"]);
+  assert.equal((await fetch(files.ar.replace("https://ediblecodex.com", WORKER))).status, 200);
+  assert.equal((await fetch(files["falafel-ar"].replace("https://ediblecodex.com", WORKER))).status, 200);
+});
+
+test("each new product is reviewed on its own shop page", async () => {
+  await fetch(`${WORKER}/__scheduled?cron=17+*+*+*+*`);
+  await new Promise((r) => setTimeout(r, 1500));
+  const review = (id) => sent.find((m) => m.key === `review/${id}`);
+  assert.match(review("pay_vip1").html, /https:\/\/ediblecodex\.com\/shop\/falafel-vip\/\?rate=5#reviews/);
+  assert.match(review("pay_bundle1").html, /https:\/\/ediblecodex\.com\/en\/shop\/the-edible-codex-falafel-vip\/#reviews/);
+  assert.doesNotMatch(review("pay_vip1").html, /shop\/the-edible-codex\//);
 });

@@ -16,10 +16,11 @@ import ProductReviews from "@/components/ProductReviews";
 import FalafelOffer, { OfferCountdown } from "@/components/FalafelOffer";
 import PdfLabel from "@/components/PdfLabel";
 import { falafel } from "@/data/offer";
-import { useOfferOpen } from "@/hooks/use-offer";
+import { useOfferOpen, useOnSale, useOpenUntil } from "@/hooks/use-offer";
 import RatingBadge from "@/components/RatingBadge";
 import { useProductReviews } from "@/lib/reviews";
-import { faqs, getProduct, products } from "@/data/products";
+import { fillValues } from "@/lib/fill-values";
+import { bundleFor, faqs, getProduct, products } from "@/data/products";
 import { checkoutUrlFor, site } from "@/data/site";
 
 /** Tailwind needs the whole class name in the source, so they are spelled out. */
@@ -54,6 +55,12 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
   const [active, setActive] = useState(0);
   const [reviews, setReviews] = useProductReviews(slug ?? "");
   const offerOn = useOfferOpen();
+  // Offers with an end: this product's own, and the bundle that holds it.
+  // Each re-renders the page the moment its offer ends. العروض ذات الموعد.
+  const onSaleNow = useOpenUntil(catalogued?.until);
+  const holder = bundleFor(slug);
+  const holderOn = useOpenUntil(holder?.until);
+  const forSale = useOnSale(products);
 
   useEffect(() => {
     setActive(0);
@@ -82,11 +89,21 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
   const whopUrl = checkoutUrlFor(product);
   const onWhop = Boolean(whopUrl) && !viaDigistore;
   const isFree = product.price === 0;
-  const related = viaDigistore ? [] : products.filter((p) => p.slug !== product.slug);
+  // The bundle's page shows its books above, so it suggests nothing more.
+  const related = viaDigistore || product.includes ? [] : forSale.filter((p) => p.slug !== product.slug);
+  // A time-limited offer whose end has passed: the page stays, so shared
+  // links still land somewhere, but it sells nothing and leaves search.
+  // عرض انتهى موعده: الصفحة باقية بلا شراء، ومحجوبة عن البحث.
+  const ended = !onSaleNow;
   // Falafel VIP comes with the book bought here, while the offer lasts. The
   // Digistore24 page delivers Digistore's own file, so it never promises it.
   // الهدية مع الشراء من الموقع فقط، وصفحة Digistore24 لا تَعِد بها.
-  const bonus = offerOn && product.directDownload === true && !viaDigistore;
+  const bonus = offerOn && product.offerBonus === true && !viaDigistore;
+  // The cookbook's and Falafel VIP's pages offer both books together; the
+  // bundle's page links to each book it holds.
+  // صفحتا الكتابين تعرضان الباقة، وصفحة الباقة تعرّف بكل كتاب.
+  const bundle = viaDigistore || !holderOn ? undefined : holder;
+  const parts = (product.includes ?? []).map((part) => getProduct(part)).filter((part) => part !== undefined);
   const features = product.features.filter((feature) => feature !== falafel.feature || bonus);
   const gallery = bonus ? [L(falafel.offerImage), ...product.gallery] : product.gallery;
 
@@ -101,8 +118,8 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
         title={heading}
         description={product.seo ? L(product.seo.description) : `${L(product.subtitle)} · ${t("seo.productSuffix")}`}
         image={product.image}
-        noindex={viaDigistore}
-        jsonLd={viaDigistore ? undefined : productGraph({
+        noindex={viaDigistore || ended}
+        jsonLd={viaDigistore || ended ? undefined : productGraph({
           trail: [
             { name: t("nav.home"), path: localePath("/", lang) },
             { name: t("nav.shop"), path: localePath("/shop", lang) },
@@ -224,7 +241,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
               </a>
             )}
 
-            <p className="mt-6 text-[15px] leading-relaxed text-ivory/80">{L(product.description)}</p>
+            <p className="mt-6 whitespace-pre-line text-[15px] leading-relaxed text-ivory/80">{L(product.description)}</p>
 
             <div className="my-8 gold-rule" />
 
@@ -236,10 +253,46 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
               </p>
             )}
 
-            {/* One button, straight to checkout — no forms, no cart. */}
-            <BuyButton product={product} withPrice className="w-full text-base" />
+            {ended ? (
+              <div className="rounded-sm border border-gold/40 bg-ink px-5 py-5 text-center">
+                <p className="font-display text-xl text-ivory">{t("bundle.ended.title")}</p>
+                <p className="mt-2 text-[13px] leading-relaxed text-ivory/75">{t("bundle.ended.body")}</p>
+              </div>
+            ) : (
+              <>
+                {product.until && (
+                  <div className="mb-5 rounded-sm border border-gold/40 bg-gold/5 px-4 py-4">
+                    <p className="text-[12px] font-semibold text-gold">🧆 {t("bundle.yearEnd")}</p>
+                    <OfferCountdown ends={product.until} className="mt-3" />
+                  </div>
+                )}
+                {/* One button, straight to checkout — no forms, no cart. */}
+                <BuyButton product={product} withPrice className="w-full text-base" />
+              </>
+            )}
 
-            {onWhop ? (
+            {bundle?.compareAt && (
+              <Link
+                to={`/shop/${bundle.slug}/`}
+                className="mt-3 block rounded-sm border border-gold/40 bg-gold/10 px-4 py-3 text-center transition-colors hover:border-gold hover:bg-gold/15"
+              >
+                <span className="flex items-center justify-center gap-2 text-[13px] font-semibold text-gold">
+                  <span>
+                    🧆{" "}
+                    {fillValues(t("product.bundleUpsell"), {
+                      price: formatPrice(bundle.price, "en", site.currency.symbol),
+                      amount: formatPrice(Math.round((bundle.compareAt - bundle.price) * 100) / 100, "en", site.currency.symbol),
+                    })}
+                  </span>
+                  <ChevronLeft className="h-4 w-4 shrink-0 flip-rtl rotate-180" />
+                </span>
+                {bundle.until && (
+                  <OfferCountdown compact ends={bundle.until} className="mt-1.5 justify-center text-[11px] text-ivory/75" />
+                )}
+              </Link>
+            )}
+
+            {ended ? null : onWhop ? (
               <div className="mt-4 rounded-sm border border-gold/25 bg-ink px-5 py-4 text-center">
                 <p className="flex items-center justify-center gap-2 text-[12px] text-ivory">
                   <ShieldCheck className="h-4 w-4 shrink-0 text-gold" />
@@ -289,7 +342,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
             {/* Spec rows */}
             <dl className="mt-6 divide-y divide-border border-y border-border">
               {[
-                { Icon: Download, label: t("product.format"), value: t("product.formatValue") },
+                { Icon: Download, label: t("product.format"), value: product.format ? L(product.format) : t("product.formatValue") },
                 { Icon: ShieldCheck, label: t("product.delivery"), value: t("product.deliveryValue") },
                 {
                   Icon: RotateCcw,
@@ -341,7 +394,18 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
 
       {/* The book explained several ways, each under a searched phrase.
           الكتاب مشروحاً بأكثر من طريقة. */}
-      {!viaDigistore && !isFree && <BookGuide />}
+      {!viaDigistore && product.guide && <BookGuide />}
+
+      {parts.length > 0 && (
+        <section className="section container-luxe">
+          <SectionHeading eyebrow={t("shop.eyebrow")} title={t("product.bundleParts")} />
+          <div className="mx-auto grid max-w-md gap-7 sm:max-w-4xl sm:grid-cols-2">
+            {parts.map((part) => (
+              <ProductCard key={part.id} product={part} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Only the paid book collects reviews: its stars are the ones Google
           shows in search. The free guide has none. التقييم للكتاب المدفوع فقط. */}
@@ -351,7 +415,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
         <section className="bg-navy-700/40 section">
           <div className="container-luxe">
             <SectionHeading eyebrow={t("shop.eyebrow")} title={t("product.related")} />
-            <div className="mx-auto grid max-w-xl gap-7">
+            <div className={related.length > 1 ? "mx-auto grid max-w-md gap-7 sm:max-w-4xl sm:grid-cols-2" : "mx-auto grid max-w-xl gap-7"}>
               {related.map((item) => (
                 <ProductCard key={item.id} product={item} />
               ))}

@@ -12,7 +12,8 @@ import type { Product } from "@/data/products";
 /** Whop's checkout, split into its own chunk and loaded on first open. */
 const CheckoutEmbed = lazy(() => import("@/components/CheckoutEmbed"));
 
-type Props = { product: Product; withPrice?: boolean; className?: string };
+/** `label` replaces "Buy now", e.g. "Get both books" on the home page. */
+type Props = { product: Product; withPrice?: boolean; className?: string; label?: string };
 
 /**
  * Opens Whop's checkout inside the site, through Whop Elements. If the
@@ -21,14 +22,14 @@ type Props = { product: Product; withPrice?: boolean; className?: string };
  * to a blank box.
  * الدفع داخل الموقع عبر Whop Elements؛ وإن تعذّر تحميله يُعرض رابط صفحة الدفع على Whop.
  */
-const BuyButton = ({ product, withPrice = false, className = "" }: Props) => {
+const BuyButton = ({ product, withPrice = false, className = "", label: named }: Props) => {
   const { t, L, lang } = useLang();
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
 
   const isFree = product.price === 0;
   const hostedUrl = buyLink(product, lang);
-  const label = isFree ? t("product.getFree") : t("product.buyNow");
+  const label = named ?? (isFree ? t("product.getFree") : t("product.buyNow"));
 
   // The Whop SDK and its loader live in CheckoutEmbed, fetched only when the
   // dialog first opens. Off-site payment steps (3DS, bank pages) come back to

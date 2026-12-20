@@ -154,13 +154,20 @@ export const dictionary = {
     ar: "395 وصفة + 28 فلافل\u00a0VIP",
     en: "395 recipes + 28 Falafel\u00a0VIP",
   },
+  // The home headline: the owner's pick, the outcome rather than the
+  // object. What the book is follows under it. العنوان الرئيسي: النتيجة لا المنتج.
   "reveal.line1.after": {
-    ar: "كتاب PDF بـ395 وصفة",
-    en: "A 395-recipe PDF cookbook",
+    ar: "خلّي العيلة تسألك:",
+    en: "Get your family asking:",
   },
   "reveal.line2.after": {
-    ar: "في جيبك",
-    en: "in your pocket",
+    ar: "من وين هالوصفة؟",
+    en: "“Where's this recipe from?”",
+  },
+  // Under the headline when no offer is running: what the book is. ما هو الكتاب، حين لا عرض.
+  "reveal.sub": {
+    ar: "كتاب طبخ PDF بـ395 وصفة مصوّرة",
+    en: "A 395-recipe PDF cookbook",
   },
   "reveal.body": {
     ar: "٣٩٥ وصفة في أكثر من ٤٤٠ صفحة — لكل طبق صورته ومقاديره وملاحظة الشيف، و٢٧ صفحة من علم المطبخ تشرح لماذا ينجح. افتحه على جوالك وأنت أمام الموقد، وابدأ الليلة.",
@@ -286,6 +293,22 @@ export const dictionary = {
   "product.bestseller": { ar: "الأكثر مبيعاً", en: "Bestseller" },
   "product.bundle": { ar: "باقة موفّرة", en: "Bundle & save" },
   "product.new": { ar: "جديد", en: "New" },
+  "product.bestValue": { ar: "الأكثر قيمة", en: "Best value" },
+  // {amount} is the saving, formatted. المبلغ الموفَّر.
+  "product.saveVs": { ar: "وفّر {amount} عن شراء الكتابين منفصلين", en: "Save {amount} on buying the two separately" },
+  "product.bundleUpsell": { ar: "أو خذ الكتابين معاً بـ {price} ووفّر {amount}", en: "Or get both books for {price} and save {amount}" },
+  "product.bundleParts": { ar: "تعرّف على كل كتاب", en: "Meet each book" },
+  "bundle.yearEnd": { ar: "عرض لآخر السنة", en: "Year-end offer" },
+  // The home page's strip under the headline: what the two books are, then
+  // the price. {price} and {was} are prices. سطر العرض تحت العنوان: ما هما الكتابان ثم السعر.
+  "bundle.what": { ar: "كتابين PDF: 395 وصفة + 28 فلافل\u00a0VIP", en: "Two PDF books: 395 recipes + 28 Falafel\u00a0VIP" },
+  "bundle.strip": { ar: "بـ {price} بدل {was}", en: "for {price} instead of {was}" },
+  "bundle.buy": { ar: "اشترِ الكتابين", en: "Get both books" },
+  "bundle.ended.title": { ar: "انتهى عرض الكتابين", en: "The two-book offer has ended" },
+  "bundle.ended.body": {
+    ar: "كان العرض لآخر سنة ٢٠٢٦. كل كتاب لسا متوفر لحاله تحت.",
+    en: "The offer ran until the end of 2026. Each book is still available on its own below.",
+  },
   "product.save": { ar: "وفّر", en: "Save" },
   "product.includes": { ar: "ماذا يتضمّن", en: "What's included" },
   "product.details": { ar: "تفاصيل الإصدار", en: "Edition details" },
@@ -546,8 +569,9 @@ export const dictionary = {
   },
   "done.dl.ar": { ar: "حمّل الكتاب بالعربي", en: "Download the Arabic edition" },
   "done.dl.en": { ar: "حمّل النسخة الإنجليزية", en: "Download in English" },
-  // Falafel VIP, the bonus book, when it came with the order. كتاب الهدية.
-  "done.dl.falafel.title": { ar: "🎁 هديتك مع الكتاب: Falafel VIP", en: "🎁 Your gift with the book: Falafel VIP" },
+  // Falafel VIP's files, when the order has them. ملفات فلافل VIP إن كانت ضمن الطلب.
+  "done.dl.title.both": { ar: "📥 كتبك جاهزة للتحميل", en: "📥 Your books are ready to download" },
+  "done.dl.falafel.title": { ar: "🧆 Falafel VIP: ٢٨ وصفة فلافل صحية", en: "🧆 Falafel VIP: 28 healthy falafel recipes" },
   "done.dl.falafel-ar": { ar: "تحميل فلافل VIP بالعربي", en: "Download Falafel VIP (Arabic)" },
   "done.dl.falafel-en": { ar: "تحميل فلافل VIP بالإنجليزي", en: "Download Falafel VIP (English)" },
   "done.dl.email": {
@@ -574,6 +598,7 @@ export const dictionary = {
 
   /* ── Falafel VIP offer · عرض فلافل VIP ── */
   "falafel.endsIn": { ar: "العرض بينتهي خلال", en: "Offer ends in" },
+  "falafel.days": { ar: "يوم", en: "days" },
   "falafel.hours": { ar: "ساعة", en: "hrs" },
   "falafel.minutes": { ar: "دقيقة", en: "min" },
   "falafel.seconds": { ar: "ثانية", en: "sec" },
@@ -612,8 +637,8 @@ export const dictionary = {
   },
   "seo.shop.title": { ar: "المتجر: كتاب الطبخ الكامل، ٣٩٥ وصفة", en: "Shop: The Complete Cookbook, 395 Recipes" },
   "seo.shop.desc": {
-    ar: "كتاب ذا إديبل كودكس: ٣٩٥ وصفة مصوّرة و٢٧ صفحة من علم المطبخ بـ ١٤٫٩٩ دولاراً. تحميل فوري، واسترداد خلال ٣٠ يوماً.",
-    en: "The Edible Codex: 395 photographed recipes and 27 pages of kitchen science for $14.99. Instant download, 30-day refund.",
+    ar: "كتاب ذا إديبل كودكس: ٣٩٥ وصفة مصوّرة بـ ١٤٫٩٩ دولاراً، وفلافل VIP: ٢٨ وصفة فلافل صحية بالفرن بـ ١٩٫٩٩ دولاراً. تحميل فوري، واسترداد خلال ٣٠ يوماً.",
+    en: "The Edible Codex, 395 photographed recipes, $14.99, and Falafel VIP, 28 healthy baked falafel recipes, $19.99. Instant download, 30-day refund.",
   },
   "seo.recipes.title": { ar: "٥٨ وصفة مجانية مصوّرة", en: "58 Free Recipes, Photographed" },
   "seo.recipes.desc": {

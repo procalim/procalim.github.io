@@ -31,7 +31,7 @@ const entry = (loc, route) => {
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${routes.flatMap((route) => [entry(alternates(route).ar, route), entry(alternates(route).en, route)]).join("\n")}
+${routes.filter((route) => !route.unlisted).flatMap((route) => [entry(alternates(route).ar, route), entry(alternates(route).en, route)]).join("\n")}
 </urlset>
 `;
 

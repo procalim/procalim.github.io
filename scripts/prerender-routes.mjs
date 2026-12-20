@@ -57,6 +57,8 @@ const hashed = (slug, ext = "jpg") => {
 
 const PRODUCT_IMAGE = {
   "the-edible-codex": "/brand/book/cover.jpg",
+  "the-edible-codex-falafel-vip": "/brand/falafel/bundle.jpg",
+  "falafel-vip": "/brand/falafel/product.jpg",
 };
 
 const imageFor = (route) => {
@@ -76,7 +78,7 @@ const imageFor = (route) => {
  */
 const vite = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
 const load = (file) => vite.ssrLoadModule(file);
-const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }, { policies }, { guides }, { recipeSeo }, bookGuide, { falafel, offerOpen, OFFER_ENDS }] = await Promise.all([
+const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }, { policies }, { guides }, { recipeSeo }, bookGuide, { falafel, offerOpen, OFFER_ENDS, BUNDLE_ENDS, bundleOpen }] = await Promise.all([
   load("/src/data/recipe-library.ts"),
   load("/src/data/products.ts"),
   load("/src/data/videos.ts"),
@@ -95,8 +97,15 @@ const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }
  * هل عرض فلافل VIP قائم وقت البناء؟ ذكره في الصفحات يتبعه.
  */
 const bonus = offerOpen();
+/**
+ * A time-limited product (the year-end bundle) whose end has passed at build
+ * time: its page stays, says noindex and carries no product markup, and it
+ * leaves every list. The hourly check rebuilds within the hour after the end.
+ * عرض انتهى وقت البناء: صفحته باقية ومحجوبة عن الفهرسة، ويُحذف من القوائم.
+ */
+const ended = (product) => Boolean(product?.until) && Date.now() >= Date.parse(product.until);
 const withBonus = (product, lang) =>
-  bonus && product.directDownload ? `${product.description[lang]} ${falafel.description[lang]}` : product.description[lang];
+  bonus && product.offerBonus ? `${product.description[lang]} ${falafel.description[lang]}` : product.description[lang];
 /**
  * Visitors' star ratings as they stand at build time, written into each
  * recipe's structured data so Google sees them without running the app. The
@@ -153,7 +162,10 @@ fs.writeFileSync(
  * The hourly check rebuilds once the end has passed on a build that showed it.
  * موعد نهاية العرض وهل ظهر في هذا البناء؛ الفحص كل ساعة يعيد البناء بعد انتهائه.
  */
-fs.writeFileSync(path.join(dist, "offer-stamp.json"), `${JSON.stringify({ ends: OFFER_ENDS, shown: bonus })}\n`);
+fs.writeFileSync(
+  path.join(dist, "offer-stamp.json"),
+  `${JSON.stringify({ ends: OFFER_ENDS, shown: bonus, bundle: { ends: BUNDLE_ENDS, shown: bundleOpen() } })}\n`,
+);
 
 // A guide's picture is its cover recipe's photograph. صورة الدليل صورة وصفته.
 const guideCover = new Map(guides.map((g) => [g.slug, hashed(g.cover)]));
@@ -195,6 +207,7 @@ for (const lang of LANGS) {
     }));
   }
   for (const product of products) {
+    if (ended(product)) continue;
     structuredData.set(at(`/shop/${product.slug}`, lang), schema.productGraph({
       trail: [
         home,
@@ -370,7 +383,7 @@ const siteLinks = (route, lang) => {
     `<h2>${t.explore}</h2>\n` +
     list([
       ...t.nav.map(([p, label]) => [at(p, lang), label]),
-      ...products.map((p) => [at(`/shop/${p.slug}/`, lang), p.title[lang]]),
+      ...products.filter((p) => !ended(p)).map((p) => [at(`/shop/${p.slug}/`, lang), p.title[lang]]),
     ]) +
     `\n<h2>${t.guides}</h2>\n` +
     list(guides.map((g) => [at(`/guides/${g.slug}/`, lang), g.title[lang]])) +
@@ -420,7 +433,7 @@ const ownBody = (route, lang) => {
       `<p style="max-width:620px;margin:0 auto 20px;line-height:1.8">${escape(withBonus(product, lang))}</p>\n` +
       `<p style="color:#C9A227;font-size:20px">${price}</p>\n` +
       `<p>${escape(say("seo.productSuffix", lang))}</p>` +
-      (product.price ? bookGuideText(lang) : "")
+      (product.guide ? bookGuideText(lang) : "")
     );
   }
   const guide = section === "guides" && slug ? guideBySlug.get(slug) : null;
@@ -592,10 +605,13 @@ const render = (route, lang) => {
 
 let written = 0;
 for (const route of routes) {
+  const [, section, slug] = route.path.split("/");
+  const over = section === "shop" && ended(productBySlug.get(slug));
   for (const lang of LANGS) {
     const target = path.join(dist, at(route.path, lang), "index.html");
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, render(route, lang));
+    const html = render(route, lang);
+    fs.writeFileSync(target, over ? html.replace("</head>", `  <meta name="robots" content="noindex" />\n  </head>`) : html);
     written += 1;
   }
 }
@@ -716,6 +732,9 @@ for (const [from, to] of moved) {
     "",
     `- [${book.title.en}](${en("/shop/the-edible-codex/")}): $${book.price}, instant digital download (PDF).`,
     `- ${withBonus(book, "en")}`,
+    ...products
+      .filter((p) => p.price > 0 && p.slug !== book.slug && !ended(p))
+      .map((p) => `- [${p.title.en}](${en(`/shop/${p.slug}/`)}): $${p.price}, instant digital download (PDF). ${p.description.en}`),
     "",
     "## Free recipes",
     "",
@@ -763,10 +782,15 @@ for (const [from, to] of moved) {
     );
   }
   fs.writeFileSync(path.join(dist, "llms-full.txt"), `${lines.join("\n").trim()}\n`);
-  // llms.txt names Falafel VIP only while the offer is on. الهدية تُذكر طوال العرض فقط.
-  if (!bonus) {
+  // llms.txt names each offer only while it is on: the launch bonus, and a
+  // product whose end has passed. كل عرض يُذكر طوال مدته فقط.
+  const gone = [
+    ...(bonus ? [] : ["free with the book until"]),
+    ...products.filter(ended).map((p) => `/shop/${p.slug}/`),
+  ];
+  if (gone.length) {
     const index = path.join(dist, "llms.txt");
-    fs.writeFileSync(index, fs.readFileSync(index, "utf8").split("\n").filter((line) => !line.includes("Falafel VIP")).join("\n"));
+    fs.writeFileSync(index, fs.readFileSync(index, "utf8").split("\n").filter((line) => !gone.some((mark) => line.includes(mark))).join("\n"));
   }
 }
 

@@ -4,13 +4,14 @@ import { Link } from "@/components/LocalLink";
 import BuyButton from "@/components/BuyButton";
 import RatingBadge from "@/components/RatingBadge";
 import { useProductReviews } from "@/lib/reviews";
-import { useLang } from "@/i18n/LanguageContext";
+import { formatPrice, useLang } from "@/i18n/LanguageContext";
 import { getProduct } from "@/data/products";
-import { bookPages, brandImages } from "@/data/site";
+import { bookPages, brandImages, site } from "@/data/site";
 import { recipePhoto, recipes, recipeText, type Recipe } from "@/data/recipes";
 import { clamp01, easeOut, prefersReducedMotion, useScrollProgress } from "@/hooks/use-scroll-progress";
 import { falafel, type FalafelRecipe } from "@/data/offer";
-import { useOfferOpen } from "@/hooks/use-offer";
+import { useOfferOpen, useOpenUntil } from "@/hooks/use-offer";
+import { fillValues } from "@/lib/fill-values";
 import { OfferCountdown } from "@/components/FalafelOffer";
 
 /** The headline with the word "PDF" in gold, so a visitor sees at once that the book is a PDF. */
@@ -204,6 +205,9 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
   const [reviews] = useProductReviews("the-edible-codex");
   const rtl = lang === "ar";
   const bonus = useOfferOpen();
+  // The year-end bundle, offered under the headline until it ends. عرض الكتابين تحت العنوان.
+  const bundle = getProduct("the-edible-codex-falafel-vip");
+  const bundleOn = useOpenUntil(bundle?.until) && Boolean(bundle?.until) && !bonus;
   const section = useRef<HTMLElement>(null);
   const book = useRef<HTMLDivElement>(null);
   const leafEls = useRef<(HTMLDivElement | null)[]>([]);
@@ -356,17 +360,19 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
         {/* The black-and-gold kitchen behind the book, held in place while the
             pages turn. Only the crop for the screen's shape is downloaded: a
             hidden element's background is never fetched. The shade keeps the
-            headline readable and melts the edges into the black page.
-            خلفية المطبخ خلف الكتاب، مع تظليل يحفظ وضوح العنوان. */}
+            headline readable and melts the edges into the black page. While
+            the two-book offer runs, the falafel photographs take its place, the
+            tall crop up to laptop width so tablets still see the photographs.
+            خلفية المطبخ خلف الكتاب (وصور الفلافل طول عرض الكتابين)، مع تظليل يحفظ وضوح العنوان. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${brandImages.kitchenPortrait})` }}
+          className={`absolute inset-0 bg-cover bg-center ${bundleOn ? "lg:hidden" : "md:hidden"}`}
+          style={{ backgroundImage: `url(${bundleOn ? brandImages.falafelPortrait : brandImages.kitchenPortrait})` }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 hidden bg-cover bg-center md:block"
-          style={{ backgroundImage: `url(${brandImages.kitchenLandscape})` }}
+          className={`absolute inset-0 hidden bg-cover bg-center ${bundleOn ? "lg:block" : "md:block"}`}
+          style={{ backgroundImage: `url(${bundleOn ? brandImages.falafelLandscape : brandImages.kitchenLandscape})` }}
         />
         <div
           aria-hidden="true"
@@ -377,7 +383,7 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
           <span className="eyebrow">{t("flip.eyebrow")}</span>
           <Heading
             className={`font-poster mt-2 uppercase leading-[0.95] text-ivory ${
-              bonus ? "text-[clamp(1.7rem,7.6vw,3.4rem)] lg:text-[clamp(2rem,3.2vw,3rem)]" : "text-[clamp(2.1rem,8.5vw,5rem)]"
+              bonus ? "text-[clamp(1.7rem,7.6vw,3.4rem)] lg:text-[clamp(2rem,3.2vw,3rem)]" : "text-[clamp(2.1rem,8.5vw,5rem)] lg:text-[clamp(2.6rem,4.4vw,4.4rem)]"
             }`}
           >
             <span className="rise-line">
@@ -386,7 +392,7 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
                 {bonus ? (
                   <span className="gold-text block text-[0.8em] lg:inline lg:text-[1em]">{t("reveal.line2")}</span>
                 ) : (
-                  <span className="gold-text">{t("reveal.line2.after")}</span>
+                  <span className="gold-text inline-block">{t("reveal.line2.after")}</span>
                 )}
               </span>
             </span>
@@ -396,13 +402,38 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
               between the headline and the book; side by side on wide screens
               so the book keeps its room. They step aside with the headline as
               the cover opens. */}
+          {!bonus && !bundleOn && <p className="mt-2 text-[14px] text-ivory/80 lg:text-[16px]">{goldPdf(t("reveal.sub"))}</p>}
           <div className="mt-3 flex flex-col items-center gap-2.5 lg:mt-4 lg:flex-row lg:justify-center lg:gap-4">
             {bonus && (
               <p className="rounded-full border border-gold/50 bg-black/60 px-3.5 py-1.5 text-[12px] text-ivory backdrop-blur-sm">
                 <OfferCountdown className="[&_bdi]:text-gold" compact />
               </p>
             )}
-            {flagship && <BuyButton product={flagship} withPrice className="min-h-[44px] px-6 py-2.5 text-[12px]" />}
+            {bundleOn && bundle && (
+              <Link
+                to={`/shop/${bundle.slug}/`}
+                className="flex flex-col items-center gap-0.5 rounded-2xl border border-gold/60 bg-black/65 px-4 py-2 text-center text-ivory backdrop-blur-sm transition-colors hover:border-gold lg:px-5"
+              >
+                <span className="text-[14px] font-bold leading-snug text-ivory">{goldPdf(t("bundle.what"))}</span>
+                <span className="flex flex-col items-center gap-0.5 lg:flex-row lg:gap-3">
+                  <span className="text-[12.5px] font-semibold text-gold">
+                    🧆{" "}
+                    {fillValues(t("bundle.strip"), {
+                      price: formatPrice(bundle.price, "en", site.currency.symbol),
+                      was: <s className="opacity-70">{formatPrice(bundle.compareAt ?? bundle.price, "en", site.currency.symbol)}</s>,
+                    })}
+                  </span>
+                  <OfferCountdown compact ends={bundle.until} className="text-[11.5px] text-ivory/85 [&_bdi]:text-gold" />
+                </span>
+              </Link>
+            )}
+            {/* While the two-book offer runs, the button under it buys both
+                books at the price it names; otherwise the cookbook. */}
+            {bundleOn && bundle ? (
+              <BuyButton product={bundle} withPrice label={t("bundle.buy")} className="min-h-[44px] px-6 py-2.5 text-[12px]" />
+            ) : (
+              flagship && <BuyButton product={flagship} withPrice className="min-h-[44px] px-6 py-2.5 text-[12px]" />
+            )}
           </div>
         </div>
 
