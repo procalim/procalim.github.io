@@ -34,6 +34,8 @@ const readEntries = (file) => {
     const seo = own.match(/seo:\s*\{([\s\S]*?)\n {4}\},/)?.[1] ?? "";
     entries.push({
       slug: match[1],
+      // A product on sale only until the year-end bundle's end. يُباع حتى نهاية العرض.
+      until: /until:\s*BUNDLE_ENDS/.test(own) ? bundleEnds : undefined,
       title: title?.[1] ?? "",
       subtitle: subtitle?.[1] ?? "",
       description: description?.[1] ?? "",
@@ -43,6 +45,9 @@ const readEntries = (file) => {
   });
   return entries;
 };
+
+/** The year-end bundle's end, from src/data/offer.ts. */
+const bundleEnds = fs.readFileSync(path.join(root, "src/data/offer.ts"), "utf8").match(/export const BUNDLE_ENDS = "([^"]+)";/)?.[1];
 
 const products = readEntries("src/data/products.ts");
 const recipes = [...readEntries("src/data/recipes.ts"), ...readEntries("src/data/recipes.extra.ts")];
@@ -68,10 +73,13 @@ export const routes = [
     changefreq: "weekly",
     title: "المتجر: كتاب الطبخ الكامل، ٣٩٥ وصفة",
     description:
-      "كتاب ذا إديبل كودكس: ٣٩٥ وصفة مصوّرة بـ ١٤٫٩٩ دولاراً، وفلافل VIP: ٢٨ وصفة فلافل صحية بـ ١٩٫٩٩، أو الكتابان معاً بـ ٢٤٫٩٩ دولاراً. تحميل فوري، واسترداد خلال ٣٠ يوماً.",
+      "كتاب ذا إديبل كودكس: ٣٩٥ وصفة مصوّرة بـ ١٤٫٩٩ دولاراً، وفلافل VIP: ٢٨ وصفة فلافل صحية بالفرن بـ ١٩٫٩٩ دولاراً. تحميل فوري، واسترداد خلال ٣٠ يوماً.",
   },
   ...products.map((product) => ({
     path: `/shop/${product.slug}`,
+    // Past its end, the page stays (and says noindex) but leaves the sitemap.
+    // بعد انتهاء العرض تبقى الصفحة لكنها تخرج من خريطة الموقع.
+    unlisted: Boolean(product.until) && Date.now() >= Date.parse(product.until),
     priority: "0.9",
     changefreq: "weekly",
     title: product.seoTitle ?? product.title,

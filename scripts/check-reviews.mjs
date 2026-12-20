@@ -65,6 +65,11 @@ try {
     console.log(`the Falafel VIP offer ended at ${offer.ends}: rebuilding without it`);
     changed = true;
   }
+  // The year-end bundle, the same way. عرض الكتابين بنفس الطريقة.
+  if (offer?.bundle?.shown && Date.now() >= Date.parse(offer.bundle.ends)) {
+    console.log(`the year-end bundle ended at ${offer.bundle.ends}: rebuilding without it`);
+    changed = true;
+  }
 } catch (error) {
   // No stamp (a build from before the offer) or the site is unreachable for a moment.
   if (error.status !== 404) console.log(`offer stamp: ${error.message}`);

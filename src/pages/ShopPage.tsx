@@ -2,12 +2,15 @@ import Seo from "@/components/Seo";
 import ProductCard from "@/components/ProductCard";
 import TrustStrip from "@/components/TrustStrip";
 import { useLang } from "@/i18n/LanguageContext";
-import { products } from "@/data/products";
+import { products as catalogue } from "@/data/products";
+import { useOnSale } from "@/hooks/use-offer";
 import { brandImages } from "@/data/site";
 import PageHero from "@/components/PageHero";
 
 const ShopPage = () => {
   const { t } = useLang();
+  // A time-limited offer leaves the shop the moment it ends. العرض المؤقت يختفي عند انتهائه.
+  const products = useOnSale(catalogue);
 
   return (
     <>

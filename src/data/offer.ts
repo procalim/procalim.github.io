@@ -22,6 +22,20 @@ const base = import.meta.env.BASE_URL;
 /** Whether the bonus still comes with the book. */
 export const offerOpen = (now = Date.now()) => now < Date.parse(OFFER_ENDS);
 
+/**
+ * The year-end bundle: The Edible Codex and Falafel VIP together for $24.99
+ * until midnight on 1 January 2027 in Amman (21:00 UTC on 31 December). One
+ * real moment for everyone, like the launch offer: the countdown counts down
+ * to it, the bundle leaves the site at it (live in the browser, and in the
+ * pages Google reads at the next hourly check), and its page then says the
+ * offer has ended. A payment that still reaches the Worker is delivered.
+ * عرض الكتابين معاً حتى منتصف ليلة رأس السنة بتوقيت عمّان، لحظة حقيقية واحدة للجميع.
+ */
+export const BUNDLE_ENDS = "2026-12-31T21:00:00Z";
+
+/** Whether the year-end bundle is still on sale. */
+export const bundleOpen = (now = Date.now()) => now < Date.parse(BUNDLE_ENDS);
+
 /** Folder of the bonus book's images (jpg, each with a webp twin). */
 const img = (name: string) => `${base}brand/falafel/${name}.jpg`;
 

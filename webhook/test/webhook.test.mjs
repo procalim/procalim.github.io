@@ -459,6 +459,14 @@ test("the Worker, the site's countdown and llms.txt end the offer at the same mo
   assert.match(read("../../public/llms.txt"), new RegExp(`Falafel VIP, free with the book until ${worker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}:`));
 });
 
+test("llms.txt names the year-end bundle's real end, the one the site counts down to", () => {
+  const read = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
+  const ends = read("../../src/data/offer.ts").match(/export const BUNDLE_ENDS = "([^"]+)";/)?.[1];
+  assert.ok(ends && Number.isFinite(Date.parse(ends)), "BUNDLE_ENDS is a valid time");
+  assert.match(read("../../src/data/products.ts"), /until: BUNDLE_ENDS/);
+  assert.ok(read("../../public/llms.txt").includes(`a year-end offer until ${ends}`));
+});
+
 test("Falafel VIP uploads as two more files and comes with books paid before the offer ends", async () => {
   const form = await (await fetch(`${WORKER}/api/books?${uploadQuery}`)).text();
   assert.match(form, /id="falafel-ar"/);

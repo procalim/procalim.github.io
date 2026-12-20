@@ -291,6 +291,14 @@ export const dictionary = {
   "product.saveVs": { ar: "وفّر {amount} عن شراء الكتابين منفصلين", en: "Save {amount} on buying the two separately" },
   "product.bundleUpsell": { ar: "أو خذ الكتابين معاً بـ {price} ووفّر {amount}", en: "Or get both books for {price} and save {amount}" },
   "product.bundleParts": { ar: "تعرّف على كل كتاب", en: "Meet each book" },
+  "bundle.yearEnd": { ar: "عرض لآخر السنة", en: "Year-end offer" },
+  // The home page's strip under the headline. {price} and {was} are prices. سطر العرض تحت العنوان.
+  "bundle.strip": { ar: "الكتابين معاً بـ {price} بدل {was}", en: "Both books for {price} instead of {was}" },
+  "bundle.ended.title": { ar: "انتهى عرض الكتابين", en: "The two-book offer has ended" },
+  "bundle.ended.body": {
+    ar: "كان العرض لآخر سنة ٢٠٢٦. كل كتاب لسا متوفر لحاله تحت.",
+    en: "The offer ran until the end of 2026. Each book is still available on its own below.",
+  },
   "product.save": { ar: "وفّر", en: "Save" },
   "product.includes": { ar: "ماذا يتضمّن", en: "What's included" },
   "product.details": { ar: "تفاصيل الإصدار", en: "Edition details" },
@@ -580,6 +588,7 @@ export const dictionary = {
 
   /* ── Falafel VIP offer · عرض فلافل VIP ── */
   "falafel.endsIn": { ar: "العرض بينتهي خلال", en: "Offer ends in" },
+  "falafel.days": { ar: "يوم", en: "days" },
   "falafel.hours": { ar: "ساعة", en: "hrs" },
   "falafel.minutes": { ar: "دقيقة", en: "min" },
   "falafel.seconds": { ar: "ثانية", en: "sec" },
@@ -618,8 +627,8 @@ export const dictionary = {
   },
   "seo.shop.title": { ar: "المتجر: كتاب الطبخ الكامل، ٣٩٥ وصفة", en: "Shop: The Complete Cookbook, 395 Recipes" },
   "seo.shop.desc": {
-    ar: "كتاب ذا إديبل كودكس: ٣٩٥ وصفة مصوّرة بـ ١٤٫٩٩ دولاراً، وفلافل VIP: ٢٨ وصفة فلافل صحية بـ ١٩٫٩٩، أو الكتابان معاً بـ ٢٤٫٩٩ دولاراً. تحميل فوري، واسترداد خلال ٣٠ يوماً.",
-    en: "The Edible Codex, 395 photographed recipes, $14.99; Falafel VIP, 28 healthy falafel recipes, $19.99; or both books for $24.99. Instant download, 30-day refund.",
+    ar: "كتاب ذا إديبل كودكس: ٣٩٥ وصفة مصوّرة بـ ١٤٫٩٩ دولاراً، وفلافل VIP: ٢٨ وصفة فلافل صحية بالفرن بـ ١٩٫٩٩ دولاراً. تحميل فوري، واسترداد خلال ٣٠ يوماً.",
+    en: "The Edible Codex, 395 photographed recipes, $14.99, and Falafel VIP, 28 healthy baked falafel recipes, $19.99. Instant download, 30-day refund.",
   },
   "seo.recipes.title": { ar: "٥٨ وصفة مجانية مصوّرة", en: "58 Free Recipes, Photographed" },
   "seo.recipes.desc": {

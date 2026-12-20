@@ -4,13 +4,14 @@ import { Link } from "@/components/LocalLink";
 import BuyButton from "@/components/BuyButton";
 import RatingBadge from "@/components/RatingBadge";
 import { useProductReviews } from "@/lib/reviews";
-import { useLang } from "@/i18n/LanguageContext";
+import { formatPrice, useLang } from "@/i18n/LanguageContext";
 import { getProduct } from "@/data/products";
-import { bookPages, brandImages } from "@/data/site";
+import { bookPages, brandImages, site } from "@/data/site";
 import { recipePhoto, recipes, recipeText, type Recipe } from "@/data/recipes";
 import { clamp01, easeOut, prefersReducedMotion, useScrollProgress } from "@/hooks/use-scroll-progress";
 import { falafel, type FalafelRecipe } from "@/data/offer";
-import { useOfferOpen } from "@/hooks/use-offer";
+import { useOfferOpen, useOpenUntil } from "@/hooks/use-offer";
+import { fillValues } from "@/lib/fill-values";
 import { OfferCountdown } from "@/components/FalafelOffer";
 
 /** The headline with the word "PDF" in gold, so a visitor sees at once that the book is a PDF. */
@@ -204,6 +205,9 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
   const [reviews] = useProductReviews("the-edible-codex");
   const rtl = lang === "ar";
   const bonus = useOfferOpen();
+  // The year-end bundle, offered under the headline until it ends. عرض الكتابين تحت العنوان.
+  const bundle = getProduct("the-edible-codex-falafel-vip");
+  const bundleOn = useOpenUntil(bundle?.until) && Boolean(bundle?.until) && !bonus;
   const section = useRef<HTMLElement>(null);
   const book = useRef<HTMLDivElement>(null);
   const leafEls = useRef<(HTMLDivElement | null)[]>([]);
@@ -401,6 +405,21 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
               <p className="rounded-full border border-gold/50 bg-black/60 px-3.5 py-1.5 text-[12px] text-ivory backdrop-blur-sm">
                 <OfferCountdown className="[&_bdi]:text-gold" compact />
               </p>
+            )}
+            {bundleOn && bundle && (
+              <Link
+                to={`/shop/${bundle.slug}/`}
+                className="flex flex-col items-center gap-0.5 rounded-2xl border border-gold/60 bg-black/65 px-4 py-1.5 text-center text-ivory backdrop-blur-sm transition-colors hover:border-gold lg:min-h-[44px] lg:flex-row lg:gap-3 lg:rounded-full lg:px-5"
+              >
+                <span className="text-[12.5px] font-semibold text-gold">
+                  🧆{" "}
+                  {fillValues(t("bundle.strip"), {
+                    price: formatPrice(bundle.price, "en", site.currency.symbol),
+                    was: formatPrice(bundle.compareAt ?? bundle.price, "en", site.currency.symbol),
+                  })}
+                </span>
+                <OfferCountdown compact ends={bundle.until} className="text-[11.5px] text-ivory/85 [&_bdi]:text-gold" />
+              </Link>
             )}
             {flagship && <BuyButton product={flagship} withPrice className="min-h-[44px] px-6 py-2.5 text-[12px]" />}
           </div>

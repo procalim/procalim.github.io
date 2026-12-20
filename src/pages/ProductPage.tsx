@@ -16,7 +16,7 @@ import ProductReviews from "@/components/ProductReviews";
 import FalafelOffer, { OfferCountdown } from "@/components/FalafelOffer";
 import PdfLabel from "@/components/PdfLabel";
 import { falafel } from "@/data/offer";
-import { useOfferOpen } from "@/hooks/use-offer";
+import { useOfferOpen, useOnSale, useOpenUntil } from "@/hooks/use-offer";
 import RatingBadge from "@/components/RatingBadge";
 import { useProductReviews } from "@/lib/reviews";
 import { fillValues } from "@/lib/fill-values";
@@ -55,6 +55,12 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
   const [active, setActive] = useState(0);
   const [reviews, setReviews] = useProductReviews(slug ?? "");
   const offerOn = useOfferOpen();
+  // Offers with an end: this product's own, and the bundle that holds it.
+  // Each re-renders the page the moment its offer ends. العروض ذات الموعد.
+  const onSaleNow = useOpenUntil(catalogued?.until);
+  const holder = bundleFor(slug);
+  const holderOn = useOpenUntil(holder?.until);
+  const forSale = useOnSale(products);
 
   useEffect(() => {
     setActive(0);
@@ -84,7 +90,11 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
   const onWhop = Boolean(whopUrl) && !viaDigistore;
   const isFree = product.price === 0;
   // The bundle's page shows its books above, so it suggests nothing more.
-  const related = viaDigistore || product.includes ? [] : products.filter((p) => p.slug !== product.slug);
+  const related = viaDigistore || product.includes ? [] : forSale.filter((p) => p.slug !== product.slug);
+  // A time-limited offer whose end has passed: the page stays, so shared
+  // links still land somewhere, but it sells nothing and leaves search.
+  // عرض انتهى موعده: الصفحة باقية بلا شراء، ومحجوبة عن البحث.
+  const ended = !onSaleNow;
   // Falafel VIP comes with the book bought here, while the offer lasts. The
   // Digistore24 page delivers Digistore's own file, so it never promises it.
   // الهدية مع الشراء من الموقع فقط، وصفحة Digistore24 لا تَعِد بها.
@@ -92,7 +102,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
   // The cookbook's and Falafel VIP's pages offer both books together; the
   // bundle's page links to each book it holds.
   // صفحتا الكتابين تعرضان الباقة، وصفحة الباقة تعرّف بكل كتاب.
-  const bundle = viaDigistore ? undefined : bundleFor(product.slug);
+  const bundle = viaDigistore || !holderOn ? undefined : holder;
   const parts = (product.includes ?? []).map((part) => getProduct(part)).filter((part) => part !== undefined);
   const features = product.features.filter((feature) => feature !== falafel.feature || bonus);
   const gallery = bonus ? [L(falafel.offerImage), ...product.gallery] : product.gallery;
@@ -108,8 +118,8 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
         title={heading}
         description={product.seo ? L(product.seo.description) : `${L(product.subtitle)} · ${t("seo.productSuffix")}`}
         image={product.image}
-        noindex={viaDigistore}
-        jsonLd={viaDigistore ? undefined : productGraph({
+        noindex={viaDigistore || ended}
+        jsonLd={viaDigistore || ended ? undefined : productGraph({
           trail: [
             { name: t("nav.home"), path: localePath("/", lang) },
             { name: t("nav.shop"), path: localePath("/shop", lang) },
@@ -243,26 +253,46 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
               </p>
             )}
 
-            {/* One button, straight to checkout — no forms, no cart. */}
-            <BuyButton product={product} withPrice className="w-full text-base" />
+            {ended ? (
+              <div className="rounded-sm border border-gold/40 bg-ink px-5 py-5 text-center">
+                <p className="font-display text-xl text-ivory">{t("bundle.ended.title")}</p>
+                <p className="mt-2 text-[13px] leading-relaxed text-ivory/75">{t("bundle.ended.body")}</p>
+              </div>
+            ) : (
+              <>
+                {product.until && (
+                  <div className="mb-5 rounded-sm border border-gold/40 bg-gold/5 px-4 py-4">
+                    <p className="text-[12px] font-semibold text-gold">🧆 {t("bundle.yearEnd")}</p>
+                    <OfferCountdown ends={product.until} className="mt-3" />
+                  </div>
+                )}
+                {/* One button, straight to checkout — no forms, no cart. */}
+                <BuyButton product={product} withPrice className="w-full text-base" />
+              </>
+            )}
 
             {bundle?.compareAt && (
               <Link
                 to={`/shop/${bundle.slug}/`}
-                className="mt-3 flex items-center justify-center gap-2 rounded-sm border border-gold/40 bg-gold/10 px-4 py-3 text-center text-[13px] font-semibold text-gold transition-colors hover:border-gold hover:bg-gold/15"
+                className="mt-3 block rounded-sm border border-gold/40 bg-gold/10 px-4 py-3 text-center transition-colors hover:border-gold hover:bg-gold/15"
               >
-                <span>
-                  🧆{" "}
-                  {fillValues(t("product.bundleUpsell"), {
-                    price: formatPrice(bundle.price, "en", site.currency.symbol),
-                    amount: formatPrice(Math.round((bundle.compareAt - bundle.price) * 100) / 100, "en", site.currency.symbol),
-                  })}
+                <span className="flex items-center justify-center gap-2 text-[13px] font-semibold text-gold">
+                  <span>
+                    🧆{" "}
+                    {fillValues(t("product.bundleUpsell"), {
+                      price: formatPrice(bundle.price, "en", site.currency.symbol),
+                      amount: formatPrice(Math.round((bundle.compareAt - bundle.price) * 100) / 100, "en", site.currency.symbol),
+                    })}
+                  </span>
+                  <ChevronLeft className="h-4 w-4 shrink-0 flip-rtl rotate-180" />
                 </span>
-                <ChevronLeft className="h-4 w-4 shrink-0 flip-rtl rotate-180" />
+                {bundle.until && (
+                  <OfferCountdown compact ends={bundle.until} className="mt-1.5 justify-center text-[11px] text-ivory/75" />
+                )}
               </Link>
             )}
 
-            {onWhop ? (
+            {ended ? null : onWhop ? (
               <div className="mt-4 rounded-sm border border-gold/25 bg-ink px-5 py-4 text-center">
                 <p className="flex items-center justify-center gap-2 text-[12px] text-ivory">
                   <ShieldCheck className="h-4 w-4 shrink-0 text-gold" />

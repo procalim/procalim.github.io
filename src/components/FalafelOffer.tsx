@@ -12,15 +12,25 @@ const codexBook = `${base}brand/falafel/codex-book.jpg`;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * Time left until the offer ends: hours, minutes and seconds, always read
- * left to right like a clock, with the labels in the page's language. Only
- * this small part redraws every second.
+ * Time left until an offer ends (the launch offer unless `ends` is given):
+ * days when there are any, then hours, minutes and seconds, always read left
+ * to right like a clock, with the labels in the page's language. Only this
+ * small part redraws every second.
  * الوقت المتبقي على نهاية العرض، يُقرأ كالساعة من اليسار لليمين.
  */
-export const OfferCountdown = ({ className = "", compact = false }: { className?: string; compact?: boolean }) => {
+export const OfferCountdown = ({
+  className = "",
+  compact = false,
+  ends,
+}: {
+  className?: string;
+  compact?: boolean;
+  ends?: string;
+}) => {
   const { t } = useLang();
-  const { hours, minutes, seconds } = useCountdown();
+  const { days, hours, minutes, seconds } = useCountdown(ends);
   const parts = [
+    ...(days > 0 ? [{ value: days, label: t("falafel.days") }] : []),
     { value: hours, label: t("falafel.hours") },
     { value: minutes, label: t("falafel.minutes") },
     { value: seconds, label: t("falafel.seconds") },
@@ -31,9 +41,16 @@ export const OfferCountdown = ({ className = "", compact = false }: { className?
       <span className={`inline-flex items-center gap-1.5 ${className}`}>
         <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden />
         {t("falafel.endsIn")}{" "}
-        <bdi dir="ltr" className="font-semibold tabular-nums" role="timer">
-          {pad(hours)}:{pad(minutes)}:{pad(seconds)}
-        </bdi>
+        <span role="timer" className="font-semibold tabular-nums">
+          {days > 0 && (
+            <>
+              <bdi>{days}</bdi> {t("falafel.days")}{" "}
+            </>
+          )}
+          <bdi dir="ltr">
+            {pad(hours)}:{pad(minutes)}:{pad(seconds)}
+          </bdi>
+        </span>
       </span>
     );
   }
@@ -47,9 +64,9 @@ export const OfferCountdown = ({ className = "", compact = false }: { className?
       {/* w-fit keeps the clock at the start of the line in Arabic too. */}
       <div dir="ltr" role="timer" aria-live="off" className="mt-3 flex w-fit gap-2">
         {parts.map(({ value, label }, i) => (
-          <div key={i} className="flex items-start gap-2">
+          <div key={label} className="flex items-start gap-2">
             {i > 0 && <span className="pt-2 font-poster text-2xl text-gold/60" aria-hidden>:</span>}
-            <div className="min-w-[64px] rounded-sm border border-gold/40 bg-black/70 px-2 py-2 text-center">
+            <div className="min-w-[56px] rounded-sm border border-gold/40 bg-black/70 px-2 py-2 text-center sm:min-w-[64px]">
               <span className="block font-poster text-3xl leading-none tabular-nums text-ivory">{pad(value)}</span>
               <span className="mt-1.5 block text-[10px] uppercase tracking-[0.12em] text-ivory/60">{label}</span>
             </div>

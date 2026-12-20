@@ -1,6 +1,6 @@
 import type { Localized } from "@/i18n/LanguageContext";
 import { bookPages, brandImages } from "./site";
-import { falafel, offerOpen } from "./offer";
+import { BUNDLE_ENDS, falafel, offerOpen } from "./offer";
 
 const base = import.meta.env.BASE_URL;
 /** Falafel VIP's images (jpg, each with a webp twin). */
@@ -45,6 +45,12 @@ export type Product = {
    * الباقة: المنتجات التي تضمّها.
    */
   includes?: string[];
+  /**
+   * On sale only until this moment (ISO time), with a countdown to it; after
+   * it the product leaves the shop and its page says the offer has ended.
+   * يُباع حتى هذه اللحظة فقط، مع عدّاد إليها.
+   */
+  until?: string;
   /** The format row of the spec list, when it differs from the cookbook's. */
   format?: Localized;
   /** The page carries the cookbook's long guide (src/data/book-guide.ts). */
@@ -173,6 +179,7 @@ export const products: Product[] = [
     compareAt: Math.round((CODEX_PRICE + FALAFEL_PRICE) * 100) / 100,
     badge: "bestvalue",
     highlight: true,
+    until: BUNDLE_ENDS,
     includes: ["the-edible-codex", "falafel-vip"],
     format: { ar: "PDF · كتابان، كلٌّ بالعربية والإنجليزية", en: "PDF · two books, each in Arabic and English" },
     checkoutUrl: "https://whop.com/checkout/plan_xyiZjIGhtpcMN",
@@ -219,6 +226,9 @@ export const products: Product[] = [
     directDownload: true,
   },
 ];
+
+/** Whether a product is still on sale at `now` (always, without an end). */
+export const onSale = (product: Product, now = Date.now()) => !product.until || now < Date.parse(product.until);
 
 /** The bundle that holds this product, if one does. */
 export const bundleFor = (slug?: string) => products.find((p) => slug && p.includes?.includes(slug));

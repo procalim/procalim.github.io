@@ -8,6 +8,7 @@ import PdfLabel from "@/components/PdfLabel";
 import Picture from "@/components/Picture";
 import { falafel } from "@/data/offer";
 import { useOfferOpen } from "@/hooks/use-offer";
+import { OfferCountdown } from "@/components/FalafelOffer";
 import { useProductReviews } from "@/lib/reviews";
 import { fillValues } from "@/lib/fill-values";
 
@@ -97,6 +98,11 @@ const ProductCard = ({ product }: { product: Product }) => {
         {saved > 0 && (
           <p className="mt-1.5 text-[13px] font-semibold text-gold">
             {fillValues(t("product.saveVs"), { amount: formatPrice(saved, "en", site.currency.symbol) })}
+          </p>
+        )}
+        {product.until && (
+          <p className="mt-3 rounded-sm border border-gold/30 bg-black/40 px-3 py-2 text-[12px] text-ivory/85">
+            <OfferCountdown compact ends={product.until} className="[&_bdi]:text-gold" />
           </p>
         )}
 
