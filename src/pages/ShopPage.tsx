@@ -23,13 +23,24 @@ const ShopPage = () => {
 
       <TrustStrip />
 
-      {/* A handful of products needs no search, filters or sorting. One
-          product sits centred on its own; two or more share a grid.
-          منتج واحد في المنتصف، وأكثر من منتج في شبكة. */}
+      {/* A handful of products needs no search, filters or sorting. The
+          offer the shop leads with (the bundle) sits in the middle on wide
+          screens and comes first on a phone, where the cards stack.
+          الباقة في المنتصف على الشاشة العريضة، وأولاً على الجوال. */}
       <section className="section container-luxe">
-        <div className={products.length > 1 ? "mx-auto grid max-w-4xl gap-7 sm:grid-cols-2" : "mx-auto max-w-md"}>
+        <div
+          className={
+            products.length > 2
+              ? "mx-auto grid max-w-md gap-7 md:max-w-6xl md:grid-cols-3"
+              : products.length > 1
+                ? "mx-auto grid max-w-4xl gap-7 sm:grid-cols-2"
+                : "mx-auto max-w-md"
+          }
+        >
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <div key={product.id} className={product.highlight ? "order-first md:order-none" : undefined}>
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
       </section>

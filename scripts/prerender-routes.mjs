@@ -57,6 +57,8 @@ const hashed = (slug, ext = "jpg") => {
 
 const PRODUCT_IMAGE = {
   "the-edible-codex": "/brand/book/cover.jpg",
+  "the-edible-codex-falafel-vip": "/brand/falafel/bundle.jpg",
+  "falafel-vip": "/brand/falafel/product.jpg",
 };
 
 const imageFor = (route) => {
@@ -96,7 +98,7 @@ const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }
  */
 const bonus = offerOpen();
 const withBonus = (product, lang) =>
-  bonus && product.directDownload ? `${product.description[lang]} ${falafel.description[lang]}` : product.description[lang];
+  bonus && product.offerBonus ? `${product.description[lang]} ${falafel.description[lang]}` : product.description[lang];
 /**
  * Visitors' star ratings as they stand at build time, written into each
  * recipe's structured data so Google sees them without running the app. The
@@ -420,7 +422,7 @@ const ownBody = (route, lang) => {
       `<p style="max-width:620px;margin:0 auto 20px;line-height:1.8">${escape(withBonus(product, lang))}</p>\n` +
       `<p style="color:#C9A227;font-size:20px">${price}</p>\n` +
       `<p>${escape(say("seo.productSuffix", lang))}</p>` +
-      (product.price ? bookGuideText(lang) : "")
+      (product.guide ? bookGuideText(lang) : "")
     );
   }
   const guide = section === "guides" && slug ? guideBySlug.get(slug) : null;
@@ -716,6 +718,9 @@ for (const [from, to] of moved) {
     "",
     `- [${book.title.en}](${en("/shop/the-edible-codex/")}): $${book.price}, instant digital download (PDF).`,
     `- ${withBonus(book, "en")}`,
+    ...products
+      .filter((p) => p.price > 0 && p.slug !== book.slug)
+      .map((p) => `- [${p.title.en}](${en(`/shop/${p.slug}/`)}): $${p.price}, instant digital download (PDF). ${p.description.en}`),
     "",
     "## Free recipes",
     "",

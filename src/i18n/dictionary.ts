@@ -286,6 +286,11 @@ export const dictionary = {
   "product.bestseller": { ar: "الأكثر مبيعاً", en: "Bestseller" },
   "product.bundle": { ar: "باقة موفّرة", en: "Bundle & save" },
   "product.new": { ar: "جديد", en: "New" },
+  "product.bestValue": { ar: "الأكثر قيمة", en: "Best value" },
+  // {amount} is the saving, formatted. المبلغ الموفَّر.
+  "product.saveVs": { ar: "وفّر {amount} عن شراء الكتابين منفصلين", en: "Save {amount} on buying the two separately" },
+  "product.bundleUpsell": { ar: "أو خذ الكتابين معاً بـ {price} ووفّر {amount}", en: "Or get both books for {price} and save {amount}" },
+  "product.bundleParts": { ar: "تعرّف على كل كتاب", en: "Meet each book" },
   "product.save": { ar: "وفّر", en: "Save" },
   "product.includes": { ar: "ماذا يتضمّن", en: "What's included" },
   "product.details": { ar: "تفاصيل الإصدار", en: "Edition details" },
@@ -546,8 +551,9 @@ export const dictionary = {
   },
   "done.dl.ar": { ar: "حمّل الكتاب بالعربي", en: "Download the Arabic edition" },
   "done.dl.en": { ar: "حمّل النسخة الإنجليزية", en: "Download in English" },
-  // Falafel VIP, the bonus book, when it came with the order. كتاب الهدية.
-  "done.dl.falafel.title": { ar: "🎁 هديتك مع الكتاب: Falafel VIP", en: "🎁 Your gift with the book: Falafel VIP" },
+  // Falafel VIP's files, when the order has them. ملفات فلافل VIP إن كانت ضمن الطلب.
+  "done.dl.title.both": { ar: "📥 كتبك جاهزة للتحميل", en: "📥 Your books are ready to download" },
+  "done.dl.falafel.title": { ar: "🧆 Falafel VIP: ٢٨ وصفة فلافل صحية", en: "🧆 Falafel VIP: 28 healthy falafel recipes" },
   "done.dl.falafel-ar": { ar: "تحميل فلافل VIP بالعربي", en: "Download Falafel VIP (Arabic)" },
   "done.dl.falafel-en": { ar: "تحميل فلافل VIP بالإنجليزي", en: "Download Falafel VIP (English)" },
   "done.dl.email": {
@@ -612,8 +618,8 @@ export const dictionary = {
   },
   "seo.shop.title": { ar: "المتجر: كتاب الطبخ الكامل، ٣٩٥ وصفة", en: "Shop: The Complete Cookbook, 395 Recipes" },
   "seo.shop.desc": {
-    ar: "كتاب ذا إديبل كودكس: ٣٩٥ وصفة مصوّرة و٢٧ صفحة من علم المطبخ بـ ١٤٫٩٩ دولاراً. تحميل فوري، واسترداد خلال ٣٠ يوماً.",
-    en: "The Edible Codex: 395 photographed recipes and 27 pages of kitchen science for $14.99. Instant download, 30-day refund.",
+    ar: "كتاب ذا إديبل كودكس: ٣٩٥ وصفة مصوّرة بـ ١٤٫٩٩ دولاراً، وفلافل VIP: ٢٨ وصفة فلافل صحية بـ ١٩٫٩٩، أو الكتابان معاً بـ ٢٤٫٩٩ دولاراً. تحميل فوري، واسترداد خلال ٣٠ يوماً.",
+    en: "The Edible Codex, 395 photographed recipes, $14.99; Falafel VIP, 28 healthy falafel recipes, $19.99; or both books for $24.99. Instant download, 30-day refund.",
   },
   "seo.recipes.title": { ar: "٥٨ وصفة مجانية مصوّرة", en: "58 Free Recipes, Photographed" },
   "seo.recipes.desc": {

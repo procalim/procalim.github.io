@@ -119,7 +119,7 @@ const handlePayment = async (env: Env, payment: Payment): Promise<Response> => {
   // A paid book is recorded first, so the thank-you page can hand out its
   // download links even if the email below fails or comes late.
   // نسجّل الدفعة أولاً لتظهر روابط التحميل في صفحة الشكر فوراً.
-  if (product.download) await recordPaid(env, payment.id, product.download);
+  if (product.download) await recordPaid(env, payment.id, product.download, product.editions);
   const to = emailOf(payment);
   if (!to) {
     // A retry would carry the same empty field, so there is nothing to wait for.

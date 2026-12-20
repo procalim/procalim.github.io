@@ -19,7 +19,8 @@ import { falafel } from "@/data/offer";
 import { useOfferOpen } from "@/hooks/use-offer";
 import RatingBadge from "@/components/RatingBadge";
 import { useProductReviews } from "@/lib/reviews";
-import { faqs, getProduct, products } from "@/data/products";
+import { fillValues } from "@/lib/fill-values";
+import { bundleFor, faqs, getProduct, products } from "@/data/products";
 import { checkoutUrlFor, site } from "@/data/site";
 
 /** Tailwind needs the whole class name in the source, so they are spelled out. */
@@ -82,11 +83,17 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
   const whopUrl = checkoutUrlFor(product);
   const onWhop = Boolean(whopUrl) && !viaDigistore;
   const isFree = product.price === 0;
-  const related = viaDigistore ? [] : products.filter((p) => p.slug !== product.slug);
+  // The bundle's page shows its books above, so it suggests nothing more.
+  const related = viaDigistore || product.includes ? [] : products.filter((p) => p.slug !== product.slug);
   // Falafel VIP comes with the book bought here, while the offer lasts. The
   // Digistore24 page delivers Digistore's own file, so it never promises it.
   // الهدية مع الشراء من الموقع فقط، وصفحة Digistore24 لا تَعِد بها.
-  const bonus = offerOn && product.directDownload === true && !viaDigistore;
+  const bonus = offerOn && product.offerBonus === true && !viaDigistore;
+  // The cookbook's and Falafel VIP's pages offer both books together; the
+  // bundle's page links to each book it holds.
+  // صفحتا الكتابين تعرضان الباقة، وصفحة الباقة تعرّف بكل كتاب.
+  const bundle = viaDigistore ? undefined : bundleFor(product.slug);
+  const parts = (product.includes ?? []).map((part) => getProduct(part)).filter((part) => part !== undefined);
   const features = product.features.filter((feature) => feature !== falafel.feature || bonus);
   const gallery = bonus ? [L(falafel.offerImage), ...product.gallery] : product.gallery;
 
@@ -239,6 +246,22 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
             {/* One button, straight to checkout — no forms, no cart. */}
             <BuyButton product={product} withPrice className="w-full text-base" />
 
+            {bundle?.compareAt && (
+              <Link
+                to={`/shop/${bundle.slug}/`}
+                className="mt-3 flex items-center justify-center gap-2 rounded-sm border border-gold/40 bg-gold/10 px-4 py-3 text-center text-[13px] font-semibold text-gold transition-colors hover:border-gold hover:bg-gold/15"
+              >
+                <span>
+                  🧆{" "}
+                  {fillValues(t("product.bundleUpsell"), {
+                    price: formatPrice(bundle.price, "en", site.currency.symbol),
+                    amount: formatPrice(Math.round((bundle.compareAt - bundle.price) * 100) / 100, "en", site.currency.symbol),
+                  })}
+                </span>
+                <ChevronLeft className="h-4 w-4 shrink-0 flip-rtl rotate-180" />
+              </Link>
+            )}
+
             {onWhop ? (
               <div className="mt-4 rounded-sm border border-gold/25 bg-ink px-5 py-4 text-center">
                 <p className="flex items-center justify-center gap-2 text-[12px] text-ivory">
@@ -289,7 +312,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
             {/* Spec rows */}
             <dl className="mt-6 divide-y divide-border border-y border-border">
               {[
-                { Icon: Download, label: t("product.format"), value: t("product.formatValue") },
+                { Icon: Download, label: t("product.format"), value: product.format ? L(product.format) : t("product.formatValue") },
                 { Icon: ShieldCheck, label: t("product.delivery"), value: t("product.deliveryValue") },
                 {
                   Icon: RotateCcw,
@@ -341,7 +364,18 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
 
       {/* The book explained several ways, each under a searched phrase.
           الكتاب مشروحاً بأكثر من طريقة. */}
-      {!viaDigistore && !isFree && <BookGuide />}
+      {!viaDigistore && product.guide && <BookGuide />}
+
+      {parts.length > 0 && (
+        <section className="section container-luxe">
+          <SectionHeading eyebrow={t("shop.eyebrow")} title={t("product.bundleParts")} />
+          <div className="mx-auto grid max-w-md gap-7 sm:max-w-4xl sm:grid-cols-2">
+            {parts.map((part) => (
+              <ProductCard key={part.id} product={part} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Only the paid book collects reviews: its stars are the ones Google
           shows in search. The free guide has none. التقييم للكتاب المدفوع فقط. */}
@@ -351,7 +385,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
         <section className="bg-navy-700/40 section">
           <div className="container-luxe">
             <SectionHeading eyebrow={t("shop.eyebrow")} title={t("product.related")} />
-            <div className="mx-auto grid max-w-xl gap-7">
+            <div className={related.length > 1 ? "mx-auto grid max-w-md gap-7 sm:max-w-4xl sm:grid-cols-2" : "mx-auto grid max-w-xl gap-7"}>
               {related.map((item) => (
                 <ProductCard key={item.id} product={item} />
               ))}
