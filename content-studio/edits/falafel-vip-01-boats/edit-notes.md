@@ -38,3 +38,10 @@ Each segment re-encoded alone (scaled to 1080x1920), then joined; the five lines
 | 5.86-9.0 | Falafel and shrimp? Yes. | فلافل وجمبري؟ أيوا. |
 | 9.0-end | Ever seen shrimp and falafel together like this? | عمرك شفت جمبري وفلافل مع بعض هيك؟ |
 The first two Arabic on top and the last two English on top, as in the Tenderloin winner.
+
+## v2 (21 Dec): the owner's font, faster
+The owner: «الخط مش نفس الخط ... اسمه مودرن بلود اوتلاين، الخط ضعيف شوي ... وسرعه شوي ... بالاخص اول 6-7 ثواني، يعني خلي الفيديو 12
+ثانية او 11». The font's own file is not here; the nearest: Tajawal 800 and Roboto Condensed 700, white with a 2 px black
+outline and a soft shadow, Arabic 52 px, English 46 px, the text box 1000 px wide (cards.mjs). The first 9 shots (the
+after and the processor) at 1.3x (setpts and atempo). 11.79 s. Lines: 0-1.2, 1.2-2.5, 2.5-4.5, 4.5-7.6, 7.6-end.
+Media cc180c3a-4f51-4ac7-a1e0-e5ef999b45b9 (falafel-vip-01-shrimp-boats-reel-v2.mp4).

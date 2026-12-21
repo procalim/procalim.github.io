@@ -1,5 +1,6 @@
 // The on-screen lines of Falafel VIP N° 1 (Shrimp Falafel Boats) as transparent 1080x1920 PNGs, in the winners' style:
-// small white text, centred, a little below the middle (line centre at y=1270), a soft shadow. node cards.mjs
+// bold white text with a thin black outline (the owner: «مودرن بلود اوتلاين»), centred a little below the middle
+// (line centre at y=1270). v2 (21 Dec): bolder and outlined, the v1 text was too thin. node cards.mjs
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'url';
 import path from 'path';
@@ -15,13 +16,13 @@ const cards = [
   ['card5', 'Ever seen shrimp and falafel together like this?', 'عمرك شفت جمبري وفلافل مع بعض هيك؟', false],
 ];
 const css = `
-@font-face{font-family:A;src:url('${F}tajawal/files/tajawal-arabic-500-normal.woff2')format('woff2')}
-@font-face{font-family:E;src:url('${F}roboto-condensed/files/roboto-condensed-latin-500-normal.woff2')format('woff2')}
+@font-face{font-family:A;font-weight:800;src:url('${F}tajawal/files/tajawal-arabic-800-normal.woff2')format('woff2')}
+@font-face{font-family:E;font-weight:700;src:url('${F}roboto-condensed/files/roboto-condensed-latin-700-normal.woff2')format('woff2')}
 html,body{margin:0;width:1080px;height:1920px;background:transparent}
-.box{position:absolute;left:90px;right:90px;top:1270px;transform:translateY(-50%);text-align:center;color:#fff;
- text-shadow:0 2px 6px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.5)}
-.ar{font-family:A;font-size:44px;line-height:1.25;direction:rtl}
-.en{font-family:E;font-size:42px;line-height:1.2;direction:ltr}`;
+.box{position:absolute;left:40px;right:40px;top:1270px;transform:translateY(-50%);text-align:center;color:#fff;
+ text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 -2px 0 #000,0 2px 0 #000,-2px 0 0 #000,2px 0 0 #000,0 3px 8px rgba(0,0,0,.55)}
+.ar{font-family:A;font-weight:800;font-size:52px;line-height:1.25;direction:rtl}
+.en{font-family:E;font-weight:700;font-size:46px;line-height:1.2;direction:ltr}`;
 const b = await chromium.launch();
 for (const [name, l1, l2, arFirst] of cards) {
   const a = arFirst ? `<div class="ar">${l1}</div><div class="en">${l2}</div>` : `<div class="en">${l1}</div><div class="ar">${l2}</div>`;
