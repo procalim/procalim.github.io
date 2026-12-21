@@ -50,7 +50,12 @@ the full package. The old file is in git history (commit 9646196) for reference 
    face only in the bite, AVOID with the wrong shapes, pork and alcohol.
 6. Before it goes to the owner: the price for his settings (`generate_video` with `get_cost`), and one line on frame
    one of the edit.
-First prompt on this method: `content-studio/prompts/falafel-vip-01-shrimp-boats-ref.txt`.
+7. **A shape the winner does not have** (21 Dec, the boats' take 1 came out as round tarts): @Video1 copies the shape
+   too. Generate the shape shots (the shaping, the baked shape, the filling) WITHOUT @Video1, the shape's image named in
+   every one of them; the making (the processor to the dough) can come from a take on @Video1 and is joined in the edit.
+   A cup or tart shape can stay on its winner's @Video1.
+Prompts on this method: `content-studio/prompts/falafel-vip-01-shrimp-boats-ref.txt` (take 1) and
+`content-studio/prompts/falafel-vip-01-shrimp-boats-part2.txt` (the boats).
 
 ## 3. After the generation
 Read the take frame by frame in the Higgsfield sandbox (every 0.5 s) against the winner's raw take: the shape, the count,

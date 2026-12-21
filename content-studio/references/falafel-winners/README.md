@@ -93,3 +93,11 @@ Full read: research/swipe-own-account-2026-12-19.md.
 - The hook text alone scores 52 (unclassified): it works because frame one shows the shape it promises.
 - The pass mark for every falafel episode (falafel-vip/strategy/STRATEGY.md): shares per 100 views at 24 h; 1.5 or
   more keeps the shape (the winners 2.95 and 3.53, the account's normal 0.14).
+
+## A new shape: @Video1 copies the shape too (21 Dec 2026, take 1 of the boats)
+The boats' take 1 (job a73a096b) used the tenderloin RAW take as @Video1 with «change only the shape»: it came out as
+the tenderloin, round balls, a round metal tamper and round tarts, with the new filling. The winners kept their shape
+because their reference had the same shape (Rima's cups and tarts). Rule: when the shape changes, the shape shots
+(the shaping, the baked shape, the filling) are generated WITHOUT @Video1, with the shape's image named in every one of
+those shots; the making (the processor to the dough, no shape in it) can come from a take on @Video1. First fix:
+prompts/falafel-vip-01-shrimp-boats-part2.txt.
