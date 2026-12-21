@@ -1,6 +1,7 @@
 // The on-screen lines of Falafel VIP N° 1 (Shrimp Falafel Boats) as transparent 1080x1920 PNGs, in the winners' style:
 // bold white text with a thin black outline (the owner: «مودرن بلود اوتلاين»), centred a little below the middle
-// (line centre at y=1270). v2 (21 Dec): bolder and outlined, the v1 text was too thin. node cards.mjs
+// (line centre at y=1270). v2 (21 Dec): bolder and outlined. v3: smaller, the box x 160-920 so no line reaches the
+// like/comment column on the right (the owner: «الكلام بيجي عند اللايك وعند التعليق»), long lines balanced. node cards.mjs
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'url';
 import path from 'path';
@@ -19,10 +20,10 @@ const css = `
 @font-face{font-family:A;font-weight:800;src:url('${F}tajawal/files/tajawal-arabic-800-normal.woff2')format('woff2')}
 @font-face{font-family:E;font-weight:700;src:url('${F}roboto-condensed/files/roboto-condensed-latin-700-normal.woff2')format('woff2')}
 html,body{margin:0;width:1080px;height:1920px;background:transparent}
-.box{position:absolute;left:40px;right:40px;top:1270px;transform:translateY(-50%);text-align:center;color:#fff;
+.box{position:absolute;left:160px;width:760px;top:1270px;transform:translateY(-50%);text-align:center;color:#fff;text-wrap:balance;
  text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 -2px 0 #000,0 2px 0 #000,-2px 0 0 #000,2px 0 0 #000,0 3px 8px rgba(0,0,0,.55)}
-.ar{font-family:A;font-weight:800;font-size:52px;line-height:1.25;direction:rtl}
-.en{font-family:E;font-weight:700;font-size:46px;line-height:1.2;direction:ltr}`;
+.ar{font-family:A;font-weight:800;font-size:41px;line-height:1.25;direction:rtl}
+.en{font-family:E;font-weight:700;font-size:38px;line-height:1.2;direction:ltr}`;
 const b = await chromium.launch();
 for (const [name, l1, l2, arFirst] of cards) {
   const a = arFirst ? `<div class="ar">${l1}</div><div class="en">${l2}</div>` : `<div class="en">${l1}</div><div class="ar">${l2}</div>`;

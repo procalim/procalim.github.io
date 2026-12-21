@@ -45,3 +45,10 @@ The owner: «الخط مش نفس الخط ... اسمه مودرن بلود او
 outline and a soft shadow, Arabic 52 px, English 46 px, the text box 1000 px wide (cards.mjs). The first 9 shots (the
 after and the processor) at 1.3x (setpts and atempo). 11.79 s. Lines: 0-1.2, 1.2-2.5, 2.5-4.5, 4.5-7.6, 7.6-end.
 Media cc180c3a-4f51-4ac7-a1e0-e5ef999b45b9 (falafel-vip-01-shrimp-boats-reel-v2.mp4).
+
+## v3 (21 Dec): the safe zone and frame one
+The owner: «الفيديو بنهايته الكلام بيجي عند اللايك وعند التعليق في اليمين ... صغروا شوي بالدينجر زون ... واول ثانية ميت
+شوي قويها». The lines: Arabic 41 px, English 38 px, the box x 160-920 (the like/comment column starts near x=950),
+long lines balanced over two rows. Frame one (the baked boats, 0.58 s) now pushes in from its first frame
+(zoompan z=1+0.022*on, to about 1.3). Otherwise as v2: 11.76 s. Built in the Higgsfield sandbox (cards3.mjs,
+edit4.py). Media ba162bdb-55a1-4c07-8235-a2a65034901b (falafel-vip-01-shrimp-boats-reel-v3.mp4).

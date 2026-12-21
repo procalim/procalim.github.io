@@ -101,3 +101,11 @@ because their reference had the same shape (Rima's cups and tarts). Rule: when t
 (the shaping, the baked shape, the filling) are generated WITHOUT @Video1, with the shape's image named in every one of
 those shots; the making (the processor to the dough, no shape in it) can come from a take on @Video1. First fix:
 prompts/falafel-vip-01-shrimp-boats-part2.txt.
+
+## The lines and frame one in our own edits (21 Dec 2026, the boats v3)
+- The lines stay clear of Instagram's buttons: centred in x 160-920 (the like/comment column starts near x=950), line
+  centre y=1270, bold white with a black outline (the owner's font: «مودرن بلود اوتلاين»), Arabic about 41 px, English
+  about 38 px, long lines over two balanced rows.
+- Frame one never sits still: if the baked shape is a static shot, it pushes in from its first frame (the owner: «اول
+  ثانية ميت شوي قويها»).
+- 11-12 s in all (the owner); the after part and the processor can run at 1.3x.
