@@ -52,3 +52,20 @@ The owner: «الفيديو بنهايته الكلام بيجي عند اللا
 long lines balanced over two rows. Frame one (the baked boats, 0.58 s) now pushes in from its first frame
 (zoompan z=1+0.022*on, to about 1.3). Otherwise as v2: 11.76 s. Built in the Higgsfield sandbox (cards3.mjs,
 edit4.py). Media ba162bdb-55a1-4c07-8235-a2a65034901b (falafel-vip-01-shrimp-boats-reel-v3.mp4).
+
+## The caption and the pinned comment (21 Dec)
+The pinned comment answers what the Shawarma winner's comments ask most (read 21 Dec, 85 comments): the recipe
+(«ممكن الوصفة»), fried or baked («مقليه ام مخبوزه؟»), boiled or raw chickpeas («الحمص مسلوق او ني؟»); the book's base
+says raw chickpeas soaked 18-24 h, never boiled. It ends on a question that feeds the series.
+
+Caption (199 characters):
+حضّر معي قوارب الفلافل بالجمبري! 🧆🍤🔥
+Make Shrimp Falafel Boats with me! 🧆🍤🔥
+#asmrmukbang #foodie #mukbang #eatwithme #asmreating
+الوصفة بكتاب Falafel VIP، والكتابين بعرض آخر السنة، بالرابط بالبايو 📖🔗
+
+Pinned comment:
+بالفرن مش مقلية 🔥 والحمص ني منقوع 18–24 ساعة، مش مسلوق
+الوصفة كاملة بالغرامات بكتاب Falafel VIP 🧆 والكتابين بعرض آخر السنة لحد 31 ديسمبر، الرابط بالبايو 📖
+Baked, not fried. Raw soaked chickpeas, never boiled. The full recipe is in Falafel VIP, link in bio.
+شو الشكل الجاي؟ 👇
