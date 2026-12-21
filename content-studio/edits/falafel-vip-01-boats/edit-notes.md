@@ -69,3 +69,9 @@ Pinned comment:
 الوصفة كاملة بالغرامات بكتاب Falafel VIP 🧆 والكتابين بعرض آخر السنة لحد 31 ديسمبر، الرابط بالبايو 📖
 Baked, not fried. Raw soaked chickpeas, never boiled. The full recipe is in Falafel VIP, link in bio.
 شو الشكل الجاي؟ 👇
+
+## The poll (21 Dec)
+On the reel, above the boats (y about 450-700), clear of the lines at y=1270 and the buttons on the right:
+فلافل بالفرن ولا مقلية؟ 🧆 / Baked or fried falafel?  →  🔥 بالفرن  |  🫒 مقلية
+(It carries the opening line «بطّل تقلي الفلافل» into a debate, the way the winners' comments argued fried or baked.)
+Spare: الحلقة الجاية فلافلة عملاقة محشية شاورما 🍗 بتجربها؟ → 😍 أكيد | 👀 ورجيني أول
