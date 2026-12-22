@@ -45,6 +45,8 @@ rules from before 19 Dec are retired (the owner: «امحي القواعد ال�
 
 ## 3. The posting order: the book's order, 1 to 28, as agreed (the owner, 19 Dec: «الأفكار خليها زي ما احنا متفقين»)
 1. Shrimp Falafel Boats (prompt: prompts/falafel-vip-01-shrimp-boats-ref.txt), then 2 to 28 in recipes.py order.
+   Episode 2 (the owner, 22 Dec: «خلينا نبلش بالطرطرة هاي»): N° 11, Falafel Tarts with Shish Tawook
+   (prompts/falafel-vip-02-tawook-tarts.txt); then the book's order resumes from N° 2.
 Spare: Salmon and Dill Tarts, Kofta with a Falafel Heart (recipes.py SPARE).
 
 ## 4. The profile stays as it is (the owner, 19 Dec: «خلي الاسم والبايو زي ما هو»)
