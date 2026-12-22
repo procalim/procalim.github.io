@@ -53,3 +53,11 @@ Name «أحمد سلامة | وصفات حلال سهلة»; the bio already end
 ## 5. After the 28
 When two reads in a row fall under 1.5 shares per 100 views, the identity widens with the same method to the next Arab
 staple in a shape nobody has seen (idea-lab scores it first). Until then, falafel.
+
+## The reads
+| Episode | Posted | Read at | Views | x median | Shares/100 views | Saves/100 views | Follows | Skip | Watch |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 Shrimp Falafel Boats (v3, 11.8 s) | 21 Dec, 2:15 pm | 25 h | 1,037,073 (614,493 viewers) | 168x | 1.96 (IG share rate 3.5%) | 1.72 | 4,271 | 33.0% | 9.7 s (82%) |
+Episode 1: over the 1.5 bar, so boats stay and can come back with another filling (N° 22, salmon and avocado). The
+account's biggest reel in 25 h (the Crinkle Cake: 553K in all), with the lowest skip of the falafel reels and 4,271
+follows (the account passed 10,000). Saves (3.0%) are the one rate Instagram marks lower.
