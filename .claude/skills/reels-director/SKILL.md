@@ -54,6 +54,12 @@ the full package. The old file is in git history (commit 9646196) for reference 
    too. Generate the shape shots (the shaping, the baked shape, the filling) WITHOUT @Video1, the shape's image named in
    every one of them; the making (the processor to the dough) can come from a take on @Video1 and is joined in the edit.
    A cup or tart shape can stay on its winner's @Video1.
+8. **The first 3 seconds show the falafel in every shot** (23 Dec, the tawook tarts: skip 42.2% against the boats'
+   33%). Frame one is the shape out of any tin or mould, its green inside in view, never something that reads as pastry,
+   a pie or a bakery tart. No shot without falafel before 4 s (the tawook skewers sat at 1.3-2.4 s). Keep one proof
+   that it is falafel in the first half (the green inside: a break, a lift, a cut). Shapes that look like an existing
+   pastry (tarts, quiche, pizza crust, pie) need that proof most; a surprising pairing (shrimp) sends more than a
+   familiar one (tawook).
 Prompts on this method: `content-studio/prompts/falafel-vip-01-shrimp-boats-ref.txt` (take 1) and
 `content-studio/prompts/falafel-vip-01-shrimp-boats-part2.txt` (the boats).
 

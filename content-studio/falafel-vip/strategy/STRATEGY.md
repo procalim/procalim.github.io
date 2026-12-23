@@ -60,6 +60,12 @@ staple in a shape nobody has seen (idea-lab scores it first). Until then, falafe
 | Episode | Posted | Read at | Views | x median | Shares/100 views | Saves/100 views | Follows | Skip | Watch |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 Shrimp Falafel Boats (v3, 11.8 s) | 21 Dec, 2:15 pm | 25 h | 1,037,073 (614,493 viewers) | 168x | 1.96 (IG share rate 3.5%) | 1.72 | 4,271 | 33.0% | 9.7 s (82%) |
+| 2 Falafel Tarts with Shish Tawook (11.1 s) | 23 Dec, 2:13 pm | 4 h | 37,219 (23K viewers) | 6x | 0.40 (IG share rate 1.6%) | 1.63 (IG 2.4%) | n/a | 42.2% | 7.44 s (67%) |
 Episode 1: over the 1.5 bar, so boats stay and can come back with another filling (N° 22, salmon and avocado). The
 account's biggest reel in 25 h (the Crinkle Cake: 553K in all), with the lowest skip of the falafel reels and 4,271
 follows (the account passed 10,000). Saves (3.0%) are the one rate Instagram marks lower.
+Episode 2 at 4 h: under the bar. Read 23 Dec against the boats, the first 3 s side by side: frame one is 4 tart
+shells in metal tins, which read as bakery pastry, not falafel; at 1.3-2.4 s a shot with no falafel at all (the tawook
+skewers) sits under «فلافل بحياتك ما شفتها هيك»; the green inside, the proof that it is falafel, left with the knife
+cut; falafel with tawook is a combination every shawarma shop sells, falafel with shrimp was not. Saves held (people
+still want the recipe); the skip and the sends fell. Rules from it (reels-director rule 8). Re-read at 24 h.
