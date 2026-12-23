@@ -89,6 +89,12 @@ the full package. The old file is in git history (commit 9646196) for reference 
    hero (ease-out, about 1.15 to 1.75 in 0.45 s), and a radial zoom-blur whoosh (4 frames) from the after into the
    making. Render at the takes' own resolution (2160x3840 when a take is 4K), cards at deviceScaleFactor 2, crf 15.
    The hook line can change its words, never its idea: «ارمي زيت القلي / Throw out the frying oil» (episode 3).
+13. **The after stays inside the shape, and the hook sells the bite** (23 Dec, the cones; the owner: «لحظة الصحن الأبيض
+   وعم بمسك في المعلقة الغيها. هاي نسبة السكيب كانت فيها مرتفعة ... الشيش طوق على النار»; «هوك عينك هي عينك مسبة ...
+   يعطي جمال، يحسس العميل انه بده يمسكها ويوكلها»). Frame one is the baked shape held at the lens. In the after,
+   every shot puts something INTO the shape: no filling made in a bowl, no protein cooking on the fire (the skip rose
+   there in the tarts). Cut any shot whose prop reads as another shape (a round steel ring reads as a cup), to the
+   frame. The hook makes the viewer want to grab it and eat it, with the no-frying idea; never «عينك» (an insult).
 Prompts on this method: `content-studio/prompts/falafel-vip-01-shrimp-boats-ref.txt` (take 1) and
 `content-studio/prompts/falafel-vip-01-shrimp-boats-part2.txt` (the boats).
 
