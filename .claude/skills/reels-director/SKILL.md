@@ -77,13 +77,13 @@ the full package. The old file is in git history (commit 9646196) for reference 
    chicken «golden-brown with crisp edges», never orange or red; cheese melted, never raw cubes; no crumpled paper in
    the tin; no wide shot of the kitchen (12-14 s went wide): keep THE LOOK block in the prompt and end on a macro
    shot; small shapes (boats, cups) survive macro better than a cake-sized cut.
-11. **The winners' format is an open falafel vessel loaded on camera** (23 Dec, the box N° 2 compared frame by frame;
-   the owner: «مش زي القوارب ولا زي الكاسات الشاورما ولا زي فيديو التندرلوين»). All three winners (tenderloin cups,
-   shawarma cups, boats) open on 4 small golden pieces in a row, then about 5 s of gloved hands loading them layer
-   on layer (shawarma cups 6 layers: tahini, shawarma, almonds, parsley, tomato, sauce; boats 4: yoghurt, salsa,
-   shrimp, sauce). The box opened on one brown cake in a tin, the filling hidden inside, 2 layers in 3.8 s (sauce,
-   parsley), green 3.7% of the pixels (boats 1.9%, shawarma 0.6%), black 32.7% (26.3%, 18.4%). So the episodes are
-   chosen from the vessel recipes (cups, boats, tacos, cones, bowls); a closed or a giant shape is not a lead reel.
+11. **The eye and the motion of the winners** (23 Dec; the owner: «المشكلة مش بوكس الشاورما ... الحركة والعين مش زي
+   الحركة والعين على الشاورما والقوارب، افهم»). Shawarma cups and boats, the after: the camera is high at 45 degrees,
+   looking down INTO the food, locked off (15-18% of the frames nearly still); the food moves: one thing goes into it
+   every second (a spoon of tahini, tongs of shawarma, almonds, parsley, salsa, shrimp, a drizzle from above), and a
+   gloved hand lifts a piece toward the lens. The box v2 was shot low from the side (the side of a cake) and moved by
+   my zoom punch-ins (2% still frames): the camera moved instead of the food. So every after shot says «a high
+   45-degree angle looking down into it, static camera» and names the thing going in; zoom only frame one's push-in.
 Prompts on this method: `content-studio/prompts/falafel-vip-01-shrimp-boats-ref.txt` (take 1) and
 `content-studio/prompts/falafel-vip-01-shrimp-boats-part2.txt` (the boats).
 
