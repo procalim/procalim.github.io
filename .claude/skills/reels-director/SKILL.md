@@ -71,6 +71,12 @@ the full package. The old file is in git history (commit 9646196) for reference 
    background, a cut about every second, movement in every frame), and each shot line says how much of the frame the
    food fills. The boats reference video (falafel-boats-REF-step-by-step.mp4, media c23ac353) is there for a boat
    shape; for any other shape the take is generated without @Video1 (rule 7).
+10. **What made the giant falafel take ugly** (23 Dec, job 9a453662, the owner: «الفيديو اخريته مقرف ولا له دخل بالعين
+   البصرية»): a big cut face of «bright herb-green» reads as green paste: write the inside as «coarse, speckled
+   olive-green with visible chickpea crumbs and herb flecks», walls 1 cm, the filling the most of the cut; the
+   chicken «golden-brown with crisp edges», never orange or red; cheese melted, never raw cubes; no crumpled paper in
+   the tin; no wide shot of the kitchen (12-14 s went wide): keep THE LOOK block in the prompt and end on a macro
+   shot; small shapes (boats, cups) survive macro better than a cake-sized cut.
 Prompts on this method: `content-studio/prompts/falafel-vip-01-shrimp-boats-ref.txt` (take 1) and
 `content-studio/prompts/falafel-vip-01-shrimp-boats-part2.txt` (the boats).
 
