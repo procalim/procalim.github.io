@@ -54,12 +54,16 @@ the full package. The old file is in git history (commit 9646196) for reference 
    too. Generate the shape shots (the shaping, the baked shape, the filling) WITHOUT @Video1, the shape's image named in
    every one of them; the making (the processor to the dough) can come from a take on @Video1 and is joined in the edit.
    A cup or tart shape can stay on its winner's @Video1.
-8. **The first 3 seconds show the falafel in every shot** (23 Dec, the tawook tarts: skip 42.2% against the boats'
-   33%). Frame one is the shape out of any tin or mould, its green inside in view, never something that reads as pastry,
-   a pie or a bakery tart. No shot without falafel before 4 s (the tawook skewers sat at 1.3-2.4 s). Keep one proof
-   that it is falafel in the first half (the green inside: a break, a lift, a cut). Shapes that look like an existing
-   pastry (tarts, quiche, pizza crust, pie) need that proof most; a surprising pairing (shrimp) sends more than a
-   familiar one (tawook).
+8. **THE EYE: the first 3 seconds as strong as the shawarma and the boats** (the owner, 23 Dec: «العين تكون قوية زي
+   الشاورما والقوارب، لأنه إحنا ماشيين على نظام، كل ما نزلنا نظام النظام بيقوى مش بيقل»; the tawook tarts were slow
+   and the eye was not on the falafel: skip 42.2% against 33%).
+   - The camera close on the falafel: the shape fills most of the frame (macro), no wide shot with an empty
+     background, no shot without falafel in the first 3 s.
+   - The pace: 6-7 cuts in the first 3 s and movement in every frame. Measured 23 Dec, first 3 s: cuts 6 (shawarma),
+     7 (boats), 5 (tarts); motion 0.024, 0.023, 0.021.
+   - In the prompt: the after shots written as macro close-ups with the falafel filling the frame. In the edit: crop in
+     until the falafel fills the frame, speed the first 3 s, count the cuts before upload.
+   - Every reel at least as strong as the last: the system only gets stronger.
 Prompts on this method: `content-studio/prompts/falafel-vip-01-shrimp-boats-ref.txt` (take 1) and
 `content-studio/prompts/falafel-vip-01-shrimp-boats-part2.txt` (the boats).
 

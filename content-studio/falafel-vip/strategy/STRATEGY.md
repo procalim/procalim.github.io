@@ -36,7 +36,7 @@ rules from before 19 Dec are retired (the owner: «امحي القواعد ال�
    (midnight Amman) the site sells both books together for $24.99 instead of $34.98 (Falafel VIP alone $19.99). The
    caption line: «الوصفة بكتاب Falafel VIP، والكتابين بعرض آخر السنة، بالرابط بالبايو 📖🔗». Links go to the home page,
    https://ediblecodex.com/, which leads with the two-book offer (the owner, 20 Dec).
-8. **The measure is the sends**, read at 24 h: shares per 100 views.
+8. **The measure is the orders first** (the owner, 23 Dec), **then the sends**, read at 24 h: shares per 100 views.
    - 1.5 or more (half the winners): the shape stays; its family can come back with another filling.
    - Under 1.5: the shape leaves the plan. Two episodes in a row under 1.5: stop and re-read before the next one.
    - Every 7 episodes: the read in the playbook (shares, saves, follows, sales per episode).
@@ -64,8 +64,7 @@ staple in a shape nobody has seen (idea-lab scores it first). Until then, falafe
 Episode 1: over the 1.5 bar, so boats stay and can come back with another filling (N° 22, salmon and avocado). The
 account's biggest reel in 25 h (the Crinkle Cake: 553K in all), with the lowest skip of the falafel reels and 4,271
 follows (the account passed 10,000). Saves (3.0%) are the one rate Instagram marks lower.
-Episode 2 at 4 h: under the bar. Read 23 Dec against the boats, the first 3 s side by side: frame one is 4 tart
-shells in metal tins, which read as bakery pastry, not falafel; at 1.3-2.4 s a shot with no falafel at all (the tawook
-skewers) sits under «فلافل بحياتك ما شفتها هيك»; the green inside, the proof that it is falafel, left with the knife
-cut; falafel with tawook is a combination every shawarma shop sells, falafel with shrimp was not. Saves held (people
-still want the recipe); the skip and the sends fell. Rules from it (reels-director rule 8). Re-read at 24 h.
+Episode 2 (the owner's read, 23 Dec): «العين ما كانت قوية على الفلافل ... الفيديو كان شوي بطيء ... لهيك الناس عملت
+سكيب». Measured: 5 cuts in the first 3 s (shawarma 6, boats 7), the least movement, and wide shots where the
+winners are macro. And «جاب لي اوردرين، هذا أهم إشي من المشاهدات كلها»: two orders, the measure that counts most.
+The rule: reels-director rule 8, THE EYE.
