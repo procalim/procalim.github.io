@@ -1,0 +1,60 @@
+Falafel VIP episode 3: «بوكس الفلافل» = book N° 2, Giant Falafel Stuffed with Chicken Shawarma (23 Dec 2026).
+The owner: «انا قصدي من نفس الكتاب البوكس الشاورما الشاورما هاي المدورة المحشية نسميها اسم، يعني هي نفسها. ما بدنا نطلع عن
+الكتاب حاليا، خلينا نخلص 28». So the recipe is N° 2 word for word; only the reel's name is «بوكس الفلافل»: a base, walls
+and a lid of falafel with the shawarma shut inside. (The 28 first; a 100-recipe book later.)
+
+THE WAY: the boats' prompt as the reference (prompts/falafel-vip-01-shrimp-boats-part2.txt: no @Video1, the shape's
+image in every shape shot), the making in front, THE LOOK block from Higgsfield's analysis of the boats
+(references/falafel-winners/boats-visual-analysis.md; reels-director rules 8 and 9). The book cuts 6 wedges: the cut
+happens off camera; a cake server lifts a wedge already cut (no knife on screen, as the owner asked for the tarts).
+
+SETTINGS: Seedance 2.6, Omni reference, 14 s, 9:16, 720p, bitrate High, audio On. Chef-Ahmad element OFF. About 98
+credits.
+References (his Higgsfield uploads):
+- @Image1 = the kitchen, kitchen.jpg (66c2248f).
+- @Image2 = the book's N° 2 photo, falafel-box-shawarma-ref.jpg (18494be4).
+No @Video1.
+
+THE EDIT (THE EYE): after (the whole baked box, the ring unclipped = frame one, pushing in; the wedge lifted with the
+cheese stretching; the tahini sauce; the parsley; the wedge with the turnip; the hero), then before (the processor to
+the dough, the shawarma in the pan), then the case pressed, filled, lidded and sesamed, which joins frame one.
+11-12 s; 6-7 cuts in the first 3 s. Lines, bold white with a black outline, x 160-920, y=1270:
+- بطّل تقلي الفلافل / Stop frying your falafel
+- فلافل بحياتك ما شفتها هيك / Falafel like you've never seen
+- بوكس الفلافل بالشاورما / The falafel shawarma box
+- Shawarma box? The box is falafel. / بوكس شاورما؟ البوكس نفسه فلافل.
+- Ever seen shawarma locked inside falafel like this? / عمرك شفت شاورما مسكّرة جوّا فلافل هيك؟
+
+===== PROMPT =====
+A vertical 9:16 photoreal cooking reel of a Giant Baked Falafel Stuffed with Chicken Shawarma, exactly 14 seconds, fast cuts, no text.
+
+CAMERA AND LIGHT, every shot: macro food cinematography, extreme close-up, the food fills 80-90% of the vertical frame, shallow depth of field (f/2.8), a 45-degree angle unless the shot says otherwise, warm directional side light from camera left, crisp specular highlights on the food, high contrast, a dark blurred background over black marble with gold veins, hard cuts about every second, something moving in every frame (pouring, dropping, pressing, lifting, drizzling).
+
+THE SHAPE, the most important rule: the giant falafel looks exactly like @Image2: one round falafel 20 cm across and 6 cm tall, like a cake, a 1 cm bright herb-green falafel wall and base, a flat falafel lid sealed on top with a golden sesame crust; inside, chicken shawarma strips and melted mozzarella. Baked deep golden-brown and crisp. Never small balls, never bread, never a pie with pastry.
+
+PLACE: the dark kitchen of @Image1: a black marble counter with fine gold veins, warm 2700 K light from camera left, the background falling to black. A glass food processor bowl; a white bowl; a black frying pan; a round 20 cm springform tin lined with baking paper; a white plate with a thin gold rim. Photoreal, real food, real physics, food tack sharp.
+
+COOK: only his hands and forearms, in black nitrile gloves, in every shot. No face and no person in frame.
+
+FOOD (the same in every shot, never change): soaked dried chickpeas, pale beige; fresh parsley and coriander; half a red onion; a coarse bright-green falafel mix; pale tahini; chickpea flour; ground cumin; halal chicken breast strips in a golden shawarma spice marinade with sliced onion; torn mozzarella; white sesame; a pourable pale tahini and yoghurt sauce; chopped parsley; bright pink pickled turnip.
+
+0.0-0.8s: Close, frame one already moving, the clear food processor bowl fills 85% of the frame: soaked chickpeas pour in.
+0.8-1.5s: Close, the bowl fills 85% of the frame: fresh parsley, coriander and half a red onion drop onto the chickpeas.
+1.5-2.2s: Extreme close-up, the white bowl fills 85% of the frame: the coarse bright-green mix tips into it.
+2.2-2.9s: Extreme close-up, the bowl fills 90% of the frame: pale tahini pours and chickpea flour and cumin shake over the green mix.
+2.9-3.6s: Extreme close-up, fills 90% of the frame: his gloved hand kneads the green mix into a firm dough.
+3.6-4.4s: Close, the pan fills 85% of the frame: golden shawarma chicken strips and onion sizzle in the hot black pan as tongs turn them.
+4.4-5.4s: Close, slight push-in, the tin fills 85% of the frame: his gloved fingers press the green mix over the base and 4 cm up the sides of the round springform tin.
+5.4-6.2s: Top-down, fills 85% of the frame: tongs lay the shawarma strips into the green falafel case and torn mozzarella falls over them.
+6.2-7.0s: Top-down, fills 85% of the frame: a flat green round of falafel mix is laid on top as a lid and his gloved fingers pinch the edges shut.
+7.0-7.5s: Top-down, fills 90% of the frame: white sesame falls over the green lid and a thin stream of olive oil drizzles on.
+7.5-8.2s: Baked, extreme close-up, fills 85% of the frame: the whole giant falafel deep golden-brown with a sesame crust as the springform ring is unclipped and lifted away, like @Image2.
+8.2-9.4s: Extreme close-up, fills 85% of the frame: a cake server lifts out one wedge already cut, the green falafel wall, the shawarma inside and long strings of melted mozzarella stretching, like @Image2.
+9.4-10.3s: On the white gold-rim plate, the wedge fills 85% of the frame: a thin pale tahini sauce drizzles over it in a zig-zag.
+10.3-10.9s: Chopped parsley falls over the wedge.
+10.9-12.0s: Close, the plate fills 85% of the frame: the wedge on its side, the shawarma and the stretched cheese, bright pink pickled turnip beside it.
+12.0-14.0s: Close, slow push-in, fills 80% of the frame: the whole giant falafel with one wedge pulled out, as in @Image2.
+
+AUDIO: loud close-mic sound of what is on screen on every cut: the chickpeas pouring, the herbs, the thick mix, the tahini, the kneading, the chicken sizzling, the mix pressed into the tin, the filling, the lid pinched, the sesame, the ring unclipped, the wedge lifted, the sauce. No music, no voice, no talking.
+
+AVOID: small balls, bread, pita, tortilla, pastry dough, a pie crust, a knife cutting, more than one giant falafel, text, logos, a face, a person, sunglasses, a bite, deep frying oil, bare hands, raw pink chicken, burnt food, extra fingers, deformed hands, pork, alcohol.

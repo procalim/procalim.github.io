@@ -47,6 +47,9 @@ rules from before 19 Dec are retired (the owner: «امحي القواعد ال�
 1. Shrimp Falafel Boats (prompt: prompts/falafel-vip-01-shrimp-boats-ref.txt), then 2 to 28 in recipes.py order.
    Episode 2 (the owner, 22 Dec: «خلينا نبلش بالطرطرة هاي»): N° 11, Falafel Tarts with Shish Tawook
    (prompts/falafel-vip-02-tawook-tarts.txt); then the book's order resumes from N° 2.
+   Episode 3: N° 2 under the reel name «بوكس الفلافل» (the owner, 23 Dec: «من نفس الكتاب ... هي نفسها ... ما بدنا نطلع عن
+   الكتاب حاليا، خلينا نخلص 28»), prompts/falafel-vip-03-falafel-box.txt. A reel may give a book recipe its own name; the
+   recipe stays word for word. After the 28: a 100-recipe edition as a new book (the owner).
 Spare: Salmon and Dill Tarts, Kofta with a Falafel Heart (recipes.py SPARE).
 
 ## 4. The profile stays as it is (the owner, 19 Dec: «خلي الاسم والبايو زي ما هو»)
