@@ -84,6 +84,11 @@ the full package. The old file is in git history (commit 9646196) for reference 
    gloved hand lifts a piece toward the lens. The box v2 was shot low from the side (the side of a cake) and moved by
    my zoom punch-ins (2% still frames): the camera moved instead of the food. So every after shot says «a high
    45-degree angle looking down into it, static camera» and names the thing going in; zoom only frame one's push-in.
+12. **The hook zoom and the quality** (23 Dec, the owner: «اعمل الزوم الخطاف، هذا مش الزوم، هذا المقرف»; «تحافظ على جودة
+   الفيديو»): not a slow push-in. As the shawarma winner: frame one about 0.3 s, then a cut into a fast zoom on the
+   hero (ease-out, about 1.15 to 1.75 in 0.45 s), and a radial zoom-blur whoosh (4 frames) from the after into the
+   making. Render at the takes' own resolution (2160x3840 when a take is 4K), cards at deviceScaleFactor 2, crf 15.
+   The hook line can change its words, never its idea: «ارمي زيت القلي / Throw out the frying oil» (episode 3).
 Prompts on this method: `content-studio/prompts/falafel-vip-01-shrimp-boats-ref.txt` (take 1) and
 `content-studio/prompts/falafel-vip-01-shrimp-boats-part2.txt` (the boats).
 

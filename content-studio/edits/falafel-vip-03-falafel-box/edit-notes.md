@@ -1,3 +1,18 @@
+# Falafel VIP episode 3, «بوكس الفلافل» (N° 2): v5 = the final, 4K (23 Dec 2026)
+
+The owner: «ارجع اشتغل على اول 4-5 ثواني واعمل الزوم الخطاف، هذا مش الزوم، هذا المقرف» and «اعمل هوك بنفس فكرة الهوك، بطل تقلي
+الفلافل بس بطريقة مختلفة» and «تحافظ على جودة الفيديو، لأنه في بعض من جودة الفيديو 4K».
+The hook zoom, read from the shawarma winner frame by frame: 0-0.25 s the 4 cups from above, then a cut at 0.33 s to one
+cup with a fast zoom-in (0.33-0.58 s); and at the end of the after a radial zoom-blur whoosh, 2 frames, into the processor.
+v5: take 3 (cdafee79) 0-0.40 at 1.3x (1.0 to 1.08) = frame one, 0.40-1.00 at 1.3x as a snap zoom 1.15 to 1.75 with
+ease-out on the wedge and the cheese (centre .50/.60), the rest as v3; a radial zoom-blur whoosh, 4 frames, 10 scaled
+copies averaged (Pillow/numpy), with a pink-noise whoosh; take 1 from 0.20 s. Card 1: «ارمي زيت القلي / Throw out the
+frying oil». Rendered at 2160x3840 (take 1 is 4K; take 3 is 1080 upscaled with lanczos; cards at deviceScaleFactor 2),
+crf 12 segments, crf 15 final, 37 Mbit/s, 54 MB, 11.43 s. Final: media 2e4eaf7d-09cc-4004-b742-68e7507bf898
+(falafel-vip-03-falafel-box-reel-v5-4k.mp4). Sandbox ~/box: cards5.mjs, edit5.py.
+
+v3 and before, replaced:
+
 # Falafel VIP episode 3, «بوكس الفلافل» (N° 2): the edit, v3 = the final (23 Dec 2026)
 
 v3 (the owner: «هيك الفيديو جاهز، بتقدر تسرعه ... بدل ما هو هسه 5 يصير 3 3.5»): take 3 = job cdafee79 (5.06 s, 1080x1920,
