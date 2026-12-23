@@ -64,6 +64,12 @@ the full package. The old file is in git history (commit 9646196) for reference 
    - In the prompt: the after shots written as macro close-ups with the falafel filling the frame. In the edit: crop in
      until the falafel fills the frame, speed the first 3 s, count the cuts before upload.
    - Every reel at least as strong as the last: the system only gets stronger.
+9. **The reference from now on is the boats** (the owner, 23 Dec: «الفيديو الجاي لازم نشتغل على مرجع زي القوارب، يكون
+   العين قوية بالاكل»). @Video1 = falafel-boats-REF-step-by-step.mp4 (media c23ac353, 15.06 s, no text): the boats'
+   making (job a73a096b 0-4.96 s) then the boats (job 7c5e41e2), in cooking order, the camera close on the falafel.
+   For a boat shape it is used as it is. For another shape, rule 7 still holds (the reference carries its shape):
+   the shape's image in every shape shot, and the frames read before the edit; if the shape drifts, the shape shots
+   are made again without @Video1 and the close camera is written into each shot.
 Prompts on this method: `content-studio/prompts/falafel-vip-01-shrimp-boats-ref.txt` (take 1) and
 `content-studio/prompts/falafel-vip-01-shrimp-boats-part2.txt` (the boats).
 

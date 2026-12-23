@@ -109,3 +109,9 @@ prompts/falafel-vip-01-shrimp-boats-part2.txt.
 - Frame one never sits still: if the baked shape is a static shot, it pushes in from its first frame (the owner: «اول
   ثانية ميت شوي قويها»).
 - 11-12 s in all (the owner); the after part and the processor can run at 1.3x.
+
+## The boats reference (23 Dec 2026)
+The owner: «الفيديو الجاي لازم نشتغل على مرجع زي القوارب، يكون العين قوية بالاكل». falafel-boats-REF-step-by-step.mp4,
+Higgsfield media c23ac353-fb96-44e9-b61d-cf0489aa1b29, 15.06 s, 1080x1920, no text: take a73a096b 0-4.96 s (the processor
+to the kneading) then take 7c5e41e2 whole (the boats shaped, sesame, baked, lifted, filled, drizzled). The boats reel
+made from these did 1,037,073 views in 25 h. reels-director rule 9.
