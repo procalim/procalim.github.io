@@ -1,0 +1,73 @@
+Falafel VIP episode 4: Falafel Cones with Shrimp Salad (book N° 13), 23 Dec 2026.
+The owner: «بلشلي بالكورنيه، بالسلطة والجمبري ... بدي اياها نفس كاسات الشاورما، نفس المرجع، نفس المكان، نفس كل اشي. ما بدي ولا غلطة
+بالفيديو ... بدنا نشتغل سيستم واحد، يكون كل اشي نفس المرجع».
+
+THE SYSTEM: the shawarma cups winner's own prompt (prompts/w4-falafel-cups-ref.txt) line by line, its timings and its
+order; only the shape and the filling are N° 13's, word for word from recipes.py. The shawarma's eye and motion
+(reels-director rules 8-11: macro, 45 degrees looking down into the food, a still camera, one thing going in every
+second) and its place (the kitchen, black marble, gold veins, black gloves). No @Video1: a cone is not a cup, and the
+winner's video copies its shape (the boats' take 1 came out as round tarts, rule 7); the boats were made this way
+(1.04M views).
+The book, N° 13: 8 cones of 60 g mix pressed 5-6 mm around oiled cone moulds (12 cm, 6 cm opening), laid on their sides,
+sesame; baked 15 min, the moulds twisted out, 5-7 min more; shrimp poached until pink (63°C), 8 kept whole, the rest
+cut; the salad: shrimp, yoghurt, lemon, celery, red pepper, avocado, dill, paprika, salt; each cone lined with lettuce,
+filled, a whole shrimp and a pinch of paprika on top. The video shows 4 of the 8 (the winners' 4).
+
+SETTINGS: Seedance 2.6, Omni reference, 14 s, 9:16, 720p (98 credits quoted 23 Dec; or the resolution of the box's
+take), bitrate High, audio On. Chef-Ahmad element OFF (no face).
+References (his Higgsfield uploads): @Image1 = kitchen.jpg (66c2248f); @Image2 = falafel-cones-shrimp-ref.jpg, the
+book's N° 13 photo (b5163190). No @Video1.
+
+THE EDIT (as the shawarma, rules 11-12): frame one = 7.3-7.8 s, the 4 baked empty cones from above, about 0.3 s; a snap
+zoom into the cone lifted (7.8-8.3); the salad, the lettuce, the filling, the shrimp, the paprika, the 4 filled; a
+radial zoom-blur whoosh; the making 0-4.1 s; the cones shaped, laid down, sesame (4.1-6.8), which joins frame one.
+11-12 s, rendered at the take's resolution.
+The lines (draft, bold white, black outline, x 160-920, y=1270):
+- the hook, the same idea in new words: لسا بتقلي الفلافل؟ / Still frying your falafel?
+- فلافل بحياتك ما شفتها هيك / Falafel like you've never seen
+- كورنيه فلافل بسلطة الجمبري / Falafel cones with shrimp salad
+- A cone? The cone is falafel. / كورنيه؟ الكورنيه نفسه فلافل.
+- Ever seen shrimp in a falafel cone like this? / عمرك شفت جمبري جوّا كورنيه فلافل هيك؟
+
+===== PROMPT =====
+A vertical 9:16 photoreal cooking reel of Baked Falafel Cones with Shrimp Salad, exactly 14 seconds, fast cuts, macro close-ups, no text.
+
+CAMERA AND LIGHT, every shot: macro food cinematography, extreme close-up, the food fills 80-90% of the vertical frame, shallow depth of field (f/2.8), a 45-degree angle unless the shot says otherwise, warm directional side light from camera left, crisp specular highlights on the food, high contrast, a dark blurred background over black marble with gold veins, hard cuts about every second, something moving in every frame (pouring, dropping, pressing, lifting, filling).
+
+THE EYE, from 7.8 s to the end: every shot is from a high 45-degree angle looking down into the cone, the camera locked off and still; the food moves, not the camera: in every shot something goes into the cone or a cone is lifted. Never a side view, never a wide shot, never the kitchen in frame.
+
+THE SHAPE, the most important rule: every falafel in this video is a cone exactly like the cones in @Image2: 12 cm long, a round 6 cm open end tapering to a closed point, a thin crisp falafel wall with white sesame, hollow inside. Never a waffle or ice-cream cone, never a cup, never a tart, never a boat, never a ball.
+
+PLACE: the dark kitchen of @Image1: a black marble counter with fine gold veins, warm 2700 K light from camera left, the background falling to black. A glass food processor bowl; a white bowl; a black baking tray lined with baking paper; oiled metal cone moulds; a black metal cone stand. Photoreal, real food, real physics, food tack sharp.
+
+COOK: only his hands and forearms, in black nitrile gloves, in every shot. No face and no person in frame.
+
+FOOD (the same in every shot, never change): soaked dried chickpeas, pale beige; half a red onion and 2 garlic cloves; fresh parsley and coriander; a coarse, speckled green falafel mix with visible chickpea crumbs and herb flecks; pale tahini; chickpea flour; ground cumin and coriander; exactly 4 falafel cones with the shape of @Image2, raw green and coarse, then baked deep golden-brown and crisp with white sesame, hollow inside; small frilly green lettuce leaves; a creamy shrimp salad of pink poached shrimp pieces, finely diced red pepper, celery and avocado in white yoghurt with dill; whole curled pink poached shrimp; red paprika.
+
+0.0-0.5s: Close, frame one already moving: his gloved hand sets the glass food processor bowl down as soaked chickpeas start pouring in.
+0.5-1.3s: The soaked chickpeas pour into the processor bowl.
+1.3-1.6s: His gloved hand drops in half a red onion and 2 garlic cloves.
+1.6-2.1s: A handful of fresh parsley and coriander drops in.
+2.1-2.5s: The coarse speckled green falafel mix in a white bowl.
+2.5-2.8s: Pale tahini pours onto the green mix.
+2.8-3.25s: Chickpea flour pours over it from a steel cup.
+3.25-3.5s: A spoonful of ground cumin and coriander falls on top.
+3.5-4.1s: His gloved hand mixes it all into a firm green dough.
+4.1-4.8s: Close: his gloved hands press the green mix around an oiled metal cone mould, from the pointed tip up toward the open end.
+4.8-5.8s: Top-down: his gloved hand lays the fourth green falafel cone on its mould on its side on the black tray lined with baking paper, beside three more.
+5.8-6.3s: White sesame seeds fall over the 4 green cones.
+6.3-6.8s: Top-down: the 4 raw green falafel cones on the tray, all pointing the same way, like @Image2.
+6.8-7.3s: Baked: his gloved hand twists the metal mould out of one deep golden-brown, crisp falafel cone, three more beside it on the paper.
+7.3-7.8s: Top-down: the 4 baked falafel cones, empty and hollow, side by side on the baking paper, all pointing the same way.
+7.8-8.3s: His gloved hand lifts one baked cone toward the lens: the crisp golden wall with sesame, the round open end, the hollow inside.
+8.3-8.9s: In the white bowl: a spoon folds the shrimp salad, pink shrimp pieces, red pepper, celery and avocado in white yoghurt with dill.
+8.9-9.5s: From above at 45 degrees, static camera: the 4 cones stand upright in the black metal cone stand; his gloved fingers tuck a small frilly lettuce leaf into the open end of one cone.
+9.5-10.5s: From above at 45 degrees, static camera: a spoon fills the cone high with the creamy shrimp salad.
+10.5-11.2s: From above at 45 degrees, static camera: tongs lay one whole curled pink shrimp on top of the salad.
+11.2-11.7s: From above at 45 degrees, static camera: a pinch of red paprika falls over the shrimp.
+11.7-12.4s: From above at 45 degrees, static camera: the 4 filled cones standing in the stand, lettuce at the rims, a whole shrimp on each, like @Image2.
+12.4-14.0s: Close, a slow push-in: his gloved hand holds one filled falafel cone toward the lens, the crisp golden cone, the lettuce, the shrimp salad and the whole shrimp on top.
+
+AUDIO: loud close-mic sound of what is on screen on every cut: the bowl on the marble, the chickpeas pouring, the onion, the herbs, the thick mix, the tahini, the flour, the mixing, the mix pressed on the mould, the cones laid down, the sesame, the mould twisted out, the crisp cone, the salad folded, the lettuce, the salad spooned in, the shrimp, the paprika. No music, no voice, no talking.
+
+AVOID: a waffle cone, an ice-cream cone, ice cream, a biscuit cone, cups, tarts, boats, round discs, rings, round balls served as balls, a glass pressing the mix, a round metal tamper, more or fewer than 4 cones, a side view or a wide shot after 7.8 s, bread, pita or tortilla, text, logos, a face, a person, sunglasses, a bite, deep frying oil, bare hands, raw grey shrimp, burnt food, extra fingers, deformed hands, pork, alcohol.

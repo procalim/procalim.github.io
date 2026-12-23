@@ -50,6 +50,8 @@ rules from before 19 Dec are retired (the owner: «امحي القواعد ال�
    Episode 3: N° 2 under the reel name «بوكس الفلافل» (the owner, 23 Dec: «من نفس الكتاب ... هي نفسها ... ما بدنا نطلع عن
    الكتاب حاليا، خلينا نخلص 28»), prompts/falafel-vip-03-falafel-box.txt. A reel may give a book recipe its own name; the
    recipe stays word for word. After the 28: a 100-recipe edition as a new book (the owner).
+   Episode 4 (the owner, 23 Dec: «بلشلي بالكورنيه ... نفس كاسات الشاورما»): N° 13, Falafel Cones with Shrimp Salad,
+   prompts/falafel-vip-04-falafel-cones.txt.
 Spare: Salmon and Dill Tarts, Kofta with a Falafel Heart (recipes.py SPARE).
 
 ## 4. The profile stays as it is (the owner, 19 Dec: «خلي الاسم والبايو زي ما هو»)
