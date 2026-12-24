@@ -26,13 +26,14 @@ Cut by me: the mix in a round steel ring (take 5.33-5.83), it reads as a cup.
 - 3.88-6.88: A cone? The cone is falafel. / كورنيه؟ الكورنيه نفسه فلافل.
 - 6.88-end: Ever seen shrimp in a falafel cone like this? / عمرك شفت جمبري جوّا كورنيه فلافل هيك؟
 
-## Caption (195 characters)
+## Caption (198 characters; the owner, 24 Dec: «حضر معي كورنيه الفلافل الأعشاب والسلطة والأفوكادو ... والجمبري عشان الناس تعرف شو الحشوة»)
 ```
-حضّر معي كورنيه فلافل بالجمبري! 🧆🍤
-Make Falafel Shrimp Cones with me! 🧆🍤
+حضّر معي كورنيه الفلافل بالأعشاب والسلطة والأفوكادو والجمبري! 🧆🍤
+Herb falafel cones, avocado shrimp salad! 🧆🍤
 #asmrmukbang #foodie #mukbang #eatwithme #asmreating
-الوصفة بكتاب Falafel VIP، والكتابين بعرض آخر السنة، الرابط بالبايو 📖🔗
+الوصفة بكتاب Falafel VIP بالبايو 📖🔗
 ```
+The offer line moved to the pinned comment to keep 200 characters.
 
 ## Pinned comment (the book: serves 4, 2 cones a serving, 400 kcal, 40 g protein)
 ```
