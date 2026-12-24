@@ -66,3 +66,13 @@ About 51 spoken words (his 24 Dec pace: about 54 words in 31 s raw). Facts only:
 الكتابين بأقل من 25 دولار، لآخر يوم بالسنة بس.
 الرابط بالبايو… وبلّش سنتك من مطبخك.
 If the take runs 29-31 s: speed video and voice together (about 1.05-1.07x) so the lips stay his, never cut inside a word.
+
+## Script v5, Jalal's reverse hook (24 Dec; the owner: «تتذكر المؤثر اللي بيقولك ما تشتري كتابي؟ اعطيني لهجة زي هيك»)
+Jalal's longest-running ad opens «Do not buy this cookbook» (sales-plan/short-ribs-376-dm.txt, story 2 of 4 Dec).
+About 48 spoken words, under 29 s at his pace.
+لا تشتري كتبي. عن جد.
+لأنك رح تطبخ منهم وصفتين، وأهلك رح يطلبوا التالتة،
+وما رح ترجع تسأل «شو نطبخ اليوم؟»
+395 وصفة حلال، و28 وصفة فلافل بالفرن، عربي وإنجليزي.
+الكتابين بأقل من 25 دولار، لآخر يوم بالسنة بس.
+ولا تفتح الرابط اللي بالبايو.
