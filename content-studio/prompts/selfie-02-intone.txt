@@ -44,3 +44,12 @@ lip-sync it to his recording with Sync Lipsync 3 (sync_so), which keeps the inpu
 Fix: the Intone video cropped here (930x1652 from the top, the phone gone, scaled to 1080x1920, no sound) = upload
 e183eac4; then sync_so: input_video e183eac4 + input_audio 2f550bd0 (his clean voice), sync_mode cut_off, active
 speaker detection on: quoted 108.15 credits (quote:VFI1q-TCskVpwEIZbuQIZg). Waiting for «ولد».
+
+===== PLAN C (24 Dec; the owner: «نرجع زي أول، أسجل لك الصوت هسا مع الكاميرا ونحطه بهيجز في الجنستف ... ريبليس ... بس نغير الخلفية»; he holds 2 free Genjutsu generations) =====
+He films a real selfie (his own clothes, his voice), 4-30 s (the model refuses 30.04 s: keep it under 29 s).
+Genjutsu Replace (hf_mult_replace_object), 1080p, video_references = his selfie, image_references = kitchen 66c2248f.
+Priced on credits at 360 for 29 s at 1080p (quote:2zXQRQ1w5q7jqtKWAVoxbg); his 2 free generations do not show through
+this connection, so he runs it on the site, or use_free_gens on «ولد». Afterwards his cleaned voice is laid back on the
+same timeline (lips are his own), then the frame check and the English subtitles.
+Prompt:
+Keep the man exactly as he is in the source video: his face, his eyes, his lips and every mouth movement, his hair, his clothes, his hands and every movement and head turn, frame by frame, with the same framing and timing. Replace only the background behind him with the dark kitchen from the reference image: black cabinets with thin gold trim and a black marble counter, softly out of focus like a phone's front camera. Relight him to match: a warm, soft key light on his face from the left, a gentle rim light on his hair and shoulders, clean natural skin tones, no harsh shadows. No text, no logos, no other people, no extra phone in the frame.
