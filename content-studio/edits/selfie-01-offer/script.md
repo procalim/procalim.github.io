@@ -47,3 +47,12 @@ character image = his studio portrait 24fe03ff (element char_ahmet-salameh-codex
 location image = the kitchen 66c2248f, audio = his own recording of script v2, cleaned here first (kept under 28 s).
 Quoted 480 credits for a 28 s voice at 1080p, high bitrate (test audio f7cc2420 cut from take 1, for the price only).
 Nothing generated without «ولد».
+
+## Script v3 for plan C (24 Dec; the owner: «ارجع اعطيني السكريبت، خلينا اصوره على السريع»)
+His own wording from the 24 Dec recording, with the two book lines merged so it fits under 29 s (Genjutsu takes 4-30 s):
+كل سنة منقول: السنة الجاية رح ناكل صحي… ومنرجع لنفس الأكل.
+السنة هاي خليني أسهّلها عليكم.
+كتابين: The Edible Codex، 395 وصفة حلال، وFalafel VIP، 28 وصفة فلافل بالفرن، عربي وإنجليزي.
+بتفتحهم من تلفونك وبتطبخ.
+الكتابين مع بعض بأقل من 25 دولار، بس لآخر يوم بالسنة.
+الرابط بالبايو، وابدأ سنتك من مطبخك اليوم.
