@@ -53,3 +53,22 @@ Poll v3 (the owner: «بدي حشوتين، مش شطوق ولا شاورما. �
 (salmon and avocado: book N° 22; kofta: book N° 15; chicken Caesar: N° 6; shakshuka: N° 16):
 A: كورنيه الفلافل… بتحشيه سلمون وأفوكادو ولا كفتة؟ / Falafel cone: salmon & avocado or kofta? → 🥑 سلمون وأفوكادو | 🔥 كفتة
 B: كورنيه الفلافل… سيزر دجاج ولا شكشوكة؟ 🤔 / Falafel cone: chicken Caesar or shakshuka? → 🥗 سيزر دجاج | 🍳 شكشوكة
+
+## v2 (24 Dec): the boats' first 4.5 s, the boats' line system, frame-exact
+The owner: «فيديو الكورنيه أعطيه وقته ... أول 3 ثواني، إنه يكون هيك نفس القوارب بالضبط», «نفس خط القوارب غامق ... ما بدي ولا
+غلطة بالفيديو», «انت ليش بتعطي الجواب؟ يعني راح تمد ايدك تاخدها، كورنيه فلافل بسلطة الاعشاب بعدين الجمبري».
+Mistake found in v1: two frames of the white bowl (the shot the owner had cut) at 0.59-0.63 s (time-based seeking).
+v2 cuts by frame number (edit2.py, cards2.mjs) and joins with the concat filter (the concat demuxer had shifted every cut
+one frame). Checked: every cut on its planned frame (scene filter), the first 9 frames, both sides of each cut.
+| Out (s) | Take frames | Shot | Line |
+|---|---|---|---|
+| 0-0.625 | 189-203, push-in 1.0 to 1.3 (boats v3 frame one) | the baked cone in his glove at the lens | رح تمد إيدك تاخدها / You'll want to grab one. (0-1.29) |
+| 0.625-1.29 | 222-237 | the lettuce | |
+| 1.29-2.46 | 238-261 at 0.85x | the salad spooned in | كورنيه فلافل بسلطة الأعشاب / Falafel cones with herb salad |
+| 2.46-3.04 | 262-275 | tongs lay the shrimp | فلافل وجمبري؟ أيوا. / Falafel and shrimp? Yes. (2.46-4.58) |
+| 3.04-3.67 | 276-290 | the 4 in the stand | |
+| 3.67-4.58 | 291-312 | one held up | |
+| 4.58-4.75 | 4 frames | the whoosh | A cone? The cone is falafel. / كورنيه؟ الكورنيه نفسه فلافل. (4.58-7.58) |
+| 4.75-10.83 | 0-34, 48-76, 77-117, 118-128, 140-152, 153-167, 168-188 | the making, ends on 188 (frame one is 189: the loop) | Ever seen shrimp in a falafel cone like this? / عمرك شفت جمبري جوّا كورنيه فلافل هيك؟ (7.58-end) |
+The font is the boats v3 font exactly (compared frame by frame with the posted boats reel). 10.83 s, 260 frames,
+1080x1920, -18.6 LUFS. Media 1b34f4d0-1149-4f82-bd23-3c511ce682c1 (falafel-cones-reel-v2.mp4).
