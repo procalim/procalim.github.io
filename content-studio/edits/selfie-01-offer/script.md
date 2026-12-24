@@ -25,3 +25,18 @@ cut.py: the 11 long pauses cut to ~0.13 s (jump cuts), 1.15x (pitch kept), high-
 Checked by large-v3: «لحد 31 ديسمبر الكتابين مع بعض بأقل من 25 دولار بدل 35», «28 شكل», «395 وصفة» all said right.
 The source is 720p: the upscale does not add detail. After Genjutsu, lay this clean audio back if its audio changes,
 then the English subtitles from his own words.
+
+## Script v2 (24 Dec; the owner: «لازم اعيد المقطع يكون 29-30 ثانية ... خفف لي السكريبت ... بشكل مختلف ... اشي يحسس العميل انه فعليا فايت يشتري، ما تجمع نقطة الفلافل بس»)
+About 55 spoken words (his pace in take 1: about 2 words a second). The new-year angle, both books, the deadline.
+```
+كل سنة بنقول: السنة الجاية رح ناكل صحي… وبنرجع لنفس الأكل.
+السنة هاي خليني أسهّلها عليك.
+كتابين: The Edible Codex، 395 وصفة حلال، عربي وإنجليزي، وFalafel VIP، فلافل بالفرن بـ28 شكل.
+بتفتحهم من تلفونك وبتطبخ.
+الكتابين مع بعض بأقل من 25 دولار، بس لآخر يوم بالسنة.
+الرابط بالبايو. ابدأ سنتك من مطبخك.
+```
+Alternative hook: «بدك تبلش السنة الجديدة صح؟ ابلش من مطبخك.»
+Recording: voice louder, phone 30-40 cm, a quiet furnished room (no AC or fan), 2 s of silence before speaking;
+front camera at 1080p or 4K 30 fps in the phone's own camera app, a lamp or window in front of the face, lens wiped,
+exposure locked on the face, no zoom.
