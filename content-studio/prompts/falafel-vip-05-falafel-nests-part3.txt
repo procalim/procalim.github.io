@@ -1,0 +1,40 @@
+Falafel VIP episode 5, Falafel Nests (N° 9), PART 3: the filling on the new round nests (24 Dec 2026).
+The owner, on part 2 (job 2d2e0510): «امشي على نفس النظام هذا اللي مدور والغي هذا اللي موجود. ارجع اعمل كمان فيديو ب6 ثواني بنفس
+التكملة هاي الموجودة هون بالجديدة باللي مدورة هاي». So part 2's round nests are the shape; the first take's filling
+(9e78bee5, 10.5-15.07 s, the photo's domed nests) is dropped; this part puts the same filling into part 2's nests.
+Every shot about a second with something moving, no slow or still shot (the owner: «ما بدي ... لقطة هادية»).
+The book, N° 9: spinach wilted with garlic, squeezed and chopped, and crumbled feta (halal-certified) into each hollow,
+an egg cracked in; back in the oven 9-11 min until the white is set and the yolk soft; Aleppo pepper and parsley.
+
+SETTINGS: Seedance 2.6, Omni reference, 6 s, 9:16, 1080p, bitrate High, audio On. Chef-Ahmad element OFF.
+GENERATED 24 Dec on the owner's «ارجع اعمل كمان فيديو ب6 ثواني» (the same spec and price as part 2): job
+1bf2595f-a537-4b52-9884-75dad2864f01, 96 credits.
+References: @Image1 = kitchen.jpg (66c2248f); @Image2 = nests-round-tray.jpg (e9c7c17c, part 2 frame 100: the baked
+round nests on the tray); @Image3 = nests-round-held.jpg (016ea73f, part 2 frame 142: one held at the lens). No @Video1.
+Edit plan: part 2's baked nests on the paper = frame one, part 2's lift (frames 134-144, the hollow to the lens), then
+this part, the whoosh, the first take's making (0-116), part 2's shaping, rim, sesame and raw nests (0-85), which join
+frame one.
+
+===== PROMPT =====
+A vertical 9:16 photoreal cooking reel of Baked Falafel Nests Filled with Spinach, Feta and Egg, exactly 6 seconds, fast cuts, macro close-ups, no text.
+
+THE SHAPE, the most important rule: every falafel nest in this video is exactly like the baked nests in @Image2 and @Image3: a perfect circle about 10 cm across, a thick straight wall 3 cm high, deep golden-brown and crisp, the top of the rim crusted with toasted white sesame, a deep round hollow in the middle with a coarse golden-green floor. Round from every angle. Never an oval, never a boat, never pointed ends, never a domed bun, never a tart in a metal tin.
+
+CAMERA AND LIGHT, every shot: macro food cinematography, extreme close-up, the food fills 80-90% of the vertical frame, shallow depth of field (f/2.8), from a high 45-degree angle looking down into the nest unless the shot says otherwise, a static camera, warm directional side light from camera left, crisp specular highlights, high contrast, a dark blurred background over black marble with gold veins, hard cuts about every second; the food moves, not the camera: in every shot something goes into the nest.
+
+PLACE: the dark kitchen of @Image1, the black baking tray lined with white baking paper of @Image2. Photoreal, real food, real physics, food tack sharp. Never a wide shot, never the kitchen in frame.
+
+COOK: only his hands and forearms, in black nitrile gloves, in every shot. No face and no person in frame.
+
+FOOD (the same in every shot, never change): the round baked falafel nests of @Image2; dark green wilted chopped spinach; white crumbled feta; raw eggs with whole deep-orange yolks, then baked with the white set and opaque and the yolk glossy, soft and golden-orange; red Aleppo pepper flakes; chopped parsley.
+
+0.0-1.0s: From above at 45 degrees, static camera: a spoon drops a mound of dark green wilted spinach into the round hollow of a baked nest and presses it down.
+1.0-1.8s: From above at 45 degrees, static camera: his gloved fingers crumble white feta over the spinach in the hollow.
+1.8-2.4s: From above at 45 degrees, static camera: the round nests side by side on the baking paper, each hollow filled with spinach and white feta.
+2.4-3.6s: Close, from above at 45 degrees, static camera: his gloved hand cracks a raw egg over the nest; the shell opens and the clear white and the whole deep-orange yolk slide into the hollow onto the spinach and feta.
+3.6-4.6s: Baked, from above at 45 degrees, static camera: red Aleppo pepper flakes and chopped parsley fall over the glossy soft yolk, the white set around it inside the golden sesame rim.
+4.6-6.0s: Close: his gloved hand lifts the finished nest quickly toward the lens; the soft yolk trembles, the golden sesame rim, the spinach and the white fill the frame.
+
+AUDIO: loud close-mic sound of what is on screen on every cut: the spinach pressed in, the feta, the egg shell cracking, the egg sliding in, the pepper falling, the crisp nest lifted. No music, no voice, no talking.
+
+AVOID: a slow or still shot, a slow push-in, ovals, boats, pointed ends, domed buns, tarts in metal tins, cups in a muffin tin, a plate, grey stone, a linen napkin, a window, daylight, a fried egg in a pan, a raw runny white after baking, bright neon-green falafel, a wide shot, text, logos, a face, a person, sunglasses, a bite, a knife, a spoon breaking the nest, deep frying oil, bare hands, burnt food, extra fingers, deformed hands, pork, alcohol.
