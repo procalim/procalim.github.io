@@ -72,3 +72,9 @@ one frame). Checked: every cut on its planned frame (scene filter), the first 9 
 | 4.75-10.83 | 0-34, 48-76, 77-117, 118-128, 140-152, 153-167, 168-188 | the making, ends on 188 (frame one is 189: the loop) | Ever seen shrimp in a falafel cone like this? / عمرك شفت جمبري جوّا كورنيه فلافل هيك؟ (7.58-end) |
 The font is the boats v3 font exactly (compared frame by frame with the posted boats reel). 10.83 s, 260 frames,
 1080x1920, -18.6 LUFS. Media 1b34f4d0-1149-4f82-bd23-3c511ce682c1 (falafel-cones-reel-v2.mp4).
+
+## v3 (24 Dec): the zoom in second two
+The owner: «اسمع زي ما هو، بس خلي الزوم بالثانية الثانية مش بالثانية الأولى عشان ما ينحول الشخص لما يشوف الفيديو».
+Frame one (0-0.625 s) is now still, the lettuce as before, and the push-in (1.0 to 1.3, ease-out, centre y 0.45) is on
+the salad shot, 1.29-2.46 s. Everything else as v2: same cuts on the same frames (checked), same lines and times.
+Media 5d9de663-b3f6-479c-b147-dfd85fd04263 (falafel-cones-reel-v3.mp4), 10.83 s.

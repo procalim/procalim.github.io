@@ -5,15 +5,16 @@
 # frame number (take.mp4 = job 5ce61b55, 24 fps, 337 frames). Shot starts in the take (scene filter, checked frame by
 # frame): 35, 77, 118, 129, 140, 153, 168 (baked cones on paper), 189 (the cone in his glove), 204 (white bowl: never
 # used), 222 (lettuce), 238 and 248 (the salad spooned), 262 (tongs, the shrimp), 276 (the 4 in the stand), 291 (held up).
-# Boats v3 opening for the rhythm: frame one 0.58 s pushing in to 1.3, the shots at native speed or close, lines at
+# v2b (the owner: «خلي الزوم بالثانية الثانية مش بالثانية الأولى عشان ما ينحول الشخص لما يشوف الفيديو»): frame one
+# is still and the push-in is on the salad shot (1.29-2.46 s). Boats v3 opening for the rhythm: frame one 0.58 s pushing in to 1.3, the shots at native speed or close, lines at
 # 0-1.2 / 1.2-2.5 / 2.5-4.5 / 4.5-7.6 / 7.6-end. Run in the Higgsfield sandbox in ~/cones/v2 (take at ../take.mp4).
 import subprocess, numpy as np
 from PIL import Image
 TAKE = '../take.mp4'
 SEGS = [  # (first frame, last frame, speed, zoom from, zoom to, centre y, what)
-  (189, 203, 1.0, 1.00, 1.30, .45, 'frame one: the baked cone in his glove, open end at the lens, pushing in (boats v3)'),
+  (189, 203, 1.0, 1, 1, .45, 'frame one: the baked cone in his glove, open end at the lens, still (the zoom moved to second two)'),
   (222, 237, 1.0, 1, 1, .5, 'the lettuce tucked in'),
-  (238, 261, 0.85, 1, 1, .5, 'the salad spooned in (two shots)'),
+  (238, 261, 0.85, 1.00, 1.30, .45, 'the salad spooned in (two shots), the push-in, ease-out: the zoom in second two (1.29-2.46)'),
   (262, 275, 1.0, 1, 1, .5, 'tongs lay the whole shrimp'),
   (276, 290, 1.0, 1, 1, .5, 'the 4 filled cones in the stand'),
   (291, 312, 1.0, 1, 1, .5, 'a filled cone held up'),
@@ -33,8 +34,8 @@ def seg(k, a, b, sp, z0, z1, cy):
     n = round((b - a + 1) / sp)
     if z0 == 1 and z1 == 1:
         geo = 'scale=1080:1920:flags=lanczos'
-    else:
-        geo = (f"scale=2160:3840:flags=lanczos,zoompan=z='{z0}+({z1}-{z0})*on/{max(1, n - 1)}':d=1:x='iw/2-iw/zoom/2'"
+    else:  # ease-out: most of the push-in early in the shot
+        geo = (f"scale=2160:3840:flags=lanczos,zoompan=z='{z0}+({z1}-{z0})*(1-pow(1-on/{max(1, n - 1)},2))':d=1:x='iw/2-iw/zoom/2'"
                f":y='max(0,min(ih-ih/zoom,ih*{cy}-ih/zoom/2))':s=1080x1920:fps=24")
     vf = f"trim=start_frame={a}:end_frame={b + 1},setpts=(PTS-STARTPTS)/{sp},fps=24,{geo},setsar=1,trim=end_frame={n}"
     af = f"atrim=start={a / 24:.5f}:end={(b + 1) / 24:.5f},asetpts=PTS-STARTPTS" + (f',atempo={sp}' if sp != 1.0 else '') + f",aresample=48000,apad,atrim=end={n / 24:.5f}"
