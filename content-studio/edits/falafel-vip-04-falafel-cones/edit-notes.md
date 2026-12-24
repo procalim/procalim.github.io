@@ -34,13 +34,13 @@ Make Falafel Salad Cones with me! 🧆🥗
 الوصفة بكتاب Falafel VIP، والكتابين بعرض آخر السنة، الرابط بالبايو 📖🔗
 ```
 
-## Pinned comment (the book: serves 4, 2 cones a serving, 400 kcal, 40 g protein)
+## Pinned comment (the book: serves 4, 2 cones a serving, 400 kcal, 40 g protein; «جمبري» out, 24 Dec, as in the caption)
 ```
-بالفرن مش مقلية 🔥 الكورنيه نفسه فلافل، محشي سلطة جمبري باللبن والأفوكادو، 400 سعرة و40 غ بروتين بالحصة (كورنيهتين)
+بالفرن مش مقلية 🔥 الكورنيه نفسه فلافل، محشي سلطة باللبن والأفوكادو، 400 سعرة و40 غ بروتين بالحصة (كورنيهتين)
 الوصفة كاملة بالغرامات بكتاب Falafel VIP 🧆 والكتابين بعرض آخر السنة لحد 31 ديسمبر، الرابط بالبايو 📖
 Baked, not fried. 400 kcal and 40 g protein for 2 cones. The full recipe is in Falafel VIP, link in bio.
 شو الشكل الجاي؟ 👇
 ```
 
 ## Story poll
-كورنيه وحدة ولا الأربعة؟ 🧆 / One cone or all four? → 🍤 وحدة | 🔥 الأربعة
+كورنيه وحدة ولا الأربعة؟ 🧆 / One cone or all four? → 🥗 وحدة | 🔥 الأربعة (🍤 out with the word)
