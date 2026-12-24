@@ -1,0 +1,112 @@
+Falafel VIP episode 5: Falafel Nests with Eggs and Spinach (book N° 9), 24 Dec 2026. Posts 26 Dec (the owner: «ما راح
+ننزله لا اليوم ولا بكرة، لبعد بكرة»).
+The owner: «حاول انه قدر الامكان يكون الفيديو نفس فيديو القوارب ... لما عملنا فيديو الكرينكل، حطينا فيديو الكرينكل كمرجع مش كحركة
+ريفرنس بس، وتحط الصورة واخذ كل اشي صح ... نحط الصورة ونحط فيديو القوارب، انه يكون كل اشي نفس الاشي والشكل يكون نفس اللي بالصورة بس
+... وتأكد انه الحركة الاخيرة تكون نفس الفكرة. بنحط الجبنة الفيتا مع السبانخ والبيضة وبتفقس، وبعد التوليد بنشيلها ونحطها اول الفيديو».
+
+THE SYSTEM (the crinkle way): @Video1 is the boats reference itself, copied shot for shot on its own cuts; @Image1 gives
+the shape and the food only. The one change: every boat becomes a round nest like @Image1, and the boats' filling
+becomes N° 9's, in the book's order.
+The risk (reels-director rule 7): on 21 Dec the boats' take 1 copied its reference's round tarts. Here the reference is
+boats and the shape is round, so the shape is named in every shape shot and the boat is in AVOID. If the take comes back
+with boats, the fix is the one the boats themselves used: keep this take's making (0-5.0 s) and generate the nests part
+without @Video1 (about 70 credits, 10 s).
+
+The book, N° 9 (recipes.py, word for word): 90 g mix pressed on the paper into a 10 cm circle (base 6 mm), a 2 cm rim
+raised with the fingers, a 6 cm hollow in the middle; sesame and oil; baked 14 min at 200° (180° fan); spinach wilted with
+garlic, squeezed and chopped, and crumbled feta (halal-certified) into each hollow, an egg cracked in; back 9-11 min until
+the white is set and the yolk soft; served with yoghurt, Aleppo pepper, cherry tomatoes and parsley. The video shows 4 of
+the 8 (the boats' 4).
+
+SETTINGS: Seedance 2.6, Omni reference, 15 s (the reference is 15.06 s, so every cut lands on its own time), 9:16, 720p,
+bitrate High, audio On. Chef-Ahmad element OFF (no face).
+Price quoted 24 Dec: 105 credits at 720p (240 at 1080p).
+References (his Higgsfield uploads), in this order:
+- @Video1 = falafel-boats-REF-step-by-step.mp4 (media c23ac353-fb96-44e9-b61d-cf0489aa1b29), the boats in cooking order,
+  no text. The boats reel made from these takes: 1,037,073 views in 25 h.
+- @Image1 = falafel-nests-ref.jpg (media 29e4d471-3d00-4785-9ead-52e38b41619b), the book's N° 9 photo.
+No kitchen image: the kitchen, the light, the paper, the plate and the gloves come from @Video1.
+
+THE BOATS REFERENCE, MEASURED (scene cuts, 24 Dec) -> THE NESTS ON THE SAME CUTS
+| @Video1 (s) | The boats | The nests (book step) |
+|---|---|---|
+| 0.00-2.20 | the processor: chickpeas pour, herbs drop | the same (the base) |
+| 2.20-2.65 | the green mix into the white fluted bowl | the same |
+| 2.65-4.00 | tahini pours, then the flour | the same |
+| 4.00-5.00 | the gloved hand kneads | the same |
+| 5.00-5.75 | hands shape ovals on the paper | hands press a ball into a round 10 cm disc on the paper |
+| 5.75-6.50 | a spoon presses the long hollow | fingers raise a round 2 cm rim, a round 6 cm hollow in the middle |
+| 6.50-8.05 | sesame and oil on the raw boats | sesame and oil on the raw nests |
+| 8.05-8.60 | the 4 raw boats from above | the 4 raw nests from above |
+| 8.60-9.35 | the 4 baked boats, empty | the 4 nests baked (the 14 min), empty |
+| 9.35-10.50 | a gloved hand lifts one to the lens | the same, one nest |
+| 10.50-11.00 | a spoon of yoghurt into the hollow | a spoon of wilted spinach into the hollow |
+| 11.00-12.15 | the salsa spooned on | crumbled feta over the spinach |
+| 12.15-12.70 | the 4 filled boats | the 4 nests filled with spinach and feta |
+| 12.70-13.55 | the hand holds it, tongs lay the shrimp | the gloved hand cracks the egg into the hollow |
+| 13.55-14.15 | the yoghurt drizzle from above | baked: Aleppo pepper and parsley fall on the glossy yolk |
+| 14.15-15.00 | the finished plate, push-in | the 4 nests on the plate; a spoon tip breaks a yolk and it runs |
+
+THE EDIT (after, then before, as the boats; the owner: «بعد التوليد بنشيلها ونحطها اول الفيديو»): frame one = 9.35-10.50,
+the baked empty nest held at the lens (rule 13), about 0.3 s, then the snap zoom (rule 12, from the second second as in
+the cones v3); 10.50-15.00 the spinach, the feta, the 4 filled, the egg cracked in, the Aleppo pepper, the yolk running;
+the radial zoom-blur whoosh; the making 0-5.00 at 1.3x; the shaping, the rim, the sesame and the raw nests (5.00-8.60),
+then the baked nests (8.60-9.35), which join frame one. About 11-12 s, every cut checked on its frame. No text burned
+in: the owner sets the lines in his own font (Modern Blood outline) in the boats' places.
+
+THE LINES (the boats' order; the hook in the «بطّل تقلي» idea, the owner: «بنفس نهج بطل تقلي بأكثر من فكرة»):
+Hook, one of:
+- بطّل تقلي الفلافل / Stop frying your falafel (the boats' own; it opened the fried-or-baked argument)
+- ارمي زيت القلي / Throw out the frying oil
+- الفلافل ما بدها زيت / Falafel doesn't need oil
+- بطّل تقلي البيض والفلافل / Stop frying your eggs and your falafel
+Then:
+- فلافل بحياتك ما شفتها هيك / Falafel like you've never seen
+- عش فلافل بالبيض / Falafel nests with eggs
+- Falafel and eggs? Yes. / فلافل وبيض؟ أيوا.
+- Ever seen an egg baked inside falafel like this? / عمرك شفت بيضة بتنخبز جوّا الفلافل هيك؟
+
+PRE-FLIGHT (prompt_check.py, 24 Dec): rule 2 (the lens line, sunglasses) is about his face; there is no face, the element
+is off, and sunglasses are in AVOID as in the boats. The cliff at 2.65 s (the flour) is the boats' own shot on the boats'
+own cut, kept so the take follows @Video1; in the edit the making runs at 1.3x after the after part, as the boats.
+1. Nothing shows before the action that makes it: the egg goes in raw at 12.7 s and is baked from 13.55 s.
+2. Every placement is named by a part of the food: the hollow, the rim, the front yolk.
+3. One meaning per sentence; the shape is said the same way every time («round nest», «round hollow», «rim»).
+4. One action per shot.
+5. The making and every camera, light and prop follow @Video1; the nests and their food follow @Image1, which shows
+   them baked with the egg in, the state of 13.55-15.0 s; the raw nest, the empty baked nest and the raw egg are written
+   in words.
+
+===== PROMPT =====
+A vertical 9:16 photoreal cooking reel of Baked Falafel Nests with Spinach, Feta and Eggs, exactly 15 seconds, fast cuts, macro close-ups, no text.
+
+THE REFERENCE, the most important rule: copy @Video1 shot for shot. The same 16 shots in the same order, each cut at the same second as in @Video1, with the same camera angle, the same framing and distance, the same camera move, the same light, the same kitchen, the same black marble counter with gold veins, the same baking tray and white baking paper, the same white gold-rim plate, the same black-gloved hands and the same speed of every motion. Change only two things: the shape and the filling.
+
+THE SHAPE: wherever @Video1 shows a boat, this video shows a round falafel nest exactly like the nests in @Image1: a round nest 10 cm across with a thick, high, rounded rim 2 cm tall and a round hollow 6 cm wide in the middle, like a small bird's nest, all round, with no ends and no points. Never a boat, never an oval, never a canoe, never pointed ends, never a long hollow. Take only the nests and their food from @Image1; the place, the light, the tray and the plate come from @Video1.
+
+CAMERA AND LIGHT, every shot as in @Video1: macro food cinematography, extreme close-up, the food fills 80-90% of the vertical frame, shallow depth of field (f/2.8), a 45-degree angle unless the shot says otherwise, warm directional side light from camera left, crisp specular highlights, high contrast, a dark blurred background over black marble with gold veins, hard cuts about every second, something moving in every frame. Never a wide shot, never the kitchen in frame.
+
+COOK: only his hands and forearms, in black nitrile gloves, in every shot, as in @Video1. No face and no person in frame.
+
+FOOD (the same in every shot, never change): soaked chickpeas, fresh parsley and coriander; a coarse, speckled olive-green falafel mix with visible chickpea crumbs and herb flecks; pale tahini; chickpea flour; exactly 4 round falafel nests with the shape of @Image1, raw coarse olive-green, then baked deep golden-brown and crisp with white sesame on the rims; dark green wilted spinach; white crumbled feta; raw eggs with whole deep-orange yolks, then baked with the white set and opaque and the yolk glossy, soft and golden-orange; red Aleppo pepper flakes; chopped parsley; a small bowl of thick white yoghurt and a few red cherry tomatoes.
+
+0.0-2.2s: As @Video1: the soaked chickpeas pour into the glass food processor bowl, then the fresh herbs drop in on top.
+2.2-2.65s: As @Video1: the coarse speckled green falafel mix drops into the white fluted bowl.
+2.65-4.0s: As @Video1: pale tahini pours onto the green mix, then chickpea flour falls over it.
+4.0-5.0s: As @Video1: his gloved hand kneads it into a firm green dough.
+5.0-5.75s: On the tray lined with baking paper, same angle as @Video1: his gloved hands press a ball of the green mix flat into a round disc 10 cm across, beside three more round discs.
+5.75-6.5s: Close, same framing as the spoon shot of @Video1: his gloved fingers pinch and lift a thick round rim all the way around the disc, leaving a round hollow in the middle, a raw round nest like @Image1.
+6.5-8.05s: Close: white sesame seeds fall over the rims of the 4 raw round nests and a thin stream of olive oil drizzles on.
+8.05-8.6s: Top-down: the 4 raw green round nests side by side on the baking paper, each with its round hollow.
+8.6-9.35s: Baked: the same 4 round nests, deep golden-brown and crisp, empty, side by side on the baking paper.
+9.35-10.5s: His gloved hand lifts one baked empty nest toward the lens: the round crisp sesame rim and the round hollow, filling the frame.
+10.5-11.0s: From above at 45 degrees, static camera: a spoon lays dark green wilted spinach into the round hollow of the nest.
+11.0-12.15s: From above at 45 degrees, static camera: his gloved fingers crumble white feta over the spinach in the hollow.
+12.15-12.7s: From above at 45 degrees, static camera: the 4 round nests on the tray, each hollow filled with spinach and feta.
+12.7-13.55s: Close, from above at 45 degrees, static camera: his gloved hand cracks a raw egg over the nest; the shell opens and the clear white and the whole deep-orange yolk slide into the hollow onto the spinach and feta.
+13.55-14.15s: Baked, from above, static camera: red Aleppo pepper flakes and chopped parsley fall over the glossy soft yolk, the white set around it, the golden sesame rim.
+14.15-15.0s: Close, a slow push-in, as the last shot of @Video1: the 4 baked nests on the white gold-rim plate, the bowl of yoghurt and cherry tomatoes beside; the tip of a spoon breaks the front yolk and the golden yolk runs slowly over the spinach.
+
+AUDIO: loud close-mic sound of what is on screen on every cut, as in @Video1: the chickpeas pouring, the herbs, the thick mix, the tahini, the flour, the kneading, the mix pressed on the paper, the rim pinched, the sesame, the crisp nest lifted, the spinach, the feta, the egg shell cracking, the pepper, the spoon on the yolk. No music, no voice, no talking.
+
+AVOID: boats, ovals, canoe shapes, pointed ends, a long hollow, a spoon pressing a hollow, round tarts in metal tins, cups, a muffin tin, bowls, rings, round balls served as balls, more or fewer than 4 nests, a fried egg in a pan, a raw runny white after baking, bright neon-green falafel, a window, daylight, a linen napkin, a wide shot, text, logos, a face, a person, sunglasses, a bite, a knife, deep frying oil, bare hands, burnt food, extra fingers, deformed hands, pork, alcohol.
