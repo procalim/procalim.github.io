@@ -1,0 +1,19 @@
+Selfie 02: the year-end offer in his own voice, on his own face (24 Dec 2026).
+The owner: «بدي يكون الفيديو أنا ماسك التلفون سيلفي ... ونفس النطق ونفس كل إشي ... ما بدي أي خربطة بالفيديو ... بدون
+نظاراتي زي كأني عادي طبيعي بهويتي ... الصوت ... تعليه وتظبطه».
+Voice: his recording (upload 72d14eee, 31 s) cleaned by edits/selfie-01-offer/voice2.py: two pauses shortened, no speed
+change, louder and clearer, -14 LUFS, 29.4 s = upload 2f550bd0 (voice-02-clean.mp3). Large-v3 transcript: «كل سنة منقول
+السنة الجاية رح ناكل أكل صحي ومنرجع لنفس الأكل، السنة هاي خليني أسهلها عليكم. كتابين: The Edible Codex وFalafel VIP،
+عربي وإنجليزي. The Edible Codex 395 وصفة حلال و28 وصفة فلافل VIP. بتفتحهم من تلفونك وبتطبخ. الكتابين مع بعض بأقل من
+25 دولار، بس لآخر يوم بالسنة. الرابط بالبايو، وابدأ سنتك من مطبخك اليوم.» Every number right.
+
+===== STEP 1: THE SELFIE STILL (nano_banana_3, 9:16, 0.75 credits) =====
+References: @Image1 = his portrait 24fe03ff (element char_ahmet-salameh-codex); @Image2 = kitchen 66c2248f.
+A vertical 9:16 photo taken with a phone's front camera held at arm's length: the man from @Image1, exactly his face, his moustache, his short dark hair and his skin, no sunglasses and no glasses, wearing his mustard-yellow t-shirt and black apron with brown leather straps. He stands in the dark kitchen of @Image2: a black marble counter with fine gold veins behind him, warm light from camera left, the background soft and dark. Selfie framing: his face and shoulders fill the upper two thirds of the frame, the camera slightly below eye level with the gentle wide-angle look of a phone front camera, his right arm reaching toward the lens at the bottom edge. He looks straight into the lens, relaxed and friendly, lips slightly parted as if about to speak. Photoreal, natural skin texture, sharp focus on the eyes, no text, no logos, no phone visible.
+
+===== STEP 2: THE TALKING VIDEO (Higgsfield Intone, 9:16, 1080p, high bitrate, 480 credits) =====
+character_images = the still from step 1; audio_references = 2f550bd0. No location image (the kitchen is in the still).
+Selfie video in one continuous shot: he holds the phone at arm's length with his right hand and talks straight into the lens; the camera moves only with a gentle, natural handheld sway. He speaks warmly and with energy, natural blinking, small head nods and eyebrow movement on the key words, a light smile at the end. The same face, the same clothes and the same kitchen as the image the whole time. No cuts, no zoom, no other people, no text, no sunglasses.
+
+After: check the lips against the words, the face against his portrait, any glitch frame; English subtitles from the
+transcript; keep the clean voice.
