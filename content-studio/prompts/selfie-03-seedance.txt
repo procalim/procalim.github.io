@@ -1,0 +1,18 @@
+Selfie 03: the reverse-hook script (v5) in his own strong voice, on the selfie still, Seedance 2.6 (24 Dec 2026).
+The owner: «سجلت لك فويس قوي ... راح نولد الفيديو من نفس الصورة على سيدانس 2.6 720 أو 420. نجح الفيديو بنعمل له
+أبسكولينج ... 18 ثانية». He chose this knowingly after the no-lip-sync rule; the 5 s test decides it.
+Voice: upload 0a723059 (17.2 s, black picture, -7.6 LUFS, 714 clipped samples) -> edits/selfie-01-offer/voice3.py
+(declip, light clean, -14 LUFS, TP -1.5, no cuts, no speed) = 8c2b9830 (voice-03-clean.mp3, 17.28 s, 0 clipped).
+Large-v3: «لا تشتري كتبي عن جد، لأنك رح تطبخ منهم وصفتين وأهلك رح يطلبوا التالتة، وما رح ترجع تسأل شو نطبخ اليوم.
+395 وصفة حلال و28 وصفة فلافل بالفرن، عربي وإنجليزي. الكتابين بأقل من 25 دولار، لآخر يوم بالسنة بس. ولا تفتح الرابط
+اللي بالبايو». Every number right.
+Test voice: 0-4.92 s («... وأهلك رح يطلبوا التالتة»), padded to 5.0 = a0cb2dc1.
+Seedance 2.6 has no 480p: 720p is the floor.
+
+TEST: seedance_2_6, omni_reference, 5 s, 720p, 9:16, generate_audio on; start_image a1da4f9b, audio_references a0cb2dc1:
+35 credits (quote:hxX-swNwfcbtqmvC3YHGyg).
+FULL: the same, 18 s, audio_references 8c2b9830: 126 credits (quote:OjjpQwDZVQyO7xLwZzfMpQ).
+Prompt (full; the test stops at «التالتة»):
+Selfie video in one continuous shot, the first frame exactly @Image1: the man holds the phone at arm's length and talks straight into the lens, lip-synced word for word to @Audio1, his own voice. He says, in Levantine Arabic: "لا تشتري كتبي. عن جد. لأنك رح تطبخ منهم وصفتين، وأهلك رح يطلبوا التالتة، وما رح ترجع تسأل شو نطبخ اليوم؟ 395 وصفة حلال، و28 وصفة فلافل بالفرن، عربي وإنجليزي. الكتابين بأقل من 25 دولار، لآخر يوم بالسنة بس. ولا تفتح الرابط اللي بالبايو." Serious face on the first line, then a growing smile, a playful wink on the last line. Natural blinking, small head nods on the key words, a gentle handheld sway only. The same face, clothes and dark kitchen as @Image1 the whole time. No cuts, no zoom, no text, no other people, no phone visible in the frame, no music.
+After: his voice file laid back over the picture (the model's sound dropped), lips checked at closed-lip sounds
+(«منهم», «بالبايو», «بس») and open vowels, then the upscale (priced then) and the English subtitles.
