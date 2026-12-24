@@ -21,6 +21,8 @@ the 8 (the boats' 4).
 SETTINGS: Seedance 2.6, Omni reference, 15 s (the reference is 15.06 s, so every cut lands on its own time), 9:16, 720p,
 bitrate High, audio On. Chef-Ahmad element OFF (no face).
 Price quoted 24 Dec: 105 credits at 720p (240 at 1080p).
+GENERATED 24 Dec at 1080p on the owner's «ولدوا انت على 1080 مش 720»: job 9e78bee5-029c-418f-85d1-2f5cdf17be47, 240 credits
+(balance before: 926.86).
 References (his Higgsfield uploads), in this order:
 - @Video1 = falafel-boats-REF-step-by-step.mp4 (media c23ac353-fb96-44e9-b61d-cf0489aa1b29), the boats in cooking order,
   no text. The boats reel made from these takes: 1,037,073 views in 25 h.
