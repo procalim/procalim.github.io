@@ -18,8 +18,17 @@ as a portrait from 1.5 m (waist up, the arm barely there), not a selfie, and 1K 
 References: @Image1 = his portrait 24fe03ff; @Image2 = kitchen 66c2248f.
 A real selfie taken with a phone's front camera at arm's length, vertical 9:16: the man from @Image1, exactly his face, his moustache, his short dark hair and his skin, no sunglasses and no glasses, wearing his mustard-yellow t-shirt and black apron with brown leather straps. Close selfie framing: his head and shoulders fill the frame, his face takes the upper half, the top of his head near the top edge, the frame cut at mid-chest. His right arm stretches toward the camera from the lower left corner, the shoulder large in the foreground, the hand out of frame holding the phone. The camera is close and slightly above eye level, with the mild wide-angle look of a phone front camera. Behind him, softly out of focus, the dark kitchen of @Image2: black cabinets with thin gold trim and the black marble counter. Warm soft light on his face from the left. He looks straight into the lens, friendly, a slight smile with his lips together. Photoreal phone photo, natural skin texture, sharp focus on the eyes, no text, no logos, no phone visible.
 
+----- Step 1 v2 generated (24 Dec, the owner: «بدي سيلفي زي الفيديو اللي صورت لك اياه وولدها نانو بنانا 3 2K او 4K تصرف
+4-5 كريدت»; then «انا ضربت لك مثال ... ما تاخد الصورة هاي»: his video was only the pose example, so no frame of it went in).
+The v2 prompt above, resolution 4k, count 2 = 4 credits: jobs 4bb48ee1 (A) and 34fce326 (B), both 3060x5440.
+A: the arm reaches toward the lens from the lower left, a slight head tilt, reads as a real selfie; the face is his.
+B: a portrait again (the model copies @Image1's framing). Chosen: A, cropped closer here (x 380, y 150, 2300x4088,
+face and chest, the arm kept at the lower left) = upload a1da4f9b (selfie-02-still-crop.png). No credits for the crop.
+Lesson: nano_banana_3 copies the reference portrait's framing; at 4K, crop to the selfie framing instead of paying again.
+Step 2 with a1da4f9b + voice 2f550bd0: quoted 480 credits (quote:FKWN2QlzuVOAuO8pjLRJ_w).
+
 ===== STEP 2: THE TALKING VIDEO (Higgsfield Intone, 9:16, 1080p, high bitrate, 480 credits) =====
-character_images = the still from step 1; audio_references = 2f550bd0. No location image (the kitchen is in the still).
+character_images = a1da4f9b (step 1 v2, A cropped); audio_references = 2f550bd0. No location image (the kitchen is in the still).
 Selfie video in one continuous shot: he holds the phone at arm's length with his right hand and talks straight into the lens; the camera moves only with a gentle, natural handheld sway. He speaks warmly and with energy, natural blinking, small head nods and eyebrow movement on the key words, a light smile at the end. The same face, the same clothes and the same kitchen as the image the whole time. No cuts, no zoom, no other people, no text, no sunglasses.
 
 After: check the lips against the words, the face against his portrait, any glitch frame; English subtitles from the
