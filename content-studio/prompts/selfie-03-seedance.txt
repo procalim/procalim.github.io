@@ -16,3 +16,9 @@ Prompt (full; the test stops at «التالتة»):
 Selfie video in one continuous shot, the first frame exactly @Image1: the man holds the phone at arm's length and talks straight into the lens, lip-synced word for word to @Audio1, his own voice. He says, in Levantine Arabic: "لا تشتري كتبي. عن جد. لأنك رح تطبخ منهم وصفتين، وأهلك رح يطلبوا التالتة، وما رح ترجع تسأل شو نطبخ اليوم؟ 395 وصفة حلال، و28 وصفة فلافل بالفرن، عربي وإنجليزي. الكتابين بأقل من 25 دولار، لآخر يوم بالسنة بس. ولا تفتح الرابط اللي بالبايو." Serious face on the first line, then a growing smile, a playful wink on the last line. Natural blinking, small head nods on the key words, a gentle handheld sway only. The same face, clothes and dark kitchen as @Image1 the whole time. No cuts, no zoom, no text, no other people, no phone visible in the frame, no music.
 After: his voice file laid back over the picture (the model's sound dropped), lips checked at closed-lip sounds
 («منهم», «بالبايو», «بس») and open vowels, then the upscale (priced then) and the English subtitles.
+
+GENERATED (24 Dec; the owner: «خلاص ولد كامل 126 كريدت ... حط الفويس كمان كمرجع، وضبط البرومت انه كل اشي يكون هبي
+وكل اشي مطابق بالشفايف بنسبة 100%»): job cf60a4d3, the full 18 s, 126 credits. The prompt changed from the quote:
+the serious first line became a playful grin (happy all through), and the lip lines became syllable-level ("the lips
+close fully on every m and b sound, the mouth opens wide on every long a, and the mouth rests closed only where @Audio1
+is silent"). English cues for this script: edits/selfie-02-offer/cues_selfie03.json (voice timeline).
