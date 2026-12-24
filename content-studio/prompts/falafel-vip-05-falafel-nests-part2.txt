@@ -1,4 +1,6 @@
-Falafel VIP episode 5, Falafel Nests (N° 9), PART 2: the round nests raw and baked (24 Dec 2026). NOT generated: waits for «ولد».
+Falafel VIP episode 5, Falafel Nests (N° 9), PART 2: the round nests raw and baked (24 Dec 2026).
+The owner: «ما بدي زي اللقطة الأخيرة يكون في لقطة هادية، تكون كل إشي زي ما اتفقنا على العين، نفس القوارب 100% ولد».
+So no slow, calm shot: every shot about a second, something moving, as the boats' part 2 (itself made without @Video1).
 Take 9e78bee5 (1080p, 15.07 s, the boats reference as @Video1) read every 0.5 s:
 - 0-5.67 s the making (chickpeas, herbs, onion, the green mix, tahini, spices, kneading, balls on the paper): right, as the boats.
 - 5.67-10.5 s the rim, the raw nests, the baked nests and the lift: OVAL rings (the boats' outline without the points):
@@ -12,6 +14,7 @@ the loop. The edit: 10.5-14.17 of the take first, then the making 0-5.67, then t
 
 SETTINGS: Seedance 2.6, Omni reference, 6 s, 9:16, 1080p, bitrate High, audio On. Chef-Ahmad element OFF.
 Price quoted 24 Dec: 96 credits.
+GENERATED 24 Dec on «ولد»: job 2d2e0510-e8ca-4720-92aa-482a5b45efc7, 96 credits.
 References: @Image1 = kitchen.jpg (66c2248f); @Image2 = falafel-nests-ref.jpg (29e4d471). No @Video1.
 
 ===== PROMPT =====
@@ -32,8 +35,9 @@ FOOD (the same in every shot, never change): a coarse, speckled olive-green fala
 2.0-2.6s: Top-down: white sesame seeds fall over the rims of the 4 raw round nests and a thin stream of olive oil drizzles on.
 2.6-3.2s: Top-down: the 4 raw green round nests side by side on the baking paper, each a perfect circle with its round hollow.
 3.2-4.0s: Baked: the same 4 round nests, deep golden-brown and crisp, empty, side by side on the baking paper, all perfect circles.
-4.0-6.0s: Close, a slow push-in: his gloved hand lifts one baked empty round nest toward the lens: the perfectly round crisp sesame rim and the round hollow, filling the frame.
+4.0-5.0s: Close: his gloved hand picks up one baked empty round nest and lifts it quickly toward the lens: the perfectly round crisp sesame rim and the round hollow fill the frame.
+5.0-6.0s: Close: his gloved fingers turn the round nest in front of the lens, showing the crisp golden underside, then the round hollow again, sesame catching the light.
 
 AUDIO: loud close-mic sound of what is on screen on every cut: the mix pressed on the paper, the rim pinched, the sesame, the oil, the crisp nest lifted. No music, no voice, no talking.
 
-AVOID: ovals, boats, canoe shapes, pointed ends, a long hollow, rings with a hole through them, round tarts in metal tins, cups, a muffin tin, a spoon pressing a hollow, more or fewer than 4 nests, eggs, spinach or any filling, bright neon-green falafel, a window, daylight, a wide shot, text, logos, a face, a person, sunglasses, a bite, a knife, deep frying oil, bare hands, burnt food, extra fingers, deformed hands, pork, alcohol.
+AVOID: a slow or still shot, ovals, boats, canoe shapes, pointed ends, a long hollow, rings with a hole through them, round tarts in metal tins, cups, a muffin tin, a spoon pressing a hollow, more or fewer than 4 nests, eggs, spinach or any filling, bright neon-green falafel, a window, daylight, a wide shot, text, logos, a face, a person, sunglasses, a bite, a knife, deep frying oil, bare hands, burnt food, extra fingers, deformed hands, pork, alcohol.

@@ -99,6 +99,13 @@ the full package. The old file is in git history (commit 9646196) for reference 
    every shot puts something INTO the shape: no filling made in a bowl, no protein cooking on the fire (the skip rose
    there in the tarts). Cut any shot whose prop reads as another shape (a round steel ring reads as a cup), to the
    frame. The hook makes the viewer want to grab it and eat it, with the no-frying idea; never «عينك» (an insult).
+14. **The boats are the standing reference** (the owner, 24 Dec: «خلص دايما لما تيجي اشتغل على نفس فيديو القوارب، لأنه
+   الفيديو لحد الآن جايب 1,600,000»; «ما بدي زي اللقطة الأخيرة يكون في لقطة هادية ... نفس القوارب 100%»). Every episode
+   starts from the boats reference (falafel-boats-REF-step-by-step.mp4, media c23ac353) mapped shot for shot on its own
+   cuts (the nests, prompts/falafel-vip-05-falafel-nests.txt). The shape shots still follow rule 7: the nests' take on
+   @Video1 came out oval from the shaping to the lift (5.7-10.5 s) and round in the filling, so the shape shots go in a
+   part 2 without @Video1, exactly as the boats' own part 2 was made. No slow or still shot anywhere, the end included:
+   every shot about a second with something moving, as the boats.
 Prompts on this method: `content-studio/prompts/falafel-vip-01-shrimp-boats-ref.txt` (take 1) and
 `content-studio/prompts/falafel-vip-01-shrimp-boats-part2.txt` (the boats).
 
