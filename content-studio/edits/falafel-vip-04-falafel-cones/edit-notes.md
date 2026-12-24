@@ -78,3 +78,15 @@ The owner: «اسمع زي ما هو، بس خلي الزوم بالثانية �
 Frame one (0-0.625 s) is now still, the lettuce as before, and the push-in (1.0 to 1.3, ease-out, centre y 0.45) is on
 the salad shot, 1.29-2.46 s. Everything else as v2: same cuts on the same frames (checked), same lines and times.
 Media 5d9de663-b3f6-479c-b147-dfd85fd04263 (falafel-cones-reel-v3.mp4), 10.83 s.
+
+## Caption and pinned comment v2 (24 Dec; the owner: «... بالسلطة والأعشاب», as the reel's «كورنيه فلافل بسلطة الأعشاب»)
+Caption (198 characters):
+حضّر معي كورنيه الفلافل بالسلطة والأعشاب! 🧆🌿
+Salad & Herb Falafel Cones! 🧆🌿
+#asmrmukbang #foodie #mukbang #eatwithme #asmreating
+الوصفة بكتاب Falafel VIP، والكتابين بعرض آخر السنة، الرابط بالبايو 📖🔗
+Pinned comment (the falafel's herbs and the salad's dill, from the book):
+بالفرن مش مقلية 🔥 الكورنيه نفسه فلافل بالأعشاب، محشي سلطة باللبن والأفوكادو والشبت، 400 سعرة و40 غ بروتين بالحصة (كورنيهتين)
+الوصفة كاملة بالغرامات بكتاب Falafel VIP 🧆 والكتابين بعرض آخر السنة لحد 31 ديسمبر، الرابط بالبايو 📖
+Baked, not fried. Herb falafel cones with a yoghurt, avocado and dill salad. 400 kcal and 40 g protein for 2 cones. The full recipe is in Falafel VIP, link in bio.
+شو الشكل الجاي؟ 👇
