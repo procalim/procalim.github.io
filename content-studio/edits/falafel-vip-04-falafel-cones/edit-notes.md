@@ -48,3 +48,8 @@ Baked, not fried. 400 kcal and 40 g protein for 2 cones. The full recipe is in F
 Poll v2 (the owner, 24 Dec: «خلي البول عليه جدل ... كورنيه شو بتحب الحشوة تاعتها، واعطيني مثال على حشوتين»), both fillings
 from the book (shawarma N° 2/26, shish tawook N° 11):
 كورنيه الفلافل… بتحشيه شاورما ولا شيش طاووق؟ 😏 / Falafel cone: shawarma or shish tawook? → 🌯 شاورما | 🍢 شيش طاووق
+
+Poll v3 (the owner: «بدي حشوتين، مش شطوق ولا شاورما. اعطيني حشوتين بشكل مختلف»), fillings from the 28-recipe book
+(salmon and avocado: book N° 22; kofta: book N° 15; chicken Caesar: N° 6; shakshuka: N° 16):
+A: كورنيه الفلافل… بتحشيه سلمون وأفوكادو ولا كفتة؟ / Falafel cone: salmon & avocado or kofta? → 🥑 سلمون وأفوكادو | 🔥 كفتة
+B: كورنيه الفلافل… سيزر دجاج ولا شكشوكة؟ 🤔 / Falafel cone: chicken Caesar or shakshuka? → 🥗 سيزر دجاج | 🍳 شكشوكة
