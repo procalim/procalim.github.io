@@ -44,3 +44,7 @@ Baked, not fried. 400 kcal and 40 g protein for 2 cones. The full recipe is in F
 
 ## Story poll
 كورنيه وحدة ولا الأربعة؟ 🧆 / One cone or all four? → 🥗 وحدة | 🔥 الأربعة (🍤 out with the word)
+
+Poll v2 (the owner, 24 Dec: «خلي البول عليه جدل ... كورنيه شو بتحب الحشوة تاعتها، واعطيني مثال على حشوتين»), both fillings
+from the book (shawarma N° 2/26, shish tawook N° 11):
+كورنيه الفلافل… بتحشيه شاورما ولا شيش طاووق؟ 😏 / Falafel cone: shawarma or shish tawook? → 🌯 شاورما | 🍢 شيش طاووق
