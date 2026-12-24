@@ -56,3 +56,13 @@ His own wording from the 24 Dec recording, with the two book lines merged so it 
 بتفتحهم من تلفونك وبتطبخ.
 الكتابين مع بعض بأقل من 25 دولار، بس لآخر يوم بالسنة.
 الرابط بالبايو، وابدأ سنتك من مطبخك اليوم.
+
+## Script v4, warmer Levantine (24 Dec; the owner: «تعطيني سكريبت أحسن منها، شي هيك عاطفي يبين من اللغة الشامية زي لغتي»)
+About 51 spoken words (his 24 Dec pace: about 54 words in 31 s raw). Facts only: he made both books.
+كل سنة بنقول: السنة الجاية رح ناكل صحي… وبنرجع لنفس الأكل.
+هالسنة خليني أسهّلها عليك.
+كتابين عملتهم إلك، عربي وإنجليزي: 395 وصفة حلال، و28 وصفة فلافل بالفرن.
+من تلفونك، طبّخ لأهلك أكل بيفرّحهم.
+الكتابين بأقل من 25 دولار، لآخر يوم بالسنة بس.
+الرابط بالبايو… وبلّش سنتك من مطبخك.
+If the take runs 29-31 s: speed video and voice together (about 1.05-1.07x) so the lips stay his, never cut inside a word.
