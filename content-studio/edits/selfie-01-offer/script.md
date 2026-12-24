@@ -40,3 +40,10 @@ Alternative hook: «بدك تبلش السنة الجديدة صح؟ ابلش م
 Recording: voice louder, phone 30-40 cm, a quiet furnished room (no AC or fan), 2 s of silence before speaking;
 front camera at 1080p or 4K 30 fps in the phone's own camera app, a lamp or window in front of the face, lens wiped,
 exposure locked on the face, no zoom.
+
+## Plan B (24 Dec; the owner: «تلفوني قديم ... أسجل لك الصوت ونولد الفيديو بصورتي وهويتي»)
+Higgsfield Intone (talking head from a photo and a voice recording, 2-30 s of voice, output up to 30 s, 1080p, 9:16):
+character image = his studio portrait 24fe03ff (element char_ahmet-salameh-codex, no sunglasses, the eyes sell trust),
+location image = the kitchen 66c2248f, audio = his own recording of script v2, cleaned here first (kept under 28 s).
+Quoted 480 credits for a 28 s voice at 1080p, high bitrate (test audio f7cc2420 cut from take 1, for the price only).
+Nothing generated without «ولد».
