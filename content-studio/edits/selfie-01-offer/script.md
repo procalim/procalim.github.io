@@ -15,3 +15,13 @@ Arabic and English; Falafel VIP 28 baked shapes; orders from Spain and the US (t
 | 27-30 | الرابط بالبايو. رجّع فلافل الجمعة لبيتك… بدون زيت. |
 
 Alternative hook: «إذا الزيت مخوّفك من الفلافل، اسمعني 30 ثانية.»
+
+## The take (24 Dec): cleaned, not re-shot
+Raw: 47.7 s, 720x1280, 30 fps, -26.5 LUFS, room sounds at -54 dB between lines (Higgsfield upload 3c1d77c7).
+cut.py: the 11 long pauses cut to ~0.13 s (jump cuts), 1.15x (pitch kept), high-pass 80 Hz, light denoise, -2 dB at
+250 Hz, +2.5 dB at 3.5 kHz, de-esser, compressor 3:1, a soft gate on the breaths between words, loudness -14 LUFS
+(peak -1.5 dB); video 1080x1920 lanczos, light denoise and sharpen, crf 15. Result 37.8 s: Higgsfield upload
+**4d033b06-8b9c-43e9-9e48-2bd40e236e01** (selfie-01-clean.mp4), for Genjutsu (light and background only).
+Checked by large-v3: «لحد 31 ديسمبر الكتابين مع بعض بأقل من 25 دولار بدل 35», «28 شكل», «395 وصفة» all said right.
+The source is 720p: the upscale does not add detail. After Genjutsu, lay this clean audio back if its audio changes,
+then the English subtitles from his own words.
