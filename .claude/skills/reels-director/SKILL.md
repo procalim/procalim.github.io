@@ -23,6 +23,10 @@ the full package. The old file is in git history (commit 9646196) for reference 
 - The profile name and bio stay as they are (the owner, 19 Dec: «خلي الاسم والبايو زي ما هم لأنهم ما راح يأثروا»; the two
   winners brought 3,000+ follows with them).
 - Every step gets a row in the step log of `content-studio/playbook.md`.
+- No AI lip-sync of his Arabic voice (24 Dec, selfie 02, 592 credits lost; the owner: «الفيديو كله غلط والكلام كله غلط»,
+  then «ما هو عاجبني وما هو غير مطابق صح»). Intone re-voices the recording (not his voice, garbled words); Sync Lipsync 3
+  keeps his voice but the mouth misses under the moustache (closed on «دولار», open on «بعض»). His voice goes over
+  footage (voice-over), or over a real video of him (rear camera); never a talking face made from a photo.
 
 ## 1. The strategy
 `content-studio/falafel-vip/strategy/STRATEGY.md` is the one source. In short:
