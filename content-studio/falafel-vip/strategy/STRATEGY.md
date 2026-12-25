@@ -92,3 +92,23 @@ separate the two. Rule 8: shares per 100 views 0.40 (tarts) and 0.21 (nests) are
 the next episode. The test: the next episode 48 h after this one, with the boats' send reasons (a shape nobody has seen,
 a filling that surprises, the boats' line «بطّل تقلي الفلافل»), and stories every day between reels.
 
+The lifetime read, 25 Dec 20:15 UTC (Instagram API; the owner: «ليش الفيديو القوارب ضرب وليش ال3 فيديوهات هذول كانوا اقل منه»):
+
+| Reel | Age | Days after the last | Views | Reach | Shares/reach | Saves/reach | Skip | Avg watch |
+|---|---|---|---|---|---|---|---|---|
+| Tenderloin cups | 12.5 d | - | 314,942 | 205,509 | 5.1% | 4.7% | 34.4% | 9.1 s |
+| Shawarma rolls | 8.1 d | 4.4 | 650,789 | 475,242 | 4.2% | 3.5% | 35.9% | 8.4 s |
+| Boats | 4.4 d | 3.7 | 1,271,458 | 797,292 | 3.4% | 3.2% | 33.1% | 10.2 s (86%) |
+| Tarts | 2.4 d | 2.0 | 75,011 | 49,711 | 2.2% | 3.4% | 43.6% | 8.5 s (77%) |
+| Cones | 1.2 d | 1.2 | 30,787 | 19,376 | 2.2% | 4.1% | 41.2% | 9.0 s (83%) |
+| Nests | 9 h | 0.8 | 25,670 | 18,299 | 1.2% | 2.2% | 40.8% | 7.5 s (67%) |
+
+The account's line between a reel that goes out in waves and one that stops: skip 36% or less and shares 3% of reach or
+more. The three winners are on the right side of both, the three after them on the wrong side of both. Saves did not
+fall (cones 4.1%, the highest after the tenderloin): people liked the recipes, they did not stop for them (frame one and
+the line) and did not send them (no surprise: a tart, a cone and an egg nest are shapes people know; the account posted
+potato nests on 12 Dec). The nests' skip was 32.6% at 2.5 h with followers and 40.8% once strangers saw it. The winners
+went out 4 days apart, the three after them 2, 1 and 1 day apart: this cannot be separated from the weaker openings,
+but the next test spaces them 3 days. The three are not flops: the account's pre-falafel median is about 8.5K, so the
+tarts are 9x; the boats (150x) are the exception.
+
