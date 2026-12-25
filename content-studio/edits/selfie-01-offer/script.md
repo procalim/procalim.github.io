@@ -76,3 +76,14 @@ About 48 spoken words, under 29 s at his pace.
 395 وصفة حلال، و28 وصفة فلافل بالفرن، عربي وإنجليزي.
 الكتابين بأقل من 25 دولار، لآخر يوم بالسنة بس.
 ولا تفتح الرابط اللي بالبايو.
+
+## Script v6: v5 with no numbers, for his own high-quality take (25 Dec; the owner: «ارجع اعطيني السكريبت بتاع الفيديو عشان هسه نصوره. لا تشتري كتابي»)
+The 24 Dec rule: «الأرقام حاول أنك تشيلها، ما تذكر الأرقام بالوصفات والسعر». The numbers line comes back as words (the
+Falafel VIP cover's own «بأشكال ما حدا عملها»); the price line becomes the deadline. About 45 words, 18-22 s at his pace.
+لا تشتري كتبي. عن جد.
+لأنك رح تطبخ منهم وصفتين، وأهلك رح يطلبوا التالتة،
+وما رح ترجع تسأل «شو نطبخ اليوم؟»
+كتاب مليان وصفات حلال، وكتاب فلافل بالفرن بأشكال ما حدا عملها، عربي وإنجليزي.
+والعرض على الكتابين لآخر يوم بالسنة بس.
+ولا تفتح الرابط اللي بالبايو.
+After the take: cleaned here, Genjutsu Replace for the background (price first, «ولد»), English subtitles from his words.
