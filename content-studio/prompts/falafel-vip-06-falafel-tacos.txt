@@ -2,19 +2,24 @@ Falafel VIP episode 6: Falafel Tacos with Pink Beetroot Labneh and Grilled Chick
 The owner: «نعمل تاكو فلافل مع اللبنة والشمندر الزهرية والدجاج المشوي والجرجير واللوز والمحمص. نجيب نفس فكرة القوارب التاكو
 بالكاميرا، وبنحط الشمندر ونحط الدجاج المشوي والجرجير واللوز المحمص، وبنجيب طريقة كيف عملنا التاكو بدون ما نعمل طريقة الفلافل»
 and before it: «هالمرة ما بدنا نعمل طريقة التحضير بتاعت الفلافل، لأنه كل مرة احنا بنعملها. بدنا نحط الفلافل ونبين كيف بنشويها».
-Recipe: falafel-vip/recipes.py, ALT (485 kcal, 45 g protein, 2 tacos). NOTHING GENERATED YET: it waits for «ولد».
+Recipe: falafel-vip/recipes.py, ALT (485 kcal, 45 g protein, 2 tacos).
 
 THE SYSTEM (reels-director rules 7-14): the boats' order and pace; no @Video1 (the boats would pull the shape into a
 boat, as they pulled the nests into ovals). The book's N° 5 photo is not used in the video takes (daylight, grey stone,
 mango and cabbage: the nests' last shot copied its photo's background), so four stills come first and hold the shape.
+The owner, 25 Dec: «نعم، ولد الصور على نانو بنانا، بعديها ولد الفيديو على هيجزفيلد 2.6 سيدانس على 720 مش 1080».
 No processor, no bowl of mix, no kneading: the making starts from the ready ball. No chicken on the fire and no labneh
 made in a bowl (rule 13: the skip rose there): every shot of the after puts something INTO the taco.
 
 STEP 1, THE STILLS (nano_banana_3, 2k, quoted 25 Dec: 0.75 credits each, 4 = 3 credits):
 A tacos-empty (9:16), B tacos-filled (9:16), C tacos-rack (9:16), D the book's photo (4:5, the book's daylight style).
-The owner sees them before step 2.
-STEP 2, THE VIDEO (Seedance 2.6, omni_reference, 1080p, 9:16, bitrate high, audio on, element off), two takes of 6 s,
-quoted 25 Dec: 96 credits each, 192 for both. Balance 25 Dec: 494.86.
+GENERATED 25 Dec: A 92489e79-0b0a-494a-aff5-530e84270a5f, B 16ea71c8-b87e-49c3-ac61-9746aa376d7f, C
+b0eda7a3-3053-4138-b737-9ffc8e63e026 (cropped closer for the video: media 56520e12-e1c6-49d0-88a9-b40181ae5c09), D
+f3b911fe-845e-42b4-839a-5dd80fb4b907 (images/beet-chicken-tacos-falafel-shells.jpg). Read: 4 shells, coarse falafel, the
+pink opaque, the chicken white inside. A few rims carry a split from the book photo's shell: «no crack, split or notch»
+is in both video prompts.
+STEP 2, THE VIDEO (Seedance 2.6, omni_reference, 720p on the owner's word, 9:16, bitrate high, audio on, element off), two
+takes of 6 s. At 1080p they were quoted at 96 credits each; the 720p price is in the step log. Balance 25 Dec: 494.86.
 Part 1 is read frame by frame before part 2 is sent; if a shell changes shape, part 2 takes its reference from part 1.
 
 THE EDIT (about 11 s, 1080x1920, no text burned in; the owner sets the lines in Modern Blood):
@@ -51,9 +56,9 @@ The same photograph: the same four falafel taco shells, the same charcoal stone,
 References: @Image1 = kitchen.jpg; @Image2 = still A; @Image3 = still B.
 A vertical 9:16 photoreal cooking reel of Falafel Tacos with Pink Beetroot Labneh and Grilled Chicken, exactly 6 seconds, fast cuts, macro close-ups, no text.
 
-THE SHAPE, the most important rule: every taco in this video is exactly like the shells in @Image2: a thin round of baked falafel folded into a tall open U, 15 cm long, the wall 3 mm thick, deep golden-brown and crisp, coarse and crumbly with green herb flecks, toasted white sesame all over the outside, a coarse olive-green inside, open at the top along its whole length. Always the open side up. Never a boat, never a cup, never a bowl, never a flat disc, never a corn tortilla, never bread, never closed.
+THE SHAPE, the most important rule: every taco in this video is exactly like the shells in @Image2: a thin round of baked falafel folded into a tall open U, 15 cm long, the wall 3 mm thick, deep golden-brown and crisp, coarse and crumbly with green herb flecks, toasted white sesame all over the outside, a coarse olive-green inside, open at the top along its whole length. Every shell is whole, its rim even, with no crack, split or notch. Always the open side up. Never a boat, never a cup, never a bowl, never a flat disc, never a corn tortilla, never bread, never closed.
 
-CAMERA AND LIGHT, every shot: macro food cinematography, extreme close-up, the food fills 80-90% of the vertical frame, shallow depth of field (f/2.8), from a high 45-degree angle looking down into the open taco unless the shot says otherwise, a static camera, warm directional side light from camera left, crisp specular highlights, high contrast, a dark blurred background over black marble with gold veins, hard cuts about every second; the food moves, not the camera: in every shot something goes into the taco.
+CAMERA AND LIGHT, every shot: macro food cinematography, extreme close-up, the food fills 80-90% of the vertical frame, shallow depth of field (f/2.8), from a high 45-degree angle looking down into the open taco unless the shot says otherwise, as close as @Image3 or closer, a static camera, warm directional side light from camera left, crisp specular highlights, high contrast, a dark blurred background over black marble with gold veins, hard cuts about every second; the food moves, not the camera: in every shot something goes into the taco.
 
 PLACE: the dark kitchen of @Image1, the black baking tray lined with white baking paper of @Image2. Photoreal, real food, real physics, food tack sharp. Never a wide shot, never the kitchen in frame.
 
@@ -77,7 +82,7 @@ AVOID: a slow or still shot, a slow push-in, boats, cups, bowls, flat discs, clo
 References: @Image1 = kitchen.jpg; @Image2 = still A; @Image3 = still C.
 A vertical 9:16 photoreal cooking reel showing how a ball of falafel mix becomes a crisp taco shell in the oven, exactly 6 seconds, fast cuts, macro close-ups, no text.
 
-THE SHAPE, the most important rule: a ball of falafel mix becomes one thin flat round, 15 cm across and 3 mm thick; the round is hung over the bars of an oven rack and becomes a U-shaped taco shell exactly like the shells in @Image2. Never a boat, never a cup, never a thick patty, never a corn tortilla, never bread.
+THE SHAPE, the most important rule: a ball of falafel mix becomes one thin flat round, 15 cm across and 3 mm thick; the round is hung over the bars of an oven rack and becomes a U-shaped taco shell exactly like the shells in @Image2. Every round and every shell is whole, its rim even, with no crack, split or notch. Never a boat, never a cup, never a thick patty, never a corn tortilla, never bread.
 
 CAMERA AND LIGHT, every shot: macro food cinematography, extreme close-up, the food fills 80-90% of the vertical frame, shallow depth of field (f/2.8), a 45-degree angle unless the shot says otherwise, a static camera, warm directional side light from camera left, crisp specular highlights, high contrast, a dark blurred background over black marble with gold veins, hard cuts about every second, something moving in every frame.
 
