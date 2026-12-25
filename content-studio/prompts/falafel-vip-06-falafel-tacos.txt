@@ -19,7 +19,7 @@ f3b911fe-845e-42b4-839a-5dd80fb4b907 (images/beet-chicken-tacos-falafel-shells.j
 pink opaque, the chicken white inside. A few rims carry a split from the book photo's shell: «no crack, split or notch»
 is in both video prompts.
 STEP 2, THE VIDEO (Seedance 2.6, omni_reference, 720p on the owner's word, 9:16, bitrate high, audio on, element off), two
-takes of 6 s. At 1080p they were quoted at 96 credits each; the 720p price is in the step log. Balance 25 Dec: 494.86.
+takes of 6 s. At 1080p they were quoted at 96 credits each; made at 720p on the owner's word: 42 credits each. Balance 25 Dec: 494.86, after 407.86.
 Part 1 is read frame by frame before part 2 is sent; if a shell changes shape, part 2 takes its reference from part 1.
 
 THE EDIT (about 11 s, 1080x1920, no text burned in; the owner sets the lines in Modern Blood):
@@ -78,11 +78,19 @@ AUDIO: loud close-mic sound of what is on screen on every cut: the crisp shell l
 
 AVOID: a slow or still shot, a slow push-in, boats, cups, bowls, flat discs, closed or rolled tacos, corn tortillas, bread, pita, a shell that breaks, runny pink sauce, pink or raw chicken, red meat, shrimp, cabbage, mango, tomato, cheese, more or fewer than 4 tacos, bright neon-green falafel, a window, daylight, grey stone, a linen napkin, a wide shot, text, logos, a face, a person, sunglasses, a bite, a knife, deep frying oil, bare hands, burnt food, extra fingers, deformed hands, pork, alcohol.
 
-===== PART 2, how the taco is made (6 s) =====
-References: @Image1 = kitchen.jpg; @Image2 = still A; @Image3 = still C.
-A vertical 9:16 photoreal cooking reel showing how a ball of falafel mix becomes a crisp taco shell in the oven, exactly 6 seconds, fast cuts, macro close-ups, no text.
+===== PART 2 (6 s): the finished taco at the lens, then how the taco is made =====
+Changed after part 1 was read (job be333355-441b-4923-983e-1412437a453b, 145 frames, 720x1280): part 1 is right in every
+shot (the empty shell at the lens 14-27, the labneh 28-53, the chicken 54-77, the rocket 78-90, the almonds 91-107, the 4
+tacos 108-144) but its last shot, the finished taco lifted to the lens, did not come: the 4 tacos held to the end and stand
+still from frame 128. So that shot opens part 2, where the model does not drop it; and the shell lifted off the rack goes
+out, because part 1 opens with the hand lifting an empty shell off the tray, which closes the loop on the same frames.
+SENT 25 Dec: job 221a731e-18a3-42fa-8c60-16446085c7d5, 42 credits (part 1: 42).
+References: @Image1 = kitchen.jpg; @Image2 = part 1 frame 28, the empty shell (cc4c757f-ac67-4c80-a7d7-22bb15385894);
+@Image3 = still C cropped (56520e12-e1c6-49d0-88a9-b40181ae5c09); @Image4 = part 1 frame 106, the finished taco
+(6eb554eb-f24e-4fe4-85ce-a19a99985c56).
+A vertical 9:16 photoreal cooking reel: one finished falafel taco at the lens, then how a ball of falafel mix becomes that crisp taco shell in the oven, exactly 6 seconds, fast cuts, macro close-ups, no text.
 
-THE SHAPE, the most important rule: a ball of falafel mix becomes one thin flat round, 15 cm across and 3 mm thick; the round is hung over the bars of an oven rack and becomes a U-shaped taco shell exactly like the shells in @Image2. Every round and every shell is whole, its rim even, with no crack, split or notch. Never a boat, never a cup, never a thick patty, never a corn tortilla, never bread.
+THE SHAPE, the most important rule: a ball of falafel mix becomes one thin flat round, 15 cm across and 3 mm thick; the round is hung over the bars of an oven rack and becomes a U-shaped taco shell exactly like the shell in @Image2. Every round and every shell is whole, its rim even, with no crack, split or notch. Never a boat, never a cup, never a thick patty, never a corn tortilla, never bread.
 
 CAMERA AND LIGHT, every shot: macro food cinematography, extreme close-up, the food fills 80-90% of the vertical frame, shallow depth of field (f/2.8), a 45-degree angle unless the shot says otherwise, a static camera, warm directional side light from camera left, crisp specular highlights, high contrast, a dark blurred background over black marble with gold veins, hard cuts about every second, something moving in every frame.
 
@@ -90,16 +98,16 @@ PLACE: the dark kitchen of @Image1: a black marble counter with fine gold veins,
 
 COOK: only his hands and forearms, in black nitrile gloves. No face and no person in frame.
 
-FOOD (the same in every shot, never change): a coarse, speckled olive-green falafel mix with visible chickpea crumbs and herb flecks; white sesame seeds; olive oil; then the falafel baked deep golden-brown and crisp, as in @Image2.
+FOOD: only the first shot has a filling: the finished taco exactly as in @Image4, hot-pink beetroot labneh, grilled chicken slices white inside, rocket leaves, toasted flaked almonds. Every shot after it has plain falafel only, no filling and no pink: a coarse, speckled olive-green falafel mix with visible chickpea crumbs and herb flecks; white sesame seeds; olive oil; then the falafel baked deep golden-brown and crisp.
 
-0.0-0.7s: On a sheet of white baking paper his gloved hand sets down one ball of the ready green falafel mix and lays a second sheet of baking paper over it.
-0.7-1.7s: A wooden rolling pin rolls over the top paper: the ball spreads under it into a thin green round.
-1.7-2.4s: His gloved fingers peel the top paper away in one pull: a perfect thin green round, 15 cm across.
-2.4-3.0s: Top-down: white sesame seeds rain over the green round and a brush spreads olive oil on it.
-3.0-4.0s: Close, on the black wire oven rack: his gloved hands drape the half-baked, pale golden, still soft round over two bars of the rack; its two edges fold down on both sides, an upside-down U.
-4.0-5.0s: Inside the hot dark oven, as in @Image3: 4 rounds hang upside down over the bars side by side, turning deep golden-brown and crisp, the sesame toasting, heat shimmering in front of the orange glow.
-5.0-6.0s: His gloved hand lifts one crisp golden shell off the rack, turns it the open side up and brings it quickly to the lens: an empty falafel taco shell exactly like @Image2 fills the frame.
+0.0-1.0s: His gloved hand lifts the finished taco of @Image4 off the baking paper and brings it quickly to the lens, tilted to show the hot pink, the grilled chicken, the green leaves and the almonds; it fills the frame, two almonds fall off.
+1.0-1.6s: On a sheet of white baking paper his gloved hand sets down one ball of the ready green falafel mix and presses it lightly.
+1.6-2.5s: A second sheet of baking paper lies over it; a wooden rolling pin rolls over the paper and the ball spreads under it into a thin green round.
+2.5-3.1s: His gloved fingers peel the top paper away in one pull: a perfect thin green round.
+3.1-3.7s: Top-down: white sesame seeds rain over the green round and a brush spreads olive oil on it.
+3.7-4.7s: Close, on the black wire oven rack: his gloved hands drape the half-baked, pale golden, still soft round over two bars of the rack; its two edges fold down on both sides, an upside-down U.
+4.7-6.0s: Inside the hot dark oven, close, as in @Image3: 4 plain shells hang upside down over the bars side by side, turning from pale to deep golden-brown and crisp, the sesame toasting, a wisp of steam, heat shimmering in front of the orange glow.
 
-AUDIO: loud close-mic sound of what is on screen on every cut: the ball on the paper, the rolling pin pressing, the paper peeling, the sesame, the brush, the rack, the quiet crackle of the oven, the crisp shell lifted. No music, no voice, no talking.
+AUDIO: loud close-mic sound of what is on screen on every cut: the crisp taco lifted, the ball on the paper, the rolling pin pressing, the paper peeling, the sesame, the brush, the rack, the quiet crackle of the oven. No music, no voice, no talking.
 
-AVOID: a food processor, a mixing bowl, chickpeas, kneading, a slow or still shot, boats, cups, thick patties, corn tortillas, bread, pita, any filling, more or fewer than 4 shells on the rack, a shell that breaks, bright neon-green falafel, a window, daylight, a wide shot, text, logos, a face, a person, sunglasses, a bite, a knife, a frying pan, deep frying oil, bare hands, burnt food, extra fingers, deformed hands, pork, alcohol.
+AVOID: a food processor, a mixing bowl, chickpeas, kneading, a slow or still shot, boats, cups, thick patties, corn tortillas, bread, pita, a filling after the first shot, more or fewer than 4 shells on the rack, a shell that breaks, bright neon-green falafel, hands inside the oven, a window, daylight, a wide shot, text, logos, a face, a person, sunglasses, a bite, a knife, a frying pan, deep frying oil, bare hands, burnt food, extra fingers, deformed hands, pork, alcohol.
