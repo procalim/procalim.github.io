@@ -36,3 +36,11 @@ Second choice (the hook's own argument): الفلافل… مقلية ولا ب�
   (ChatPlace is not connected here: the owner sets the keyword «عش» / "nest" himself, or answers by hand)
 5 [countdown «عرض الكتابين», 31 Dec 23:59] عرض الكتابين بيخلص 31 ديسمبر ⏳ / Both books, offer ends Dec 31
 Next day, frame 1: the poll result.
+
+## The story, simplified (25 Dec; the owner: «ستوريات ال5 هاي مش فاهم منها ايه»)
+Three stories, each a thing he posts:
+1 Share the reel to the story (the paper plane, «Add to story») and put the yolk poll on it.
+2 The ready video story-nests-egg.mp4 (media b3e44b55, 6.04 s: part 3 whole, native speed, round nests: spinach, feta,
+  the egg cracked in, Aleppo pepper, the nest at the lens) with an «Add Yours»: ورجيني فطورك اليوم 🍳 / Show me your breakfast.
+3 falafel-vip/story/story-books-link.jpg with the link sticker (ediblecodex.com) and a countdown to 31 Dec 23:59.
+The five-frame version above is replaced by these three.
