@@ -38,6 +38,7 @@ NUT = dict(
     edamame=(121, 11.9, 5.2, 8.9, 5.2), black_beans=(132, 8.9, 0.5, 23.7, 8.7), passata=(32, 1.6, 0.3, 7.3, 1.9),
     tomato_paste=(82, 4.3, 0.5, 18.9, 4.1), nori=(35, 5.8, 0.3, 5.1, 0.3), spring_onion=(32, 1.8, 0.2, 7.3, 2.6),
     pickles=(12, 0.3, 0.2, 2.3, 1.0), chilli_paste=(90, 2.0, 1.0, 18.0, 2.0),
+    beet=(44, 1.7, 0.2, 10.0, 2.0), almonds=(579, 21.2, 49.9, 21.6, 12.5),
 )
 
 
@@ -1175,6 +1176,41 @@ for _i, _r in enumerate(R, 1):
     _r['n'] = _i
 
 
+# ---------- second fillings ----------
+# A second filling for a recipe of the 28: the same base, shape and bake, another filling. It is not a new number, so
+# the book stays at 28 (the owner, 23 Dec: «ما بدنا نطلع عن الكتاب حاليا، خلينا نخلص 28»).
+# N° 5's: the owner, 25 Dec: «بدنا نغير الحشوة الموجودة في الكتاب», then «نعمل تاكو فلافل مع اللبنة والشمندر الزهرية
+# والدجاج المشوي والجرجير واللوز والمحمص». Evidence: research/swipe-2026-12-25-taco-fillings.md. Not cooked yet: the
+# owner tests it in his kitchen, as the 28.
+_five = next(r for r in R if r['slug'] == 'fish-tacos-falafel-shells')
+ALT = [dict(
+    of=_five['n'], slug='beet-chicken-tacos-falafel-shells', protein='chicken', family='taco',
+    ar='تاكو فلافل باللبنة الزهرية والدجاج المشوي', en='Falafel Tacos with Pink Beetroot Labneh and Grilled Chicken',
+    serves=4, makes_ar='8 تاكو', makes_en='8 tacos', mix=560,
+    ing=[I('chicken', 480, '480 غ صدر دجاج حلال', '480 g halal chicken breast'),
+         I('spice', 4, 'ملعقة صغيرة كمون + ملعقة صغيرة بابريكا', '1 tsp cumin + 1 tsp paprika'),
+         I('olive_oil', 8, '8 غ زيت زيتون للدجاج', '8 g olive oil for the chicken'),
+         I('beet', 150, '150 غ شمندر مسلوق ومقشّر، بارد', '150 g boiled, peeled beetroot, cold'),
+         I('yogurt0', 150, '150 غ لبنة خالية الدسم (أو لبن يوناني خالي الدسم مصفّى بشاشة ساعتين)',
+           '150 g fat-free labneh (or fat-free Greek yoghurt strained in a cloth for 2 hours)'),
+         I('lemon', 10, '10 غ عصير ليمون (2 ملعقة صغيرة)', '10 g lemon juice (2 tsp)'),
+         I('garlic', 3, 'فص ثوم صغير (3 غ)', '1 small garlic clove (3 g)'),
+         I('rocket', 40, '40 غ جرجير، مغسول وناشف', '40 g rocket, washed and dried'),
+         I('almonds', 15, '15 غ لوز شرايح', '15 g flaked almonds'),
+         I('salt', 4, 'حوالي 4 غ ملح للوصفة كلها', 'About 4 g salt for the whole recipe')],
+    steps_ar=_five['steps_ar'][:2] + [
+        'اللبنة الزهرية: نشّف الشمندر بمحرمة، واطحنه مع الثوم والليمون ورشة ملح لحد ما ينعم. ضيف اللبنة واخلطها بالملعقة، مش بالخلاط، عشان تضل سميكة. برّدها لوقت التعبئة.',
+        'الدجاج: افتحه بسماكة 1.5 سم، وافركه بالبهارات والملح والزيت. على شواية مقلاة سخنة، 4–5 دقائق كل جهة لحد ما يوصل 74° من جوّا. ريّحه 5 دقائق وقطّعه شرايح 1 سم.',
+        'حمّص اللوز بمقلاة ناشفة على نار وسط 2–3 دقائق وانت بتحرّك، لحد ما يصير ذهبي.',
+        'العبّي: ملعقتين كبار لبنة زهرية بقلب القشرة، دجاج، جرجير، ولوز محمّص. بتتقدّم فوراً: القشرة بتطرى بعد 10 دقائق.'],
+    steps_en=_five['steps_en'][:2] + [
+        'Pink labneh: pat the beetroot dry and blend it with the garlic, lemon juice and a pinch of salt until smooth. Fold in the labneh with a spoon, not the blender, so it stays thick. Keep it cold until you fill.',
+        'Chicken: open it out to 1.5 cm thick and rub with the spices, salt and oil. On a hot grill pan, 4-5 minutes a side until it reads 74°C inside. Rest 5 minutes, then cut into 1 cm slices.',
+        'Toast the almonds in a dry pan over medium heat for 2-3 minutes, stirring, until golden.',
+        'Fill: 2 tablespoons of pink labneh inside the shell, chicken, rocket and toasted almonds. Serve at once: the shells soften after 10 minutes.'],
+)]
+
+
 # ---------- calculations ----------
 def _sum(items):
     t = [0.0] * 5
@@ -1228,6 +1264,11 @@ def check():
         assert len(r['hook'].split()) <= 6, r['n']
         assert len(r['fill']) == 3
         assert len(r['steps_ar']) == len(r['steps_en']), r['n']
+    for r in ALT:
+        k, p, f, c, fi = nutrition(r)
+        if k > 600 or p < 25:
+            bad.append((r['of'], r['slug'], round(k), round(p)))
+        assert len(r['steps_ar']) == len(r['steps_en']), r['slug']
     return bad
 
 
@@ -1236,4 +1277,7 @@ if __name__ == '__main__':
     for r in R:
         k, p, f, c, fi = nutrition(r)
         print(f"{r['n']:>2} {r['en'][:44]:<44} {k:5.0f} kcal {p:5.1f} P {f:5.1f} F {c:5.1f} C {fi:4.1f} fib  score {r['score']}")
+    for r in ALT:
+        k, p, f, c, fi = nutrition(r)
+        print(f"{r['of']:>2} second filling: {r['en']}  {k:.0f} kcal {p:.1f} P {f:.1f} F {c:.1f} C {fi:.1f} fib")
     print('outside the rule:', check())

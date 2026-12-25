@@ -19,13 +19,30 @@ FIRST = 5  # recipe 1's photo page
 STRIP = ['shrimp-falafel-boats', 'fish-tacos-falafel-shells', 'falafel-bowl-shawarma-fattoush', 'falafel-waffle-steak-egg']
 
 
-def photo_page_no(n):
-    return FIRST + 2 * (n - 1)
+# A second filling (V.ALT) gets its own photo page and recipe page right after its recipe, once its photo is in images/.
+ALT = [r for r in V.ALT if os.path.exists(os.path.join(IMG_SRC, r['slug'] + '.jpg'))]
+
+
+def with_alts():
+    """The recipes in page order: each recipe, then its second filling."""
+    return [x for r in V.R for x in [r] + [a for a in ALT if a['of'] == r['n']]]
+
+
+def photo_page_no(r):
+    return FIRST + 2 * [x['slug'] for x in with_alts()].index(r['slug'])
+
+
+def number(r):
+    return r['n'] if 'n' in r else r['of']
+
+
+def second(lang, r):
+    return '' if 'n' in r else (' · حشوة ثانية' if lang == 'ar' else ' · SECOND FILLING')
 
 
 def prep_images():
     os.makedirs(IMG, exist_ok=True)
-    for name in ['cover'] + [r['slug'] for r in V.R]:
+    for name in ['cover'] + [r['slug'] for r in with_alts()]:
         src, dst = os.path.join(IMG_SRC, name + '.jpg'), os.path.join(IMG, name + '.jpg')
         if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
             subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', src, '-vf', 'scale=1240:-1', '-q:v', '4', dst], check=True)
@@ -175,11 +192,11 @@ def welcome(lang):
 def contents(lang):
     t = T[lang]
     rows = []
-    for r in V.R:
+    for r in with_alts():
         k, p, *_ = nut_vals(r)
         name = ar(r['ar']) if lang == 'ar' else e(r['en'])
-        rows.append(f'<tr><td class="n">{r["n"]}</td><td>{name}</td><td class="num">{k}</td><td class="num">{p} g</td>'
-                    f'<td class="num">{photo_page_no(r["n"])}</td></tr>')
+        rows.append(f'<tr><td class="n">{r.get("n", "")}</td><td>{name}</td><td class="num">{k}</td><td class="num">{p} g</td>'
+                    f'<td class="num">{photo_page_no(r)}</td></tr>')
     head = ''.join(f'<th>{h}</th>' for h in t['c_head'])
     return f'''<section class="page {t["cls"]}" dir="{t["dir"]}"><div class="inner {t["cls"]}">
 <h2>{txt(lang, t["c_title"])}<small>{txt(lang, t["c_small"])}</small></h2>
@@ -208,10 +225,10 @@ def photo_page(lang, r):
     title, sub = (ar(r['ar']), e(r['en'])) if lang == 'ar' else (e(r['en']), ar(r['ar']))
     chips = [t['kcal'].format(k=k), t['protein'].format(p=p), t['baked'], t['serves'].format(s=r['serves'])]
     chips = ''.join(f'<span>{txt(lang, c)}</span>' for c in chips)
-    no = f'<span dir="ltr">N° {ar(r["n"]) if lang == "ar" else r["n"]}</span>'
+    no = f'<span dir="ltr">N° {ar(number(r)) if lang == "ar" else number(r)}</span>{second(lang, r)}'
     return f'''<section class="page ph {t["cls"]}" dir="{t["dir"]}"><div class="bleed" style="background-image:url('{url(r["slug"])}')"></div><div class="shade"></div>
 <div class="cap"><div class="no">{no}</div><h2>{title}</h2><div class="sub">{sub}</div><div class="chips">{chips}</div></div>
-{folio(lang, photo_page_no(r["n"]))}</section>'''
+{folio(lang, photo_page_no(r))}</section>'''
 
 
 def recipe_page(lang, r):
@@ -224,12 +241,12 @@ def recipe_page(lang, r):
     title, alt = (ar(r['ar']), e(r['en'])) if lang == 'ar' else (e(r['en']), ar(r['ar']))
     meta = f'{r["makes_" + lang]} · ' + t['serves'].format(s=r['serves'])
     rh = 'rh' if lang == 'ar' else 'rh ltr'
-    no = f'<span dir="ltr">N° {ar(r["n"]) if lang == "ar" else r["n"]}</span>'
+    no = f'<span dir="ltr">N° {ar(number(r)) if lang == "ar" else number(r)}</span>{second(lang, r)}'
     return f'''<section class="page rp {t["cls"]}" dir="{t["dir"]}"><header class="{rh}"><div class="num">{no}</div><h2>{title}</h2>
 <div class="alt">{alt}</div><div class="meta">{txt(lang, meta)}</div></header>{nut(lang, vals)}
 <div class="body"><div class="ing"><h3>{t["ing"]}</h3><ul>{ing}</ul></div>
 <div class="steps"><h3>{t["method"]}</h3><p class="pre">{txt(lang, t["pre"])}</p><ol>{steps}</ol></div></div>
-{folio(lang, photo_page_no(r["n"]) + 1)}</section>'''
+{folio(lang, photo_page_no(r) + 1)}</section>'''
 
 
 def end_page(lang):
@@ -240,7 +257,7 @@ def end_page(lang):
 
 def build(lang):
     pages = [cover(lang), welcome(lang), contents(lang), base_page(lang)]
-    for r in V.R:
+    for r in with_alts():
         pages += [photo_page(lang, r), recipe_page(lang, r)]
     pages.append(end_page(lang))
     css = FACES + CSS_BODY.replace('Tajawal', 'Tajawal,Inter') + BOOK_CSS
