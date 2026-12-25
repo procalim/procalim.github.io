@@ -26,3 +26,13 @@ Baked, not fried. Falafel nests with spinach, feta and an egg baked inside. 560 
 ## Story poll (a debate with two sides, as the owner asked for the cones; both are in the book: 9-11 min soft, 13-14 set)
 البيضة بعش الفلافل… صفارها سايل ولا مستوي؟ 🍳 / Runny yolk or set? → 🍳 سايل | 🥚 مستوي
 Second choice (the hook's own argument): الفلافل… مقلية ولا بالفرن؟ 🧆 / Fried or baked? → 🔥 مقلية | 🧆 بالفرن
+
+## The reel's story (26 Dec, within the hour after the reel; the cones' sequence, story-rank-plan-24dec.md)
+1 [the empty nest at the lens, the reel's first second] نزل عش الفلافل بالبيض والسبانخ 🧆🍳 / Falafel nests are live
+  + emoji slider 🍳: قديش جوعان؟ / How hungry are you?
+2 [the reel sticker, on the egg going in] البيضة بتنخبز جوّا الفلافل 🔥 شوف كيف 👇 / The egg bakes inside the falafel. Watch how 👇
+3 [poll, on the baked yolk with Aleppo pepper] البيضة بعش الفلافل… صفارها سايل ولا مستوي؟ 🍳 → 🍳 سايل | 🥚 مستوي
+4 [the book cover or his hand] الوصفة كاملة بالغرامات بالكتاب 📖 رد بكلمة «عش» وببعتلك الرابط / Reply "nest" for the link
+  (ChatPlace is not connected here: the owner sets the keyword «عش» / "nest" himself, or answers by hand)
+5 [countdown «عرض الكتابين», 31 Dec 23:59] عرض الكتابين بيخلص 31 ديسمبر ⏳ / Both books, offer ends Dec 31
+Next day, frame 1: the poll result.
