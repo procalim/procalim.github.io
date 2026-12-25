@@ -67,6 +67,7 @@ staple in a shape nobody has seen (idea-lab scores it first). Until then, falafe
 | 1 Shrimp Falafel Boats (v3, 11.8 s) | 21 Dec, 2:15 pm | 25 h | 1,037,073 (614,493 viewers) | 168x | 1.96 (IG share rate 3.5%) | 1.72 | 4,271 | 33.0% | 9.7 s (82%) |
 | 2 Falafel Tarts with Shish Tawook (11.1 s) | 23 Dec, 2:13 pm | 4 h | 37,219 (23K viewers) | 6x | 0.40 (IG share rate 1.6%) | 1.63 (IG 2.4%) | n/a | 42.2% | 7.44 s (67%) |
 | 4 Salad & Herb Falafel Cones (10.8 s) | 24 Dec | about 2.5 h | 9,939 (5,049 viewers; IG 8,355, FB 1,584) | n/a | IG share rate 2.0% (Lower) | IG 3.2% (Lower) | 10 | 39.2% | 7 s (65%) |
+| 5 Falafel Nests with Eggs and Spinach (11.2 s) | 25 Dec | about 2.5 h | 5,794 (2,973 viewers; IG 5,010, FB 784) | n/a | 0.21 (12 sends; IG share rate 0.7%, Lower) | 1.12 (65; IG 1.8%, Lower) | 2 | 32.6% (Lower) | 7 s (63%) |
 Episode 1: over the 1.5 bar, so boats stay and can come back with another filling (N° 22, salmon and avocado). The
 account's biggest reel in 25 h (the Crinkle Cake: 553K in all), with the lowest skip of the falafel reels and 4,271
 follows (the account passed 10,000). Saves (3.0%) are the one rate Instagram marks lower.
@@ -79,3 +80,15 @@ The boats reached 70,000 at 3 h; the cones 9,939 at 2.5 h. The cones opened on �
 tells the viewer to stop a habit («بطّل تقلي الفلافل», which started the fried-or-baked argument). Next: the boats' idea
 again: a ball of mix the hand opens into a vessel, filled in layers, with the boats' line order. Proposed: N° 9 (nests,
 egg and spinach); second, N° 19 (shrimp tacos).
+Episode 5 (the owner, 25 Dec: «شو سبب ضعف المشاهدات وضعف المشاركة هل السبب بتنزيل يوم يوم؟»). The opening held: the
+lowest skip of the five (32.6%, the boats 33.0%), on «لساتك بتقلي الفلافل؟» and the empty nest at the lens, and the curve
+sits on the account's typical reel, so the reel was not held back. What fell is the sends: IG share rate 3.5% (boats),
+1.6%, 2.0%, now 0.7% (12 sends from 2,973 viewers), 0 comments, saves above sends (65 against 12): people kept it as a
+breakfast recipe, they did not send it. An egg in a bread nest is a dish people have seen; the boats were a shape nobody
+had seen, with shrimp, and a line that started the fried-or-baked argument in the comments. Daily posting: it does not
+lower a reel's own reach (each reel is tested on its own signals, and the skip says the viewers were not tired), but four
+falafel reels in five days to the same followers, who are the first test group, can lower their sends; the data cannot
+separate the two. Rule 8: shares per 100 views 0.40 (tarts) and 0.21 (nests) are under 1.5, so stop and re-read before
+the next episode. The test: the next episode 48 h after this one, with the boats' send reasons (a shape nobody has seen,
+a filling that surprises, the boats' line «بطّل تقلي الفلافل»), and stories every day between reels.
+
