@@ -53,3 +53,14 @@ this connection, so he runs it on the site, or use_free_gens on «ولد». Afte
 same timeline (lips are his own), then the frame check and the English subtitles.
 Prompt:
 Keep the man exactly as he is in the source video: his face, his eyes, his lips and every mouth movement, his hair, his clothes, his hands and every movement and head turn, frame by frame, with the same framing and timing. Replace only the background behind him with the dark kitchen from the reference image: black cabinets with thin gold trim and a black marble counter, softly out of focus like a phone's front camera. Relight him to match: a warm, soft key light on his face from the left, a gentle rim light on his hair and shoulders, clean natural skin tones, no harsh shadows. No text, no logos, no other people, no extra phone in the frame.
+
+===== SELFIE 04: his own take of script v6 (25 Dec) =====
+The owner: «هاي الفيديو ... نحطه هيكس فيلد راح يظبط الاضاءة والبرومتس والخلفية واضاءة وجهي»; then «انا بولد الفيديو على
+هيكسفيل لانه ببلاش» (his free Genjutsu generations on the site; nothing generated here).
+Source: 19.53 s, 1080x1920, 30 fps, HEVC, on a rooftop in daylight; Higgsfield upload fedc8108. Voice at -39.3 LUFS (very
+quiet): cleaned and raised here afterwards. large-v3 heard every line of script v6 (dialect misheard in places).
+On credits it would be 240 (quote:nk8HKvHeLe1zQDyUg1wcMw). Settings: Genjutsu Replace, 1080p, video = his selfie,
+image = brand/kitchen.jpg (66c2248f).
+Prompt:
+Keep the man exactly as he is in the source video: his face, his eyes, his lips and every mouth movement, his teeth, his moustache and beard, his hair, his black fleece jacket and white T-shirt, his hands and every movement and head turn, frame by frame, with the same framing and timing. Replace only the background behind him, the rooftop, the walls and the sky, with the dark kitchen from the reference image: black cabinets with thin gold trim and a black marble counter, softly out of focus like a phone's front camera. Relight him to match the kitchen: a warm, soft key light on his face from the left, a gentle rim light on his hair and shoulders, clean natural skin tones, no harsh shadows, no sky glare. No text, no logos, no other people, no phone in the frame.
+After: his own voice from the source, cleaned and raised to -14 LUFS, laid back on the same timeline; English subtitles.
