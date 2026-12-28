@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/components/LocalLink";
 import BuyButton from "@/components/BuyButton";
@@ -13,6 +13,7 @@ import { falafel, type FalafelRecipe } from "@/data/offer";
 import { useOfferOpen, useOpenUntil } from "@/hooks/use-offer";
 import { fillValues } from "@/lib/fill-values";
 import { OfferCountdown } from "@/components/FalafelOffer";
+import { ReelsStrip } from "@/components/SeenOnInstagram";
 
 /** The headline with the word "PDF" in gold, so a visitor sees at once that the book is a PDF. */
 const goldPdf = (text: string) =>
@@ -35,7 +36,9 @@ const goldPdf = (text: string) =>
  *
  * While the Falafel VIP offer is on, a short chapter follows the last page:
  * the bonus book's cover, then four of its recipes, each a photograph and a
- * card with its calories and protein per serving.
+ * card with its calories and protein per serving. While the two-book offer
+ * is on, those four open the book instead, ahead of the cookbook's recipes:
+ * most visitors arrive from a falafel reel.
  *
  * الكتاب ثلاثي الأبعاد: يصل مغلقاً ومائلاً، يستدير، يُفتح الغلاف، ثم تُقلَّب
  * الصفحات مع السحب — صورة الطبق يساراً ووصفته يميناً. يُفتح من اليمين
@@ -147,7 +150,7 @@ const FalafelPhotoPage = ({ recipe, load }: { recipe: FalafelRecipe; load: boole
   );
 };
 
-const FalafelCardPage = ({ recipe }: { recipe: FalafelRecipe }) => {
+const FalafelCardPage = ({ recipe, gift = true }: { recipe: FalafelRecipe; gift?: boolean }) => {
   const { L, t } = useLang();
   return (
     <div className="flex h-full w-full flex-col p-[8%] text-navy-800" style={{ background: paper }}>
@@ -169,7 +172,7 @@ const FalafelCardPage = ({ recipe }: { recipe: FalafelRecipe }) => {
       <p className="mt-[0.5em] text-center text-[0.55em] text-navy-700/70">{t("flip.falafel.perServing")}</p>
       <div className="flex-1" />
       <p className="mx-auto rounded-full bg-gold-gradient px-[1em] py-[0.35em] text-[0.62em] font-semibold text-ink">
-        🎁 {L(falafel.gift)}
+        {gift ? `🎁 ${L(falafel.gift)}` : t("flip.falafel.inBook")}
       </p>
     </div>
   );
@@ -214,6 +217,9 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
   const shades = useRef<(HTMLDivElement | null)[]>([]);
   const words = useRef<HTMLDivElement>(null);
   const farBoard = useRef<HTMLDivElement>(null);
+  const caption = useRef<HTMLDivElement>(null);
+  /** How far the caption hangs below a short screen; the book rises by it. */
+  const hidden = useRef(0);
   const reduced = useRef<boolean | null>(null);
   // How many leaves have turned — drives the caption and which photographs
   // are worth loading. It changes once per page, not once per frame.
@@ -234,21 +240,36 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
   // plate behind it); after that each leaf carries one recipe's text on its
   // front and the next recipe's plate on its back, so every open spread reads
   // plate | recipe.
+  //
+  // While the two-book offer runs, Falafel VIP opens the book: its first
+  // photograph is behind the cover, each of its leaves carries a card and the
+  // next photograph, and the chef's page moves to the last of them, still
+  // facing the cookbook's contents.
+  const opening = bundleOn && bundle ? falafel.preview : [];
+  const lead = opening.length;
+  const chef: Face = { key: "chef", node: opened ? <ImagePage src={bookPages.frontispiece} alt={t("reveal.page.chef")} /> : <div className="h-full w-full" style={{ background: paper }} /> };
   const leaves: Leaf[] = [
     {
       front: { key: "cover", node: <ImagePage src={bookPages.cover} alt={t("featured.title")} /> },
-      back: { key: "chef", node: opened ? <ImagePage src={bookPages.frontispiece} alt={t("reveal.page.chef")} /> : <div className="h-full w-full" style={{ background: paper }} /> },
+      back: lead ? { key: `falafel-photo-${opening[0].n}`, node: <FalafelPhotoPage recipe={opening[0]} load={opened} /> } : chef,
     },
+    ...opening.map((recipe, i) => ({
+      front: { key: `falafel-card-${recipe.n}`, node: <FalafelCardPage recipe={recipe} gift={false} /> },
+      back:
+        i + 1 < lead
+          ? { key: `falafel-photo-${opening[i + 1].n}`, node: <FalafelPhotoPage recipe={opening[i + 1]} load={nearPhoto(i + 1)} /> }
+          : chef,
+    })),
     {
       front: { key: "contents", node: opened ? <ImagePage src={bookPages.contents} alt={t("reveal.page.contents")} /> : <div className="h-full w-full" style={{ background: paper }} /> },
-      back: { key: `photo-${recipes[0].slug}`, node: <PhotoPage recipe={recipes[0]} load={nearPhoto(1)} /> },
+      back: { key: `photo-${recipes[0].slug}`, node: <PhotoPage recipe={recipes[0]} load={nearPhoto(lead + 1)} /> },
     },
     ...recipes.map((recipe, i) => ({
       recipe,
       front: { key: `text-${recipe.slug}`, node: <RecipePage recipe={recipe} /> },
       back:
         i + 1 < recipes.length
-          ? { key: `photo-${recipes[i + 1].slug}`, node: <PhotoPage recipe={recipes[i + 1]} load={nearPhoto(i + 2)} /> }
+          ? { key: `photo-${recipes[i + 1].slug}`, node: <PhotoPage recipe={recipes[i + 1]} load={nearPhoto(lead + i + 2)} /> }
           : { key: "end", node: <EndPage /> },
     })),
   ];
@@ -323,6 +344,9 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
       if (words.current) {
         const fade = 1 - clamp01((progress - INTRO * 0.6) / 0.06);
         words.current.style.opacity = String(Math.max(0.0, fade));
+        // On a short phone the book and its button moved off the bottom: they
+        // rise into the headline's place as it steps aside.
+        words.current.style.marginBottom = `${-(1 - fade) * hidden.current}px`;
       }
 
       if (progress > 0.01) setProgressStarted(true);
@@ -335,14 +359,38 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
     [rtl, count],
   );
 
+  // Measured with the headline in place, and again whenever the screen or the
+  // headline changes size. نقيس ما يختفي أسفل الشاشات القصيرة ليرتفع الكتاب بقدره.
+  useEffect(() => {
+    const head = words.current;
+    const foot = caption.current;
+    const stage = foot?.parentElement;
+    if (!head || !foot || !stage) return;
+    const measure = () => {
+      const now = head.style.marginBottom;
+      head.style.marginBottom = "0px";
+      const over = foot.offsetTop + foot.offsetHeight - stage.clientHeight;
+      hidden.current = Math.min(Math.max(over, 0), head.offsetHeight);
+      head.style.marginBottom = now;
+      window.dispatchEvent(new Event("scroll"));
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(stage);
+    observer.observe(head);
+    return () => observer.disconnect();
+  }, []);
+
   useScrollProgress(section, render);
 
-  // The open spread shows recipe (turned − 2); past the last page, the offer.
-  const current = turned >= main ? recipes.length : turned >= 2 ? turned - 2 : -1;
+  // The open spread shows recipe (turned − 2), after the falafel pages that
+  // open the book, if any; past the last page, the offer.
+  const current = turned >= main ? recipes.length : turned >= lead + 2 ? turned - lead - 2 : -1;
   const shown = current >= 0 && current < recipes.length ? recipes[current] : null;
   // In the Falafel VIP chapter: -1 on its cover, then the recipe on the spread.
   const falafelAt = bonus && turned >= main && turned < count ? turned - main - 1 : null;
   const falafelShown = falafelAt !== null && falafelAt >= 0 ? falafel.preview[falafelAt] : null;
+  // The falafel dish on the spread while they open the book.
+  const openingShown = turned >= 1 && turned <= lead ? opening[turned - 1] : null;
   const pageStyle = {
     // One page: never wider than a little under half the screen, never
     // taller than the screen leaves room for, never larger than print size.
@@ -527,7 +575,7 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
         </div>
 
         {/* What is open right now, in readable type, with the way to it */}
-        <div className="container-luxe relative z-20 flex min-h-[112px] flex-col items-center justify-center pb-5 text-center">
+        <div ref={caption} className="container-luxe relative z-20 flex min-h-[112px] flex-col items-center justify-center pb-5 text-center">
           {shown ? (
             <>
               <p className="text-[12px] uppercase tracking-[0.16em] text-gold/90">
@@ -544,6 +592,11 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
                 {t("reel.cta")}
                 <ArrowRight className="h-3.5 w-3.5 flip-rtl" />
               </Link>
+            </>
+          ) : openingShown && bundle ? (
+            <>
+              <p className="text-[12px] uppercase tracking-[0.16em] text-gold/90">{t("flip.falafel.inBook")}</p>
+              <BuyButton product={bundle} withPrice label={t("bundle.buy")} className="mt-2 min-h-[44px] px-6 py-2.5 text-[12px]" />
             </>
           ) : falafelAt !== null && flagship ? (
             <>
@@ -569,6 +622,7 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
               {flagship && (
                 <RatingBadge rating={reviews.rating} to={`/shop/${flagship.slug}/#reviews`} scrollTo="reviews" className="mb-1" />
               )}
+              {bundleOn && turned === 0 && <ReelsStrip />}
               <p className="text-[13px] text-ivory/75">{t("flip.hint")}</p>
             </>
           )}

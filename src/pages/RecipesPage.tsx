@@ -7,6 +7,7 @@ import { useLang } from "@/i18n/LanguageContext";
 import { recipes, recipeTags, recipeText } from "@/data/recipe-library";
 import { brandImages, site } from "@/data/site";
 import PageHero from "@/components/PageHero";
+import SeenOnInstagram from "@/components/SeenOnInstagram";
 
 const RecipesPage = () => {
   const { t, lang } = useLang();
@@ -72,6 +73,9 @@ const RecipesPage = () => {
         image={brandImages.chefBeef}
         focus="center 72%"
       />
+
+      {/* The falafel dishes are not among the free recipes: say where they are. */}
+      <SeenOnInstagram />
 
       <section className="section container-luxe">
         <div className="mx-auto max-w-2xl">

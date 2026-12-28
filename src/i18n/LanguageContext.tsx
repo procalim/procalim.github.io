@@ -48,6 +48,12 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
       if (next === lang) return;
       const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       const { search, hash } = window.location;
+      // Remembered so the Instagram check in index.html never undoes the choice.
+      try {
+        window.localStorage.setItem("lang-choice", next);
+      } catch {
+        // Storage can be off; the switch still works for this page.
+      }
       window.location.assign(`${base}${localePath(pathWithoutBase(), next)}${search}${hash}`);
     },
     [lang],

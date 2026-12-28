@@ -22,6 +22,23 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="/brand/logo-square.jpg" />
 
+    <!-- Every link from Instagram (the bio, the messages) opens the Arabic
+         address. A visitor who comes from Instagram with a phone that is not
+         in Arabic, outside the Arab countries, is sent to the same page in
+         English before anything shows. Only from Instagram, so Google still
+         reads both languages at their own addresses; and never against a
+         language the visitor picked with the button.
+         زائر إنستغرام الذي جواله ليس بالعربية وليس في بلد عربي يفتح له الموقع بالإنجليزية. -->
+    <script>!function(){try{
+      var l=location,p=l.pathname,n=navigator;
+      if(!/^\/(?:$|(?:shop|recipes|videos|guides|about|faq|contact)(?:\/|$))/.test(p))return;
+      if(!/Instagram/i.test(n.userAgent)&&!/^https?:\/\/([a-z0-9-]+\.)*instagram\.com(\/|$)/i.test(document.referrer))return;
+      if(localStorage.getItem("lang-choice"))return;
+      if([].concat(n.languages||[],n.language||[]).some(function(x){return /^ar\b/i.test(x)}))return;
+      var z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+      if(/^Asia\/(Amman|Riyadh|Dubai|Kuwait|Qatar|Bahrain|Muscat|Baghdad|Beirut|Damascus|Aden|Gaza|Hebron)$|^Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|El_Aaiun|Khartoum|Nouakchott)$/.test(z))return;
+      l.replace("/en"+p+l.search+l.hash);
+    }catch(e){}}();</script>
     <!-- The pixel copies any email typed on the page into Whop as a new
          user the moment it is typed, typos and dead addresses included
          (its "forms" feature). It is switched off here, before the pixel

@@ -14,6 +14,7 @@ import { bookPages, brandImages, site } from "@/data/site";
 import PlateStory from "@/components/cinematic/PlateStory";
 import BookFlip3D from "@/components/cinematic/BookFlip3D";
 import FalafelOffer from "@/components/FalafelOffer";
+import SeenOnInstagram from "@/components/SeenOnInstagram";
 import ChipsFilm from "@/components/cinematic/ChipsFilm";
 import Deferred from "@/components/Deferred";
 import GoldBand from "@/components/cinematic/GoldBand";
@@ -48,6 +49,9 @@ const HomePage = () => {
 
       {/* ── FALAFEL VIP · the free bonus book, while the offer is on ── */}
       <FalafelOffer product={flagship} />
+
+      {/* ── FROM INSTAGRAM · the dishes of the falafel reels, and the book they are in ── */}
+      <SeenOnInstagram />
 
       {/* ── READERS · their stars and words, live, right under the book ── */}
       <HomeReviews product={flagship.slug} />

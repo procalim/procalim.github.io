@@ -48,6 +48,7 @@ export const dictionary = {
   "flip.end.title": { ar: "وصفة أخرى بانتظارك في الكتاب", en: "more recipes waiting inside the book" },
   "flip.falafel.eyebrow": { ar: "فلافل VIP · هدية مع الكتاب", en: "Falafel VIP · free with the book" },
   "flip.falafel.intro": { ar: "28 وصفة فلافل صحية بالفرن", en: "28 healthy baked falafel recipes" },
+  "flip.falafel.inBook": { ar: "من كتاب فلافل VIP", en: "From Falafel VIP" },
   "flip.falafel.kcal": { ar: "سعرة", en: "kcal" },
   "flip.falafel.protein": { ar: "غ بروتين", en: "g protein" },
   "flip.falafel.perServing": { ar: "للحصة الواحدة", en: "per serving" },
