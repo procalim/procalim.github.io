@@ -165,6 +165,17 @@ export const dictionary = {
     ar: "من وين هالوصفة؟",
     en: "“Where's this recipe from?”",
   },
+  // While the two-book offer runs, most visitors come from a falafel reel:
+  // the headline is the line of the reel that brought them, the boats.
+  // طول عرض الكتابين: جملة ريل القوارب نفسها، لأن أغلب الزوار جايين منه.
+  "reveal.line1.bundle": {
+    ar: "بطّل تقلي الفلافل",
+    en: "Stop frying falafel.",
+  },
+  "reveal.line2.bundle": {
+    ar: "واعملها قوارب",
+    en: "Bake it into boats.",
+  },
   // Under the headline when no offer is running: what the book is. ما هو الكتاب، حين لا عرض.
   "reveal.sub": {
     ar: "كتاب طبخ PDF بـ395 وصفة مصوّرة",

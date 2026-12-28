@@ -480,7 +480,9 @@ const shellTitle = (route, lang) => {
   if (route.path === "/")
     return bonus
       ? `${say("reveal.line1", lang)}: ${say("reveal.line2", lang)}`
-      : `${say("reveal.line1.after", lang)} ${say("reveal.line2.after", lang)}`;
+      : bundleOpen()
+        ? `${say("reveal.line1.bundle", lang)} ${say("reveal.line2.bundle", lang)}`
+        : `${say("reveal.line1.after", lang)} ${say("reveal.line2.after", lang)}`;
   if (lang === "en") return englishMeta(route).title;
   return route.title;
 };

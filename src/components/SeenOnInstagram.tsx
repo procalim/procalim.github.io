@@ -61,7 +61,7 @@ export const ReelsStrip = () => {
       <span className="mt-1.5 flex justify-center gap-2">
         {reels.dishes.map((dish) => (
           <Picture key={dish.name.en} src={dish.photo.replace("/falafel/", "/falafel/thumb/")} width={192} height={192} alt={L(dish.name)}
-            className="h-11 w-11 rounded-md object-cover ring-1 ring-gold/50 md:h-16 md:w-16" />
+            className="h-11 w-11 rounded-md object-cover ring-1 ring-gold/50" />
         ))}
       </span>
     </a>

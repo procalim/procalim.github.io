@@ -220,6 +220,9 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
   const caption = useRef<HTMLDivElement>(null);
   /** How far the caption hangs below a short screen; the book rises by it. */
   const hidden = useRef(0);
+  /** On a laptop the closed book is smaller than the open one: the caption uses
+   * that room, so the dishes under it are not cut off, and gives it back. */
+  const raise = useRef(0);
   const reduced = useRef<boolean | null>(null);
   // How many leaves have turned — drives the caption and which photographs
   // are worth loading. It changes once per page, not once per frame.
@@ -347,6 +350,10 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
         // On a short phone the book and its button moved off the bottom: they
         // rise into the headline's place as it steps aside.
         words.current.style.marginBottom = `${-(1 - fade) * hidden.current}px`;
+        if (caption.current) {
+          const closed = 1 - clamp01(progress / (INTRO * 0.6));
+          caption.current.style.transform = raise.current ? `translateY(${-closed * raise.current}px)` : "";
+        }
       }
 
       if (progress > 0.01) setProgressStarted(true);
@@ -371,6 +378,7 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
       head.style.marginBottom = "0px";
       const over = foot.offsetTop + foot.offsetHeight - stage.clientHeight;
       hidden.current = Math.min(Math.max(over, 0), head.offsetHeight);
+      raise.current = stage.clientWidth >= 1024 ? Math.min(hidden.current, 48) : 0;
       head.style.marginBottom = now;
       window.dispatchEvent(new Event("scroll"));
     };
@@ -436,11 +444,11 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
           >
             <span className="rise-line">
               <span>
-                {goldPdf(t(bonus ? "reveal.line1" : "reveal.line1.after"))}{" "}
+                {goldPdf(t(bonus ? "reveal.line1" : bundleOn ? "reveal.line1.bundle" : "reveal.line1.after"))}{" "}
                 {bonus ? (
                   <span className="gold-text block text-[0.8em] lg:inline lg:text-[1em]">{t("reveal.line2")}</span>
                 ) : (
-                  <span className="gold-text inline-block">{t("reveal.line2.after")}</span>
+                  <span className="gold-text inline-block">{t(bundleOn ? "reveal.line2.bundle" : "reveal.line2.after")}</span>
                 )}
               </span>
             </span>
@@ -622,8 +630,7 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
               {flagship && (
                 <RatingBadge rating={reviews.rating} to={`/shop/${flagship.slug}/#reviews`} scrollTo="reviews" className="mb-1" />
               )}
-              {bundleOn && turned === 0 && <ReelsStrip />}
-              <p className="text-[13px] text-ivory/75">{t("flip.hint")}</p>
+              {bundleOn && turned === 0 ? <ReelsStrip /> : <p className="text-[13px] text-ivory/75">{t("flip.hint")}</p>}
             </>
           )}
         </div>
