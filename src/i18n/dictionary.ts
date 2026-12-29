@@ -498,7 +498,7 @@ export const dictionary = {
   "about.v3.title": { ar: "جمال", en: "Beauty" },
   "about.v3.body": { ar: "الطبق يُؤكل بالعين أولاً — ولذلك التنسيق جزء من الوصفة لا إضافة عليها.", en: "We eat with the eyes first — so plating is part of the recipe, not an afterthought." },
   "about.cta": { ar: "ابدأ من الإصدار الرئيسي", en: "Start with the flagship edition" },
-  "about.numbers.years": { ar: "سنوات في المطبخ", en: "Years in kitchens" },
+  "about.numbers.years": { ar: "سنة في المطبخ", en: "Years in kitchens" },
   "about.numbers.recipes": { ar: "وصفة في الكتاب", en: "Recipes in the book" },
   "about.numbers.countries": { ar: "دولة وصلها الكتاب", en: "Countries reached" },
 

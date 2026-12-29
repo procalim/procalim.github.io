@@ -23,7 +23,7 @@ const IVORY = "#F7F3EA";
 const MUTED = "#AAB4C3";
 const SITE = "https://ediblecodex.com";
 const CREST = `${SITE}/brand/email/crest.jpg`;
-const INSTAGRAM = "https://instagram.com/ahmet_salameh";
+const INSTAGRAM = "https://instagram.com/chef_ahmet_salameh";
 
 const escape = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
