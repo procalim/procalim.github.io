@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Quote, Star } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 import { sendReview, type ProductReviews as Data } from "@/lib/reviews";
@@ -27,22 +27,37 @@ const ProductReviews = ({ product, data, onRated }: { product: string; data: Dat
   const [text, setText] = useState("");
   const [state, setState] = useState<"idle" | "saving" | "done" | "pending" | "already" | "error" | "name">("idle");
 
+  // ?rate=N and #write-review come from the emails and open at the form,
+  // ?rate with its stars picked; a link that ends in #reviews (the shop card,
+  // the home page) opens at the readers' reviews.
+  // ?rate و#write-review من الإيميل يفتحان خانة التقييم، و#reviews ينزل إلى الآراء.
   useEffect(() => {
-    // ?rate=N comes from the review email and picks the stars; a link that
-    // ends in #reviews (the shop card, the home page) only scrolls here.
-    // ?rate من إيميل التقييم يختار النجوم، و#reviews ينزل إلى الآراء فقط.
     const wanted = Number(new URLSearchParams(window.location.search).get("rate"));
-    const rate = wanted >= 1 && wanted <= 5;
-    if (rate) setStars(wanted);
-    if (!rate && window.location.hash !== "#reviews") return;
-    // After the page's own scroll-to-top, which runs once this has mounted.
-    // بعد رجوع الصفحة لأعلاها عند الفتح.
-    const timer = window.setTimeout(
-      () => document.getElementById("reviews")?.scrollIntoView({ behavior: "smooth", block: "start" }),
-      400,
-    );
-    return () => window.clearTimeout(timer);
+    if (wanted >= 1 && wanted <= 5) setStars(wanted);
   }, [product]);
+
+  // Once the reader scrolls or taps, the page stops moving on its own.
+  const moved = useRef(false);
+  useEffect(() => {
+    const stop = () => (moved.current = true);
+    const signs = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    signs.forEach((sign) => window.addEventListener(sign, stop, { passive: true }));
+    return () => signs.forEach((sign) => window.removeEventListener(sign, stop));
+  }, []);
+
+  const shown = data.reviews.length;
+  useEffect(() => {
+    const write = window.location.hash === "#write-review" || new URLSearchParams(window.location.search).has("rate");
+    if (!write && window.location.hash !== "#reviews") return;
+    const go = () => {
+      if (!moved.current) document.getElementById(write ? "write-review" : "reviews")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    // After the page's own scroll-to-top, and again when the reviews or the
+    // pictures above have loaded, because they push the form down.
+    // بعد رجوع الصفحة لأعلاها، ومرة ثانية بعد تحميل الآراء والصور فوقها.
+    const timers = [window.setTimeout(go, 400), window.setTimeout(go, 1800)];
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [product, shown]);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -108,7 +123,7 @@ const ProductReviews = ({ product, data, onRated }: { product: string; data: Dat
           </div>
         )}
 
-        <form onSubmit={submit} className="mt-10 rounded-sm border border-gold/25 bg-ink p-6">
+        <form id="write-review" onSubmit={submit} className="mt-10 scroll-mt-28 rounded-sm border border-gold/25 bg-ink p-6">
           <p className="text-center font-display text-xl text-ivory">{t("reviews.formTitle")}</p>
           <div className="mt-4 flex justify-center gap-1.5" dir="ltr" onMouseLeave={() => setHover(0)}>
             {[1, 2, 3, 4, 5].map((n) => (

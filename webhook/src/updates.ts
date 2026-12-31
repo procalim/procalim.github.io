@@ -4,7 +4,7 @@
  *   POST /api/books/update?t&sig   { "email": "…", "action": "check" | "preview" | "send", "books"?: "codex" | "falafel" | "both" }
  *
  * Behind the owner's signed link, like the uploads (./books), one address at
- * a time. `check` only says which books the address bought. `preview` sends
+ * a time. `check` only says which books the address bought, and when. `preview` sends
  * that buyer's email to the store's own inbox. `send` sends it to the buyer,
  * once per round however often it is asked.
  *
@@ -36,15 +36,22 @@ const PLANS: Record<Books, string> = {
 const FILES: Record<Books, readonly Edition[]> = { codex: BOOK, falafel: BONUS, both: [...BOOK, ...BONUS] };
 
 export interface UpdatesEnv extends DownloadsEnv {
+  /** When Falafel VIP started coming with the cookbook, as an ISO time. */
+  BONUS_STARTS?: string;
   EMAIL_REPLY_TO?: string;
 }
 type Send = (to: string, email: Email, key: string) => Promise<unknown>;
 type Round = { payment: string; sentAt?: string };
 
+/** One order as `check` shows it: the plan's books, when, and whether Falafel VIP came with it as the gift. */
+type Order = { plan: Books; at: string | null; gift: boolean };
+const has = (files: Iterable<Edition>, books: readonly Edition[]) => [...files].some((file) => books.includes(file));
+
 /** The books an address bought, and the orders it bought them in. */
 const bought = async (env: UpdatesEnv, email: string) => {
   const files = new Set<Edition>();
   const payments: string[] = [];
+  const orders: Order[] = [];
   for (const [planId, product] of Object.entries(PRODUCTS)) {
     if (!product.download) continue;
     const payment = await env.ORDERS.get(personKey(planId, email));
@@ -54,14 +61,21 @@ const bought = async (env: UpdatesEnv, email: string) => {
     // says whether the cookbook came with Falafel VIP as the launch gift.
     const paid = await env.ORDERS.get<{ at: string; editions?: Edition[] }>(`paid:${payment}`, "json");
     const thanks = paid ? null : await env.ORDERS.get<{ sentAt: string }>(`thanks:${payment}`, "json");
-    const at = paid?.at ?? thanks?.sentAt ?? new Date().toISOString();
+    const known = paid?.at ?? thanks?.sentAt ?? null;
+    const at = known ?? new Date().toISOString();
     const editions = paid?.editions ?? (product.editions ? [...product.editions] : undefined);
-    for (const file of editionsFor(env, { at, editions })) files.add(file);
+    // A cookbook bought before the gift existed is the cookbook alone.
+    // كتاب اشتُري قبل بدء الهدية يصله الكتاب وحده.
+    const early = !editions && Date.parse(at) < Date.parse(env.BONUS_STARTS ?? "");
+    const owned = early ? BOOK : editionsFor(env, { at, editions });
+    for (const file of owned) files.add(file);
+    const plan = (Object.keys(PLANS) as Books[]).find((name) => PLANS[name] === planId);
+    if (plan) orders.push({ plan, at: known, gift: plan === "codex" && has(owned, BONUS) });
   }
-  const codex = BOOK.some((file) => files.has(file));
-  const falafel = BONUS.some((file) => files.has(file));
+  const codex = has(files, BOOK);
+  const falafel = has(files, BONUS);
   const books: Books | null = codex && falafel ? "both" : codex ? "codex" : falafel ? "falafel" : null;
-  return { books, payments };
+  return { books, payments, orders };
 };
 
 export const handleUpdate = async (request: Request, env: UpdatesEnv, send: Send): Promise<Response> => {
@@ -82,7 +96,7 @@ export const handleUpdate = async (request: Request, env: UpdatesEnv, send: Send
   const round = await env.ORDERS.get<Round>(key, "json");
   const found = await bought(env, email);
   const books = named ?? found.books;
-  if (action === "check") return json({ status: books ? "found" : "unknown", books, sentAt: round?.sentAt ?? null });
+  if (action === "check") return json({ status: books ? "found" : "unknown", books, sentAt: round?.sentAt ?? null, orders: found.orders });
   if (!books) return json({ status: "unknown" }, 404);
   if (action === "send" && round?.sentAt) return json({ status: "already", sentAt: round.sentAt });
   if (action === "preview" && !env.EMAIL_REPLY_TO) return json({ error: "no store inbox" }, 503);

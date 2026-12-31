@@ -72,6 +72,9 @@ before(async () => {
     { key: "book:the-edible-codex:ar", value: JSON.stringify({ version: "t1", chunks: 2, size: Buffer.byteLength(BOOK), filename: "The-Edible-Codex-Arabic.pdf" }) },
     { key: "book:the-edible-codex:ar:t1:0", value: PIECES[0] },
     { key: "book:the-edible-codex:ar:t1:1", value: PIECES[1] },
+    // Bought the cookbook before Falafel VIP came with it as a gift.
+    { key: "sent:plan_em9IY2N3WR5Je:before@example.com", value: "pay_before1" },
+    { key: "paid:pay_before1", value: JSON.stringify({ product: "the-edible-codex", at: "2026-12-16T09:00:00.000Z" }) },
     { key: "paid:pay_late1", value: JSON.stringify({ product: "the-edible-codex", at: new Date(Date.now() + 2 * HOUR).toISOString() }) },
   ]));
   execFileSync("npx", ["wrangler", "kv", "bulk", "put", seed, "--binding", "ORDERS", "--local", "--persist-to", store],
@@ -590,8 +593,11 @@ test("only the owner's signed link can send updated books, and checking an addre
   assert.equal((await update({ email: "not an address", action: "check" })).status, 400);
   assert.equal((await update({ email: "both@example.com", action: "delete" })).status, 400);
   assert.equal((await update({ email: "both@example.com", action: "send", books: "all" })).status, 400);
-  assert.deepEqual((await update({ email: " Both@Example.com ", action: "check" })).body, { status: "found", books: "both", sentAt: null });
-  assert.deepEqual((await update({ email: "stranger@example.com", action: "check" })).body, { status: "unknown", books: null, sentAt: null });
+  const { orders, ...found } = (await update({ email: " Both@Example.com ", action: "check" })).body;
+  assert.deepEqual(found, { status: "found", books: "both", sentAt: null });
+  assert.deepEqual(orders.map(({ plan, gift }) => ({ plan, gift })), [{ plan: "both", gift: false }]);
+  assert.ok(Date.parse(orders[0].at) <= Date.now());
+  assert.deepEqual((await update({ email: "stranger@example.com", action: "check" })).body, { status: "unknown", books: null, sentAt: null, orders: [] });
   assert.equal((await update({ email: "stranger@example.com", action: "send" })).status, 404);
   assert.equal(sent.length, before);
 });
@@ -607,6 +613,7 @@ test("a preview goes to the store's inbox, then the buyer gets their books once,
   assert.deepEqual(filesIn(mail), ["ar", "en", "falafel-ar", "falafel-en"]);
   assert.match(mail.html, /\/shop\/the-edible-codex\/\?rate=5#reviews/);
   assert.match(mail.html, /\/en\/shop\/falafel-vip\/\?rate=1#reviews/);
+  assert.match(mail.html, /\/shop\/falafel-vip\/#write-review/);
   assert.doesNotMatch(mail.html, /هدية|gift/i);
 
   const link = mail.text.match(/https:\/\/ediblecodex\.com(\/api\/download\/file\?payment=(pay_[a-f0-9]+)&lang=en&sig=[0-9a-f]+)/);
@@ -635,5 +642,13 @@ test("each buyer is sent only the books they own", async () => {
   assert.deepEqual(sent.at(-1).to, ["early@example.com"]);
   // Bought while Falafel VIP came with the cookbook: both.
   await deliver(payment("pay_updgift", "plan_em9IY2N3WR5Je", "gifted@example.com"));
-  assert.equal((await update({ email: "gifted@example.com", action: "check" })).body.books, "both");
+  const gifted = (await update({ email: "gifted@example.com", action: "check" })).body;
+  assert.equal(gifted.books, "both");
+  assert.equal(gifted.orders[0].gift, true);
+  // Bought before the gift started: the cookbook alone, and no word of the other book.
+  const early = (await update({ email: "before@example.com", action: "check" })).body;
+  assert.deepEqual(early, { status: "found", books: "codex", sentAt: null, orders: [{ plan: "codex", at: "2026-12-16T09:00:00.000Z", gift: false }] });
+  assert.equal((await update({ email: "before@example.com", action: "send" })).body.books, "codex");
+  assert.deepEqual(filesIn(sent.at(-1)), ["ar", "en"]);
+  assert.doesNotMatch(sent.at(-1).html, /falafel|فلافل/i);
 });
