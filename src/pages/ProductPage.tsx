@@ -75,7 +75,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
       <div className="container-luxe py-32 text-center">
         <Seo title={t("product.notFound")} description={t("product.notFound")} />
         <h1 className="font-display text-3xl text-ivory">{t("product.notFound")}</h1>
-        <Link to="/shop/" className="btn-navy mt-8">
+        <Link to="/shop/" className="btn-umber mt-8">
           {t("product.backToShop")}
         </Link>
       </div>
@@ -139,13 +139,13 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
       />
 
       {viaDigistore ? (
-        <header className="border-b border-border bg-navy-700/60">
+        <header className="border-b border-border bg-umber-700/60">
           <div className="container-luxe py-5 text-center font-display text-xl text-ivory">
             The <span className="text-gold">Edible</span> Codex
           </div>
         </header>
       ) : (
-      <div className="border-b border-border bg-navy-700/60">
+      <div className="border-b border-border bg-umber-700/60">
         <div className="container-luxe flex items-center gap-2 py-4 text-[12px] text-muted-foreground">
           <Link to="/" className="hover:text-gold">
             {t("nav.home")}
@@ -164,7 +164,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Gallery */}
           <div>
-            <div className="relative overflow-hidden rounded-sm border border-gold/20 bg-navy-800">
+            <div className="relative overflow-hidden rounded-sm border border-gold/20 bg-umber-800">
               <img
                 src={gallery[active] ?? gallery[0]}
                 alt={L(product.title)}
@@ -317,7 +317,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
                     {["Apple Pay", "Google Pay", "Visa", "Mastercard", "Amex", "PayPal"].map((method) => (
                       <span
                         key={method}
-                        className="rounded-sm border border-border bg-navy-700/60 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.06em] text-ivory"
+                        className="rounded-sm border border-border bg-umber-700/60 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.06em] text-ivory"
                       >
                         {method}
                       </span>
@@ -430,7 +430,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
       {!viaDigistore && !isFree && <ProductReviews product={product.slug} data={reviews} onRated={setReviews} />}
 
       {related.length > 0 && (
-        <section className="bg-navy-700/40 section">
+        <section className="bg-umber-700/40 section">
           <div className="container-luxe">
             <SectionHeading eyebrow={t("shop.eyebrow")} title={t("product.related")} tone="light" />
             <div className={related.length > 1 ? "mx-auto grid max-w-md gap-7 sm:max-w-4xl sm:grid-cols-2" : "mx-auto grid max-w-xl gap-7"}>

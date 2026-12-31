@@ -54,7 +54,7 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
-				/* ── The Edible Codex — brand identity: gold · black · navy ── */
+				/* ── The Edible Codex — brand identity: gold · black · dark brown ── */
 				gold: {
 					50: '#FBF6E7',
 					100: '#F5E9C4',
@@ -68,18 +68,11 @@ export default {
 					800: '#5E480F',
 					900: '#3A2C08'
 				},
-				navy: {
-					50: '#EEF2F9',
-					100: '#D4DEEE',
-					200: '#A7BADB',
-					300: '#6E86B4',
-					400: '#3D5687',
-					DEFAULT: '#132B52',
-					500: '#132B52',
-					600: '#0F2241',
-					700: '#0B1B33',
-					800: '#081325',
-					900: '#050D19'
+				/* The dark brown behind cards, bars and the footer. البنّي الداكن خلف البطاقات وآخر الصفحة. */
+				umber: {
+					DEFAULT: '#3D260C',
+					700: '#1A1108',
+					800: '#120B05'
 				},
 				ink: {
 					DEFAULT: '#0A0A0B',
@@ -103,7 +96,6 @@ export default {
 			},
 			backgroundImage: {
 				'gold-gradient': 'linear-gradient(120deg, #9A7B1F 0%, #C9A227 28%, #F2D98A 50%, #C9A227 72%, #9A7B1F 100%)',
-				'navy-gradient': 'linear-gradient(160deg, #132B52 0%, #0B1B33 55%, #0A0A0B 100%)',
 				'ink-fade': 'linear-gradient(to top, rgba(10,10,11,0.94) 0%, rgba(10,10,11,0.55) 45%, rgba(10,10,11,0) 100%)'
 			},
 			boxShadow: {

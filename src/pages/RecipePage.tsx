@@ -32,7 +32,7 @@ const RecipePage = () => {
       <div className="container-luxe py-32 text-center">
         <Seo title={t("recipes.notFound")} description={t("recipes.notFound")} />
         <h1 className="font-display text-3xl text-ivory">{t("recipes.notFound")}</h1>
-        <Link to="/recipes/" className="btn-navy mt-8">
+        <Link to="/recipes/" className="btn-umber mt-8">
           {t("recipes.backToAll")}
         </Link>
       </div>
@@ -81,7 +81,7 @@ const RecipePage = () => {
         })}
       />
 
-      <div className="border-b border-border bg-navy-700/60">
+      <div className="border-b border-border bg-umber-700/60">
         <div className="container-luxe flex items-center gap-2 py-4 text-[12px] text-muted-foreground">
           <Link to="/" className="hover:text-gold">
             {t("nav.home")}
@@ -96,7 +96,7 @@ const RecipePage = () => {
       </div>
 
       {/* The plate */}
-      <section className="relative overflow-hidden bg-navy-700">
+      <section className="relative overflow-hidden bg-umber-700">
         {photo ? (
           <img src={photo} alt={L(recipe.title)} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         ) : (
@@ -183,7 +183,7 @@ const RecipePage = () => {
       </section>
 
       {/* The book this came from */}
-      <section className="texture-navy section">
+      <section className="texture-umber section">
         <div className="container-luxe mx-auto max-w-3xl text-center">
           <span className="eyebrow">{t("recipes.fromBook")}</span>
           <h2 className="mt-5 font-display text-2xl text-ivory md:text-3xl">{L(product.title)}</h2>
@@ -203,7 +203,7 @@ const RecipePage = () => {
           ))}
         </div>
         <div className="mt-12 text-center">
-          <Link to="/recipes/" className="btn-navy">
+          <Link to="/recipes/" className="btn-umber">
             {t("recipes.backToAll")}
             <ArrowRight className="h-4 w-4 flip-rtl" />
           </Link>

@@ -80,12 +80,12 @@ const RecipePage = ({ recipe }: { recipe: Recipe }) => {
   const { L, lang, t } = useLang();
   const text = recipeText(recipe, lang);
   return (
-    <div className="flex h-full w-full flex-col p-[8%] text-navy-800" style={{ background: paper }}>
+    <div className="flex h-full w-full flex-col p-[8%] text-ink" style={{ background: paper }}>
       <p className="text-[0.55em] uppercase tracking-[0.2em] text-gold-600">
         The Edible Codex · N° {String(recipe.number).padStart(3, "0")}
       </p>
-      <p className="mt-[0.4em] font-display text-[1.05em] leading-tight text-navy-700">{L(recipe.title)}</p>
-      <p className="mt-[0.3em] text-[0.55em] uppercase tracking-[0.12em] text-navy-700/70">
+      <p className="mt-[0.4em] font-display text-[1.05em] leading-tight text-ink">{L(recipe.title)}</p>
+      <p className="mt-[0.3em] text-[0.55em] uppercase tracking-[0.12em] text-ink/70">
         <bdi dir="ltr">{recipe.time}</bdi> · {t("flip.serves")} {recipe.serves}
       </p>
       <div className="my-[0.6em] h-px bg-gold/50" />
@@ -153,10 +153,10 @@ const FalafelPhotoPage = ({ recipe, load }: { recipe: FalafelRecipe; load: boole
 const FalafelCardPage = ({ recipe, gift = true }: { recipe: FalafelRecipe; gift?: boolean }) => {
   const { L, t } = useLang();
   return (
-    <div className="flex h-full w-full flex-col p-[8%] text-navy-800" style={{ background: paper }}>
+    <div className="flex h-full w-full flex-col p-[8%] text-ink" style={{ background: paper }}>
       <p className="text-[0.55em] uppercase tracking-[0.2em] text-gold-600">Falafel VIP · N° {recipe.n}</p>
-      <p className="mt-[0.4em] font-display text-[1.15em] leading-tight text-navy-700">{L(recipe.title)}</p>
-      <p className="mt-[0.3em] text-[0.55em] uppercase tracking-[0.12em] text-navy-700/70">{L(recipe.makes)}</p>
+      <p className="mt-[0.4em] font-display text-[1.15em] leading-tight text-ink">{L(recipe.title)}</p>
+      <p className="mt-[0.3em] text-[0.55em] uppercase tracking-[0.12em] text-ink/70">{L(recipe.makes)}</p>
       <div className="my-[0.8em] h-px bg-gold/50" />
       <div className="grid grid-cols-2 gap-[0.6em]">
         {[
@@ -165,11 +165,11 @@ const FalafelCardPage = ({ recipe, gift = true }: { recipe: FalafelRecipe; gift?
         ].map(({ value, label }) => (
           <div key={label} className="rounded-[0.2em] border border-gold/40 bg-white/40 py-[0.5em] text-center">
             <span className="block font-poster text-[1.9em] leading-none text-[#3f6b35]">{value}</span>
-            <span className="mt-[0.3em] block text-[0.55em] uppercase tracking-[0.12em] text-navy-700/80">{label}</span>
+            <span className="mt-[0.3em] block text-[0.55em] uppercase tracking-[0.12em] text-ink/80">{label}</span>
           </div>
         ))}
       </div>
-      <p className="mt-[0.5em] text-center text-[0.55em] text-navy-700/70">{t("flip.falafel.perServing")}</p>
+      <p className="mt-[0.5em] text-center text-[0.55em] text-ink/70">{t("flip.falafel.perServing")}</p>
       <div className="flex-1" />
       <p className="mx-auto rounded-full bg-gold-gradient px-[1em] py-[0.35em] text-[0.62em] font-semibold text-ink">
         {gift ? `🎁 ${L(falafel.gift)}` : t("flip.falafel.inBook")}
@@ -181,7 +181,7 @@ const FalafelCardPage = ({ recipe, gift = true }: { recipe: FalafelRecipe; gift?
 const FalafelEndPage = () => {
   const { t, L } = useLang();
   return (
-    <div className="texture-navy flex h-full w-full flex-col items-center justify-center p-[10%] text-center">
+    <div className="texture-umber flex h-full w-full flex-col items-center justify-center p-[10%] text-center">
       <span className="font-poster text-[2.6em] leading-none text-gold">28</span>
       <p className="mt-[0.5em] font-display text-[0.95em] leading-snug text-ivory">{t("flip.falafel.end")}</p>
       <p className="mt-[0.6em] rounded-full border border-gold/60 px-[1em] py-[0.3em] text-[0.6em] text-gold">{L(falafel.gift)}</p>
@@ -193,7 +193,7 @@ const FalafelEndPage = () => {
 const EndPage = () => {
   const { t } = useLang();
   return (
-    <div className="texture-navy flex h-full w-full flex-col items-center justify-center p-[10%] text-center">
+    <div className="texture-umber flex h-full w-full flex-col items-center justify-center p-[10%] text-center">
       <span className="font-poster text-[2.6em] leading-none text-gold">+{395 - recipes.length}</span>
       <p className="mt-[0.5em] font-display text-[0.95em] leading-snug text-ivory">{t("flip.end.title")}</p>
       <p className="mt-[0.5em] text-[0.6em] leading-relaxed text-ivory/75">{t("flip.end.body")}</p>

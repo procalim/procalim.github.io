@@ -41,7 +41,7 @@ const ProductCard = ({ product }: { product: Product }) => {
     <article
       className={`card-luxe group flex h-full flex-col ${product.highlight ? "relative ring-2 ring-gold shadow-gold-glow" : ""}`}
     >
-      <Link to={`/shop/${product.slug}/`} className="relative block overflow-hidden bg-navy-800">
+      <Link to={`/shop/${product.slug}/`} className="relative block overflow-hidden bg-umber-800">
         {offer ? (
           <Picture
             src={L(falafel.offerImage)}

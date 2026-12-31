@@ -60,7 +60,7 @@ const VideoPage = () => {
         })}
       />
 
-      <div className="border-b border-border bg-navy-700/60">
+      <div className="border-b border-border bg-umber-700/60">
         <div className="container-luxe flex items-center gap-2 py-4 text-[12px] text-muted-foreground">
           <Link to="/" className="hover:text-gold">
             {t("nav.home")}
@@ -116,7 +116,7 @@ const VideoPage = () => {
         </div>
       </section>
 
-      <section className="bg-navy-700/40 section">
+      <section className="bg-umber-700/40 section">
         <div className="container-luxe">
           <h2 className="font-display text-2xl text-ivory">{t("videos.more")}</h2>
           <div className="mt-8 grid grid-cols-2 gap-5 md:grid-cols-3">

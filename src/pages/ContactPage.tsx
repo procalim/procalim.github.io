@@ -68,7 +68,7 @@ const ContactPage = () => {
             <ul className="space-y-6">
               {details.map(({ Icon, label, value, href }) => (
                 <li key={label} className="flex items-start gap-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-sm bg-navy text-gold">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-sm bg-umber text-gold">
                     <Icon className="h-4 w-4" />
                   </span>
                   <div>
@@ -99,7 +99,7 @@ const ContactPage = () => {
           </div>
 
           {/* Form */}
-          <form onSubmit={submit} className="rounded-sm border border-gold/25 bg-navy-700/60 p-7 shadow-luxe md:p-10">
+          <form onSubmit={submit} className="rounded-sm border border-gold/25 bg-umber-700/60 p-7 shadow-luxe md:p-10">
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="block">
                 <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">

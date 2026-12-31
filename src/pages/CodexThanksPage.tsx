@@ -59,7 +59,7 @@ const CodexThanksPage = () => {
     <>
       <Seo title={c.title} description={c.lead} noindex />
 
-      <header className="border-b border-border bg-navy-700/60">
+      <header className="border-b border-border bg-umber-700/60">
         <div className="container-luxe py-5 text-center font-display text-xl text-ivory">
           The <span className="text-gold">Edible</span> Codex
         </div>
@@ -115,7 +115,7 @@ const CodexThanksPage = () => {
               href={whatsappLink("Hello, I bought The Edible Codex on Digistore24 and need help with my order.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-navy mt-5 inline-flex"
+              className="btn-umber mt-5 inline-flex"
             >
               WhatsApp
             </a>

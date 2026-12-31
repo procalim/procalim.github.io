@@ -83,7 +83,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="texture-navy text-ivory">
+    <footer className="texture-umber text-ivory">
       {/* Newsletter band */}
       <div className="border-b border-gold/15">
         <div className="container-luxe grid gap-8 py-14 lg:grid-cols-2 lg:items-center">

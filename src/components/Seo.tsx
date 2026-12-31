@@ -40,7 +40,7 @@ const setLink = (rel: string, href: string, hreflang?: string) => {
 const Seo = ({
   title,
   description,
-  image = `${import.meta.env.BASE_URL}brand/logo-square.jpg`,
+  image = `${import.meta.env.BASE_URL}brand/logo.jpg`,
   jsonLd,
   noindex = false,
 }: SeoProps) => {

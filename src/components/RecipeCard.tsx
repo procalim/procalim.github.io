@@ -11,8 +11,8 @@ const RecipeCard = ({ recipe }: { recipe: Recipe }) => {
   return (
     <article className="card-luxe group flex h-full flex-col">
       <Link to={`/recipes/${recipe.slug}/`} className="block">
-        {/* The plate: the recipe's sauce colour on the book's navy */}
-        <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-navy-700">
+        {/* The plate: the recipe's sauce colour on the site's dark brown */}
+        <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-umber-700">
           {photo ? (
             <img
               src={photo}

@@ -25,7 +25,7 @@ const SectionHeading = ({ eyebrow, title, subtitle, align = "center", tone = "da
         className={`relative mt-5 ${
           tone === "light"
             ? "font-poster text-[clamp(2.2rem,8vw,3.8rem)] uppercase leading-[0.95] text-ivory"
-            : "text-3xl leading-tight text-navy-700 md:text-[2.6rem]"
+            : "text-3xl leading-tight text-ivory md:text-[2.6rem]"
         } text-balance`}
       >
         {title}

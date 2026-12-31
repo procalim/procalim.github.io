@@ -21,7 +21,7 @@ const PolicyPage = ({ bareSlug }: Props = {}) => {
     return (
       <div className="container-luxe py-32 text-center">
         <h1 className="font-display text-3xl text-ivory">{t("nf.title")}</h1>
-        <Link to="/" className="btn-navy mt-8">
+        <Link to="/" className="btn-umber mt-8">
           {t("nf.cta")}
         </Link>
       </div>
