@@ -7,10 +7,13 @@ import { useOnSale } from "@/hooks/use-offer";
 import { brandImages } from "@/data/site";
 import PageHero from "@/components/PageHero";
 
+/** Falafel VIP, both books in the middle, then the cookbook. فلافل VIP ثم الكتابان معاً ثم كتاب الطبخ. */
+const SHELF = ["falafel-vip", "the-edible-codex-falafel-vip", "the-edible-codex"];
+
 const ShopPage = () => {
   const { t } = useLang();
   // A time-limited offer leaves the shop the moment it ends. العرض المؤقت يختفي عند انتهائه.
-  const products = useOnSale(catalogue);
+  const products = [...useOnSale(catalogue)].sort((a, b) => SHELF.indexOf(a.slug) - SHELF.indexOf(b.slug));
 
   return (
     <>
@@ -27,9 +30,8 @@ const ShopPage = () => {
       <TrustStrip />
 
       {/* A handful of products needs no search, filters or sorting. The
-          offer the shop leads with (the bundle) sits in the middle on wide
-          screens and comes first on a phone, where the cards stack.
-          الباقة في المنتصف على الشاشة العريضة، وأولاً على الجوال. */}
+          offer (both books) sits in the middle, on every screen.
+          الكتابان معاً في المنتصف على كل الشاشات. */}
       <section className="section container-luxe">
         <div
           className={
@@ -41,9 +43,7 @@ const ShopPage = () => {
           }
         >
           {products.map((product) => (
-            <div key={product.id} className={product.highlight ? "order-first md:order-none" : undefined}>
-              <ProductCard product={product} />
-            </div>
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>

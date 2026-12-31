@@ -2,11 +2,10 @@ import BuyButton from "@/components/BuyButton";
 import { Link } from "@/components/LocalLink";
 import Picture from "@/components/Picture";
 import RatingBadge from "@/components/RatingBadge";
-import { Heading } from "@/components/SalesKit";
 import { codexPitch } from "@/data/codex-pitch";
 import { home } from "@/data/home";
 import { falafel } from "@/data/offer";
-import { getProduct, type Product } from "@/data/products";
+import type { Product } from "@/data/products";
 import { site } from "@/data/site";
 import { formatPrice, useLang } from "@/i18n/LanguageContext";
 import { useProductReviews } from "@/lib/reviews";
@@ -15,8 +14,8 @@ const { choice } = home;
 
 /** What each choice is called and shows, by the product's address. */
 const CARDS = {
-  "the-edible-codex-falafel-vip": { ...choice.both, covers: [codexPitch.cover, falafel.cover] },
   "falafel-vip": { ...choice.falafel, covers: [falafel.cover] },
+  "the-edible-codex-falafel-vip": { ...choice.both, covers: [codexPitch.cover, falafel.cover] },
   "the-edible-codex": { ...choice.codex, covers: [codexPitch.cover] },
 } as const;
 
@@ -68,25 +67,3 @@ export const BookCard = ({ product, className = "" }: { product: Product; classN
     </article>
   );
 };
-
-/**
- * The three ways to buy side by side: both books first, then each on its own.
- * الخيارات الثلاثة: الكتابان معاً أولاً، ثم كل كتاب وحده.
- */
-const BookChoice = () => {
-  const { L, lang } = useLang();
-  return (
-    <section data-no-reveal className="border-t border-gold/25 bg-[#050505] py-14 md:py-20">
-      <div className="container-luxe">
-        <Heading kicker={L(choice.kicker)} lines={choice.title[lang]} />
-        <div className="mx-auto mt-10 grid max-w-xl gap-4 md:mt-14 lg:max-w-none lg:grid-cols-3">
-          {(Object.keys(CARDS) as Slug[]).map((slug) => (
-            <BookCard key={slug} product={getProduct(slug)!} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-export default BookChoice;
