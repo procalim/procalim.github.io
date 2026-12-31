@@ -39,7 +39,7 @@ const row = (inner: string, padding = "0 32px") =>
 
 const button = (href: string, label: string) => `
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto">
-  <tr><td class="cta" align="center" bgcolor="${GOLD}" style="border-radius:6px;background:${GOLD};background-image:linear-gradient(135deg,#E4C55A 0%,${GOLD} 45%,#A8841A 100%)">
+  <tr><td class="cta" align="center" bgcolor="${GOLD}" style="border-radius:6px;background:${GOLD};background-image:linear-gradient(90deg,${GOLD} 0%,#E4C55A 50%,${GOLD} 100%)">
     <a href="${escape(href)}" target="_blank" style="display:inline-block;padding:16px 40px;font-family:Tahoma,Arial,sans-serif;font-size:17px;font-weight:bold;color:${NAVY};text-decoration:none;border-radius:6px">${escape(label)}</a>
   </td></tr>
 </table>`;
@@ -328,6 +328,92 @@ export const reviewEmail = (product: Product): Email => {
       "",
       "The Edible Codex · https://ediblecodex.com",
     ].join("\n"),
+  };
+};
+
+/**
+ * The updated edition of a book someone already owns: what changed, their
+ * new download buttons, and the review request in the same email. Sent by
+ * ./updates, one buyer at a time. With both books, each has its own stars.
+ * النسخة الجديدة من كتاب المشتري: ما تغيّر، وأزرار التحميل، وطلب التقييم.
+ */
+export const updateEmail = (product: Product, links: Links): Email => {
+  const codex = Boolean(links.ar || links.en);
+  const falafel = Boolean(links["falafel-ar"] || links["falafel-en"]);
+  const both = codex && falafel;
+  const T = {
+    ar: {
+      eyebrow: "هاي إلك، بدون ما تدفع إشي",
+      title: both ? "نسخة جديدة من كتابينك" : "نسخة جديدة من كتابك",
+      intro: both ? "جدّدنا الكتابين اللي اشتريتهم، وهاي نسختك الجديدة منهم:" : "جدّدنا الكتاب اللي اشتريته، وهاي نسختك الجديدة منه:",
+      codex: "ذا إديبل كودكس: غلاف جديد، ومقادير كل وصفة صارت مكتوبة بدقة. بالغرام بالنسخة العربية، وبالكوب والملعقة بالإنجليزية",
+      falafel: "فلافل VIP: غلاف جديد، ونفس الـ٢٨ وصفة",
+      note: "الأزرار بتشتغل ٣٠ يوم. احفظ الملف على جهازك وبضل معك.",
+      ask: "طبخت منه؟ قيّمه بصراحة",
+      askLine: "اضغط على عدد النجوم، وإذا بتحب اكتب كلمتين. رأيك بيساعد غيرك يقرر.",
+      names: ["ذا إديبل كودكس", "فلافل VIP"],
+      help: "في مشكلة بالتحميل أو سؤال عن وصفة؟ رد على هالإيميل. 🤍",
+    },
+    en: {
+      eyebrow: "Yours, at no extra cost",
+      title: both ? "New editions of both your books" : "A new edition of your book",
+      intro: both ? "We've updated both books you bought. Here are your new copies:" : "We've updated the book you bought. Here's your new copy:",
+      codex: "The Edible Codex: a new cover, and exact amounts in every recipe. Cups and spoons in the English edition, grams in the Arabic one",
+      falafel: "Falafel VIP: a new cover, and the same 28 recipes",
+      note: "The buttons work for 30 days. Save the file on your device and it stays with you.",
+      ask: "Cooked from it? Rate it honestly",
+      askLine: "Tap the number of stars, and add a few words if you like. It helps the next person decide.",
+      names: ["The Edible Codex", "Falafel VIP"],
+      help: "Trouble downloading, or a question about a recipe? Just reply to this email.",
+    },
+  } as const;
+  const books = [
+    ...(codex ? [{ slug: "the-edible-codex", i: 0 as const }] : []),
+    ...(falafel ? [{ slug: "falafel-vip", i: 1 as const }] : []),
+  ];
+  const rate = (slug: string, lang: Lang, n?: number) => `${SITE}${lang === "en" ? "/en" : ""}/shop/${slug}/${n ? `?rate=${n}` : ""}#reviews`;
+  const centred = (html: string) => html.replace(/text-align:(right|left)/, "text-align:center");
+  const news = (lang: Lang) => [
+    ...(codex ? [{ ar: T.ar.codex, en: T.en.codex }] : []),
+    ...(falafel ? [{ ar: T.ar.falafel, en: T.en.falafel }] : []),
+  ].map((item) => item[lang]);
+  const part = (lang: Lang) => {
+    const t = T[lang];
+    return [
+      row(`${eyebrow(t.eyebrow, lang)}${headline(t.title, lang)}${centred(paragraph(t.intro, lang))}`, "16px 32px 8px"),
+      lang === "ar" ? row(`<img class="fade" src="${escape(product.image)}" width="534" alt="${escape(product.name.en)}" style="display:block;width:100%;max-width:534px;height:auto;border:0;border-radius:10px">`, "4px 32px 8px") : "",
+      row(features(news(lang).map((text) => ({ ar: text, en: text })), lang), "12px 32px 0"),
+      row(access(product, links, lang), "24px 32px 8px"),
+      row(centred(paragraph(t.note, lang, MUTED, 14)), "8px 32px 16px"),
+      row(
+        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${NAVY_SOFT};border-radius:10px"><tr><td style="padding:22px 20px 14px">` +
+          `<p dir="${dirOf(lang)}" style="margin:0 0 8px;font-family:${fontOf(lang)};font-size:19px;font-weight:bold;color:${IVORY};text-align:center">${t.ask}</p>` +
+          centred(paragraph(t.askLine, lang, MUTED, 14)) +
+          books
+            .map(
+              (book) =>
+                (both ? `<p style="margin:10px 0 4px;font-family:${fontOf(lang)};font-size:14px;color:${GOLD};text-align:center">${t.names[book.i]}</p>` : "") +
+                stars((n) => rate(book.slug, lang, n)),
+            )
+            .join("") +
+          `</td></tr></table>`,
+        "0 32px 16px",
+      ),
+      row(centred(paragraph(t.help, lang, MUTED, 14)), "0 32px 4px"),
+    ].join("");
+  };
+  const files = (lang: Lang) =>
+    ([["ar", "العربية", "Arabic"], ["en", "الإنجليزية", "English"], ["falafel-ar", "فلافل VIP بالعربي", "Falafel VIP, Arabic"], ["falafel-en", "فلافل VIP بالإنجليزي", "Falafel VIP, English"]] as const)
+      .filter(([edition]) => links[edition])
+      .map(([edition, ar, en]) => `${lang === "ar" ? ar : en}: ${links[edition]}`);
+  const text = (lang: Lang) => {
+    const t = T[lang];
+    return [t.title, t.intro, ...news(lang).map((item) => `• ${item}`), ...files(lang), t.note, "", t.ask, ...books.map((book) => `${t.names[book.i]}: ${rate(book.slug, lang)}`), t.help];
+  };
+  return {
+    subject: both ? "نسخة جديدة من كتابينك 📕🧆 حمّلهم · New editions of your books" : `نسخة جديدة من كتابك ${codex ? "📕" : "🧆"} حمّلها · A new edition of your book`,
+    html: shell(`${T.ar.intro} · ${T.en.intro}`, `${part("ar")}${row(divider)}${part("en")}${row("&nbsp;", "0 32px 12px")}`),
+    text: [...text("ar"), "", ...text("en"), "", "The Edible Codex · https://ediblecodex.com"].join("\n"),
   };
 };
 

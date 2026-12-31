@@ -5,6 +5,7 @@ import { handleRatings } from "./ratings";
 import { handleReviews } from "./reviews";
 import { downloadLinks, handleDownloads, recordPaid } from "./downloads";
 import { handleBooks } from "./books";
+import { personKey } from "./updates";
 import { handleSubscribe } from "./subscribe";
 
 /**
@@ -108,9 +109,6 @@ const sendEmail = async (env: Env, to: string, email: Email, idempotencyKey: str
 
 /** Review keys sort by when they fall due, so the cron reads them in order. */
 const reviewKey = (due: Date, paymentId: string) => `review:${due.toISOString()}:${paymentId}`;
-
-/** One thank-you per person per product, whichever event reports it first. */
-const personKey = (planId: string, email: string) => `sent:${planId}:${email.toLowerCase()}`;
 
 const handlePayment = async (env: Env, payment: Payment): Promise<Response> => {
   const planId = planOf(payment);

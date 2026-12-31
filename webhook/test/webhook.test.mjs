@@ -574,3 +574,66 @@ test("each new product is reviewed on its own shop page", async () => {
   assert.match(review("pay_bundle1").html, /https:\/\/ediblecodex\.com\/en\/shop\/the-edible-codex-falafel-vip\/#reviews/);
   assert.doesNotMatch(review("pay_vip1").html, /shop\/the-edible-codex\//);
 });
+
+/* ── The updated book for people who already bought it · النسخة الجديدة للمشترين ── */
+
+const update = async (body, query = uploadQuery) => {
+  const res = await fetch(`${WORKER}/api/books/update?${query}`, { method: "POST", body: JSON.stringify(body) });
+  return { status: res.status, body: await res.json() };
+};
+const filesIn = (mail) => [...new Set([...mail.html.matchAll(/&amp;lang=([a-z-]+)&amp;sig=/g)].map((m) => m[1]))];
+
+test("only the owner's signed link can send updated books, and checking an address sends nothing", async () => {
+  const before = sent.length;
+  const forged = uploadQuery.replace(/sig=[0-9a-f]+/, "sig=" + "0".repeat(64));
+  assert.equal((await update({ email: "vip@example.com", action: "send", books: "both" }, forged)).status, 403);
+  assert.equal((await update({ email: "not an address", action: "check" })).status, 400);
+  assert.equal((await update({ email: "both@example.com", action: "delete" })).status, 400);
+  assert.equal((await update({ email: "both@example.com", action: "send", books: "all" })).status, 400);
+  assert.deepEqual((await update({ email: " Both@Example.com ", action: "check" })).body, { status: "found", books: "both", sentAt: null });
+  assert.deepEqual((await update({ email: "stranger@example.com", action: "check" })).body, { status: "unknown", books: null, sentAt: null });
+  assert.equal((await update({ email: "stranger@example.com", action: "send" })).status, 404);
+  assert.equal(sent.length, before);
+});
+
+test("a preview goes to the store's inbox, then the buyer gets their books once, with links that work", async () => {
+  let before = sent.length;
+  assert.deepEqual((await update({ email: "both@example.com", action: "preview" })).body, { status: "preview", books: "both" });
+  assert.deepEqual(sent.at(-1).to, ["support@example.com"]);
+  assert.equal((await update({ email: "both@example.com", action: "send" })).body.status, "sent");
+  assert.equal(sent.length, before + 2);
+  const mail = sent.at(-1);
+  assert.deepEqual(mail.to, ["both@example.com"]);
+  assert.deepEqual(filesIn(mail), ["ar", "en", "falafel-ar", "falafel-en"]);
+  assert.match(mail.html, /\/shop\/the-edible-codex\/\?rate=5#reviews/);
+  assert.match(mail.html, /\/en\/shop\/falafel-vip\/\?rate=1#reviews/);
+  assert.doesNotMatch(mail.html, /هدية|gift/i);
+
+  const link = mail.text.match(/https:\/\/ediblecodex\.com(\/api\/download\/file\?payment=(pay_[a-f0-9]+)&lang=en&sig=[0-9a-f]+)/);
+  assert.equal((await fetch(WORKER + link[1])).status, 200);
+  assert.deepEqual(await (await fetch(`${WORKER}/api/download?payment=${link[2]}`)).json(), { status: "email" }, "the order number alone gives no links");
+
+  before = sent.length;
+  assert.equal((await update({ email: "BOTH@example.com", action: "send" })).body.status, "already");
+  assert.equal(sent.length, before);
+});
+
+test("each buyer is sent only the books they own", async () => {
+  await deliver(payment("pay_updvip", "plan_Vq8HAfkfsg2xZ", "onlyvip@example.com"));
+  assert.equal((await update({ email: "onlyvip@example.com", action: "send" })).body.books, "falafel");
+  assert.deepEqual(filesIn(sent.at(-1)), ["falafel-ar", "falafel-en"]);
+  assert.doesNotMatch(sent.at(-1).html, /shop\/the-edible-codex\/\?rate/);
+  // Their queued review request is dropped: this email asked already.
+  const before = sent.length;
+  await fetch(`${WORKER}/__scheduled?cron=17+*+*+*+*`);
+  await new Promise((r) => setTimeout(r, 1500));
+  assert.ok(!sent.slice(before).some((m) => m.key === "review/pay_updvip"));
+
+  // Bought before the store kept records: the owner names the book.
+  assert.equal((await update({ email: "early@example.com", action: "send", books: "codex" })).body.books, "codex");
+  assert.deepEqual(filesIn(sent.at(-1)), ["ar", "en"]);
+  assert.deepEqual(sent.at(-1).to, ["early@example.com"]);
+  // Bought while Falafel VIP came with the cookbook: both.
+  await deliver(payment("pay_updgift", "plan_em9IY2N3WR5Je", "gifted@example.com"));
+  assert.equal((await update({ email: "gifted@example.com", action: "check" })).body.books, "both");
+});
