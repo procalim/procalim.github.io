@@ -22,12 +22,13 @@ import { useProductReviews } from "@/lib/reviews";
 import { homeGraph } from "@/lib/structured-data";
 
 /**
- * The home page sells from the first screen: the promise and the dishes, the
- * two books with their prices, the proof, a week without chicken and rice,
- * every dish, a look inside, the chef, the cookbook in 3D, its readers, why it
- * works, the questions, and the book once more. Dark and light sections take
- * turns, so each idea has its own ground. The words live in src/data/home.ts.
- * الصفحة الرئيسية تبيع من أول شاشة: الوعد والأكلات، ثم الكتابان بسعرهما، ثم الباقي.
+ * The home page sells from the first screen: the promise, the proof, every
+ * dish, the two books with their prices, a week without chicken and rice, a
+ * look inside, the chef, the cookbook in 3D, its readers, why it works, the
+ * questions, and the book once more. The first screen and the books sell the
+ * same thing, so they never follow each other directly: the dishes stand
+ * between them. The words live in src/data/home.ts.
+ * الصفحة الرئيسية: الوعد، ثم الأكلات، ثم الكتابان بسعرهما، ثم الباقي. لا يتكرر العرض مرتين وراء بعض.
  */
 const HomePage = () => {
   const { t, L, lang } = useLang();
@@ -48,12 +49,12 @@ const HomePage = () => {
       />
 
       <HomeHero product={lead} />
-      <HomeBooks lead={lead} codex={codex} both={both} />
       <GoldBand lines={proof} />
-      <FalafelWeek product={lead} />
       <section id={REELS_ID} className="scroll-mt-20 bg-[#050505] py-14 md:py-20">
         <FalafelDishes />
       </section>
+      <HomeBooks lead={lead} codex={codex} both={both} />
+      <FalafelWeek product={lead} />
       <LookInside pitch={falafelPitch} product={lead} />
       <MeetChef />
 
