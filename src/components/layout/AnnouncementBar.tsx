@@ -13,7 +13,7 @@ const AnnouncementBar = () => {
         {t("nav.skip")}
       </a>
       <Marquee
-        seconds={22.5}
+        speed={45}
         items={messages.map((message) => (
           <>
             <span className="px-6 text-[11px] font-medium uppercase tracking-[0.2em] text-gold-200">{message}</span>

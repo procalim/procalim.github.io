@@ -1,9 +1,7 @@
 import BuyButton from "@/components/BuyButton";
-import { BookCard } from "@/components/BookCard";
 import { Link } from "@/components/LocalLink";
 import Picture from "@/components/Picture";
-import { Heading, Price, Ticks } from "@/components/SalesKit";
-import { BOOKS_ID } from "@/components/home/HomeHero";
+import { Heading, Price } from "@/components/SalesKit";
 import { falafelPitch } from "@/data/falafel-pitch";
 import { home } from "@/data/home";
 import { falafel } from "@/data/offer";
@@ -13,17 +11,16 @@ import { useLang } from "@/i18n/LanguageContext";
 const base = import.meta.env.BASE_URL;
 
 /**
- * Right under the first screen: Falafel VIP as the one to start with, its
- * cover on a tablet over two of its own pages, its figures and its price; then
- * both books together, and the cookbook, on smaller cards.
- * تحت الشاشة الأولى مباشرة: فلافل VIP على تابلت وخلفه صفحتان منه، ثم الكتابان معاً وكتاب الطبخ ببطاقتين أصغر.
+ * After the dishes, the book they come from: Falafel VIP, its cover on a tablet
+ * over two of its own pages, its figures and its price.
+ * بعد الأكلات، كتابها: فلافل VIP على تابلت وخلفه صفحتان منه، وأرقامه وسعره.
  */
-const HomeBooks = ({ lead, codex, both }: { lead: Product; codex: Product; both: Product }) => {
+const HomeBook = ({ lead }: { lead: Product }) => {
   const { L, lang } = useLang();
   const { books } = home;
 
   return (
-    <section id={BOOKS_ID} data-no-reveal className="scroll-mt-20 bg-[#050505] pb-14 pt-8 md:pb-20 md:pt-16">
+    <section data-no-reveal className="bg-[#050505] pb-14 pt-8 md:pb-20 md:pt-16">
       <div className="container-luxe">
         <Heading kicker={L(books.kicker)} lines={books.title[lang]} />
         <p className="mx-auto mt-3 max-w-lg text-center text-[15px] leading-relaxed text-ivory/80 text-pretty md:text-[17px]">{L(books.body)}</p>
@@ -64,19 +61,9 @@ const HomeBooks = ({ lead, codex, both }: { lead: Product; codex: Product; both:
             <p className="mt-5 text-balance text-center text-[13px] text-ivory/80">{L(falafelPitch.refund)}</p>
           </div>
         </article>
-
-        <p className="mx-auto mt-10 flex max-w-5xl items-center gap-4 text-[17px] font-bold text-ivory before:h-px before:flex-1 before:bg-gold/30 after:h-px after:flex-1 after:bg-gold/30">
-          {L(books.other)}
-        </p>
-        <div className="mx-auto mt-8 grid max-w-xl gap-4 lg:max-w-5xl lg:grid-cols-2">
-          <BookCard product={both} />
-          <BookCard product={codex} />
-        </div>
-
-        <Ticks items={books.ticks.map(L)} className="mt-7 text-ivory/90" />
       </div>
     </section>
   );
 };
 
-export default HomeBooks;
+export default HomeBook;

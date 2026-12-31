@@ -8,7 +8,8 @@ import BookFlip3D from "@/components/cinematic/BookFlip3D";
 import GoldBand from "@/components/cinematic/GoldBand";
 import FalafelWeek from "@/components/home/FalafelWeek";
 import FinalOffer from "@/components/home/FinalOffer";
-import HomeBooks from "@/components/home/HomeBooks";
+import HomeBook from "@/components/home/HomeBook";
+import HomeChoices from "@/components/home/HomeChoices";
 import HomeHero from "@/components/home/HomeHero";
 import HomeQuestions from "@/components/home/HomeQuestions";
 import MeetChef from "@/components/home/MeetChef";
@@ -22,13 +23,14 @@ import { useProductReviews } from "@/lib/reviews";
 import { homeGraph } from "@/lib/structured-data";
 
 /**
- * The home page sells from the first screen: the promise, the proof, every
- * dish, the two books with their prices, a week without chicken and rice, a
- * look inside, the chef, the cookbook in 3D, its readers, why it works, the
- * questions, and the book once more. The first screen and the books sell the
- * same thing, so they never follow each other directly: the dishes stand
- * between them. The words live in src/data/home.ts.
- * الصفحة الرئيسية: الوعد، ثم الأكلات، ثم الكتابان بسعرهما، ثم الباقي. لا يتكرر العرض مرتين وراء بعض.
+ * The home page sells from the first screen: Falafel VIP, then right under it
+ * both books together and the cookbook; the proof, every dish, the book they
+ * come from, a week without chicken and rice, a look inside, the chef, the
+ * cookbook in 3D, its readers, why it works, the questions, and the book once
+ * more. The same offer never follows itself directly: the first screen and
+ * Falafel VIP's own section have the other offers and the dishes between them.
+ * The words live in src/data/home.ts.
+ * الصفحة الرئيسية: فلافل VIP، وتحته الكتابان معاً وكتاب الطبخ، ثم الأكلات وكتابها، ثم الباقي. لا يتكرر العرض نفسه مرتين وراء بعض.
  */
 const HomePage = () => {
   const { t, L, lang } = useLang();
@@ -49,11 +51,12 @@ const HomePage = () => {
       />
 
       <HomeHero product={lead} />
+      <HomeChoices codex={codex} both={both} />
       <GoldBand lines={proof} />
       <section id={REELS_ID} className="scroll-mt-20 bg-[#050505] py-14 md:py-20">
         <FalafelDishes />
       </section>
-      <HomeBooks lead={lead} codex={codex} both={both} />
+      <HomeBook lead={lead} />
       <FalafelWeek product={lead} />
       <LookInside pitch={falafelPitch} product={lead} />
       <MeetChef />

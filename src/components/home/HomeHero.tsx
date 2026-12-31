@@ -5,7 +5,7 @@ import { home } from "@/data/home";
 import type { Product } from "@/data/products";
 import { useLang } from "@/i18n/LanguageContext";
 
-/** The books' address on the page; the first screen's second link leads there. */
+/** The other offers' address on the page; on a wide screen, where they start below the fold, a link leads there. */
 export const BOOKS_ID = "books";
 
 /**
@@ -63,7 +63,7 @@ const HomeHero = ({ product }: { product: Product }) => {
           <BuyButton product={product} withPrice label={L(hero.buy)} className="btn-deep order-1 w-full max-w-md lg:order-2 lg:mt-7 lg:w-auto lg:px-10" />
           <a
             href={`#${BOOKS_ID}`}
-            className="order-3 mt-2 inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold text-gold underline-offset-4 hover:underline lg:mt-4"
+            className="order-3 mt-4 hidden min-h-[44px] items-center gap-2 text-[14px] font-semibold text-gold underline-offset-4 hover:underline lg:inline-flex"
           >
             {L(hero.more)}
             <ArrowDown className="h-4 w-4" />
