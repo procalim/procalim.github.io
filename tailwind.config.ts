@@ -127,10 +127,6 @@ export default {
 				shimmer: {
 					'0%': { backgroundPosition: '0% 50%' },
 					'100%': { backgroundPosition: '200% 50%' }
-				},
-				'marquee-x': {
-					'0%': { transform: 'translateX(0)' },
-					'100%': { transform: 'translateX(-50%)' }
 				}
 			},
 			animation: {
@@ -138,8 +134,7 @@ export default {
 				'accordion-up': 'accordion-up 0.2s ease-out',
 				'fade-in': 'fade-in 0.7s ease-out both',
 				'fade-in-slow': 'fade-in-slow 1.2s ease-out both',
-				shimmer: 'shimmer 6s linear infinite',
-				marquee: 'marquee-x 32s linear infinite'
+				shimmer: 'shimmer 6s linear infinite'
 			}
 		}
 	},

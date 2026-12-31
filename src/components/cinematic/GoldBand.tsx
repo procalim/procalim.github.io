@@ -7,7 +7,7 @@ import Marquee from "@/components/Marquee";
 const GoldBand = ({ lines }: { lines: string[] }) => (
   <div className="relative overflow-hidden border-y border-gold/35 bg-[#130d06] py-3.5">
     <Marquee
-      seconds={16}
+      speed={60}
       items={lines.map((line) => (
         <>
           <span className="px-5 text-[14px] font-bold text-gold-200 md:px-8 md:text-[16px]">{line}</span>
