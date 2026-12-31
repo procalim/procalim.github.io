@@ -335,10 +335,11 @@ export const reviewEmail = (product: Product): Email => {
 /**
  * The updated edition of a book someone already owns: what changed, their
  * new download buttons, and the review request in the same email. Sent by
- * ./updates, one buyer at a time. With both books, each has its own stars.
+ * ./updates, one buyer at a time. Bought `together`, the two books are rated
+ * once, on the page that sells them both; otherwise each has its own stars.
  * النسخة الجديدة من كتاب المشتري: ما تغيّر، وأزرار التحميل، وطلب التقييم.
  */
-export const updateEmail = (product: Product, links: Links): Email => {
+export const updateEmail = (product: Product, links: Links, together = false): Email => {
   const codex = Boolean(links.ar || links.en);
   const falafel = Boolean(links["falafel-ar"] || links["falafel-en"]);
   const both = codex && falafel;
@@ -350,10 +351,10 @@ export const updateEmail = (product: Product, links: Links): Email => {
       codex: "ذا إديبل كودكس: غلاف جديد، ومقادير كل وصفة صارت مكتوبة بدقة. بالغرام بالنسخة العربية، وبالكوب والملعقة بالإنجليزية",
       falafel: "فلافل VIP: غلاف جديد، ونفس الـ٢٨ وصفة",
       note: "الأزرار بتشتغل ٣٠ يوم. احفظ الملف على جهازك وبضل معك.",
-      ask: "طبخت منه؟ قيّمه بصراحة",
+      ask: together ? "طبخت منهم؟ قيّمهم بصراحة" : "طبخت منه؟ قيّمه بصراحة",
       askLine: "اضغط على عدد النجوم، وإذا بتحب اكتب كلمتين. رأيك بيساعد غيرك يقرر.",
       write: "✍️ اكتب رأيك هون…",
-      names: ["ذا إديبل كودكس", "فلافل VIP"],
+      names: ["ذا إديبل كودكس", "فلافل VIP", "الكتابين مع بعض"],
       help: "في مشكلة بالتحميل أو سؤال عن وصفة؟ رد على هالإيميل. 🤍",
     },
     en: {
@@ -363,14 +364,14 @@ export const updateEmail = (product: Product, links: Links): Email => {
       codex: "The Edible Codex: a new cover, and exact amounts in every recipe. Cups and spoons in the English edition, grams in the Arabic one",
       falafel: "Falafel VIP: a new cover, and the same 28 recipes",
       note: "The buttons work for 30 days. Save the file on your device and it stays with you.",
-      ask: "Cooked from it? Rate it honestly",
+      ask: together ? "Cooked from them? Rate them honestly" : "Cooked from it? Rate it honestly",
       askLine: "Tap the number of stars, and add a few words if you like. It helps the next person decide.",
       write: "✍️ Write your review here…",
-      names: ["The Edible Codex", "Falafel VIP"],
+      names: ["The Edible Codex", "Falafel VIP", "Both books together"],
       help: "Trouble downloading, or a question about a recipe? Just reply to this email.",
     },
   } as const;
-  const books = [
+  const books = together ? [{ slug: "the-edible-codex-falafel-vip", i: 2 as const }] : [
     ...(codex ? [{ slug: "the-edible-codex", i: 0 as const }] : []),
     ...(falafel ? [{ slug: "falafel-vip", i: 1 as const }] : []),
   ];
@@ -400,7 +401,7 @@ export const updateEmail = (product: Product, links: Links): Email => {
           books
             .map(
               (book) =>
-                (both ? `<p style="margin:10px 0 4px;font-family:${fontOf(lang)};font-size:14px;color:${GOLD};text-align:center">${t.names[book.i]}</p>` : "") +
+                (books.length > 1 ? `<p style="margin:10px 0 4px;font-family:${fontOf(lang)};font-size:14px;color:${GOLD};text-align:center">${t.names[book.i]}</p>` : "") +
                 stars((n) => rate(book.slug, lang, n)) +
                 writeBox(book.slug, lang),
             )

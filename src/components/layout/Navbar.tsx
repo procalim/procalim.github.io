@@ -36,7 +36,7 @@ const Navbar = () => {
         scrolled ? "border-gold/30 bg-ink/95 shadow-luxe backdrop-blur-md" : "border-gold/15 bg-ink"
       }`}
     >
-      <div className="container-luxe flex h-[74px] items-center justify-between gap-4">
+      <div className="container-luxe flex h-[74px] items-center justify-between gap-4 max-[359px]:gap-2">
         <Logo tone="light" />
 
         <nav className="hidden items-center gap-9 lg:flex">
@@ -62,9 +62,9 @@ const Navbar = () => {
           <button
             type="button"
             onClick={toggleLang}
-            className="flex h-11 items-center gap-1.5 rounded-sm border border-gold/35 px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-gold transition-colors hover:border-gold hover:text-ivory"
+            className="flex h-11 items-center gap-1.5 rounded-sm border border-gold/35 px-3 max-[359px]:px-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-gold transition-colors hover:border-gold hover:text-ivory"
           >
-            <Globe className="h-3.5 w-3.5" />
+            <Globe className="h-3.5 w-3.5 max-[359px]:hidden" />
             {t("nav.language")}
           </button>
 

@@ -49,7 +49,11 @@ const summary = (tallies: Tallies) =>
       .map(([slug, t]) => [slug, { count: t.count, average: Math.round((t.sum / t.count) * 10) / 10 }]),
   );
 
-const readTallies = async (env: RatingsEnv) => (await env.ORDERS.get<Tallies>(TALLIES, "json")) ?? {};
+export const readTallies = async (env: RatingsEnv) => (await env.ORDERS.get<Tallies>(TALLIES, "json")) ?? {};
+export const writeTallies = (env: RatingsEnv, tallies: Tallies) => env.ORDERS.put(TALLIES, JSON.stringify(tallies));
+
+/** Where one visitor's stars for a slug are kept. */
+export const voteKeyOf = async (slug: string, visitor: string) => `ratings:vote:${slug}:${await sha256(`${slug}:${visitor}`)}`;
 
 export const handleRatings = async (request: Request, env: RatingsEnv): Promise<Response> => {
   if (request.method === "GET") {
@@ -87,6 +91,15 @@ export const isSiteOrigin = (request: Request) => {
   return origin === SITE_ORIGIN || origin === SITE_ORIGIN.replace("https://", "https://www.");
 };
 
+/** Counts one of the visitor's votes for today, or says no once they have used them all. */
+export const spendVote = async (env: RatingsEnv, visitor: string) => {
+  const dayKey = `ratings:day:${new Date().toISOString().slice(0, 10)}:${visitor}`;
+  const usedToday = Number((await env.ORDERS.get(dayKey)) ?? 0);
+  if (usedToday >= DAILY_LIMIT) return false;
+  await env.ORDERS.put(dayKey, String(usedToday + 1), { expirationTtl: 2 * 24 * 60 * 60 });
+  return true;
+};
+
 /**
  * Records one visitor's stars for a slug (a recipe, or "product-<slug>" for
  * a book) and returns the new standing. A repeat vote replaces the earlier
@@ -100,16 +113,12 @@ export const castVote = async (
   visitorPromise: Promise<string>,
 ): Promise<{ yours: number; count: number; average: number } | { error: string; status: number }> => {
   const visitor = await visitorPromise;
-  const today = new Date().toISOString().slice(0, 10);
-  const dayKey = `ratings:day:${today}:${visitor}`;
-  const usedToday = Number((await env.ORDERS.get(dayKey)) ?? 0);
-  if (usedToday >= DAILY_LIMIT) return { error: "limit", status: 429 };
-
   const tallies = await readTallies(env);
   if (!tallies[slug] && Object.keys(tallies).length >= MAX_RECIPES) return { error: "invalid", status: 400 };
+  if (!(await spendVote(env, visitor))) return { error: "limit", status: 429 };
   const tally = tallies[slug] ?? { count: 0, sum: 0 };
 
-  const voteKey = `ratings:vote:${slug}:${await sha256(`${slug}:${visitor}`)}`;
+  const voteKey = await voteKeyOf(slug, visitor);
   const earlier = Number((await env.ORDERS.get(voteKey)) ?? 0);
   if (earlier >= 1 && earlier <= 5) {
     tally.sum += stars - earlier;
@@ -119,9 +128,8 @@ export const castVote = async (
   }
   tallies[slug] = tally;
 
-  await env.ORDERS.put(TALLIES, JSON.stringify(tallies));
+  await writeTallies(env, tallies);
   await env.ORDERS.put(voteKey, String(stars), { expirationTtl: YEAR });
-  await env.ORDERS.put(dayKey, String(usedToday + 1), { expirationTtl: 2 * 24 * 60 * 60 });
 
   return { yours: stars, ...summary({ [slug]: tally })[slug] };
 };
