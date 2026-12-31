@@ -25,6 +25,9 @@ REVIEW_DELAY_DAYS = "4"
 # (UTC). The same moment as OFFER_ENDS in src/data/offer.ts, which the site
 # counts down to; a test keeps the two equal. هدية فلافل VIP حتى هذه اللحظة.
 BONUS_ENDS = "2026-12-20T13:00:00Z"
+# When that gift went live on the site. A cookbook bought earlier never came
+# with Falafel VIP, so its buyer's update is the cookbook alone. بداية الهدية.
+BONUS_STARTS = "2026-12-19T11:08:00Z"
 
 # Remembers which payments were emailed (so a retried webhook sends nothing
 # twice) and holds review emails until they are due.

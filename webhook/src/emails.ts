@@ -346,24 +346,26 @@ export const updateEmail = (product: Product, links: Links): Email => {
     ar: {
       eyebrow: "هاي إلك، بدون ما تدفع إشي",
       title: both ? "نسخة جديدة من كتابينك" : "نسخة جديدة من كتابك",
-      intro: both ? "جدّدنا الكتابين اللي اشتريتهم، وهاي نسختك الجديدة منهم:" : "جدّدنا الكتاب اللي اشتريته، وهاي نسختك الجديدة منه:",
+      intro: both ? "جدّدنا الكتابين اللي معك، وهاي نسختك الجديدة منهم:" : "جدّدنا الكتاب اللي اشتريته، وهاي نسختك الجديدة منه:",
       codex: "ذا إديبل كودكس: غلاف جديد، ومقادير كل وصفة صارت مكتوبة بدقة. بالغرام بالنسخة العربية، وبالكوب والملعقة بالإنجليزية",
       falafel: "فلافل VIP: غلاف جديد، ونفس الـ٢٨ وصفة",
       note: "الأزرار بتشتغل ٣٠ يوم. احفظ الملف على جهازك وبضل معك.",
       ask: "طبخت منه؟ قيّمه بصراحة",
       askLine: "اضغط على عدد النجوم، وإذا بتحب اكتب كلمتين. رأيك بيساعد غيرك يقرر.",
+      write: "✍️ اكتب رأيك هون…",
       names: ["ذا إديبل كودكس", "فلافل VIP"],
       help: "في مشكلة بالتحميل أو سؤال عن وصفة؟ رد على هالإيميل. 🤍",
     },
     en: {
       eyebrow: "Yours, at no extra cost",
       title: both ? "New editions of both your books" : "A new edition of your book",
-      intro: both ? "We've updated both books you bought. Here are your new copies:" : "We've updated the book you bought. Here's your new copy:",
+      intro: both ? "We've updated both your books. Here are your new copies:" : "We've updated the book you bought. Here's your new copy:",
       codex: "The Edible Codex: a new cover, and exact amounts in every recipe. Cups and spoons in the English edition, grams in the Arabic one",
       falafel: "Falafel VIP: a new cover, and the same 28 recipes",
       note: "The buttons work for 30 days. Save the file on your device and it stays with you.",
       ask: "Cooked from it? Rate it honestly",
       askLine: "Tap the number of stars, and add a few words if you like. It helps the next person decide.",
+      write: "✍️ Write your review here…",
       names: ["The Edible Codex", "Falafel VIP"],
       help: "Trouble downloading, or a question about a recipe? Just reply to this email.",
     },
@@ -373,6 +375,11 @@ export const updateEmail = (product: Product, links: Links): Email => {
     ...(falafel ? [{ slug: "falafel-vip", i: 1 as const }] : []),
   ];
   const rate = (slug: string, lang: Lang, n?: number) => `${SITE}${lang === "en" ? "/en" : ""}/shop/${slug}/${n ? `?rate=${n}` : ""}#reviews`;
+  // Mail apps drop real form fields, so this box opens the one on the book's page.
+  // تطبيقات البريد تحذف خانات الكتابة، فهذا المربع يفتح خانة الكتابة في صفحة الكتاب.
+  const writeBox = (slug: string, lang: Lang) =>
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 12px"><tr><td style="background:${INK};border:1px solid rgba(201,162,39,.55);border-radius:8px">` +
+    `<a href="${SITE}${lang === "en" ? "/en" : ""}/shop/${slug}/#write-review" target="_blank" dir="${dirOf(lang)}" style="display:block;padding:14px 16px 34px;font-family:${fontOf(lang)};font-size:15px;line-height:1.5;color:${MUTED};text-align:${alignOf(lang)};text-decoration:none">${T[lang].write}</a></td></tr></table>`;
   const centred = (html: string) => html.replace(/text-align:(right|left)/, "text-align:center");
   const news = (lang: Lang) => [
     ...(codex ? [{ ar: T.ar.codex, en: T.en.codex }] : []),
@@ -394,7 +401,8 @@ export const updateEmail = (product: Product, links: Links): Email => {
             .map(
               (book) =>
                 (both ? `<p style="margin:10px 0 4px;font-family:${fontOf(lang)};font-size:14px;color:${GOLD};text-align:center">${t.names[book.i]}</p>` : "") +
-                stars((n) => rate(book.slug, lang, n)),
+                stars((n) => rate(book.slug, lang, n)) +
+                writeBox(book.slug, lang),
             )
             .join("") +
           `</td></tr></table>`,
