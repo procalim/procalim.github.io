@@ -59,7 +59,7 @@ export const home = {
       { ar: "عربي وإنجليزي", en: "Arabic and English" },
       { ar: "PDF على جوالك", en: "PDF on your phone" },
     ] satisfies Localized[],
-    other: { ar: "بدك كتاب لكل يوم؟ أو الكتابين؟", en: "Want a book for every day, or both?" } satisfies Localized,
+    other: { ar: "أو خذ الكتابين بسعر أقل", en: "Or take both for less" } satisfies Localized,
   },
 
   /** The three ways to buy, on small cards. الخيارات الثلاثة. */
@@ -189,6 +189,5 @@ export const home = {
     image: `${base}brand/home/chef-falafel-boat.jpg`,
     alt: { ar: "الشيف أحمد سلامة ماسك قارب فلافل بالجمبري", en: "Chef Ahmet Salameh holding out a shrimp falafel boat" } satisfies Localized,
     title: { ar: ["شغّل الفرن.", "والباقي بالكتاب."], en: ["Heat the oven.", "The rest is in the book."] } satisfies TwoLines,
-    or: { ar: "أو اختار غيره", en: "Or choose another" } satisfies Localized,
   },
 };

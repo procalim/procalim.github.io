@@ -288,7 +288,7 @@ export const dictionary = {
   "product.bestValue": { ar: "الأكثر قيمة", en: "Best value" },
   // {amount} is the saving, formatted. المبلغ الموفَّر.
   "product.saveVs": { ar: "وفّر {amount} عن شراء الكتابين منفصلين", en: "Save {amount} on buying the two separately" },
-  "product.bundleUpsell": { ar: "أو خذ الكتابين مع بعض بـ {price}", en: "Or get both books for {price}" },
+  "product.bundleUpsell": { ar: "خذ الكتابين مع بعض بـ {price} ووفّر {amount}", en: "Get both books for {price} and save {amount}" },
   "product.bundleParts": { ar: "تعرّف على كل كتاب", en: "Meet each book" },
   "bundle.limited": { ar: "عرض لوقت محدود", en: "Limited-time offer" },
   // The home page's strip under the headline: what the two books are, then

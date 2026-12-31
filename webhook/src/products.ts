@@ -117,7 +117,7 @@ export const PRODUCTS: Record<string, Product> = {
       { ar: "تحميل فوري بعد الدفع", en: "Instant download after payment" },
     ],
     image: `${IMAGES}/falafel-bundle.jpg`,
-    price: { ar: "٣٤ دولار", en: "$34" },
+    price: { ar: "٢٩٫٩٩ دولار", en: "$29.99" },
     url: "https://whop.com/the-edible-codex/the-edible-codex-falafel-vip",
     download: "the-edible-codex",
     editions: ["ar", "en", "falafel-ar", "falafel-en"],

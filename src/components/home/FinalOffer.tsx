@@ -1,3 +1,4 @@
+import { BookCard } from "@/components/BookChoice";
 import BuyButton from "@/components/BuyButton";
 import Picture from "@/components/Picture";
 import { Heading, Price, Ticks } from "@/components/SalesKit";
@@ -32,8 +33,8 @@ const FinalOffer = ({ lead, codex, both }: { lead: Product; codex: Product; both
           <Ticks items={books.ticks.map(L)} className="mt-6 text-ivory/90" />
           <p className="mt-4 text-balance text-center text-[13px] text-ivory/80">{L(falafelPitch.refund)}</p>
           <div className="mt-6 w-full border-t border-gold/25 pt-5 text-center">
-            <p className="text-[15px] font-bold text-ivory">{L(final.or)}</p>
-            <BuyButton product={both} withPrice label={L(choice.both.name)} className="btn-line mt-3 w-full" />
+            <p className="text-[15px] font-bold text-ivory">{L(books.other)}</p>
+            <BookCard product={both} className="mt-7 text-start" />
             <BuyButton product={codex} withPrice label={L(choice.codex.name)} className="btn-line mt-3 w-full" />
           </div>
         </div>

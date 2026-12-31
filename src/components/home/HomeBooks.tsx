@@ -15,8 +15,8 @@ const base = import.meta.env.BASE_URL;
 /**
  * Right under the first screen: Falafel VIP as the one to start with, its
  * cover on a tablet over two of its own pages, its figures and its price; then
- * the cookbook, and both books together, on smaller cards.
- * تحت الشاشة الأولى مباشرة: فلافل VIP على تابلت وخلفه صفحتان منه، ثم كتاب الطبخ والكتابان معاً ببطاقتين أصغر.
+ * both books together, and the cookbook, on smaller cards.
+ * تحت الشاشة الأولى مباشرة: فلافل VIP على تابلت وخلفه صفحتان منه، ثم الكتابان معاً وكتاب الطبخ ببطاقتين أصغر.
  */
 const HomeBooks = ({ lead, codex, both }: { lead: Product; codex: Product; both: Product }) => {
   const { L, lang } = useLang();
@@ -68,9 +68,9 @@ const HomeBooks = ({ lead, codex, both }: { lead: Product; codex: Product; both:
         <p className="mx-auto mt-10 flex max-w-5xl items-center gap-4 text-[17px] font-bold text-ivory before:h-px before:flex-1 before:bg-gold/30 after:h-px after:flex-1 after:bg-gold/30">
           {L(books.other)}
         </p>
-        <div className="mx-auto mt-5 grid max-w-xl gap-4 lg:max-w-5xl lg:grid-cols-2">
-          <BookCard product={codex} />
+        <div className="mx-auto mt-8 grid max-w-xl gap-4 lg:max-w-5xl lg:grid-cols-2">
           <BookCard product={both} />
+          <BookCard product={codex} />
         </div>
 
         <Ticks items={books.ticks.map(L)} className="mt-7 text-ivory/90" />

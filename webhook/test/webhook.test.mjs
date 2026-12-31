@@ -556,7 +556,7 @@ test("the bundle gets all four files, with Falafel VIP as its second book rather
   assert.match(mail.html, /And your second book: Falafel VIP/);
   assert.doesNotMatch(mail.html, /هديتك|Your gift/);
   assert.match(mail.html, /كتبك جاهزة للتحميل/);
-  assert.match(mail.html, /٣٤ دولار/);
+  assert.match(mail.html, /٢٩٫٩٩ دولار/);
   assert.ok(mail.html.indexOf("lang=en&amp;") < mail.html.indexOf("lang=falafel-ar"), "the cookbook's buttons come first");
   assert.match(mail.text, /Falafel VIP, Arabic: https:\/\/ediblecodex\.com\/api\/download\/file\?payment=pay_bundle1&lang=falafel-ar&sig=/);
 

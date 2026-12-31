@@ -279,10 +279,15 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
                 to={`/shop/${bundle.slug}/`}
                 className="mt-3 block rounded-sm border border-gold/40 bg-gold/10 px-4 py-3 text-center transition-colors hover:border-gold hover:bg-gold/15"
               >
-                <span className="flex items-center justify-center gap-2 text-[13px] font-semibold text-gold">
+                {bundle.badge === "bestseller" && (
+                  <span className="mb-1.5 inline-block rounded-full bg-gold px-3 py-0.5 text-[12px] font-bold text-ink">{t("product.bestseller")}</span>
+                )}
+                <span className="flex items-center justify-center gap-2 text-[14px] font-semibold text-gold">
                   <span>
-                    🧆{" "}
-                    {fillValues(t("product.bundleUpsell"), { price: formatPrice(bundle.price, "en", site.currency.symbol) })}
+                    {fillValues(t("product.bundleUpsell"), {
+                      price: formatPrice(bundle.price, "en", site.currency.symbol),
+                      amount: formatPrice(Math.round(((bundle.compareAt ?? bundle.price) - bundle.price) * 100) / 100, "en", site.currency.symbol),
+                    })}
                   </span>
                   <ChevronLeft className="h-4 w-4 shrink-0 flip-rtl rotate-180" />
                 </span>

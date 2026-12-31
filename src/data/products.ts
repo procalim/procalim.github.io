@@ -36,7 +36,8 @@ export type Product = {
   /** The offer the shop leads with: its card is ringed in gold. */
   highlight?: boolean;
   /**
-   * A bundle: the slugs of the products it holds. Their pages point to it.
+   * A bundle: the slugs of the products it holds. Their pages point to it,
+   * and its card shows what it saves on buying them one by one.
    * الباقة: المنتجات التي تضمّها.
    */
   includes?: string[];
@@ -86,6 +87,10 @@ export type Product = {
  * المنتجات · The products
  * عدّل الأسعار والنصوص وروابط Whop من هنا فقط.
  */
+/** Each book's own price; the bundle's struck-through price is the two added up. */
+const CODEX_PRICE = 14.99;
+const FALAFEL_PRICE = 19.99;
+
 export const products: Product[] = [
   {
     id: 1,
@@ -127,9 +132,8 @@ export const products: Product[] = [
       bookPages.recipeSide,
       bookPages.frontispiece,
     ],
-    price: 14.99,
+    price: CODEX_PRICE,
     compareAt: 29.99,
-    badge: "bestseller",
     featured: true,
     format: { ar: "PDF · بالعربية والإنجليزية", en: "PDF · Arabic and English" },
     checkoutUrl: "https://whop.com/c/the-edible-codex-cookbook/codex",
@@ -144,7 +148,7 @@ export const products: Product[] = [
     id: 2,
     slug: "the-edible-codex-falafel-vip",
     title: { ar: "الكتابين معاً: ذا إديبل كودكس + فلافل VIP", en: "Both Books: The Edible Codex + Falafel VIP" },
-    subtitle: { ar: "كتاب الطبخ الكامل بـ٣٩٥ وصفة مصوّرة، ومعه ٢٨ وصفة فلافل صحية بالفرن: كتابا PDF في طلب واحد.", en: "The full 395-recipe cookbook with 28 healthy baked falafel recipes: two PDF books in one order." },
+    subtitle: { ar: "كتاب الطبخ الكامل بـ٣٩٥ وصفة مصوّرة، ومعه ٢٨ وصفة فلافل صحية بالفرن: كتابا PDF بأقل من سعرهما منفصلين.", en: "The full 395-recipe cookbook with 28 healthy baked falafel recipes: two PDF books for less than buying them one by one." },
     description: {
       ar: "الكتابان في طلب واحد. ذا إديبل كودكس: ٣٩٥ وصفة مصوّرة من الفطور إلى الحلو، كل وصفة على صفحة واحدة بصورتها، و٢٧ صفحة من علم المطبخ تشرح لماذا ينجح الطبق. ومعه فلافل VIP: ٢٨ وصفة فلافل صحية بالفرن بأشكال لم يصنعها أحد، قوارب وكاسات وتارت وتاكو وصحون تؤكل، كل حصة ٦٠٠ سعرة أو أقل و٣٠ غ بروتين أو أكثر. الكتابان بالعربية والإنجليزية، يُحمَّلان فوراً بعد الدفع، وإن لم يعجباك تستردّ مالك كاملاً خلال ٣٠ يوماً.",
       en: "Both books in one order. The Edible Codex: 395 photographed recipes from breakfast to dessert, every recipe on one page with its own photograph, plus 27 pages of kitchen science on why a dish works. With it, Falafel VIP: 28 healthy baked falafel recipes in shapes nobody has made, boats, cups, tarts, tacos and edible bowls, every serving 600 kcal or less with 30 g protein or more. Both in Arabic and English, both download the moment you pay, and if they aren't for you, you get every cent back within 30 days.",
@@ -173,7 +177,10 @@ export const products: Product[] = [
       falafelImg("shrimp-falafel-boats"),
       bookPages.onScreen,
     ],
-    price: 34,
+    price: 29.99,
+    compareAt: Math.round((CODEX_PRICE + FALAFEL_PRICE) * 100) / 100,
+    // Most of the orders since it went on sale (Whop, 21–27 December 2026).
+    badge: "bestseller",
     highlight: true,
     until: BUNDLE_ENDS || undefined,
     includes: ["the-edible-codex", "falafel-vip"],
@@ -216,7 +223,7 @@ export const products: Product[] = [
       falafelImg("falafel-bowl-tuna-poke"),
       falafelImg("zucchini-boats-shrimp-falafel-crust"),
     ],
-    price: 19.99,
+    price: FALAFEL_PRICE,
     badge: "new",
     format: { ar: "PDF · بالعربية والإنجليزية", en: "PDF · Arabic and English" },
     checkoutUrl: "https://whop.com/checkout/plan_Vq8HAfkfsg2xZ",
