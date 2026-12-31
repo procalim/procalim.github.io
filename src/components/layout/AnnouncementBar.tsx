@@ -1,3 +1,4 @@
+import Marquee from "@/components/Marquee";
 import { useLang } from "@/i18n/LanguageContext";
 
 /** Thin gold marquee above the header — the classic premium-store signal. */
@@ -11,21 +12,15 @@ const AnnouncementBar = () => {
       <a href="#main" className="skip-link">
         {t("nav.skip")}
       </a>
-      <div className="flex w-max animate-marquee items-center gap-12 whitespace-nowrap will-change-transform hover:[animation-play-state:paused] motion-reduce:animate-none">
-        {[0, 1].map((pass) => (
-          <div key={pass} className="flex items-center gap-12" aria-hidden={pass === 1}>
-            {messages.map((message) => (
-              <span
-                key={message}
-                className="flex items-center gap-12 text-[11px] font-medium uppercase tracking-[0.2em] text-gold-200"
-              >
-                {message}
-                <span className="h-1 w-1 rotate-45 bg-gold/60" />
-              </span>
-            ))}
-          </div>
+      <Marquee
+        seconds={45}
+        items={messages.map((message) => (
+          <>
+            <span className="px-6 text-[11px] font-medium uppercase tracking-[0.2em] text-gold-200">{message}</span>
+            <span className="h-1 w-1 rotate-45 bg-gold/60" aria-hidden="true" />
+          </>
         ))}
-      </div>
+      />
     </div>
   );
 };
