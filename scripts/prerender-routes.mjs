@@ -56,8 +56,8 @@ const hashed = (slug, ext = "jpg") => {
 };
 
 const PRODUCT_IMAGE = {
-  "the-edible-codex": "/brand/book/cover.jpg",
-  "the-edible-codex-falafel-vip": "/brand/falafel/bundle.jpg",
+  "the-edible-codex": "/brand/cookbook/cover.jpg",
+  "the-edible-codex-falafel-vip": "/brand/falafel/both-books.jpg",
   "falafel-vip": "/brand/falafel/product.jpg",
 };
 

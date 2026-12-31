@@ -168,9 +168,9 @@ export const products: Product[] = [
       { ar: "الكتابان بالعربية والإنجليزية، يُقرآن على الجوال والحاسوب", en: "Both books in Arabic and English, on phone or desktop" },
       { ar: "تحميل فوري للكتابين بعد الدفع", en: "Both books download instantly after payment" },
     ],
-    image: falafelImg("bundle"),
+    image: falafelImg("both-books"),
     gallery: [
-      falafelImg("bundle"),
+      falafelImg("both-books"),
       bookPages.cover,
       falafelImg("product"),
       bookPages.recipeMain,

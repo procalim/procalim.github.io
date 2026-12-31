@@ -210,6 +210,9 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
             {!viaDigistore && (
               <RatingBadge rating={reviews.rating} to={`/shop/${product.slug}/#reviews`} scrollTo="reviews" className="mb-4" />
             )}
+            {product.badge === "bestseller" && !ended && (
+              <p className="mb-4 w-fit rounded-full bg-gold px-4 py-1 text-[14px] font-bold text-ink">{t("product.bestseller")}</p>
+            )}
             <h1 className="font-display text-3xl leading-tight text-ivory md:text-[2.5rem]">
               {heading}
             </h1>
