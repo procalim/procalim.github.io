@@ -14,6 +14,7 @@ import BookGuide from "@/components/BookGuide";
 import CodexFooter from "@/components/CodexFooter";
 import ProductReviews from "@/components/ProductReviews";
 import FalafelOffer, { OfferCountdown } from "@/components/FalafelOffer";
+import FalafelPitch from "@/components/FalafelPitch";
 import PdfLabel from "@/components/PdfLabel";
 import { falafel } from "@/data/offer";
 import { useOfferOpen, useOnSale, useOpenUntil } from "@/hooks/use-offer";
@@ -391,6 +392,10 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
 
       {/* Falafel VIP, the free bonus book, while the offer is on. */}
       {bonus && <FalafelOffer product={product} />}
+
+      {/* Falafel VIP's own page: its dishes, its list and a look inside.
+          صفحة فلافل VIP: الأطباق والقائمة ونظرة داخل الكتاب. */}
+      {product.slug === "falafel-vip" && <FalafelPitch product={product} />}
 
       {/* The book explained several ways, each under a searched phrase.
           الكتاب مشروحاً بأكثر من طريقة. */}

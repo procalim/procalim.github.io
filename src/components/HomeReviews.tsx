@@ -9,10 +9,11 @@ import { useProductReviews } from "@/lib/reviews";
  * Readers' reviews of the book on the home page, right under the 3D book:
  * the live star count and the written reviews the owner approved, newest
  * first, the same ones the book's page shows. Hidden until someone rates.
+ * `note` says which book they are about, now that the page sells two.
  * آراء القرّاء تحت الكتاب ثلاثي الأبعاد في الرئيسية: النجوم والآراء المنشورة
  * نفسها التي في صفحة الكتاب، وتتحدّث وحدها. لا يظهر القسم قبل أول تقييم.
  */
-const HomeReviews = ({ product }: { product: string }) => {
+const HomeReviews = ({ product, note }: { product: string; note?: string }) => {
   const { t, lang } = useLang();
   const [data] = useProductReviews(product);
   if (!data.rating && data.reviews.length === 0) return null;
@@ -22,7 +23,7 @@ const HomeReviews = ({ product }: { product: string }) => {
   return (
     <section id="reviews" className="texture-dark scroll-mt-24 py-14 md:py-20">
       <div className="container-luxe">
-        <SectionHeading eyebrow={t("reviews.eyebrow")} title={t("reviews.homeTitle")} tone="light" />
+        <SectionHeading eyebrow={t("reviews.eyebrow")} title={t("reviews.homeTitle")} subtitle={note} tone="light" />
         <div className="-mt-6 mb-6 flex justify-center">
           <RatingBadge rating={data.rating} to={page} />
         </div>

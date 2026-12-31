@@ -30,6 +30,20 @@ const BuyButton = ({ product, withPrice = false, className = "", label: named }:
   const isFree = product.price === 0;
   const hostedUrl = buyLink(product, lang);
   const label = named ?? (isFree ? t("product.getFree") : t("product.buyNow"));
+  // The price is isolated: after a Latin word («فلافل VIP») its digits would
+  // otherwise join that word and swap places with it in Arabic.
+  // السعر معزول حتى لا ينقلب مكانه بعد كلمة لاتينية.
+  const text = (
+    <span>
+      {label}
+      {withPrice && !isFree && (
+        <>
+          {" · "}
+          <bdi className="whitespace-nowrap">{formatPrice(product.price, lang, site.currency.symbol)}</bdi>
+        </>
+      )}
+    </span>
+  );
 
   // The Whop SDK and its loader live in CheckoutEmbed, fetched only when the
   // dialog first opens. Off-site payment steps (3DS, bank pages) come back to
@@ -49,7 +63,7 @@ const BuyButton = ({ product, withPrice = false, className = "", label: named }:
         onClick={() => onBuyClick(product)}
         className={`btn-gold ${className}`}
       >
-        {withPrice && !isFree ? `${label} · ${formatPrice(product.price, lang, site.currency.symbol)}` : label}
+        {text}
         <ArrowRight className="h-4 w-4 flip-rtl" />
       </a>
     );
@@ -67,7 +81,7 @@ const BuyButton = ({ product, withPrice = false, className = "", label: named }:
         }}
         className={`btn-gold ${className}`}
       >
-        {withPrice && !isFree ? `${label} · ${formatPrice(product.price, lang, site.currency.symbol)}` : label}
+        {text}
         <ArrowRight className="h-4 w-4 flip-rtl" />
       </button>
 

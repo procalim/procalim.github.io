@@ -4,11 +4,12 @@ import { useLang } from "@/i18n/LanguageContext";
  * A slow band of what the book holds, set big in the poster face between the
  * plates and the rest of the page. The motion stops for visitors who ask for
  * less of it.
+ * `lines` replaces the default ones, e.g. the home page's proof.
  * شريط متحرك بأهم ما في الكتاب، يتوقف لمن يفضّل تقليل الحركة.
  */
-const GoldBand = () => {
+const GoldBand = ({ lines }: { lines?: string[] }) => {
   const { t } = useLang();
-  const items = [t("band.1"), t("band.2"), t("band.3"), t("band.4"), t("band.5")];
+  const items = lines ?? [t("band.1"), t("band.2"), t("band.3"), t("band.4"), t("band.5")];
 
   return (
     <div className="relative overflow-hidden border-y border-gold/30 bg-gold-gradient py-4 md:py-5">

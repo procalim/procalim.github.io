@@ -62,7 +62,7 @@ export const dictionary = {
   "nav.language": { ar: "English", en: "العربية" },
 
   "announce.1": { ar: "تحميل فوري بعد الشراء · يعمل على كل الأجهزة", en: "Instant download · Works on every device" },
-  "announce.2": { ar: "هدية: ١٠٠ من أشهر وصفات الإنترنت مع كل نسخة", en: "Bonus: 100 of the internet's most-cooked dishes with every copy" },
+  "announce.2": { ar: "هدية مع ذا إديبل كودكس: ١٠٠ من أشهر وصفات الإنترنت", en: "Bonus with The Edible Codex: 100 of the internet's most-cooked dishes" },
   "announce.3": { ar: "ضمان استرداد خلال ٣٠ يوماً", en: "30-day money-back guarantee" },
 
   /* ── Home · hero ── */

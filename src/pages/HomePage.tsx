@@ -1,40 +1,42 @@
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { Link } from "@/components/LocalLink";
-import { ArrowRight, BookOpen, ChefHat, Check, Droplets, Infinity as InfinityIcon } from "lucide-react";
 import Seo from "@/components/Seo";
-import { homeGraph } from "@/lib/structured-data";
-import { localePath } from "@/i18n/locale-path";
-import SectionHeading from "@/components/SectionHeading";
-import TrustStrip from "@/components/TrustStrip";
-import VideoStrip from "@/components/VideoStrip";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { formatPrice, useLang } from "@/i18n/LanguageContext";
-import { faqs, getProduct } from "@/data/products";
-import BuyButton from "@/components/BuyButton";
-import { bookPages, brandImages, site } from "@/data/site";
-import PlateStory from "@/components/cinematic/PlateStory";
-import BookFlip3D from "@/components/cinematic/BookFlip3D";
-import FalafelOffer from "@/components/FalafelOffer";
-import SeenOnInstagram from "@/components/SeenOnInstagram";
-import ChipsFilm from "@/components/cinematic/ChipsFilm";
 import Deferred from "@/components/Deferred";
-import GoldBand from "@/components/cinematic/GoldBand";
-import RecipeReel from "@/components/cinematic/RecipeReel";
-import Picture from "@/components/Picture";
+import FalafelInside from "@/components/FalafelInside";
 import HomeReviews from "@/components/HomeReviews";
-import RatingBadge from "@/components/RatingBadge";
+import BookFlip3D from "@/components/cinematic/BookFlip3D";
+import GoldBand from "@/components/cinematic/GoldBand";
+import FalafelWeek from "@/components/home/FalafelWeek";
+import FinalOffer from "@/components/home/FinalOffer";
+import HomeBooks from "@/components/home/HomeBooks";
+import HomeHero from "@/components/home/HomeHero";
+import MeetChef from "@/components/home/MeetChef";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { falafelPitch } from "@/data/falafel-pitch";
+import { home } from "@/data/home";
+import { faqs, getProduct } from "@/data/products";
+import { whatsappLink } from "@/data/site";
+import { useLang } from "@/i18n/LanguageContext";
+import { localePath } from "@/i18n/locale-path";
 import { useProductReviews } from "@/lib/reviews";
+import { homeGraph } from "@/lib/structured-data";
 
+/**
+ * The home page sells from the first screen: the promise and the dishes, the
+ * two books with their prices, the proof, a week of falafel, a look inside,
+ * the chef, the cookbook in 3D, its readers, the questions, and both books
+ * once more. The words live in src/data/home.ts.
+ * الصفحة الرئيسية تبيع من أول شاشة: الوعد والأكلات، ثم الكتابان بسعرهما، ثم الباقي.
+ */
 const HomePage = () => {
   const { t, L, lang } = useLang();
-  const flagship = getProduct("the-edible-codex")!;
-  const [reviews] = useProductReviews(flagship.slug);
+  const codex = getProduct("the-edible-codex")!;
+  const lead = getProduct("falafel-vip")!;
+  const [reviews] = useProductReviews(codex.slug);
 
-  const valueProps = [
-    { Icon: ChefHat, title: t("value.1.title"), body: t("value.1.body") },
-    { Icon: BookOpen, title: t("value.2.title"), body: t("value.2.body") },
-    { Icon: Droplets, title: t("value.3.title"), body: t("value.3.body") },
-    { Icon: InfinityIcon, title: t("value.4.title"), body: t("value.4.body") },
-  ];
+  const proof = home.proof.map(L);
+  if (reviews.rating) proof.splice(1, 0, `${reviews.rating.average.toFixed(1)} ★ ${lang === "ar" ? "تقييم كتاب ذا إديبل كودكس" : "rating for The Edible Codex"}`);
+  const questions = [...falafelPitch.faqs, ...faqs.filter((faq) => faq.home)];
 
   return (
     <div className="bg-ink">
@@ -44,225 +46,52 @@ const HomePage = () => {
         jsonLd={homeGraph({ description: t("hero.subtitle"), lang, path: localePath("/", lang) })}
       />
 
-      {/* ── HERO · the book in 3D, opened and turned by the scroll ── */}
-      <BookFlip3D headingLevel="h1" />
+      <HomeHero product={lead} />
+      <HomeBooks lead={lead} codex={codex} />
+      <GoldBand lines={proof} />
+      <FalafelWeek product={lead} />
+      <FalafelInside product={lead} />
+      <MeetChef />
 
-      {/* ── FALAFEL VIP · the free bonus book, while the offer is on ── */}
-      <FalafelOffer product={flagship} />
-
-      {/* ── FROM INSTAGRAM · the dishes of the falafel reels, and the book they are in ── */}
-      <SeenOnInstagram />
-
-      {/* ── READERS · their stars and words, live, right under the book ── */}
-      <HomeReviews product={flagship.slug} />
-
-      {/* ── THE FILM · the chef's one-second chips, played by the scroll ── */}
-      <Deferred height="330svh">
-        <ChipsFilm />
+      {/* The cookbook in 3D, opened and turned by the scroll. كتاب الطبخ ثلاثي الأبعاد كما هو. */}
+      <Deferred height="800svh">
+        <BookFlip3D />
       </Deferred>
 
-      <GoldBand />
+      <HomeReviews product={codex.slug} note={L(home.reviewsNote)} />
 
-      {/* ── THE PLATES · scene by scene as the visitor scrolls ── */}
-      <Deferred height="270svh">
-        <PlateStory flagshipPath={`/shop/${flagship.slug}/`} headingLevel="h2" />
-      </Deferred>
-
-      <TrustStrip />
-
-      {/* ── INSIDE THE BOOK · one plate per scroll ── */}
-      <Deferred height="370svh">
-        <RecipeReel />
-      </Deferred>
-
-      {/* Everything below the scenes mounts as the visitor nears it */}
-      <Deferred height="400svh">
-      <VideoStrip />
-
-      <div className="gold-divider" aria-hidden="true" />
-
-      {/* ── THE CHEF ── */}
-      <section className="texture-dark overflow-hidden py-14 md:py-20">
-        <div className="container-luxe grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <div data-reveal className="relative mx-auto w-full max-w-sm lg:max-w-none">
-            <div className="absolute -inset-3 rounded-sm border border-gold/25" aria-hidden="true" />
-            <Picture
-              src={brandImages.chefPortrait}
-              width={1100}
-              height={1473}
-              alt={lang === "ar" ? site.brand.chefAr : site.brand.chefEn}
-              loading="lazy"
-              className="relative aspect-[4/5] w-full rounded-sm object-cover object-top shadow-luxe"
-            />
-          </div>
-
-          <div data-reveal="2">
-            <span className="eyebrow eyebrow-start">{t("chef.eyebrow")}</span>
-            <h2 className="font-poster mt-4 text-[clamp(2.4rem,8vw,5rem)] uppercase leading-[0.95] text-ivory">
-              {lang === "ar" ? site.brand.chefAr : site.brand.chefEn}
-            </h2>
-            <blockquote className="mt-6 border-s-2 border-gold ps-5 font-display text-xl leading-relaxed text-ivory/90 md:text-2xl">
-              “{t("hero.portrait.line")}”
-            </blockquote>
-            <p className="mt-4 text-[12px] uppercase tracking-[0.16em] text-gold/80">{t("hero.portrait.brand")}</p>
-
-            <dl className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-gold/20 pt-8">
-              {[
-                { value: "395", label: t("hero.stat.recipes") },
-                { value: "27", label: t("hero.stat.science") },
-                { value: "12K+", label: t("hero.stat.readers") },
-              ].map((stat) => (
-                <div key={stat.label}>
-                  <dt className="font-poster text-4xl text-gold md:text-5xl">{stat.value}</dt>
-                  <dd className="mt-1.5 text-[11px] uppercase leading-relaxed tracking-[0.1em] text-ivory/70">
-                    {stat.label}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <Link to="/about/" className="btn-outline-gold mt-10">
-              {t("chef.cta")}
-              <ArrowRight className="h-4 w-4 flip-rtl" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <div className="gold-divider" aria-hidden="true" />
-
-      {/* ── VALUE PROPS ── */}
-      <section className="texture-navy py-14 md:py-20">
+      <section className="bg-[#050505] py-14 md:py-20">
         <div className="container-luxe">
-          <SectionHeading
-            eyebrow={t("featured.eyebrow")}
-            title={t("value.title")}
-            subtitle={t("value.subtitle")}
-            tone="light"
-            numeral="01"
-          />
-
-          <div className="-mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-gold/30 bg-gold/30 lg:grid-cols-4">
-            {valueProps.map(({ Icon, title, body }, i) => (
-              <div key={title} data-reveal={i + 1} className="group bg-ink/90 p-4 transition-colors duration-300 hover:bg-navy-800 md:p-8">
-                <span className="grid h-10 w-10 place-items-center rounded-sm bg-gold-gradient text-ink md:h-12 md:w-12">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 font-display text-[15px] text-gold md:mt-6 md:text-lg">{title}</h3>
-                <p className="mt-2 text-[12px] leading-relaxed text-ivory/65 md:mt-3 md:text-[13px]">{body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── FLAGSHIP · the offer ── */}
-
-      <section className="texture-navy pb-14 pt-2 md:pb-20 md:pt-6">
-        <div className="container-luxe grid items-center gap-14 lg:grid-cols-2">
-          <div className="relative order-2 hidden lg:order-1 lg:block">
-            <div className="absolute -inset-4 rounded-sm border border-gold/20" aria-hidden="true" />
-            <Picture
-              src={bookPages.onScreen}
-              alt={L(flagship.title)}
-              loading="lazy"
-              className="relative w-full rounded-sm object-cover shadow-luxe"
-            />
-          </div>
-
-          <div data-reveal className="order-1 lg:order-2">
-            <span className="eyebrow eyebrow-start">{t("featured.eyebrow")}</span>
-            <div className="mt-3">
-              <RatingBadge rating={reviews.rating} to={`/shop/${flagship.slug}/#reviews`} scrollTo="reviews" />
-            </div>
-            <h2 className="mt-5 font-display text-3xl leading-tight text-ivory md:text-[2.7rem]">
-              {t("featured.title")}
-            </h2>
-            <p className="mt-5 text-[15px] leading-relaxed text-ivory/70">{t("featured.body")}</p>
-
-            <ul className="mt-6 space-y-3">
-              {["featured.bullet.1", "featured.bullet.2", "featured.bullet.3", "featured.bullet.4"].map((key) => (
-                <li key={key} className="flex items-start gap-3 text-[14px] text-ivory/85">
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold/15 text-gold">
-                    <Check className="h-3 w-3" />
-                  </span>
-                  {t(key as "featured.bullet.1")}
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-7 flex flex-wrap items-center gap-6">
-              <div className="flex items-baseline gap-3">
-                <span className="font-display text-4xl tabular-nums text-gold">
-                  {formatPrice(flagship.price, lang, site.currency.symbol)}
-                </span>
-                {flagship.compareAt && (
-                  <span className="text-lg text-ivory/60 line-through tabular-nums">
-                    {formatPrice(flagship.compareAt, lang, site.currency.symbol)}
-                  </span>
-                )}
-              </div>
-              <BuyButton product={flagship} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── OFFER ── */}
-      <section className="relative overflow-hidden border-y border-gold/40 bg-ink">
-        <Picture
-          src={brandImages.chefShrimp}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover opacity-15"
-        />
-        <div className="container-luxe relative z-10 py-16 text-center md:py-24">
-          <span data-reveal className="eyebrow">{t("offer.eyebrow")}</span>
-          <h2 className="font-poster mx-auto mt-6 max-w-3xl text-[clamp(2.2rem,7vw,4.4rem)] uppercase leading-[0.95] text-ivory text-balance">
-            {t("offer.title")}
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-ivory/70">{t("offer.body")}</p>
-
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link to={`/shop/${flagship.slug}/`} className="btn-gold">
-              {t("offer.cta")}
-              <ArrowRight className="h-4 w-4 flip-rtl" />
-            </Link>
-            <span className="text-[12px] uppercase tracking-[0.14em] text-ivory/70">{t("product.guaranteeValue")}</span>
-          </div>
-        </div>
-      </section>
-
-      <div className="gold-divider" aria-hidden="true" />
-
-      {/* ── FAQ ── */}
-      <section className="texture-navy py-14 md:py-20">
-        <div className="container-luxe">
-          <SectionHeading eyebrow={t("faq.eyebrow")} title={t("faq.title")} subtitle={t("faq.subtitle")} tone="light" numeral="03" />
-
-          <Accordion type="single" collapsible className="mx-auto -mt-4 max-w-3xl">
-            {faqs.slice(0, 4).map((faq, i) => (
-              <AccordionItem key={i} data-reveal={i} value={`faq-${i}`} className="border-b border-gold/25">
-                <AccordionTrigger className="py-5 text-start font-display text-base text-ivory hover:text-gold hover:no-underline [&>svg]:text-gold">
+          <h2 className="font-poster text-center text-[clamp(1.8rem,7.6vw,3.4rem)] uppercase leading-tight text-ivory text-balance">{t("faq.title")}</h2>
+          <Accordion type="single" collapsible className="mx-auto mt-6 max-w-3xl">
+            {questions.map((faq, i) => (
+              <AccordionItem key={faq.q.en} value={`faq-${i}`} className="border-b border-gold/25">
+                <AccordionTrigger className="py-5 text-start text-[16px] font-bold text-ivory hover:text-gold hover:no-underline [&>svg]:text-gold">
                   {L(faq.q)}
                 </AccordionTrigger>
-                <AccordionContent className="pb-5 text-[14px] leading-relaxed text-ivory/70">
-                  {L(faq.a)}
-                </AccordionContent>
+                <AccordionContent className="pb-5 text-[15px] leading-relaxed text-ivory/80">{L(faq.a)}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
-
-          <div className="mt-8 text-center">
-            <Link to="/faq/" className="btn-outline-gold">
+          <div className="mt-6 flex flex-col items-center">
+            <a
+              href={whatsappLink(L(home.askMessage))}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold text-gold underline-offset-4 hover:underline"
+            >
+              <MessageCircle className="h-4 w-4" />
+              {L(home.ask)}
+            </a>
+            <Link to="/faq/" className="inline-flex min-h-[44px] items-center gap-2 text-[14px] text-ivory/75 underline-offset-4 hover:text-gold hover:underline">
               {t("faq.eyebrow")}
               <ArrowRight className="h-4 w-4 flip-rtl" />
             </Link>
           </div>
         </div>
       </section>
-      </Deferred>
+
+      <FinalOffer lead={lead} codex={codex} />
     </div>
   );
 };
