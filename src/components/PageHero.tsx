@@ -23,7 +23,7 @@ type Props = {
   children?: ReactNode;
 };
 
-const PageHero = ({ eyebrow, title, subtitle, image = brandImages.heroBackdrop, focus = "center", compact = false, children }: Props) => {
+const PageHero = ({ eyebrow, title, subtitle, image = brandImages.falafelTable, focus = "center", compact = false, children }: Props) => {
   const section = useRef<HTMLElement>(null);
   const photo = useRef<HTMLImageElement>(null);
   const words = useRef<HTMLDivElement>(null);

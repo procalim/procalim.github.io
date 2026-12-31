@@ -57,8 +57,8 @@ const ContactPage = () => {
         eyebrow={t("contact.eyebrow")}
         title={t("contact.title")}
         subtitle={t("contact.subtitle")}
-        image={brandImages.chefPortrait}
-        focus="center 25%"
+        image={brandImages.chefTableWide}
+        focus="center 4%"
       />
 
       <section className="section container-luxe">

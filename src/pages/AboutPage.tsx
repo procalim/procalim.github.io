@@ -73,7 +73,7 @@ const AboutPage = () => {
         </div>
 
         <div className="mx-auto mt-14 grid max-w-4xl gap-6 md:grid-cols-3">
-          {[brandImages.chefShrimp, brandImages.chefDuck, brandImages.chefBeef].map((image, i) => (
+          {[brandImages.chefBoat, brandImages.chefTable, brandImages.chefServing].map((image, i) => (
             <img
               key={image}
               src={image}

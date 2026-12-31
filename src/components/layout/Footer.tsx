@@ -89,7 +89,7 @@ const Footer = () => {
         <div className="container-luxe grid gap-8 py-14 lg:grid-cols-2 lg:items-center">
           <div>
             <span className="eyebrow eyebrow-start">{lang === "ar" ? site.brand.taglineAr : site.brand.taglineEn}</span>
-            <h2 className="mt-4 font-display text-2xl text-ivory md:text-3xl">{t("news.title")}</h2>
+            <h2 className="mt-4 !font-sans text-2xl !font-bold text-ivory md:text-3xl">{t("news.title")}</h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-ivory/65">{t("news.body")}</p>
           </div>
 
@@ -109,9 +109,9 @@ const Footer = () => {
                 aria-invalid={news.kind === "error" || news.kind === "typo"}
                 aria-describedby="news-status"
                 dir="ltr"
-                className="w-full rounded-sm border border-gold/30 bg-ink/40 px-4 py-3.5 text-sm text-ivory outline-none transition-colors placeholder:text-ivory/40 focus:border-gold rtl:text-right rtl:placeholder:text-right"
+                className="w-full rounded-xl border border-gold/30 bg-ink/40 px-4 py-3.5 text-sm text-ivory outline-none transition-colors placeholder:text-ivory/40 focus:border-gold rtl:text-right rtl:placeholder:text-right"
               />
-              <button type="submit" disabled={news.kind === "sending"} className="btn-gold shrink-0 disabled:opacity-60">
+              <button type="submit" disabled={news.kind === "sending"} className="btn-gold shrink-0 rounded-xl normal-case tracking-normal text-[15px] disabled:opacity-60">
                 <Send className="h-4 w-4 flip-rtl" />
                 {news.kind === "sending" ? t("news.sending") : t("news.cta")}
               </button>
@@ -184,7 +184,7 @@ const Footer = () => {
           { title: t("footer.legal"), items: legal },
         ].map((col) => (
           <div key={col.title}>
-            <h4 className="text-[11px] font-semibold uppercase tracking-luxe text-gold">{col.title}</h4>
+            <h4 className="!font-sans text-[14px] !font-bold text-gold">{col.title}</h4>
             <ul className="mt-5 space-y-3">
               {col.items.map((item) => (
                 <li key={`${col.title}-${item.to}-${item.key}`}>
@@ -205,7 +205,7 @@ const Footer = () => {
             © {new Date().getFullYear()} {lang === "ar" ? site.brand.nameAr : site.brand.name} · {t("footer.rights")}
           </p>
 
-          <div className="flex items-center gap-2" title={t("footer.payments")}>
+          <div className="flex flex-wrap items-center justify-center gap-2" title={t("footer.payments")}>
             {payments.map((p) => (
               <PaymentMark key={p} label={p} />
             ))}

@@ -22,9 +22,11 @@ const RatingBadge = ({
   scrollTo?: string;
   className?: string;
 }) => {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   if (!rating || rating.count < 1) return null;
-  const label = rating.count === 1 ? t("rating.one") : `${rating.count} ${t("rating.count")}`;
+  // Arabic counts three to ten in the plural. من ثلاثة إلى عشرة: تقييمات.
+  const plural = lang === "ar" && rating.count >= 3 && rating.count <= 10 ? "تقييمات" : t("rating.count");
+  const label = rating.count === 1 ? t("rating.one") : `${rating.count} ${plural}`;
 
   return (
     <Link

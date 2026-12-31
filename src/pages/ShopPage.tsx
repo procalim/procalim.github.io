@@ -20,8 +20,8 @@ const ShopPage = () => {
         eyebrow={t("shop.eyebrow")}
         title={t("shop.title")}
         subtitle={t("shop.subtitle")}
-        image={brandImages.chefDuck}
-        focus="center 70%"
+        image={brandImages.chefTableWide}
+        focus="center 4%"
       />
 
       <TrustStrip />

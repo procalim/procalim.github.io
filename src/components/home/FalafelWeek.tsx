@@ -1,50 +1,72 @@
 import BuyButton from "@/components/BuyButton";
-import FalafelList from "@/components/FalafelList";
 import Picture from "@/components/Picture";
-import { REELS_ID } from "@/components/SeenOnInstagram";
-import { falafelPitch } from "@/data/falafel-pitch";
+import { Heading, Ticks } from "@/components/SalesKit";
+import { falafelDish } from "@/data/falafel-pitch";
 import { home } from "@/data/home";
 import type { Product } from "@/data/products";
 import { useLang } from "@/i18n/LanguageContext";
 
 /**
- * A week of dinners from Falafel VIP, one dish a day with its protein, then
- * every dish in the book by name. Swiped on a phone, all seven side by side
- * on a wide screen. No recipe is shown.
- * أسبوع أكل من فلافل VIP: كل يوم طبق ببروتينه، وبعده أسماء كل الوصفات.
+ * The diet everyone gives up on, crossed out seven times, and a falafel dish
+ * in its place each day. No recipe is shown.
+ * دجاج ورز مشطوب سبع مرات، ومكانه كل يوم أكلة فلافل من الكتاب.
  */
 const FalafelWeek = ({ product }: { product: Product }) => {
   const { L, lang } = useLang();
-  const { week } = home;
+  const { week, books } = home;
 
   return (
-    <section id={REELS_ID} className="scroll-mt-20 bg-ink py-14 md:py-20">
-      <div className="container-luxe text-center">
-        <h2 className="font-poster mx-auto max-w-3xl text-[clamp(1.8rem,7.6vw,3.4rem)] uppercase leading-tight text-ivory text-balance">{L(week.title)}</h2>
-        <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-ivory/80 md:text-[17px] text-balance">{L(week.body)}</p>
-      </div>
-
-      <ol className="mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] lg:container-luxe lg:grid lg:grid-cols-7 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
-        {week.dishes.map((dish, i) => {
-          const item = falafelPitch.recipes.find((recipe) => recipe.id === dish.recipe);
-          return item ? (
-            <li key={item.id} className="w-[62%] shrink-0 snap-start sm:w-[36%] lg:w-auto">
-              <p className="mb-2 text-[15px] font-bold text-gold">{week.days[lang][i]}</p>
-              <Picture src={dish.photo} width={760} height={951} alt={L(item.name)} loading="lazy" className="aspect-[4/5] w-full rounded-sm object-cover" />
-              <p className="mt-2.5 text-[15px] font-bold leading-snug text-ivory lg:text-[14px]">{L(item.name)}</p>
-              <p className="mt-1 text-[13px] text-ivory/75">
-                {item.protein} {lang === "ar" ? "غ بروتين" : "g protein"} · {item.kcal} {lang === "ar" ? "سعرة" : "kcal"}
-              </p>
-            </li>
-          ) : null;
-        })}
-      </ol>
-
+    <section data-no-reveal className="paper py-14 md:py-20">
       <div className="container-luxe">
-        <FalafelList className="mt-8" />
-        <div className="mt-6 text-center">
-          <BuyButton product={product} withPrice label={L(home.hero.buy)} className="w-full max-w-md px-4 text-[16px] tracking-[0.03em]" />
+        <Heading paper kicker={L(week.kicker)} lines={week.title[lang]} />
+        <p className="mx-auto mt-4 max-w-md text-center text-[17px] leading-[1.9] text-[#17110a]/85 md:text-[20px]">
+          <span className="block">{L(week.body)}</span>
+          <span className="marked">{L(week.mark)}</span>
+        </p>
+
+        <div className="mx-auto mt-8 grid max-w-5xl gap-4 md:mt-12 md:grid-cols-2 md:gap-6">
+          <div className="relative overflow-hidden rounded-[22px]">
+            <Picture
+              src={week.image}
+              width={1400}
+              height={947}
+              alt={L(week.alt)}
+              loading="lazy"
+              className="aspect-[1/0.8] w-full object-cover object-[60%_50%] md:absolute md:inset-0 md:aspect-auto md:h-full"
+            />
+          </div>
+          <div className="rounded-[22px] bg-white p-5 shadow-[0_24px_50px_-28px_rgba(80,55,5,0.55)] ring-1 ring-[#94700f]/20 md:p-7">
+            <h3 className="!font-sans text-[20px] !font-bold text-[#17110a] md:text-[24px]">{L(week.card)}</h3>
+            <ol className="mt-3 divide-y divide-[#94700f]/15">
+              {week.dishes.map((id, i) => {
+                const dish = falafelDish(id);
+                return (
+                  <li key={id} className="grid grid-cols-[60px_1fr_auto] items-center gap-3.5 py-2.5">
+                    <div>
+                      <Picture src={dish.photo} width={520} height={650} alt="" loading="lazy" className="h-[60px] w-[60px] rounded-xl object-cover object-[50%_75%]" />
+                    </div>
+                    <div>
+                      <p className="flex flex-wrap items-center gap-x-2 text-[13px]">
+                        <span className="font-bold text-[#7a5c0f]">{week.days[lang][i]}</span>
+                        <del className="text-[#17110a]/55 decoration-[#b23a1d] decoration-2">{L(week.same)}</del>
+                      </p>
+                      <p className="mt-0.5 text-[15px] font-bold leading-snug text-[#17110a] text-pretty">{L(dish.name)}</p>
+                    </div>
+                    <p className="w-[52px] rounded-xl bg-[#f6eedc] py-1.5 text-center leading-none">
+                      <span className="block text-[17px] font-bold text-[#17110a]">{dish.protein}</span>
+                      <span className="mt-1 block text-[11px] text-[#17110a]/75">{lang === "ar" ? "غ بروتين" : "g protein"}</span>
+                    </p>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         </div>
+
+        <div className="mx-auto mt-7 max-w-md">
+          <BuyButton product={product} withPrice label={L(home.hero.buy)} className="btn-deep w-full" />
+        </div>
+        <Ticks items={books.ticks.map(L)} className="mt-6 text-[#17110a]" />
       </div>
     </section>
   );

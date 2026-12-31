@@ -403,7 +403,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
 
       {parts.length > 0 && (
         <section className="section container-luxe">
-          <SectionHeading eyebrow={t("shop.eyebrow")} title={t("product.bundleParts")} />
+          <SectionHeading eyebrow={t("shop.eyebrow")} title={t("product.bundleParts")} tone="light" />
           <div className="mx-auto grid max-w-md gap-7 sm:max-w-4xl sm:grid-cols-2">
             {parts.map((part) => (
               <ProductCard key={part.id} product={part} />
@@ -419,7 +419,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
       {related.length > 0 && (
         <section className="bg-navy-700/40 section">
           <div className="container-luxe">
-            <SectionHeading eyebrow={t("shop.eyebrow")} title={t("product.related")} />
+            <SectionHeading eyebrow={t("shop.eyebrow")} title={t("product.related")} tone="light" />
             <div className={related.length > 1 ? "mx-auto grid max-w-md gap-7 sm:max-w-4xl sm:grid-cols-2" : "mx-auto grid max-w-xl gap-7"}>
               {related.map((item) => (
                 <ProductCard key={item.id} product={item} />

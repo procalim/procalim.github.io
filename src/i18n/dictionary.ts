@@ -120,26 +120,6 @@ export const dictionary = {
   },
 
   /* ── Home · scrolling band ── */
-  "band.1": {
-    ar: "٣٩٥ وصفة",
-    en: "395 recipes",
-  },
-  "band.2": {
-    ar: "١٠٠ وصفة اجتاحت الإنترنت",
-    en: "100 viral recipes",
-  },
-  "band.3": {
-    ar: "صلصات بالجرام",
-    en: "Sauces to the gram",
-  },
-  "band.4": {
-    ar: "تحميل فوري",
-    en: "Instant download",
-  },
-  "band.5": {
-    ar: "بسعر وجبة واحدة",
-    en: "The price of one meal",
-  },
 
   /* ── Home · the book reveal ── */
   // The line over the 3D book. While the Falafel VIP offer is on it is the

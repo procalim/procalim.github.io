@@ -238,11 +238,9 @@ export const bundleFor = (slug?: string) => products.find((p) => slug && p.inclu
 export const getProduct = (slug?: string) => products.find((p) => p.slug === slug);
 
 
-/** `home`: also asked on the home page, after the falafel questions. */
-export const faqs: { q: Localized; a: Localized; home?: boolean }[] = [
+export const faqs: { q: Localized; a: Localized }[] = [
   ...(bonus ? [falafel.faq] : []),
   {
-    home: true,
     q: { ar: "كيف أستلم الكتاب بعد الشراء؟", en: "How do I receive the book after buying?" },
     a: {
       ar: "الدفع يتم عبر Whop، وفور إتمامه يصلك رابط التحميل مباشرة على بريدك. احفظ الملف على جهازك بعد التحميل.",
@@ -264,7 +262,6 @@ export const faqs: { q: Localized; a: Localized; home?: boolean }[] = [
     },
   },
   {
-    home: true,
     q: { ar: "ما سياسة الاسترداد؟", en: "What is the refund policy?" },
     a: {
       ar: "إذا لم يعجبك الإصدار خلال ٣٠ يوماً من الشراء، راسلنا وسنعيد المبلغ كاملاً دون أسئلة.",
@@ -272,7 +269,6 @@ export const faqs: { q: Localized; a: Localized; home?: boolean }[] = [
     },
   },
   {
-    home: true,
     q: { ar: "هل يعمل على الجوال والآيباد؟", en: "Does it work on phone and tablet?" },
     a: {
       ar: "نعم. الملف مُحسَّن للقراءة على الجوال واللوح والحاسوب، ويمكن طباعته أيضاً إن فضّلت النسخة الورقية.",

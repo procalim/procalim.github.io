@@ -1,43 +1,65 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Instagram } from "lucide-react";
 import { Link } from "@/components/LocalLink";
 import Picture from "@/components/Picture";
+import { Heading } from "@/components/SalesKit";
 import { home } from "@/data/home";
+import { site } from "@/data/site";
 import { useLang } from "@/i18n/LanguageContext";
 
-/** The chef, face to face, holding a dish from the book. الشيف وبإيده أكلة من الكتاب. */
+/** The chef, face to face, with his figures over the photograph. الشيف وجهاً لوجه، وأرقامه فوق صورته. */
 const MeetChef = () => {
-  const { t, L } = useLang();
+  const { t, L, lang } = useLang();
   const { chef } = home;
 
   return (
-    <section className="bg-ink">
-      <div className="grid md:grid-cols-2 md:items-center">
-        <div>
-          <Picture
-            src={chef.image}
-            width={1000}
-            height={1241}
-            alt={L(chef.alt)}
-            loading="lazy"
-            className="block aspect-[4/5] w-full object-cover object-[50%_20%] md:aspect-square"
-          />
-        </div>
-        <div className="max-w-[640px] px-5 pb-14 pt-8 md:px-10 md:py-12 lg:px-16">
-          <h2 className="font-poster text-[clamp(1.8rem,7.6vw,3.6rem)] uppercase leading-tight text-ivory text-balance">{L(chef.hello)}</h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-ivory/90 md:text-[20px]">{t("hero.portrait.line")}</p>
-          <p className="mt-3 text-[15px] leading-relaxed text-ivory/75">{t("about.lead")}</p>
-          <dl className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-gold/25 pt-6">
-            {chef.figures.map((figure) => (
-              <div key={figure.value} className="flex flex-col-reverse justify-end">
-                <dt className="mt-1.5 text-[13px] leading-snug text-ivory/75">{L(figure.label)}</dt>
-                <dd dir="ltr" className="font-poster text-[2.1rem] !leading-none text-gold rtl:text-right md:text-[2.8rem]">{figure.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <Link to="/about/" className="mt-7 inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold text-gold underline-offset-4 hover:underline">
-            {t("chef.cta")}
-            <ArrowRight className="h-4 w-4 flip-rtl" />
-          </Link>
+    <section data-no-reveal className="bg-[#050505] py-14 md:py-20">
+      <div className="container-luxe">
+        <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
+          <div>
+            <Heading start kicker={L(chef.kicker)} lines={chef.title[lang]} />
+            <p className="mx-auto mt-4 max-w-md text-center text-[16px] leading-[1.85] text-ivory/85 md:text-[18px] lg:mx-0 lg:text-start">{L(chef.body)}</p>
+            <p className="hidden lg:mt-5 lg:block">
+              <Link to="/about/" className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-bold text-gold underline-offset-4 hover:underline">
+                {t("chef.cta")}
+                <ArrowRight className="h-4 w-4 flip-rtl" />
+              </Link>
+            </p>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[520px] pb-12">
+            <Picture
+              src={chef.image}
+              width={1080}
+              height={1400}
+              alt={L(chef.alt)}
+              loading="lazy"
+              className="block aspect-[5/6] w-full rounded-[26px] object-cover object-top ring-1 ring-gold/45"
+            />
+            <a
+              href={site.social.instagram}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="absolute end-3 top-3 flex min-h-[44px] items-center gap-2 rounded-full bg-ivory px-4 text-[15px] font-bold text-ink shadow-lg transition-colors hover:bg-gold"
+            >
+              <Instagram className="h-[18px] w-[18px]" />
+              <span dir="ltr">{chef.followers}</span>
+            </a>
+            <dl className="absolute inset-x-3 bottom-0 grid grid-cols-3 gap-2">
+              {chef.figures.map((figure) => (
+                <div key={figure.value} className="flex flex-col-reverse justify-end rounded-2xl border border-gold/50 bg-[#17110a] px-1.5 pb-3 pt-3.5 text-center shadow-xl">
+                  <dt className="mt-1.5 text-[12.5px] leading-snug text-ivory/85">{L(figure.label)}</dt>
+                  <dd dir="ltr" className="font-poster text-[1.8rem] !leading-none text-gold-300 md:text-[2.2rem]">{figure.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <p className="-mt-3 text-center lg:hidden">
+            <Link to="/about/" className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-bold text-gold underline-offset-4 hover:underline">
+              {t("chef.cta")}
+              <ArrowRight className="h-4 w-4 flip-rtl" />
+            </Link>
+          </p>
         </div>
       </div>
     </section>

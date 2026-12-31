@@ -23,10 +23,16 @@ const HomeHero = ({ product }: { product: Product }) => {
     <section data-no-reveal className="relative overflow-hidden bg-[#050505]">
       <div className="mx-auto max-w-[1320px] lg:flex lg:min-h-[min(960px,calc(100svh-110px))] lg:flex-col lg:justify-center">
         <div className="relative z-10 px-5 pt-4 text-center lg:max-w-[54%] lg:px-8 lg:pt-0 lg:text-start">
-          <p className="text-[13px] font-semibold text-gold lg:text-[16px]">{L(hero.hook)}</p>
+          <p className="text-[13px] font-semibold text-gold lg:text-[17px]">{L(hero.hook)}</p>
           <h1 className="font-poster mt-1.5 text-[clamp(2.15rem,10.5vw,3.6rem)] uppercase leading-[1.02] text-ivory lg:mt-4 lg:text-[clamp(3.4rem,5.6vw,5.6rem)]">
             <span className="block">{L(hero.line1)}</span>
-            <span className="gold-text block">{L(hero.line2)}</span>
+            <span className="relative inline-block">
+              <span className="gold-text block">{L(hero.line2)}</span>
+              {/* Drawn under by hand. خط مرسوم باليد تحت العدد. */}
+              <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true" className="absolute -bottom-1.5 start-0 h-2.5 w-full text-gold-300 lg:-bottom-4 lg:h-4">
+                <path d="M4 9.5C62 4 146 2.6 296 5.4 214 5.2 128 7 66 12.2" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
           </h1>
         </div>
 
@@ -52,12 +58,12 @@ const HomeHero = ({ product }: { product: Product }) => {
           />
         </div>
 
-        <div className="relative z-10 -mt-14 flex flex-col items-center px-5 pb-9 text-center lg:mt-7 lg:max-w-[50%] lg:items-start lg:px-8 lg:pb-0 lg:text-start">
-          <p className="order-2 mt-4 max-w-md text-[15px] leading-relaxed text-ivory/85 lg:order-1 lg:mt-0 lg:text-[18px]">{L(hero.sub)}</p>
-          <BuyButton product={product} withPrice label={L(hero.buy)} className="order-1 w-full max-w-md px-4 text-[16px] tracking-[0.03em] lg:order-2 lg:mt-7 lg:w-auto lg:px-10" />
+        <div className="relative z-10 -mt-14 flex flex-col items-center px-5 pb-8 text-center lg:mt-10 lg:max-w-[50%] lg:items-start lg:px-8 lg:pb-0 lg:text-start">
+          <p className="order-2 mt-5 max-w-md text-[15px] leading-relaxed text-ivory/85 lg:order-1 lg:mt-0 lg:text-[18px]">{L(hero.sub)}</p>
+          <BuyButton product={product} withPrice label={L(hero.buy)} className="btn-deep order-1 w-full max-w-md lg:order-2 lg:mt-7 lg:w-auto lg:px-10" />
           <a
             href={`#${BOOKS_ID}`}
-            className="order-3 mt-2 inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold text-gold underline-offset-4 hover:underline"
+            className="order-3 mt-2 inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold text-gold underline-offset-4 hover:underline lg:mt-4"
           >
             {L(hero.more)}
             <ArrowDown className="h-4 w-4" />
