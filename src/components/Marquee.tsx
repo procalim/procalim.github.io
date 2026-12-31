@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
  */
 const Marquee = ({ items, repeat = 2, seconds }: { items: ReactNode[]; repeat?: number; seconds: number }) => (
   <div
-    className="flex w-max animate-marquee items-center whitespace-nowrap will-change-transform motion-reduce:animate-none"
+    className="flex w-max animate-marquee items-center whitespace-nowrap will-change-transform motion-reduce:!animate-none"
     style={{ animationDuration: `${seconds}s` }}
   >
     {[0, 1].map((half) => (
