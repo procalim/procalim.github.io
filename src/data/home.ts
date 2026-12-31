@@ -64,8 +64,6 @@ export const home = {
 
   /** The three ways to buy, on small cards. الخيارات الثلاثة. */
   choice: {
-    kicker: { ar: "اختار اللي بناسبك", en: "Pick what suits you" } satisfies Localized,
-    title: { ar: ["كتاب واحد،", "ولا الكتابين؟"], en: ["One book,", "or both?"] } satisfies TwoLines,
     falafel: {
       name: { ar: "فلافل VIP", en: "Falafel VIP" },
       line: { ar: "28 أكلة فلافل بالفرن، كل حصة 30 غ بروتين أو أكتر", en: "28 baked falafel meals, 30 g of protein or more a serving" },

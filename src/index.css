@@ -407,6 +407,41 @@
       radial-gradient(circle at 82% 78%, rgba(61, 38, 12, 0.6) 0%, transparent 55%);
   }
 
+  /* The chef behind the 3D book. Up to tablets his head shows over the top of
+     the book (.chef-stage keeps that room) and his dishes around it; on wide
+     screens he stands beside it. The photo's edges melt into the page.
+     الشيف خلف كتاب الـ3D: وجهه فوق الكتاب على الجوال، وبجانبه على الشاشات العريضة. */
+  .chef-stage {
+    --cw: calc(var(--pw) * 2.28);
+    /* On a short phone the book gives way, so its button stays on the screen. */
+    --pw-room: calc((100svh - 285px) * 0.52);
+    padding-top: calc(var(--cw) * 0.24);
+  }
+
+  .chef-behind {
+    width: var(--cw);
+    aspect-ratio: 1080 / 1446;
+    top: calc(50% + var(--cw) * 0.12 - var(--pw) * 0.625 - var(--cw) * 0.48);
+    transform: translateX(-50%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 13%, #000 84%, transparent 98%), linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  @media (min-width: 1024px) {
+    .chef-stage {
+      --pw-room: calc((100svh - 300px) * 0.8);
+      padding-top: 0;
+    }
+  }
+
+  .chef-beside {
+    --cw: min(100svh * 0.66, 50vw);
+    width: var(--cw);
+    aspect-ratio: 1080 / 1446;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+    mask-composite: intersect;
+  }
+
   .texture-umber {
     background-color: #1A1108;
     background-image:

@@ -13,7 +13,7 @@ import BuyButton from "@/components/BuyButton";
 import BookGuide from "@/components/BookGuide";
 import CodexFooter from "@/components/CodexFooter";
 import ProductReviews from "@/components/ProductReviews";
-import BookChoice from "@/components/BookChoice";
+import { BookCard } from "@/components/BookCard";
 import CodexPitch from "@/components/CodexPitch";
 import FalafelOffer, { OfferCountdown } from "@/components/FalafelOffer";
 import FalafelPitch from "@/components/FalafelPitch";
@@ -22,8 +22,8 @@ import { falafel } from "@/data/offer";
 import { useOfferOpen, useOnSale, useOpenUntil } from "@/hooks/use-offer";
 import RatingBadge from "@/components/RatingBadge";
 import { useProductReviews } from "@/lib/reviews";
-import { fillValues } from "@/lib/fill-values";
 import { bundleFor, faqs, getProduct, products } from "@/data/products";
+import { home } from "@/data/home";
 import { checkoutUrlFor, site } from "@/data/site";
 
 /** Tailwind needs the whole class name in the source, so they are spelled out. */
@@ -277,27 +277,21 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
               </>
             )}
 
+            {/* The other two ways to buy, once: both books in the middle, then the
+                other book on its own. الخياران الآخران: الكتابان معاً، ثم الكتاب الثاني وحده. */}
             {bundle && (
-              <Link
-                to={`/shop/${bundle.slug}/`}
-                className="mt-3 block rounded-sm border border-gold/40 bg-gold/10 px-4 py-3 text-center transition-colors hover:border-gold hover:bg-gold/15"
-              >
-                {bundle.badge === "bestseller" && (
-                  <span className="mb-1.5 inline-block rounded-full bg-gold px-3 py-0.5 text-[12px] font-bold text-ink">{t("product.bestseller")}</span>
-                )}
-                <span className="flex items-center justify-center gap-2 text-[14px] font-semibold text-gold">
-                  <span>
-                    {fillValues(t("product.bundleUpsell"), {
-                      price: formatPrice(bundle.price, "en", site.currency.symbol),
-                      amount: formatPrice(Math.round(((bundle.compareAt ?? bundle.price) - bundle.price) * 100) / 100, "en", site.currency.symbol),
-                    })}
-                  </span>
-                  <ChevronLeft className="h-4 w-4 shrink-0 flip-rtl rotate-180" />
-                </span>
-                {bundle.until && (
-                  <OfferCountdown compact ends={bundle.until} className="mt-1.5 justify-center text-[11px] text-ivory/75" />
-                )}
-              </Link>
+              <div className="mb-8 mt-8">
+                <p className="flex items-center gap-4 text-[17px] font-bold text-ivory before:h-px before:flex-1 before:bg-gold/30 after:h-px after:flex-1 after:bg-gold/30">
+                  {L(home.books.other)}
+                </p>
+                <div className="mt-8 grid gap-4">
+                  <BookCard product={bundle} />
+                  {(bundle.includes ?? []).filter((slug) => slug !== product.slug).map((slug) => (
+                    <BookCard key={slug} product={getProduct(slug)!} />
+                  ))}
+                </div>
+                {bundle.until && <OfferCountdown compact ends={bundle.until} className="mt-3 justify-center text-[12px] text-ivory/75" />}
+              </div>
             )}
 
             {ended ? null : onWhop ? (
@@ -406,9 +400,6 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
 
       {/* The cookbook's own page, built the same way. صفحة كتاب الطبخ بنفس الفكرة. */}
       {!viaDigistore && product.slug === "the-edible-codex" && <CodexPitch product={product} />}
-
-      {/* Either book, or both. كتاب واحد أو الكتابان. */}
-      {bundle && <BookChoice />}
 
       {/* The book explained several ways, each under a searched phrase.
           الكتاب مشروحاً بأكثر من طريقة. */}

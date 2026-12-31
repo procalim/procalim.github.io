@@ -1,4 +1,4 @@
-import { BookCard } from "@/components/BookChoice";
+import { BookCard } from "@/components/BookCard";
 import BuyButton from "@/components/BuyButton";
 import Picture from "@/components/Picture";
 import { Heading, Price, Ticks } from "@/components/SalesKit";

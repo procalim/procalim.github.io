@@ -402,7 +402,7 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
   const pageStyle = {
     // One page: never wider than a little under half the screen, never
     // taller than the screen leaves room for, never larger than print size.
-    "--pw": "min(44vw, calc((100svh - 300px) * 0.8), 380px)",
+    "--pw": "min(44vw, var(--pw-room, calc((100svh - 300px) * 0.8)), 380px)",
   } as CSSProperties;
 
   return (
@@ -413,22 +413,21 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
       aria-label={t("flip.eyebrow")}
     >
       <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden pt-[86px]">
-        {/* The black-and-gold kitchen behind the book, held in place while the
-            pages turn. Only the crop for the screen's shape is downloaded: a
-            hidden element's background is never fetched. The shade keeps the
-            headline readable and melts the edges into the black page. While
-            the two-book offer runs, the falafel photographs take its place, the
-            tall crop up to laptop width so tablets still see the photographs.
-            خلفية المطبخ خلف الكتاب (وصور الفلافل طول عرض الكتابين)، مع تظليل يحفظ وضوح العنوان. */}
+        {/* Behind the book on wide screens: the black-and-gold kitchen, and the
+            chef standing beside the book with his falafel dishes. Up to
+            tablets he stands behind the book itself, further down. A hidden
+            element's background is never fetched. The shade keeps the headline
+            readable and melts the edges into the black page.
+            خلف الكتاب: المطبخ، والشيف مع أكلات الفلافل بجانب الكتاب. */}
         <div
           aria-hidden="true"
-          className={`absolute inset-0 bg-cover bg-center ${bundleOn ? "lg:hidden" : "md:hidden"}`}
-          style={{ backgroundImage: `url(${bundleOn ? brandImages.falafelPortrait : brandImages.kitchenPortrait})` }}
+          className="absolute inset-0 hidden bg-cover bg-center opacity-60 lg:block"
+          style={{ backgroundImage: `url(${brandImages.kitchenLandscape})` }}
         />
         <div
           aria-hidden="true"
-          className={`absolute inset-0 hidden bg-cover bg-center ${bundleOn ? "lg:block" : "md:block"}`}
-          style={{ backgroundImage: `url(${bundleOn ? brandImages.falafelLandscape : brandImages.kitchenLandscape})` }}
+          className="chef-beside absolute bottom-0 hidden bg-cover lg:block"
+          style={{ ...pageStyle, backgroundImage: `url(${brandImages.chefBehindBook})`, [rtl ? "left" : "right"]: "calc((50vw - var(--pw)) / 2 - var(--cw) / 2)" }}
         />
         <div
           aria-hidden="true"
@@ -488,13 +487,16 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
             {bundleOn && bundle ? (
               <BuyButton product={bundle} withPrice label={t("bundle.buy")} className="min-h-[44px] px-6 py-2.5 text-[12px]" />
             ) : (
-              flagship && <BuyButton product={flagship} withPrice className="min-h-[44px] px-6 py-2.5 text-[12px]" />
+              // Up to tablets it sits under the book, clear of the chef's face; on a
+              // very short screen it stays here, where it always shows.
+              flagship && <BuyButton product={flagship} withPrice className={`min-h-[44px] px-6 py-2.5 text-[12px] ${bonus ? "" : "[@media(max-width:1023.98px)_and_(min-height:570px)]:hidden"}`} />
             )}
           </div>
         </div>
 
         {/* The book */}
-        <div className="relative flex flex-1 items-center justify-center" style={{ perspective: "1800px", ...pageStyle }}>
+        <div className="chef-stage relative flex flex-1 items-center justify-center" style={{ perspective: "1800px", ...pageStyle }}>
+          <div aria-hidden="true" className="chef-behind absolute left-1/2 bg-cover lg:hidden" style={{ backgroundImage: `url(${brandImages.chefBehindBook})` }} />
           {/* The book arrives: it drops in from above, turning, as the page opens */}
           <div className="book-arrive" style={{ transformStyle: "preserve-3d" }}>
             <div
@@ -583,7 +585,7 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
         </div>
 
         {/* What is open right now, in readable type, with the way to it */}
-        <div ref={caption} className="container-luxe relative z-20 flex min-h-[112px] flex-col items-center justify-center pb-5 text-center">
+        <div ref={caption} className="container-luxe relative z-20 flex min-h-[112px] flex-col items-center justify-center bg-[linear-gradient(0deg,#050505_80%,rgba(5,5,5,0.85)_94%,transparent)] pb-5 pt-4 text-center lg:bg-none lg:pt-0">
           {shown ? (
             <>
               <p className="text-[12px] uppercase tracking-[0.16em] text-gold/90">
@@ -627,6 +629,9 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
             </>
           ) : (
             <>
+              {!bonus && !bundleOn && flagship && (
+                <BuyButton product={flagship} withPrice className="mb-1.5 min-h-[44px] px-6 py-2.5 text-[12px] lg:hidden [@media(max-height:569.98px)]:hidden" />
+              )}
               {flagship && (
                 <RatingBadge rating={reviews.rating} to={`/shop/${flagship.slug}/#reviews`} scrollTo="reviews" className="mb-1" />
               )}
