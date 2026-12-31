@@ -99,7 +99,7 @@ const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }
  */
 const bonus = offerOpen();
 /**
- * A time-limited product (the year-end bundle) whose end has passed at build
+ * A time-limited product (see BUNDLE_ENDS) whose end has passed at build
  * time: its page stays, says noindex and carries no product markup, and it
  * leaves every list. The hourly check rebuilds within the hour after the end.
  * عرض انتهى وقت البناء: صفحته باقية ومحجوبة عن الفهرسة، ويُحذف من القوائم.
@@ -343,7 +343,7 @@ const HOME = {
   ar: {
     h1: "ذا إديبل كودكس — اطبخ كأنك شيف مطعم",
     paras: [
-      "ذا إديبل كودكس كتاب وصفات PDF بالعربي والإنجليزي من تأليف الشيف أحمد سلامة، فيه ٣٩٥ وصفة في أكثر من ٤٤٠ صفحة: ٢٦١ وصفة من المطبخ المحترف، و١٠٠ وصفة من أشهر الوصفات التي اجتاحت الإنترنت، و٣٤ طبقاً جديداً من فيديوهات المطبخ، ثم ٢٧ صفحة من علم المطبخ تشرح لماذا تنجح الوصفات والخرافات التي تفسدها. لكل وصفة صفحتها الخاصة، بصورتها، ومقاديرها المضبوطة، وخطواتها، وملاحظة الشيف — مكتوبة كما تُطبخ فعلاً في مطبخ مطعم، لا كما تُكتب في الكتب.",
+      "ذا إديبل كودكس كتاب وصفات PDF بالعربي والإنجليزي من تأليف الشيف أحمد سلامة، فيه ٣٩٥ وصفة في أكثر من ٤٤٠ صفحة: ٢٦١ وصفة من المطبخ المحترف، و١٠٠ وصفة من أشهر الوصفات التي اجتاحت الإنترنت، و٣٤ طبقاً جديداً من فيديوهات المطبخ، ثم ٢٧ صفحة من علم المطبخ تشرح لماذا تنجح الوصفات والخرافات التي تفسدها. لكل وصفة صفحتها الخاصة، بصورتها، ومقاديرها المضبوطة، وخطواتها — مكتوبة كما تُطبخ فعلاً في مطبخ مطعم، لا كما تُكتب في الكتب.",
       "فلافل VIP كتاب PDF ثانٍ للشيف أحمد سلامة: ٢٨ وصفة فلافل صحية بالفرن على شكل قوارب وتاكو وتارت وكاسات وبيتزا، كل حصة ٦٠٠ سعرة أو أقل و٣٠ غ بروتين أو أكثر، بالعربي والإنجليزي، وسعره ١٩٫٩٩ دولار.",
       "الصلصة هي الفرق بين طبق جيّد وطبق لا يُنسى. لذلك في الكتاب فصل كامل عن الصلصات الملوّنة: البنجر، الكركم، الأعشاب، الفلفل المشوي، والبلسمك المركّز، بنِسَب بالجرام وطريقة رسمها على الطبق.",
       "الكتاب ملف رقمي يُقرأ على الجوال واللوح والحاسوب، بتحميل فوري بعد الدفع، وسعره ١٤٫٩٩ دولار — أقل من سعر وجبة واحدة في مطعم — مع ضمان استرداد كامل خلال ٣٠ يوماً.",
@@ -353,7 +353,7 @@ const HOME = {
   en: {
     h1: "The Edible Codex — Cook Like a Fine-Dining Chef",
     paras: [
-      "The Edible Codex is a recipe book PDF, in English and Arabic, by Chef Ahmet Salameh: 395 recipes over 440 pages — 261 from a professional kitchen, 100 of the internet's most-cooked dishes and 34 new dishes from the kitchen videos, followed by 27 pages of kitchen science on why recipes work and the myths that ruin them. Every recipe has its own page, its own photograph, exact measurements, a step-by-step method and a chef's note, written the way a restaurant kitchen actually cooks it.",
+      "The Edible Codex is a recipe book PDF, in English and Arabic, by Chef Ahmet Salameh: 395 recipes over 440 pages — 261 from a professional kitchen, 100 of the internet's most-cooked dishes and 34 new dishes from the kitchen videos, followed by 27 pages of kitchen science on why recipes work and the myths that ruin them. Every recipe has its own page, its own photograph, exact measurements and a step-by-step method, written the way a restaurant kitchen actually cooks it.",
       "Falafel VIP is Chef Ahmet Salameh's second PDF: 28 healthy baked falafel recipes shaped as boats, tacos, tarts, cups and pizza, each serving 600 kcal or less with 30 g protein or more, in Arabic and English, for $19.99.",
       "Sauce is the difference between a good plate and one people remember, so the book gives a whole chapter to colour sauces — beetroot, turmeric, herb, roasted pepper and reduced balsamic — with ratios in grams and how to draw each one on the plate.",
       "The book is a digital file that reads on phone, tablet and desktop, with instant download after payment. It costs $14.99 — less than one restaurant meal — with a full 30-day money-back guarantee.",

@@ -1,8 +1,8 @@
 import Seo from "@/components/Seo";
 import Deferred from "@/components/Deferred";
 import FalafelDishes from "@/components/FalafelDishes";
-import FalafelInside from "@/components/FalafelInside";
 import HomeReviews from "@/components/HomeReviews";
+import LookInside from "@/components/LookInside";
 import { REELS_ID } from "@/components/SeenOnInstagram";
 import BookFlip3D from "@/components/cinematic/BookFlip3D";
 import GoldBand from "@/components/cinematic/GoldBand";
@@ -13,6 +13,7 @@ import HomeHero from "@/components/home/HomeHero";
 import HomeQuestions from "@/components/home/HomeQuestions";
 import MeetChef from "@/components/home/MeetChef";
 import WhyFalafel from "@/components/home/WhyFalafel";
+import { falafelPitch } from "@/data/falafel-pitch";
 import { home } from "@/data/home";
 import { getProduct } from "@/data/products";
 import { useLang } from "@/i18n/LanguageContext";
@@ -32,6 +33,7 @@ const HomePage = () => {
   const { t, L, lang } = useLang();
   const codex = getProduct("the-edible-codex")!;
   const lead = getProduct("falafel-vip")!;
+  const both = getProduct("the-edible-codex-falafel-vip")!;
   const [reviews] = useProductReviews(codex.slug);
 
   const proof = home.proof.map(L);
@@ -46,13 +48,13 @@ const HomePage = () => {
       />
 
       <HomeHero product={lead} />
-      <HomeBooks lead={lead} codex={codex} />
+      <HomeBooks lead={lead} codex={codex} both={both} />
       <GoldBand lines={proof} />
       <FalafelWeek product={lead} />
       <section id={REELS_ID} className="scroll-mt-20 bg-[#050505] py-14 md:py-20">
         <FalafelDishes />
       </section>
-      <FalafelInside product={lead} />
+      <LookInside pitch={falafelPitch} product={lead} />
       <MeetChef />
 
       {/* The cookbook in 3D, opened and turned by the scroll. كتاب الطبخ ثلاثي الأبعاد كما هو. */}
@@ -63,7 +65,7 @@ const HomePage = () => {
       <HomeReviews product={codex.slug} />
       <WhyFalafel />
       <HomeQuestions />
-      <FinalOffer lead={lead} codex={codex} />
+      <FinalOffer lead={lead} codex={codex} both={both} />
     </div>
   );
 };

@@ -34,7 +34,7 @@ const readEntries = (file) => {
     const seo = own.match(/seo:\s*\{([\s\S]*?)\n {4}\},/)?.[1] ?? "";
     entries.push({
       slug: match[1],
-      // A product on sale only until the year-end bundle's end. يُباع حتى نهاية العرض.
+      // The bundle, while it has an end. الباقة إن كان لها موعد انتهاء.
       until: /until:\s*BUNDLE_ENDS/.test(own) ? bundleEnds : undefined,
       title: title?.[1] ?? "",
       subtitle: subtitle?.[1] ?? "",
@@ -46,7 +46,7 @@ const readEntries = (file) => {
   return entries;
 };
 
-/** The year-end bundle's end, from src/data/offer.ts. */
+/** The bundle's end from src/data/offer.ts, if it has one. */
 const bundleEnds = fs.readFileSync(path.join(root, "src/data/offer.ts"), "utf8").match(/export const BUNDLE_ENDS = "([^"]+)";/)?.[1];
 
 const products = readEntries("src/data/products.ts");

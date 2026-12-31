@@ -106,6 +106,17 @@ export const recordPaid = (env: DownloadsEnv, payment: string, product: string, 
     { expirationTtl: KEEP },
   );
 
+/**
+ * The same for an updated book sent to someone who already owns it (see
+ * ./updates). Its links live in that email only: the claim is one no browser
+ * holds, so the thank-you page never hands them out.
+ */
+export const recordUpdate = async (env: DownloadsEnv, payment: string, product: string, editions: readonly Edition[]) => {
+  const paid: Paid = { product, at: new Date().toISOString(), editions: [...editions], claim: "email" };
+  await env.ORDERS.put(paidKey(payment), JSON.stringify(paid), { expirationTtl: KEEP });
+  return paid;
+};
+
 /** Whether a book paid at `at` comes with Falafel VIP. */
 export const withBonus = (env: DownloadsEnv, at: string) => {
   const ends = Date.parse(env.BONUS_ENDS ?? "");

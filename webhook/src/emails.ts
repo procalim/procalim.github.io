@@ -16,11 +16,12 @@ import type { Links } from "./downloads";
  */
 export type Email = { subject: string; html: string; text: string };
 
-const NAVY = "#0B1B33";
-const NAVY_SOFT = "#13284A";
+/** The site's own black, and the warm brown of its cards. أسود الموقع وبنّي بطاقاته. */
+const INK = "#050505";
+const CARD = "#1A1108";
 const GOLD = "#C9A227";
 const IVORY = "#F7F3EA";
-const MUTED = "#AAB4C3";
+const MUTED = "#C4BDAF";
 const SITE = "https://ediblecodex.com";
 const CREST = `${SITE}/brand/email/crest.jpg`;
 const INSTAGRAM = "https://instagram.com/chef_ahmet_salameh";
@@ -39,8 +40,8 @@ const row = (inner: string, padding = "0 32px") =>
 
 const button = (href: string, label: string) => `
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto">
-  <tr><td class="cta" align="center" bgcolor="${GOLD}" style="border-radius:6px;background:${GOLD};background-image:linear-gradient(135deg,#E4C55A 0%,${GOLD} 45%,#A8841A 100%)">
-    <a href="${escape(href)}" target="_blank" style="display:inline-block;padding:16px 40px;font-family:Tahoma,Arial,sans-serif;font-size:17px;font-weight:bold;color:${NAVY};text-decoration:none;border-radius:6px">${escape(label)}</a>
+  <tr><td class="cta" align="center" bgcolor="${GOLD}" style="border-radius:6px;background:${GOLD};background-image:linear-gradient(90deg,${GOLD} 0%,#E4C55A 50%,${GOLD} 100%)">
+    <a href="${escape(href)}" target="_blank" style="display:inline-block;padding:16px 40px;font-family:Tahoma,Arial,sans-serif;font-size:17px;font-weight:bold;color:${INK};text-decoration:none;border-radius:6px">${escape(label)}</a>
   </td></tr>
 </table>`;
 
@@ -67,7 +68,7 @@ const features = (items: Localized[], lang: Lang) =>
 
 /** The product card: hero image, name, tagline. */
 const productCard = (product: Product) => `
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${NAVY_SOFT};border:1px solid rgba(201,162,39,.35);border-radius:10px;overflow:hidden">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${CARD};border:1px solid rgba(201,162,39,.35);border-radius:10px;overflow:hidden">
   <tr><td class="fade"><img src="${escape(product.image)}" width="534" alt="${escape(product.name.en)}" style="display:block;width:100%;max-width:534px;height:auto;border:0"></td></tr>
   <tr><td style="padding:22px 24px 6px;text-align:center">
     <p style="margin:0 0 4px;font-family:Georgia,serif;font-size:24px;color:${IVORY}">${escape(product.name.ar)}</p>
@@ -83,7 +84,7 @@ const summary = (product: Product, reference: string, lang: Lang) => {
   <td style="padding:8px 0;font-family:${fontOf(lang)};font-size:14px;color:${MUTED};text-align:${alignOf(lang)}">${k}</td>
   <td style="padding:8px 0;font-family:${mono ? "'Courier New',monospace" : fontOf(lang)};font-size:14px;color:${IVORY};text-align:${lang === "ar" ? "left" : "right"}" dir="ltr">${v}</td>
 </tr>`;
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" dir="${dirOf(lang)}" style="background:${NAVY_SOFT};border-radius:8px">
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" dir="${dirOf(lang)}" style="background:${CARD};border-radius:8px">
   <tr><td colspan="2" style="padding:16px 20px 4px;font-family:${fontOf(lang)};font-size:13px;letter-spacing:${lang === "en" ? "2px" : "0"};text-transform:uppercase;color:${GOLD};text-align:${alignOf(lang)}">${label.title}</td></tr>
   <tr><td colspan="2" style="padding:0 20px 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
     ${line(label.item, escape(product.name[lang]))}
@@ -122,10 +123,10 @@ const footer = `
   <p style="margin:0 0 10px;font-family:Georgia,serif;font-size:14px;letter-spacing:3px;color:${GOLD}">THE EDIBLE CODEX</p>
   <p style="margin:0 0 14px;font-family:Arial,sans-serif;font-size:13px;line-height:1.8">
     <a href="${SITE}" target="_blank" style="color:${MUTED};text-decoration:none">ediblecodex.com</a>
-    <span style="color:#4A5A75">&nbsp;·&nbsp;</span>
+    <span style="color:#6B5A2E">&nbsp;·&nbsp;</span>
     <a href="${INSTAGRAM}" target="_blank" style="color:${MUTED};text-decoration:none">Instagram</a>
   </p>
-  <p dir="rtl" style="margin:0;font-family:${fontOf("ar")};font-size:12px;line-height:1.7;color:#6B7A93">وصلتك هذه الرسالة لأنك طلبت من ذا إديبل كودكس. لإيقاف الرسائل، رد بكلمة «إلغاء».<br><span dir="ltr">You're receiving this because you ordered from The Edible Codex. Reply "unsubscribe" to stop these emails.</span></p>
+  <p dir="rtl" style="margin:0;font-family:${fontOf("ar")};font-size:12px;line-height:1.7;color:#958D7E">وصلتك هذه الرسالة لأنك طلبت من ذا إديبل كودكس. لإيقاف الرسائل، رد بكلمة «إلغاء».<br><span dir="ltr">You're receiving this because you ordered from The Edible Codex. Reply "unsubscribe" to stop these emails.</span></p>
 </td></tr>`;
 
 const shell = (preheader: string, rows: string) => `<!doctype html>
@@ -142,14 +143,14 @@ const shell = (preheader: string, rows: string) => `<!doctype html>
   @media (max-width: 620px) { .wrap { width: 100% !important } h1 { font-size: 26px !important } }
 </style>
 </head>
-<body style="margin:0;padding:0;background:${NAVY};-webkit-text-size-adjust:100%">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${NAVY}">${escape(preheader)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${NAVY}" style="background:${NAVY}">
+<body style="margin:0;padding:0;background:${INK};-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${INK}">${escape(preheader)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${INK}" style="background:${INK}">
 <tr><td align="center" style="padding:24px 12px">
-<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:${NAVY};border:1px solid rgba(201,162,39,.25);border-radius:12px">
+<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:${INK};border:1px solid rgba(201,162,39,.25);border-radius:12px">
   <tr><td style="height:4px;line-height:4px;font-size:4px;background:${GOLD};border-radius:12px 12px 0 0">&nbsp;</td></tr>
   <tr><td style="padding:32px 32px 8px;text-align:center">
-    <img src="${CREST}" width="72" height="72" alt="The Edible Codex" style="display:inline-block;border:0;border-radius:36px">
+    <img src="${CREST}" width="84" height="84" alt="The Edible Codex" style="display:inline-block;border:0">
     <p style="margin:12px 0 0;font-family:Georgia,serif;font-size:13px;letter-spacing:4px;color:${GOLD}">THE EDIBLE CODEX</p>
   </td></tr>
   ${rows}
@@ -328,6 +329,92 @@ export const reviewEmail = (product: Product): Email => {
       "",
       "The Edible Codex · https://ediblecodex.com",
     ].join("\n"),
+  };
+};
+
+/**
+ * The updated edition of a book someone already owns: what changed, their
+ * new download buttons, and the review request in the same email. Sent by
+ * ./updates, one buyer at a time. With both books, each has its own stars.
+ * النسخة الجديدة من كتاب المشتري: ما تغيّر، وأزرار التحميل، وطلب التقييم.
+ */
+export const updateEmail = (product: Product, links: Links): Email => {
+  const codex = Boolean(links.ar || links.en);
+  const falafel = Boolean(links["falafel-ar"] || links["falafel-en"]);
+  const both = codex && falafel;
+  const T = {
+    ar: {
+      eyebrow: "هاي إلك، بدون ما تدفع إشي",
+      title: both ? "نسخة جديدة من كتابينك" : "نسخة جديدة من كتابك",
+      intro: both ? "جدّدنا الكتابين اللي اشتريتهم، وهاي نسختك الجديدة منهم:" : "جدّدنا الكتاب اللي اشتريته، وهاي نسختك الجديدة منه:",
+      codex: "ذا إديبل كودكس: غلاف جديد، ومقادير كل وصفة صارت مكتوبة بدقة. بالغرام بالنسخة العربية، وبالكوب والملعقة بالإنجليزية",
+      falafel: "فلافل VIP: غلاف جديد، ونفس الـ٢٨ وصفة",
+      note: "الأزرار بتشتغل ٣٠ يوم. احفظ الملف على جهازك وبضل معك.",
+      ask: "طبخت منه؟ قيّمه بصراحة",
+      askLine: "اضغط على عدد النجوم، وإذا بتحب اكتب كلمتين. رأيك بيساعد غيرك يقرر.",
+      names: ["ذا إديبل كودكس", "فلافل VIP"],
+      help: "في مشكلة بالتحميل أو سؤال عن وصفة؟ رد على هالإيميل. 🤍",
+    },
+    en: {
+      eyebrow: "Yours, at no extra cost",
+      title: both ? "New editions of both your books" : "A new edition of your book",
+      intro: both ? "We've updated both books you bought. Here are your new copies:" : "We've updated the book you bought. Here's your new copy:",
+      codex: "The Edible Codex: a new cover, and exact amounts in every recipe. Cups and spoons in the English edition, grams in the Arabic one",
+      falafel: "Falafel VIP: a new cover, and the same 28 recipes",
+      note: "The buttons work for 30 days. Save the file on your device and it stays with you.",
+      ask: "Cooked from it? Rate it honestly",
+      askLine: "Tap the number of stars, and add a few words if you like. It helps the next person decide.",
+      names: ["The Edible Codex", "Falafel VIP"],
+      help: "Trouble downloading, or a question about a recipe? Just reply to this email.",
+    },
+  } as const;
+  const books = [
+    ...(codex ? [{ slug: "the-edible-codex", i: 0 as const }] : []),
+    ...(falafel ? [{ slug: "falafel-vip", i: 1 as const }] : []),
+  ];
+  const rate = (slug: string, lang: Lang, n?: number) => `${SITE}${lang === "en" ? "/en" : ""}/shop/${slug}/${n ? `?rate=${n}` : ""}#reviews`;
+  const centred = (html: string) => html.replace(/text-align:(right|left)/, "text-align:center");
+  const news = (lang: Lang) => [
+    ...(codex ? [{ ar: T.ar.codex, en: T.en.codex }] : []),
+    ...(falafel ? [{ ar: T.ar.falafel, en: T.en.falafel }] : []),
+  ].map((item) => item[lang]);
+  const part = (lang: Lang) => {
+    const t = T[lang];
+    return [
+      row(`${eyebrow(t.eyebrow, lang)}${headline(t.title, lang)}${centred(paragraph(t.intro, lang))}`, "16px 32px 8px"),
+      lang === "ar" ? row(`<img class="fade" src="${escape(product.image)}" width="534" alt="${escape(product.name.en)}" style="display:block;width:100%;max-width:534px;height:auto;border:0;border-radius:10px">`, "4px 32px 8px") : "",
+      row(features(news(lang).map((text) => ({ ar: text, en: text })), lang), "12px 32px 0"),
+      row(access(product, links, lang), "24px 32px 8px"),
+      row(centred(paragraph(t.note, lang, MUTED, 14)), "8px 32px 16px"),
+      row(
+        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${CARD};border-radius:10px"><tr><td style="padding:22px 20px 14px">` +
+          `<p dir="${dirOf(lang)}" style="margin:0 0 8px;font-family:${fontOf(lang)};font-size:19px;font-weight:bold;color:${IVORY};text-align:center">${t.ask}</p>` +
+          centred(paragraph(t.askLine, lang, MUTED, 14)) +
+          books
+            .map(
+              (book) =>
+                (both ? `<p style="margin:10px 0 4px;font-family:${fontOf(lang)};font-size:14px;color:${GOLD};text-align:center">${t.names[book.i]}</p>` : "") +
+                stars((n) => rate(book.slug, lang, n)),
+            )
+            .join("") +
+          `</td></tr></table>`,
+        "0 32px 16px",
+      ),
+      row(centred(paragraph(t.help, lang, MUTED, 14)), "0 32px 4px"),
+    ].join("");
+  };
+  const files = (lang: Lang) =>
+    ([["ar", "العربية", "Arabic"], ["en", "الإنجليزية", "English"], ["falafel-ar", "فلافل VIP بالعربي", "Falafel VIP, Arabic"], ["falafel-en", "فلافل VIP بالإنجليزي", "Falafel VIP, English"]] as const)
+      .filter(([edition]) => links[edition])
+      .map(([edition, ar, en]) => `${lang === "ar" ? ar : en}: ${links[edition]}`);
+  const text = (lang: Lang) => {
+    const t = T[lang];
+    return [t.title, t.intro, ...news(lang).map((item) => `• ${item}`), ...files(lang), t.note, "", t.ask, ...books.map((book) => `${t.names[book.i]}: ${rate(book.slug, lang)}`), t.help];
+  };
+  return {
+    subject: both ? "نسخة جديدة من كتابينك 📕🧆 حمّلهم · New editions of your books" : `نسخة جديدة من كتابك ${codex ? "📕" : "🧆"} حمّلها · A new edition of your book`,
+    html: shell(`${T.ar.intro} · ${T.en.intro}`, `${part("ar")}${row(divider)}${part("en")}${row("&nbsp;", "0 32px 12px")}`),
+    text: [...text("ar"), "", ...text("en"), "", "The Edible Codex · https://ediblecodex.com"].join("\n"),
   };
 };
 

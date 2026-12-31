@@ -14,7 +14,7 @@ const goldVip = (text: string) =>
 
 /**
  * The dishes from the falafel reels, with the way to buy the book that holds
- * them: both books while the year-end offer runs, Falafel VIP on its own after.
+ * them: both books, or Falafel VIP on its own once BUNDLE_ENDS has passed.
  * أطباق المقاطع مع زر الشراء: الكتابان طوال العرض، وبعده كتاب فلافل VIP وحده.
  */
 const SeenOnInstagram = () => {

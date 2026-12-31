@@ -1,29 +1,26 @@
 import BuyButton from "@/components/BuyButton";
+import { BookCard } from "@/components/BookChoice";
 import { Link } from "@/components/LocalLink";
 import Picture from "@/components/Picture";
-import RatingBadge from "@/components/RatingBadge";
 import { Heading, Price, Ticks } from "@/components/SalesKit";
 import { BOOKS_ID } from "@/components/home/HomeHero";
 import { falafelPitch } from "@/data/falafel-pitch";
 import { home } from "@/data/home";
 import { falafel } from "@/data/offer";
 import type { Product } from "@/data/products";
-import { site } from "@/data/site";
-import { formatPrice, useLang } from "@/i18n/LanguageContext";
-import { useProductReviews } from "@/lib/reviews";
+import { useLang } from "@/i18n/LanguageContext";
 
 const base = import.meta.env.BASE_URL;
 
 /**
  * Right under the first screen: Falafel VIP as the one to start with, its
  * cover on a tablet over two of its own pages, its figures and its price; then
- * the cookbook on a smaller card.
- * تحت الشاشة الأولى مباشرة: فلافل VIP على تابلت وخلفه صفحتان منه، ثم كتاب الطبخ ببطاقة أصغر.
+ * both books together, and the cookbook, on smaller cards.
+ * تحت الشاشة الأولى مباشرة: فلافل VIP على تابلت وخلفه صفحتان منه، ثم الكتابان معاً وكتاب الطبخ ببطاقتين أصغر.
  */
-const HomeBooks = ({ lead, codex }: { lead: Product; codex: Product }) => {
+const HomeBooks = ({ lead, codex, both }: { lead: Product; codex: Product; both: Product }) => {
   const { L, lang } = useLang();
   const { books } = home;
-  const [reviews] = useProductReviews(codex.slug);
 
   return (
     <section id={BOOKS_ID} data-no-reveal className="scroll-mt-20 bg-[#050505] pb-14 pt-8 md:pb-20 md:pt-16">
@@ -71,22 +68,10 @@ const HomeBooks = ({ lead, codex }: { lead: Product; codex: Product }) => {
         <p className="mx-auto mt-10 flex max-w-5xl items-center gap-4 text-[17px] font-bold text-ivory before:h-px before:flex-1 before:bg-gold/30 after:h-px after:flex-1 after:bg-gold/30">
           {L(books.other)}
         </p>
-        <article className="mx-auto mt-5 grid max-w-5xl grid-cols-[84px_minmax(0,1fr)] items-center gap-4 min-[380px]:grid-cols-[104px_minmax(0,1fr)] rounded-[22px] border border-gold/30 bg-[#15110a] p-3.5 md:grid-cols-[150px_1fr] md:gap-7 md:p-5">
-          <Link to={`/shop/${codex.slug}/`} aria-label={L(books.codexName)} className="grid place-items-center self-stretch rounded-2xl bg-[linear-gradient(160deg,#d9b95a,#8a6a17)] p-3 md:p-4">
-            <Picture src={`${base}brand/falafel/codex-book.jpg`} width={560} height={784} alt={L(books.codexName)} loading="lazy" className="h-auto w-full rounded-md shadow-[0_12px_24px_-8px_rgba(0,0,0,0.8)]" />
-          </Link>
-          <div>
-            <h3 className="!font-sans text-[18px] !font-bold leading-snug text-ivory md:text-[24px]">
-              <Link to={`/shop/${codex.slug}/`} className="hover:text-gold">{L(books.codexName)}</Link>
-            </h3>
-            <p className="mt-0.5 text-[14px] leading-relaxed text-ivory/80 md:text-[16px]">{L(books.codexLine)}</p>
-            <RatingBadge rating={reviews.rating} to={`/shop/${codex.slug}/#reviews`} scrollTo="reviews" />
-            <div className="mt-1.5 flex items-center justify-between gap-3">
-              <bdi className="whitespace-nowrap font-sans text-[1.45rem] font-bold leading-none text-ivory md:text-[2rem]">{formatPrice(codex.price, lang, site.currency.symbol)}</bdi>
-              <BuyButton product={codex} label={L(books.codexBuy)} className="btn-line min-h-[44px] !py-2 max-sm:[&>svg]:hidden" />
-            </div>
-          </div>
-        </article>
+        <div className="mx-auto mt-8 grid max-w-xl gap-4 lg:max-w-5xl lg:grid-cols-2">
+          <BookCard product={both} />
+          <BookCard product={codex} />
+        </div>
 
         <Ticks items={books.ticks.map(L)} className="mt-7 text-ivory/90" />
       </div>

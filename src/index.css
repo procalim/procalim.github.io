@@ -134,6 +134,10 @@
   .gold-text {
     @apply bg-gold-gradient bg-clip-text text-transparent;
     background-size: 200% auto;
+    /* The gold is only painted inside the box: without room, the dots under ي and
+       the marks over a letter are cut off. نقط الياء والتشكيل لا تُقصّ. */
+    padding-block: 0.25em;
+    margin-block: -0.25em;
   }
 
   .gold-rule {

@@ -6,9 +6,10 @@
  *   GET  /api/books?t&sig                   → page: what is uploaded, and the upload form
  *   PUT  /api/books/piece?t&sig&lang&version&n   one piece of a PDF (≤ 25 MB)
  *   POST /api/books/finish?t&sig&lang&version&chunks&size   switches downloads to it
+ *   POST /api/books/update?t&sig            → emails one buyer their updated book (./updates)
  *
- * Four files: the book in Arabic and English, and Falafel VIP, the bonus
- * book, in Arabic and English.
+ * Four files: the book in Arabic and English, and Falafel VIP in Arabic and
+ * English.
  * Only the owner can upload: the form opens from a signed link that goes to
  * the store inbox (EMAIL_REPLY_TO) and expires after an hour. The phone cuts
  * each PDF into 20 MB pieces, because one stored value cannot pass 25 MB;
@@ -18,11 +19,13 @@
  */
 import { bookKey, type Edition, EDITIONS } from "./downloads";
 import { json } from "./ratings";
+import { handleUpdate } from "./updates";
 
 export interface BooksEnv {
   ORDERS: KVNamespace;
   EMAIL_API_KEY: string;
   EMAIL_REPLY_TO?: string;
+  BONUS_ENDS?: string;
 }
 
 type Notify = (to: string, subject: string, html: string, text: string, key: string) => Promise<unknown>;
@@ -41,8 +44,8 @@ const FILENAMES: Record<Edition, string> = {
 const NAMES: Record<Edition, string> = {
   ar: "📕 النسخة العربية",
   en: "📗 النسخة الإنجليزية",
-  "falafel-ar": "🧆 فلافل VIP بالعربي (هدية)",
-  "falafel-en": "🧆 فلافل VIP بالإنجليزي (هدية)",
+  "falafel-ar": "🧆 فلافل VIP بالعربي",
+  "falafel-en": "🧆 فلافل VIP بالإنجليزي",
 };
 const pieceKey = (lang: Edition, version: string, n: number) => `book:${PRODUCT}:${lang}:${version}:${n}`;
 
@@ -156,6 +159,11 @@ document.getElementById("go").onclick=async(e)=>{
 };
 </script>`,
     );
+  }
+
+  if (path === "/api/books/update" && request.method === "POST") {
+    if (!(await allowed(env, url))) return json({ error: "link expired — ask for a new one" }, 403);
+    return handleUpdate(request, env, (to, email, key) => notify(to, email.subject, email.html, email.text, key));
   }
 
   if (path === "/api/books/piece" || path === "/api/books/finish") {

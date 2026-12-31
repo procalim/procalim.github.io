@@ -459,12 +459,19 @@ test("the Worker, the site's countdown and llms.txt end the offer at the same mo
   assert.match(read("../../public/llms.txt"), new RegExp(`Falafel VIP, free with the book until ${worker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}:`));
 });
 
-test("llms.txt names the year-end bundle's real end, the one the site counts down to", () => {
+test("both books together cost the same on the site, in llms.txt and in the order email", () => {
   const read = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
-  const ends = read("../../src/data/offer.ts").match(/export const BUNDLE_ENDS = "([^"]+)";/)?.[1];
-  assert.ok(ends && Number.isFinite(Date.parse(ends)), "BUNDLE_ENDS is a valid time");
-  assert.match(read("../../src/data/products.ts"), /until: BUNDLE_ENDS/);
-  assert.ok(read("../../public/llms.txt").includes(`a year-end offer until ${ends}`));
+  const own = read("../../src/data/products.ts").split('slug: "the-edible-codex-falafel-vip"')[1].split("slug:")[0];
+  const price = own.match(/\n    price: ([\d.]+),/)?.[1];
+  assert.ok(price, "the bundle has a price");
+  assert.ok(read("../../public/llms.txt").includes(`Falafel VIP ($${price})]`));
+  assert.ok(read("../src/products.ts").split("plan_xyiZjIGhtpcMN")[1].includes(`en: "$${price}"`));
+  // An end, when it has one, is a real moment; llms.txt then names it too.
+  const ends = read("../../src/data/offer.ts").match(/export const BUNDLE_ENDS = "([^"]*)";/)?.[1];
+  if (ends) {
+    assert.ok(Number.isFinite(Date.parse(ends)), "BUNDLE_ENDS is a valid time");
+    assert.ok(read("../../public/llms.txt").includes(ends));
+  }
 });
 
 test("Falafel VIP uploads as two more files and comes with books paid before the offer ends", async () => {
@@ -549,7 +556,7 @@ test("the bundle gets all four files, with Falafel VIP as its second book rather
   assert.match(mail.html, /And your second book: Falafel VIP/);
   assert.doesNotMatch(mail.html, /هديتك|Your gift/);
   assert.match(mail.html, /كتبك جاهزة للتحميل/);
-  assert.match(mail.html, /٢٤٫٩٩ دولار/);
+  assert.match(mail.html, /٢٩٫٩٩ دولار/);
   assert.ok(mail.html.indexOf("lang=en&amp;") < mail.html.indexOf("lang=falafel-ar"), "the cookbook's buttons come first");
   assert.match(mail.text, /Falafel VIP, Arabic: https:\/\/ediblecodex\.com\/api\/download\/file\?payment=pay_bundle1&lang=falafel-ar&sig=/);
 
@@ -566,4 +573,67 @@ test("each new product is reviewed on its own shop page", async () => {
   assert.match(review("pay_vip1").html, /https:\/\/ediblecodex\.com\/shop\/falafel-vip\/\?rate=5#reviews/);
   assert.match(review("pay_bundle1").html, /https:\/\/ediblecodex\.com\/en\/shop\/the-edible-codex-falafel-vip\/#reviews/);
   assert.doesNotMatch(review("pay_vip1").html, /shop\/the-edible-codex\//);
+});
+
+/* ── The updated book for people who already bought it · النسخة الجديدة للمشترين ── */
+
+const update = async (body, query = uploadQuery) => {
+  const res = await fetch(`${WORKER}/api/books/update?${query}`, { method: "POST", body: JSON.stringify(body) });
+  return { status: res.status, body: await res.json() };
+};
+const filesIn = (mail) => [...new Set([...mail.html.matchAll(/&amp;lang=([a-z-]+)&amp;sig=/g)].map((m) => m[1]))];
+
+test("only the owner's signed link can send updated books, and checking an address sends nothing", async () => {
+  const before = sent.length;
+  const forged = uploadQuery.replace(/sig=[0-9a-f]+/, "sig=" + "0".repeat(64));
+  assert.equal((await update({ email: "vip@example.com", action: "send", books: "both" }, forged)).status, 403);
+  assert.equal((await update({ email: "not an address", action: "check" })).status, 400);
+  assert.equal((await update({ email: "both@example.com", action: "delete" })).status, 400);
+  assert.equal((await update({ email: "both@example.com", action: "send", books: "all" })).status, 400);
+  assert.deepEqual((await update({ email: " Both@Example.com ", action: "check" })).body, { status: "found", books: "both", sentAt: null });
+  assert.deepEqual((await update({ email: "stranger@example.com", action: "check" })).body, { status: "unknown", books: null, sentAt: null });
+  assert.equal((await update({ email: "stranger@example.com", action: "send" })).status, 404);
+  assert.equal(sent.length, before);
+});
+
+test("a preview goes to the store's inbox, then the buyer gets their books once, with links that work", async () => {
+  let before = sent.length;
+  assert.deepEqual((await update({ email: "both@example.com", action: "preview" })).body, { status: "preview", books: "both" });
+  assert.deepEqual(sent.at(-1).to, ["support@example.com"]);
+  assert.equal((await update({ email: "both@example.com", action: "send" })).body.status, "sent");
+  assert.equal(sent.length, before + 2);
+  const mail = sent.at(-1);
+  assert.deepEqual(mail.to, ["both@example.com"]);
+  assert.deepEqual(filesIn(mail), ["ar", "en", "falafel-ar", "falafel-en"]);
+  assert.match(mail.html, /\/shop\/the-edible-codex\/\?rate=5#reviews/);
+  assert.match(mail.html, /\/en\/shop\/falafel-vip\/\?rate=1#reviews/);
+  assert.doesNotMatch(mail.html, /هدية|gift/i);
+
+  const link = mail.text.match(/https:\/\/ediblecodex\.com(\/api\/download\/file\?payment=(pay_[a-f0-9]+)&lang=en&sig=[0-9a-f]+)/);
+  assert.equal((await fetch(WORKER + link[1])).status, 200);
+  assert.deepEqual(await (await fetch(`${WORKER}/api/download?payment=${link[2]}`)).json(), { status: "email" }, "the order number alone gives no links");
+
+  before = sent.length;
+  assert.equal((await update({ email: "BOTH@example.com", action: "send" })).body.status, "already");
+  assert.equal(sent.length, before);
+});
+
+test("each buyer is sent only the books they own", async () => {
+  await deliver(payment("pay_updvip", "plan_Vq8HAfkfsg2xZ", "onlyvip@example.com"));
+  assert.equal((await update({ email: "onlyvip@example.com", action: "send" })).body.books, "falafel");
+  assert.deepEqual(filesIn(sent.at(-1)), ["falafel-ar", "falafel-en"]);
+  assert.doesNotMatch(sent.at(-1).html, /shop\/the-edible-codex\/\?rate/);
+  // Their queued review request is dropped: this email asked already.
+  const before = sent.length;
+  await fetch(`${WORKER}/__scheduled?cron=17+*+*+*+*`);
+  await new Promise((r) => setTimeout(r, 1500));
+  assert.ok(!sent.slice(before).some((m) => m.key === "review/pay_updvip"));
+
+  // Bought before the store kept records: the owner names the book.
+  assert.equal((await update({ email: "early@example.com", action: "send", books: "codex" })).body.books, "codex");
+  assert.deepEqual(filesIn(sent.at(-1)), ["ar", "en"]);
+  assert.deepEqual(sent.at(-1).to, ["early@example.com"]);
+  // Bought while Falafel VIP came with the cookbook: both.
+  await deliver(payment("pay_updgift", "plan_em9IY2N3WR5Je", "gifted@example.com"));
+  assert.equal((await update({ email: "gifted@example.com", action: "check" })).body.books, "both");
 });

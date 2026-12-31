@@ -6,10 +6,6 @@ const base = import.meta.env.BASE_URL;
 /** Falafel VIP's images (jpg, each with a webp twin). */
 const falafelImg = (name: string) => `${base}brand/falafel/${name}.jpg`;
 
-/** Each book's own price; the bundle's struck-through price is the two added up. */
-const CODEX_PRICE = 14.99;
-const FALAFEL_PRICE = 19.99;
-
 /**
  * Falafel VIP comes with the book until the offer ends (./offer): its line
  * on the list of what is included and its question lead while it lasts.
@@ -91,6 +87,10 @@ export type Product = {
  * المنتجات · The products
  * عدّل الأسعار والنصوص وروابط Whop من هنا فقط.
  */
+/** Each book's own price; the bundle's struck-through price is the two added up. */
+const CODEX_PRICE = 14.99;
+const FALAFEL_PRICE = 19.99;
+
 export const products: Product[] = [
   {
     id: 1,
@@ -99,10 +99,12 @@ export const products: Product[] = [
     // link, the same as the search title below.
     // كلمات البحث نفسها في كل مكان يظهر فيه اسم الكتاب.
     title: { ar: "كتاب طبخ PDF: ٣٩٥ وصفة مصوّرة بالعربي والإنجليزي", en: "Cookbook PDF: 395 Photographed Recipes, Arabic & International" },
-    subtitle: { ar: "٣٩٥ وصفة مصوّرة، و٢٧ صفحة من علم المطبخ تكشف لماذا ينجح الطبق — وينتهي سؤال «شو نطبخ اليوم؟»", en: "395 photographed recipes, plus 27 pages of kitchen science on why a dish works — and no more \"what's for dinner?\"" },
+    subtitle: { ar: "مقلوبة، ستيك، باستا، خبز وحلو: ٣٩٥ وصفة لكل وصفة صورتها وصفحتها، و٢٧ صفحة من علم المطبخ.", en: "Maqluba, steak, pasta, bread and dessert: 395 recipes, each with its own photograph and page, plus 27 pages of kitchen science." },
+    // Felt, not sold, like Falafel VIP's; the long version is the guide lower on the page.
+    // وصف عاطفي قصير مثل فلافل VIP، والشرح الطويل في الدليل أسفل الصفحة.
     description: {
-      ar: "افتح الكتاب، اختر صورة تشتهيها، وبعد ساعة يكون الطبق نفسه على سفرتك. ٢٦١ وصفة من المطبخ المحترف — مقبلات، خبز، سلطات، أطباق رئيسية، باستا وحلويات — ومعها ١٠٠ من أشهر وصفات الإنترنت هدية، و٣٤ طبقاً جديداً من فيديوهات المطبخ. مقادير دقيقة، خطوات مرقّمة، وملاحظة شيف تنبّهك للخطأ الذي يفسد الطبق قبل أن تقع فيه. كل وصفة على صفحة واحدة بصورتها، فتطبخ من جوالك دون تقليب، وتسمع من ضيوفك: «من وين هالوصفة؟». وفي آخر الكتاب ٢٧ صفحة من علم المطبخ تعلّمك ما لا تقوله الوصفات: متى تملّح اللحم (قبل المقلاة مباشرة أو قبلها بـ٤٠ دقيقة، لا بعشر دقائق)، وكيف تقرمش البطاطا برشّة بيكربونات في ماء السلق، وسرّ الحمّص الناعم كالحرير، وكيف تنقذ مايونيز أو ثومية انفصلت، ولماذا لا يُسقى القطر الحار على كنافة حارّة. وللمطبخ الحلال: لماذا لا «يتبخّر» الكحول بالطبخ، وما الذي تخفيه كلمة «منفحة» على علبة الجبنة. وإن لم يعجبك، تستردّ مالك كاملاً خلال ٣٠ يوماً.",
-      en: "Open the book, pick a photo that makes you hungry, and an hour later that same dish is on your table. 261 recipes from a professional kitchen — starters, breads, salads, mains, pasta and desserts — plus 100 of the internet's most-cooked dishes as a gift, and 34 new dishes from the kitchen videos. Exact measurements, numbered steps, and a chef's note that warns you about the mistake that ruins a dish before you make it. Every recipe sits on one page with its own photograph, so you cook straight from your phone without flipping, and your guests ask where the recipe came from. At the back, 27 pages of kitchen science teach what recipes leave out: when to salt meat (right before the pan or 40 minutes ahead, never ten), how a pinch of baking soda in the boiling water makes potatoes crunch, the secret of silky hummus, how to rescue a split mayonnaise or toum, and why hot syrup never goes on hot kunafa. And for the halal kitchen: why alcohol does not “cook off”, and what the word “rennet” hides on a cheese label. And if it isn't for you, you get every cent back within 30 days.",
+      ar: "كل يوم نفس السؤال: شو نطبخ اليوم؟\n٣٩٥ وصفة من الفطور للحلو، وكل وصفة إلها صورتها. بتفتح الكتاب، بتختار الصورة اللي بتشهّيك، وبتطبخها من جوالك.. وبتصير السفرة هي الجواب.",
+      en: "Every day, the same question: what's for dinner?\n395 recipes from breakfast to dessert, each with its own photograph. Open the book, pick the photo that makes you hungry, cook it from your phone, and let the table answer.",
     },
     seo: {
       title: { ar: "كتاب طبخ PDF: ٣٩٥ وصفة مصوّرة بالعربي والإنجليزي", en: "Cookbook PDF: 395 Photographed Recipes, Arabic & International" },
@@ -117,7 +119,7 @@ export const products: Product[] = [
       { ar: "٢٧ صفحة من علم المطبخ: لماذا تنجح الوصفة، والخرافات التي تفسدها", en: "27 pages of kitchen science: why recipes work, and the myths that ruin them" },
       { ar: "صورة خاصة لكل وصفة — ٣٩٥ صورة، لا تتكرّر", en: "Its own photograph for every recipe — 395, none repeated" },
       { ar: "كل وصفة كاملة على صفحة واحدة", en: "Every recipe complete on one page" },
-      { ar: "ملاحظة الشيف مع كل وصفة", en: "A chef's note with every recipe" },
+      { ar: "مقادير دقيقة وخطوات مرقّمة بكل وصفة", en: "Exact amounts and numbered steps in every recipe" },
       { ar: "ملف رقمي يُقرأ على الجوال واللوح والحاسوب", en: "A digital file that reads on phone, tablet and desktop" },
       { ar: "تحميل فوري بعد الدفع، احفظه على جهازك", en: "Instant download after payment, yours to save on your device" },
     ],
@@ -132,8 +134,8 @@ export const products: Product[] = [
     ],
     price: CODEX_PRICE,
     compareAt: 29.99,
-    badge: "bestseller",
     featured: true,
+    format: { ar: "PDF · بالعربية والإنجليزية", en: "PDF · Arabic and English" },
     checkoutUrl: "https://whop.com/c/the-edible-codex-cookbook/codex",
     planId: "plan_em9IY2N3WR5Je",
     accessUrl: "https://whop.com/the-edible-codex-cookbook",
@@ -148,8 +150,8 @@ export const products: Product[] = [
     title: { ar: "الكتابين معاً: ذا إديبل كودكس + فلافل VIP", en: "Both Books: The Edible Codex + Falafel VIP" },
     subtitle: { ar: "كتاب الطبخ الكامل بـ٣٩٥ وصفة مصوّرة، ومعه ٢٨ وصفة فلافل صحية بالفرن: كتابا PDF بأقل من سعرهما منفصلين.", en: "The full 395-recipe cookbook with 28 healthy baked falafel recipes: two PDF books for less than buying them one by one." },
     description: {
-      ar: "الكتابان في طلب واحد. ذا إديبل كودكس: ٣٩٥ وصفة مصوّرة من الفطور إلى الحلو، كل وصفة على صفحة واحدة بصورتها وملاحظة الشيف، و٢٧ صفحة من علم المطبخ تشرح لماذا ينجح الطبق. ومعه فلافل VIP: ٢٨ وصفة فلافل صحية بالفرن بأشكال لم يصنعها أحد، قوارب وكاسات وتارت وتاكو وصحون تؤكل، كل حصة ٦٠٠ سعرة أو أقل و٣٠ غ بروتين أو أكثر. الكتابان بالعربية والإنجليزية، يُحمَّلان فوراً بعد الدفع، وإن لم يعجباك تستردّ مالك كاملاً خلال ٣٠ يوماً.",
-      en: "Both books in one order. The Edible Codex: 395 photographed recipes from breakfast to dessert, every recipe on one page with its own photograph and a chef's note, plus 27 pages of kitchen science on why a dish works. With it, Falafel VIP: 28 healthy baked falafel recipes in shapes nobody has made, boats, cups, tarts, tacos and edible bowls, every serving 600 kcal or less with 30 g protein or more. Both in Arabic and English, both download the moment you pay, and if they aren't for you, you get every cent back within 30 days.",
+      ar: "الكتابان في طلب واحد. ذا إديبل كودكس: ٣٩٥ وصفة مصوّرة من الفطور إلى الحلو، كل وصفة على صفحة واحدة بصورتها، و٢٧ صفحة من علم المطبخ تشرح لماذا ينجح الطبق. ومعه فلافل VIP: ٢٨ وصفة فلافل صحية بالفرن بأشكال لم يصنعها أحد، قوارب وكاسات وتارت وتاكو وصحون تؤكل، كل حصة ٦٠٠ سعرة أو أقل و٣٠ غ بروتين أو أكثر. الكتابان بالعربية والإنجليزية، يُحمَّلان فوراً بعد الدفع، وإن لم يعجباك تستردّ مالك كاملاً خلال ٣٠ يوماً.",
+      en: "Both books in one order. The Edible Codex: 395 photographed recipes from breakfast to dessert, every recipe on one page with its own photograph, plus 27 pages of kitchen science on why a dish works. With it, Falafel VIP: 28 healthy baked falafel recipes in shapes nobody has made, boats, cups, tarts, tacos and edible bowls, every serving 600 kcal or less with 30 g protein or more. Both in Arabic and English, both download the moment you pay, and if they aren't for you, you get every cent back within 30 days.",
     },
     seo: {
       title: { ar: "كتاب طبخ PDF + وصفات فلافل صحية: ٣٩٥ وصفة و٢٨ فلافل VIP", en: "Cookbook PDF + Healthy Falafel Recipes: 395 Recipes & 28 Falafel VIP" },
@@ -175,11 +177,12 @@ export const products: Product[] = [
       falafelImg("shrimp-falafel-boats"),
       bookPages.onScreen,
     ],
-    price: 24.99,
+    price: 29.99,
     compareAt: Math.round((CODEX_PRICE + FALAFEL_PRICE) * 100) / 100,
-    badge: "bestvalue",
+    // Most of the orders since it went on sale (Whop, 21–27 December 2026).
+    badge: "bestseller",
     highlight: true,
-    until: BUNDLE_ENDS,
+    until: BUNDLE_ENDS || undefined,
     includes: ["the-edible-codex", "falafel-vip"],
     format: { ar: "PDF · كتابان، كلٌّ بالعربية والإنجليزية", en: "PDF · two books, each in Arabic and English" },
     checkoutUrl: "https://whop.com/checkout/plan_xyiZjIGhtpcMN",

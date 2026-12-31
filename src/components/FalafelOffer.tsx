@@ -3,12 +3,11 @@ import BuyButton from "@/components/BuyButton";
 import Picture from "@/components/Picture";
 import PdfLabel from "@/components/PdfLabel";
 import { useLang } from "@/i18n/LanguageContext";
+import { codexPitch } from "@/data/codex-pitch";
 import { falafel } from "@/data/offer";
 import { useCountdown, useOfferOpen } from "@/hooks/use-offer";
 import type { Product } from "@/data/products";
 
-const base = import.meta.env.BASE_URL;
-const codexBook = `${base}brand/falafel/codex-book.jpg`;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
@@ -103,9 +102,9 @@ const FalafelOffer = ({ product, headingLevel = "h2" }: { product: Product; head
         {/* The two books, the gift marked */}
         <div className="mx-auto flex w-full max-w-[420px] items-center justify-center gap-3 sm:gap-4">
           <Picture
-            src={codexBook}
-            width={560}
-            height={784}
+            src={L(codexPitch.cover)}
+            width={760}
+            height={1052}
             alt="The Edible Codex"
             loading="lazy"
             className="w-[42%] rounded-sm shadow-luxe ring-1 ring-gold/30"

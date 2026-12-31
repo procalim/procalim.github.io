@@ -24,8 +24,8 @@ export const bookSections: BookSection[] = [
   {
     heading: { ar: "كتاب وصفات من مطبخ مطعم، لمطبخ بيتك", en: "A Recipe Book From a Restaurant Kitchen, for Yours" },
     body: {
-      ar: "٣٩٥ وصفة: ٢٦١ من المطبخ المحترف، و١٠٠ من أشهر وصفات الإنترنت، و٣٤ طبقاً جديداً من فيديوهات المطبخ. مقادير دقيقة، خطوات مرقّمة، وملاحظة شيف مع كل وصفة تنبّهك للخطأ الذي يفسد الطبق قبل أن تقع فيه. وكلها لمطبخ بيتي عادي: مقلاة، فرن وخلاط.",
-      en: "395 recipes: 261 from a professional kitchen, 100 of the internet's most-cooked dishes and 34 new ones from the kitchen videos. Exact measurements, numbered steps, and a chef's note with every recipe that warns you about the mistake that ruins the dish before you make it. All of it for an ordinary home kitchen: a pan, an oven and a blender.",
+      ar: "٣٩٥ وصفة: ٢٦١ من المطبخ المحترف، و١٠٠ من أشهر وصفات الإنترنت، و٣٤ طبقاً جديداً من فيديوهات المطبخ. مقادير دقيقة، خطوات مرقّمة، وملاحظات شيف على ١٣٩ وصفة تنبّهك للخطأ الذي يفسد الطبق قبل أن تقع فيه. وكلها لمطبخ بيتي عادي: مقلاة، فرن وخلاط.",
+      en: "395 recipes: 261 from a professional kitchen, 100 of the internet's most-cooked dishes and 34 new ones from the kitchen videos. Exact measurements, numbered steps, and chef's notes on 139 of them that warn you about the mistake that ruins the dish before you make it. All of it for an ordinary home kitchen: a pan, an oven and a blender.",
     },
   },
   {
@@ -93,8 +93,8 @@ export const bookFaqs: { q: Localized; a: Localized }[] = [
   {
     q: { ar: "هل يناسب المبتدئين؟", en: "Is it good for beginners?" },
     a: {
-      ar: "نعم. كل وصفة بخطوات مرقّمة ومقادير دقيقة وصورة للطبق النهائي، ومعها ملاحظة شيف عن الخطأ الذي يفسد الطبق قبل أن تقع فيه.",
-      en: "Yes. Every recipe has numbered steps, exact measurements and a photo of the finished dish, with a chef's note on the mistake that ruins it before you make it.",
+      ar: "نعم. كل وصفة بخطوات مرقّمة ومقادير دقيقة وصورة للطبق النهائي، وعلى ١٣٩ وصفة ملاحظة شيف عن الخطأ الذي يفسد الطبق قبل أن تقع فيه.",
+      en: "Yes. Every recipe has numbered steps, exact measurements and a photo of the finished dish, and 139 of them carry a chef's note on the mistake that ruins the dish before you make it.",
     },
   },
 ];
