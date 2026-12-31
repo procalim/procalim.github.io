@@ -7,7 +7,8 @@ import type { RecipeRating } from "@/lib/ratings";
  * the written reviews the owner has approved.
  * آراء القرّاء في الكتاب: النجوم فوراً، والآراء المكتوبة بعد موافقة صاحب المتجر.
  */
-export type Review = { name: string; stars: number; text: string; date: string };
+/** `about`: on the two-book page, the book this review is about. */
+export type Review = { name: string; stars: number; text: string; date: string; about?: string };
 export type ProductReviews = { rating: RecipeRating | null; reviews: Review[] };
 
 const empty: ProductReviews = { rating: null, reviews: [] };
@@ -57,12 +58,15 @@ export const sendReview = async (product: string, stars: number, name: string, t
     count?: number;
     average?: number;
     pending?: boolean;
+    /** They have rated both books, so their rating is on the two-book page now. */
+    moved?: boolean;
     already?: boolean;
     error?: string;
   };
   if (!response.ok) throw new Error(body.error ?? `review ${response.status}`);
   // The next page opened in this visit asks again, and shows the new count.
-  requests.delete(product);
+  // Every book does: rating the second one moves both ratings (webhook/src/both.ts).
+  requests.clear();
   try {
     localStorage.setItem(`ec-reviewed:${product}`, String(stars));
   } catch {

@@ -102,6 +102,8 @@ export const handleUpdate = async (request: Request, env: UpdatesEnv, send: Send
   if (action === "preview" && !env.EMAIL_REPLY_TO) return json({ error: "no store inbox" }, 503);
 
   const product: Product = PRODUCTS[PLANS[books]];
+  // Bought as the two-book product, so it is that product they rate.
+  const together = books === "both" && (found.orders.some((order) => order.plan === "both") || !found.orders.length);
   // The links hang on a new order number of their own, so they get their own
   // 30 days and 10 downloads. A send that failed is retried with the same one.
   const payment =
@@ -113,7 +115,7 @@ export const handleUpdate = async (request: Request, env: UpdatesEnv, send: Send
   if (FILES[books].some((file) => !links[file])) return json({ error: "a book file is not uploaded" }, 503);
 
   try {
-    await send(action === "send" ? email : env.EMAIL_REPLY_TO!, updateEmail(product, links), `update/${payment}`);
+    await send(action === "send" ? email : env.EMAIL_REPLY_TO!, updateEmail(product, links, together), `update/${payment}`);
   } catch (error) {
     console.error(JSON.stringify({ level: "error", event: "update.failed", payment, error: String(error) }));
     return json({ error: "email failed" }, 502);

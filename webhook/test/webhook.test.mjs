@@ -336,6 +336,73 @@ test("reviews refuse other sites, missing names and a second written review", as
   assert.equal(again.count, 2);
 });
 
+/* ── One reader, both books · قارئ واحد قيّم الكتابين ── */
+
+const BOTH = "the-edible-codex-falafel-vip";
+const shownOn = async (product) => (await fetch(`${WORKER}/api/reviews?product=${product}`)).json();
+const send = async (...args) => (await review(...args)).json();
+/** Presses the owner's button in the newest approval email. */
+const approveLatest = async () => {
+  const mail = sent.filter((m) => /^review-moderate\//.test(m.key)).at(-1);
+  const params = new URL(mail.text.match(/https:\/\/\S+/)[0]).searchParams;
+  const res = await fetch(`${WORKER}/api/reviews/moderate`, {
+    method: "POST",
+    body: new URLSearchParams({ id: params.get("id"), sig: params.get("sig"), action: "approve" }),
+  });
+  return res.text();
+};
+
+test("a reader who rates both books counts once, on the two-book page", async () => {
+  const codex = (await shownOn("the-edible-codex")).rating;
+  const ip = "198.51.100.10";
+  assert.equal((await send({ product: "the-edible-codex", stars: 5, name: "Noor", text: "The chicken pages are great." }, { ip })).moved, undefined);
+  await approveLatest();
+  assert.equal((await shownOn("the-edible-codex")).rating.count, codex.count + 1);
+
+  // The second book: both ratings leave the single books, and count as one.
+  const second = await send({ product: "falafel-vip", stars: 4, name: "Noor", text: "The boats came out crisp." }, { ip });
+  assert.deepEqual(second, { yours: 4, moved: true, pending: true });
+  assert.deepEqual((await shownOn("the-edible-codex")).rating, codex);
+  assert.ok(!(await shownOn("the-edible-codex")).reviews.some((r) => r.name === "Noor"));
+  assert.deepEqual((await shownOn("falafel-vip")), { rating: null, reviews: [] });
+  let both = await shownOn(BOTH);
+  assert.deepEqual(both.rating, { count: 1, average: 4.5 });
+  assert.deepEqual(both.reviews.map((r) => [r.name, r.stars, r.about]), [["Noor", 5, "the-edible-codex"]]);
+
+  // Their second review joins the first there, once approved.
+  assert.match(await approveLatest(), /صفحة الكتابين/);
+  both = await shownOn(BOTH);
+  assert.deepEqual(both.rating, { count: 1, average: 4.5 });
+  assert.deepEqual(both.reviews.map((r) => [r.stars, r.about]), [[4, "falafel-vip"], [5, "the-edible-codex"]]);
+  assert.ok(both.reviews.every((r) => !("visitor" in r)), "who the visitor is stays in the store");
+
+  // Changing their mind changes that one rating, and adds none.
+  assert.equal((await send({ product: "falafel-vip", stars: 5 }, { ip })).moved, true);
+  assert.deepEqual((await shownOn(BOTH)).rating, { count: 1, average: 5 });
+  assert.equal((await shownOn("falafel-vip")).rating, null);
+  await send({ product: BOTH, stars: 4 }, { ip });
+  assert.deepEqual((await shownOn(BOTH)).rating, { count: 1, average: 4 });
+});
+
+test("the same name on both books moves too, from another phone; a different name stays", async () => {
+  const codex = (await shownOn("the-edible-codex")).rating;
+  const both = (await shownOn(BOTH)).rating.count;
+  await send({ product: "falafel-vip", stars: 5, name: "Huda K", text: "Made the cups twice." }, { ip: "198.51.100.20" });
+  assert.doesNotMatch(await approveLatest(), /صفحة الكتابين/);
+  await send({ product: "falafel-vip", stars: 3, name: "Omar", text: "Good, a bit salty." }, { ip: "198.51.100.21" });
+  await approveLatest();
+  await send({ product: "the-edible-codex", stars: 5, name: " huda k ", text: "Breakfast is my favourite." }, { ip: "198.51.100.22" });
+  assert.match(await approveLatest(), /صفحة الكتابين/);
+
+  assert.deepEqual((await shownOn("the-edible-codex")).rating, codex);
+  const falafel = await shownOn("falafel-vip");
+  assert.deepEqual(falafel.rating, { count: 1, average: 3 });
+  assert.deepEqual(falafel.reviews.map((r) => r.name), ["Omar"]);
+  const now = await shownOn(BOTH);
+  assert.equal(now.rating.count, both + 1);
+  assert.deepEqual(now.reviews.slice(0, 2).map((r) => [r.name.toLowerCase(), r.about]), [["huda k", "the-edible-codex"], ["huda k", "falafel-vip"]]);
+});
+
 /* ── Book downloads · تحميل الكتاب ── */
 
 /* The buyer's browser: it keeps the cookie the Worker sets for each payment. */
@@ -611,9 +678,10 @@ test("a preview goes to the store's inbox, then the buyer gets their books once,
   const mail = sent.at(-1);
   assert.deepEqual(mail.to, ["both@example.com"]);
   assert.deepEqual(filesIn(mail), ["ar", "en", "falafel-ar", "falafel-en"]);
-  assert.match(mail.html, /\/shop\/the-edible-codex\/\?rate=5#reviews/);
-  assert.match(mail.html, /\/en\/shop\/falafel-vip\/\?rate=1#reviews/);
-  assert.match(mail.html, /\/shop\/falafel-vip\/#write-review/);
+  // Bought as one product, rated as one product.
+  assert.match(mail.html, /\/shop\/the-edible-codex-falafel-vip\/\?rate=5#reviews/);
+  assert.match(mail.html, /\/en\/shop\/the-edible-codex-falafel-vip\/#write-review/);
+  assert.doesNotMatch(mail.html, /shop\/(the-edible-codex|falafel-vip)\//);
   assert.doesNotMatch(mail.html, /هدية|gift/i);
 
   const link = mail.text.match(/https:\/\/ediblecodex\.com(\/api\/download\/file\?payment=(pay_[a-f0-9]+)&lang=en&sig=[0-9a-f]+)/);
@@ -645,6 +713,9 @@ test("each buyer is sent only the books they own", async () => {
   const gifted = (await update({ email: "gifted@example.com", action: "check" })).body;
   assert.equal(gifted.books, "both");
   assert.equal(gifted.orders[0].gift, true);
+  await update({ email: "gifted@example.com", action: "preview" });
+  assert.match(sent.at(-1).html, /\/shop\/the-edible-codex\/\?rate=5#reviews/);
+  assert.match(sent.at(-1).html, /\/en\/shop\/falafel-vip\/\?rate=1#reviews/);
   // Bought before the gift started: the cookbook alone, and no word of the other book.
   const early = (await update({ email: "before@example.com", action: "check" })).body;
   assert.deepEqual(early, { status: "found", books: "codex", sentAt: null, orders: [{ plan: "codex", at: "2026-12-16T09:00:00.000Z", gift: false }] });

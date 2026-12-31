@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Quote, Star } from "lucide-react";
+import { home } from "@/data/home";
 import { useLang } from "@/i18n/LanguageContext";
 import { sendReview, type ProductReviews as Data } from "@/lib/reviews";
 
@@ -20,12 +21,12 @@ const Stars = ({ value, size = "h-4 w-4" }: { value: number; size?: string }) =>
  * القارئ يقيّم الكتاب بنقرة ويكتب رأيه إن شاء؛ الرأي المكتوب يظهر بعد الموافقة.
  */
 const ProductReviews = ({ product, data, onRated }: { product: string; data: Data; onRated: (next: Data) => void }) => {
-  const { t, lang } = useLang();
+  const { t, L, lang } = useLang();
   const [stars, setStars] = useState(0);
   const [hover, setHover] = useState(0);
   const [name, setName] = useState("");
   const [text, setText] = useState("");
-  const [state, setState] = useState<"idle" | "saving" | "done" | "pending" | "already" | "error" | "name">("idle");
+  const [state, setState] = useState<"idle" | "saving" | "done" | "moved" | "pending" | "already" | "error" | "name">("idle");
 
   // ?rate=N and #write-review come from the emails and open at the form,
   // ?rate with its stars picked; a link that ends in #reviews (the shop card,
@@ -71,8 +72,10 @@ const ProductReviews = ({ product, data, onRated }: { product: string; data: Dat
       const result = await sendReview(product, stars, name.trim(), text.trim());
       if (typeof result.count === "number" && typeof result.average === "number") {
         onRated({ ...data, rating: { count: result.count, average: result.average } });
+      } else if (result.moved) {
+        onRated({ ...data, rating: null });
       }
-      setState(result.already ? "already" : result.pending ? "pending" : "done");
+      setState(result.already ? "already" : result.pending ? "pending" : result.moved ? "moved" : "done");
       setText("");
     } catch (error) {
       setState(String(error).includes("name") ? "name" : "error");
@@ -83,6 +86,7 @@ const ProductReviews = ({ product, data, onRated }: { product: string; data: Dat
     idle: "",
     saving: "",
     done: t("reviews.done"),
+    moved: t("reviews.moved"),
     pending: t("reviews.pending"),
     already: t("reviews.already"),
     error: t("rating.error"),
@@ -110,8 +114,15 @@ const ProductReviews = ({ product, data, onRated }: { product: string; data: Dat
         {data.reviews.length > 0 && (
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {data.reviews.map((review) => (
-              <blockquote key={`${review.name}-${review.date}-${review.text.slice(0, 12)}`} className="rounded-sm border border-gold/25 bg-ink p-5">
-                <Stars value={review.stars} size="h-3.5 w-3.5" />
+              <blockquote key={`${review.name}-${review.about ?? ""}-${review.date}-${review.text.slice(0, 12)}`} className="rounded-sm border border-gold/25 bg-ink p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <Stars value={review.stars} size="h-3.5 w-3.5" />
+                  {review.about && (
+                    <span className="text-[12px] text-gold/90">
+                      {t("reviews.about")} {L(home.choice[review.about === "falafel-vip" ? "falafel" : "codex"].name)}
+                    </span>
+                  )}
+                </div>
                 <p dir="auto" className="mt-3 text-[14px] leading-relaxed text-ivory/85">“{review.text}”</p>
                 <footer className="mt-4 flex items-center gap-2 border-t border-gold/15 pt-3 text-[12px]">
                   <Quote className="h-4 w-4 text-gold/50 flip-rtl" />
