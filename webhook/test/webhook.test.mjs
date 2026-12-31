@@ -459,12 +459,19 @@ test("the Worker, the site's countdown and llms.txt end the offer at the same mo
   assert.match(read("../../public/llms.txt"), new RegExp(`Falafel VIP, free with the book until ${worker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}:`));
 });
 
-test("llms.txt names the year-end bundle's real end, the one the site counts down to", () => {
+test("both books together cost the same on the site, in llms.txt and in the order email", () => {
   const read = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
-  const ends = read("../../src/data/offer.ts").match(/export const BUNDLE_ENDS = "([^"]+)";/)?.[1];
-  assert.ok(ends && Number.isFinite(Date.parse(ends)), "BUNDLE_ENDS is a valid time");
-  assert.match(read("../../src/data/products.ts"), /until: BUNDLE_ENDS/);
-  assert.ok(read("../../public/llms.txt").includes(`a year-end offer until ${ends}`));
+  const own = read("../../src/data/products.ts").split('slug: "the-edible-codex-falafel-vip"')[1].split("slug:")[0];
+  const price = own.match(/\n    price: ([\d.]+),/)?.[1];
+  assert.ok(price, "the bundle has a price");
+  assert.ok(read("../../public/llms.txt").includes(`Falafel VIP ($${price})]`));
+  assert.ok(read("../src/products.ts").split("plan_xyiZjIGhtpcMN")[1].includes(`en: "$${price}"`));
+  // An end, when it has one, is a real moment; llms.txt then names it too.
+  const ends = read("../../src/data/offer.ts").match(/export const BUNDLE_ENDS = "([^"]*)";/)?.[1];
+  if (ends) {
+    assert.ok(Number.isFinite(Date.parse(ends)), "BUNDLE_ENDS is a valid time");
+    assert.ok(read("../../public/llms.txt").includes(ends));
+  }
 });
 
 test("Falafel VIP uploads as two more files and comes with books paid before the offer ends", async () => {
@@ -549,7 +556,7 @@ test("the bundle gets all four files, with Falafel VIP as its second book rather
   assert.match(mail.html, /And your second book: Falafel VIP/);
   assert.doesNotMatch(mail.html, /هديتك|Your gift/);
   assert.match(mail.html, /كتبك جاهزة للتحميل/);
-  assert.match(mail.html, /٢٤٫٩٩ دولار/);
+  assert.match(mail.html, /٣٤ دولار/);
   assert.ok(mail.html.indexOf("lang=en&amp;") < mail.html.indexOf("lang=falafel-ar"), "the cookbook's buttons come first");
   assert.match(mail.text, /Falafel VIP, Arabic: https:\/\/ediblecodex\.com\/api\/download\/file\?payment=pay_bundle1&lang=falafel-ar&sig=/);
 

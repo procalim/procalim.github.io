@@ -13,6 +13,8 @@ import BuyButton from "@/components/BuyButton";
 import BookGuide from "@/components/BookGuide";
 import CodexFooter from "@/components/CodexFooter";
 import ProductReviews from "@/components/ProductReviews";
+import BookChoice from "@/components/BookChoice";
+import CodexPitch from "@/components/CodexPitch";
 import FalafelOffer, { OfferCountdown } from "@/components/FalafelOffer";
 import FalafelPitch from "@/components/FalafelPitch";
 import PdfLabel from "@/components/PdfLabel";
@@ -90,8 +92,8 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
   const whopUrl = checkoutUrlFor(product);
   const onWhop = Boolean(whopUrl) && !viaDigistore;
   const isFree = product.price === 0;
-  // The bundle's page shows its books above, so it suggests nothing more.
-  const related = viaDigistore || product.includes ? [] : forSale.filter((p) => p.slug !== product.slug);
+  // A page that shows the three choices, or the bundle's own, suggests nothing more.
+  const related = viaDigistore || product.includes || holderOn && holder ? [] : forSale.filter((p) => p.slug !== product.slug);
   // A time-limited offer whose end has passed: the page stays, so shared
   // links still land somewhere, but it sells nothing and leaves search.
   // عرض انتهى موعده: الصفحة باقية بلا شراء، ومحجوبة عن البحث.
@@ -263,7 +265,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
               <>
                 {product.until && (
                   <div className="mb-5 rounded-sm border border-gold/40 bg-gold/5 px-4 py-4">
-                    <p className="text-[12px] font-semibold text-gold">🧆 {t("bundle.yearEnd")}</p>
+                    <p className="text-[12px] font-semibold text-gold">🧆 {t("bundle.limited")}</p>
                     <OfferCountdown ends={product.until} className="mt-3" />
                   </div>
                 )}
@@ -272,7 +274,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
               </>
             )}
 
-            {bundle?.compareAt && (
+            {bundle && (
               <Link
                 to={`/shop/${bundle.slug}/`}
                 className="mt-3 block rounded-sm border border-gold/40 bg-gold/10 px-4 py-3 text-center transition-colors hover:border-gold hover:bg-gold/15"
@@ -280,10 +282,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
                 <span className="flex items-center justify-center gap-2 text-[13px] font-semibold text-gold">
                   <span>
                     🧆{" "}
-                    {fillValues(t("product.bundleUpsell"), {
-                      price: formatPrice(bundle.price, "en", site.currency.symbol),
-                      amount: formatPrice(Math.round((bundle.compareAt - bundle.price) * 100) / 100, "en", site.currency.symbol),
-                    })}
+                    {fillValues(t("product.bundleUpsell"), { price: formatPrice(bundle.price, "en", site.currency.symbol) })}
                   </span>
                   <ChevronLeft className="h-4 w-4 shrink-0 flip-rtl rotate-180" />
                 </span>
@@ -343,7 +342,7 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
             {/* Spec rows */}
             <dl className="mt-6 divide-y divide-border border-y border-border">
               {[
-                { Icon: Download, label: t("product.format"), value: product.format ? L(product.format) : t("product.formatValue") },
+                { Icon: Download, label: t("product.format"), value: product.format && !viaDigistore ? L(product.format) : t("product.formatValue") },
                 { Icon: ShieldCheck, label: t("product.delivery"), value: t("product.deliveryValue") },
                 {
                   Icon: RotateCcw,
@@ -396,6 +395,12 @@ const ProductPage = ({ digistoreSlug }: Props = {}) => {
       {/* Falafel VIP's own page: its dishes, its list and a look inside.
           صفحة فلافل VIP: الأطباق والقائمة ونظرة داخل الكتاب. */}
       {product.slug === "falafel-vip" && <FalafelPitch product={product} />}
+
+      {/* The cookbook's own page, built the same way. صفحة كتاب الطبخ بنفس الفكرة. */}
+      {!viaDigistore && product.slug === "the-edible-codex" && <CodexPitch product={product} />}
+
+      {/* Either book, or both. كتاب واحد أو الكتابان. */}
+      {bundle && <BookChoice />}
 
       {/* The book explained several ways, each under a searched phrase.
           الكتاب مشروحاً بأكثر من طريقة. */}

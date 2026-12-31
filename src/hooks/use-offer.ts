@@ -32,7 +32,7 @@ export const useOpenUntil = (ends?: string) => {
 /** Whether the Falafel VIP launch offer is still on. */
 export const useOfferOpen = () => useOpenUntil(OFFER_ENDS);
 
-/** Whether the year-end bundle is still on sale. */
+/** Whether both books are on sale together. */
 export const useBundleOpen = () => useOpenUntil(BUNDLE_ENDS);
 
 /**

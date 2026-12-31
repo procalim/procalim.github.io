@@ -208,7 +208,7 @@ const BookFlip3D = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => 
   const [reviews] = useProductReviews("the-edible-codex");
   const rtl = lang === "ar";
   const bonus = useOfferOpen();
-  // The year-end bundle, offered under the headline until it ends. عرض الكتابين تحت العنوان.
+  // The bundle under the headline, only while it has an end (BUNDLE_ENDS). عرض الكتابين تحت العنوان.
   const bundle = getProduct("the-edible-codex-falafel-vip");
   const bundleOn = useOpenUntil(bundle?.until) && Boolean(bundle?.until) && !bonus;
   const section = useRef<HTMLElement>(null);

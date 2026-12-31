@@ -59,13 +59,28 @@ export const home = {
       { ar: "عربي وإنجليزي", en: "Arabic and English" },
       { ar: "PDF على جوالك", en: "PDF on your phone" },
     ] satisfies Localized[],
-    other: { ar: "بدك كتاب لكل يوم؟", en: "Want a book for every day?" } satisfies Localized,
-    codexName: { ar: "ذا إديبل كودكس", en: "The Edible Codex" } satisfies Localized,
-    codexLine: {
-      ar: "395 وصفة مصوّرة، من الفطور للحلو",
-      en: "395 photographed recipes, breakfast to dessert",
-    } satisfies Localized,
-    codexBuy: { ar: "اشتريه", en: "Get it" } satisfies Localized,
+    other: { ar: "بدك كتاب لكل يوم؟ أو الكتابين؟", en: "Want a book for every day, or both?" } satisfies Localized,
+  },
+
+  /** The three ways to buy, on small cards. الخيارات الثلاثة. */
+  choice: {
+    kicker: { ar: "اختار اللي بناسبك", en: "Pick what suits you" } satisfies Localized,
+    title: { ar: ["كتاب واحد،", "ولا الكتابين؟"], en: ["One book,", "or both?"] } satisfies TwoLines,
+    falafel: {
+      name: { ar: "فلافل VIP", en: "Falafel VIP" },
+      line: { ar: "28 أكلة فلافل بالفرن، كل حصة 30 غ بروتين أو أكتر", en: "28 baked falafel meals, 30 g of protein or more a serving" },
+      buy: { ar: "اشتريه", en: "Get it" },
+    },
+    codex: {
+      name: { ar: "ذا إديبل كودكس", en: "The Edible Codex" },
+      line: { ar: "395 وصفة مصوّرة، من الفطور للحلو", en: "395 photographed recipes, breakfast to dessert" },
+      buy: { ar: "اشتريه", en: "Get it" },
+    },
+    both: {
+      name: { ar: "الكتابين مع بعض", en: "Both books together" },
+      line: { ar: "395 وصفة + 28 أكلة فلافل، بطلب واحد", en: "395 recipes + 28 falafel meals in one order" },
+      buy: { ar: "خذ الكتابين", en: "Get both" },
+    },
   },
 
   /** The moving strip of proof. The readers' stars join it live. */
@@ -174,6 +189,6 @@ export const home = {
     image: `${base}brand/home/chef-falafel-boat.jpg`,
     alt: { ar: "الشيف أحمد سلامة ماسك قارب فلافل بالجمبري", en: "Chef Ahmet Salameh holding out a shrimp falafel boat" } satisfies Localized,
     title: { ar: ["شغّل الفرن.", "والباقي بالكتاب."], en: ["Heat the oven.", "The rest is in the book."] } satisfies TwoLines,
-    or: { ar: "أو ابدأ بذا إديبل كودكس", en: "Or start with The Edible Codex" } satisfies Localized,
+    or: { ar: "أو اختار غيره", en: "Or choose another" } satisfies Localized,
   },
 };

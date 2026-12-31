@@ -103,7 +103,6 @@ export const brandImages = {
   chefServing: `${base}brand/home/chef-serving.jpg`,
   chefTable: `${base}brand/home/chef-table.jpg`,
   chefTableWide: `${base}brand/home/wide-chef-table.jpg`,
-  codexCover: `${base}brand/edible-codex-cover.jpg`,
   /** The black-and-gold kitchen behind the 3D book on the home page: a tall
    *  crop for phones and a wide one for larger screens.
    *  المطبخ الأسود والذهبي خلف الكتاب في الصفحة الرئيسية. */

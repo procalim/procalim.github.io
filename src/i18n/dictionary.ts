@@ -162,8 +162,8 @@ export const dictionary = {
     en: "A 395-recipe PDF cookbook",
   },
   "reveal.body": {
-    ar: "٣٩٥ وصفة في أكثر من ٤٤٠ صفحة — لكل طبق صورته ومقاديره وملاحظة الشيف، و٢٧ صفحة من علم المطبخ تشرح لماذا ينجح. افتحه على جوالك وأنت أمام الموقد، وابدأ الليلة.",
-    en: "395 recipes over 440 pages — every plate with its own photograph, measurements and chef's note, plus 27 pages of kitchen science on why it works. Open it on your phone at the stove and start tonight.",
+    ar: "٣٩٥ وصفة في أكثر من ٤٤٠ صفحة — لكل طبق صورته ومقاديره وخطواته، و٢٧ صفحة من علم المطبخ تشرح لماذا ينجح. افتحه على جوالك وأنت أمام الموقد، وابدأ الليلة.",
+    en: "395 recipes over 440 pages — every plate with its own photograph, measurements and steps, plus 27 pages of kitchen science on why it works. Open it on your phone at the stove and start tonight.",
   },
   "reveal.page.cover": { ar: "الغلاف", en: "The cover" },
   "reveal.page.contents": { ar: "الفهرس", en: "Contents" },
@@ -288,9 +288,9 @@ export const dictionary = {
   "product.bestValue": { ar: "الأكثر قيمة", en: "Best value" },
   // {amount} is the saving, formatted. المبلغ الموفَّر.
   "product.saveVs": { ar: "وفّر {amount} عن شراء الكتابين منفصلين", en: "Save {amount} on buying the two separately" },
-  "product.bundleUpsell": { ar: "أو خذ الكتابين معاً بـ {price} ووفّر {amount}", en: "Or get both books for {price} and save {amount}" },
+  "product.bundleUpsell": { ar: "أو خذ الكتابين مع بعض بـ {price}", en: "Or get both books for {price}" },
   "product.bundleParts": { ar: "تعرّف على كل كتاب", en: "Meet each book" },
-  "bundle.yearEnd": { ar: "عرض لآخر السنة", en: "Year-end offer" },
+  "bundle.limited": { ar: "عرض لوقت محدود", en: "Limited-time offer" },
   // The home page's strip under the headline: what the two books are, then
   // the price. {price} and {was} are prices. سطر العرض تحت العنوان: ما هما الكتابان ثم السعر.
   "bundle.what": { ar: "كتابين PDF: 395 وصفة + 28 فلافل\u00a0VIP", en: "Two PDF books: 395 recipes + 28 Falafel\u00a0VIP" },
@@ -298,8 +298,8 @@ export const dictionary = {
   "bundle.buy": { ar: "اشترِ الكتابين", en: "Get both books" },
   "bundle.ended.title": { ar: "انتهى عرض الكتابين", en: "The two-book offer has ended" },
   "bundle.ended.body": {
-    ar: "كان العرض لآخر سنة ٢٠٢٦. كل كتاب لسا متوفر لحاله تحت.",
-    en: "The offer ran until the end of 2026. Each book is still available on its own below.",
+    ar: "كل كتاب لسا متوفر لحاله تحت.",
+    en: "Each book is still available on its own below.",
   },
   "product.save": { ar: "وفّر", en: "Save" },
   "product.includes": { ar: "ماذا يتضمّن", en: "What's included" },

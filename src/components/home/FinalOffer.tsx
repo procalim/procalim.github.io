@@ -6,10 +6,10 @@ import { home } from "@/data/home";
 import type { Product } from "@/data/products";
 import { useLang } from "@/i18n/LanguageContext";
 
-/** The last screen: the chef holding a dish out, the book and its price, and the cookbook under it. الشيف مادد الأكلة، والكتاب بسعره. */
-const FinalOffer = ({ lead, codex }: { lead: Product; codex: Product }) => {
+/** The last screen: the chef holding a dish out, the book and its price, and the other two choices under it. الشيف مادد الأكلة، والكتاب بسعره. */
+const FinalOffer = ({ lead, codex, both }: { lead: Product; codex: Product; both: Product }) => {
   const { L, lang } = useLang();
-  const { final, books } = home;
+  const { final, books, choice } = home;
 
   return (
     <section data-no-reveal className="crust px-4 py-14 md:py-20">
@@ -33,7 +33,8 @@ const FinalOffer = ({ lead, codex }: { lead: Product; codex: Product }) => {
           <p className="mt-4 text-balance text-center text-[13px] text-ivory/80">{L(falafelPitch.refund)}</p>
           <div className="mt-6 w-full border-t border-gold/25 pt-5 text-center">
             <p className="text-[15px] font-bold text-ivory">{L(final.or)}</p>
-            <BuyButton product={codex} withPrice label={L(books.codexBuy)} className="btn-line mt-3 w-full" />
+            <BuyButton product={both} withPrice label={L(choice.both.name)} className="btn-line mt-3 w-full" />
+            <BuyButton product={codex} withPrice label={L(choice.codex.name)} className="btn-line mt-3 w-full" />
           </div>
         </div>
       </article>

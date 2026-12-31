@@ -1,5 +1,6 @@
 import FalafelDishes from "@/components/FalafelDishes";
-import FalafelInside from "@/components/FalafelInside";
+import LookInside from "@/components/LookInside";
+import { falafelPitch } from "@/data/falafel-pitch";
 import type { Product } from "@/data/products";
 
 /**
@@ -12,7 +13,7 @@ const FalafelPitch = ({ product }: { product: Product }) => (
     <section className="border-t border-gold/25 bg-[#050505] py-14 md:py-20">
       <FalafelDishes />
     </section>
-    <FalafelInside product={product} />
+    <LookInside pitch={falafelPitch} product={product} />
   </>
 );
 
