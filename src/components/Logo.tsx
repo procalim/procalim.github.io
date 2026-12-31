@@ -5,11 +5,11 @@ import { brandImages, site } from "@/data/site";
 /** Gold monogram + wordmark. `tone` picks the wordmark colour for light/dark bars. */
 const Logo = ({ tone = "dark", compact = false }: { tone?: "dark" | "light"; compact?: boolean }) => {
   const { lang } = useLang();
-  const wordmark = tone === "light" ? "text-ivory" : "text-navy-700";
+  const wordmark = tone === "light" ? "text-ivory" : "text-ink";
 
   return (
     <Link to="/" className="group flex items-center gap-3" aria-label={site.brand.name}>
-      <span className="relative block h-11 w-11 shrink-0 overflow-hidden rounded-sm border border-gold/40 bg-navy-700">
+      <span className="relative block h-11 w-11 shrink-0 overflow-hidden rounded-sm border border-gold/40 bg-umber-700">
         <img
           src={brandImages.logoCrest}
           alt=""

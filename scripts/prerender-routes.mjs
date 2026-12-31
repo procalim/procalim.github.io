@@ -41,7 +41,7 @@ fs.writeFileSync(path.join(dist, "index.html"), template);
  * The picture a page should show when it is shared or listed in a result.
  *
  * Every pre-rendered page was shipping the home page's logo, written as the
- * relative "./brand/logo-square.jpg" — which on /recipes/<slug>/ resolves to
+ * relative "./brand/logo.jpg" — which on /recipes/<slug>/ resolves to
  * /recipes/<slug>/brand/... and 404s. With nothing usable declared, Google
  * picked whatever image it liked off the rendered page, which is why recipes
  * came up in search under a neighbouring recipe's photograph.
@@ -56,9 +56,9 @@ const hashed = (slug, ext = "jpg") => {
 };
 
 const PRODUCT_IMAGE = {
-  "the-edible-codex": "/brand/cookbook/cover.jpg",
-  "the-edible-codex-falafel-vip": "/brand/falafel/both-books.jpg",
-  "falafel-vip": "/brand/falafel/product.jpg",
+  "the-edible-codex": "/brand/codex/pages/cover.jpg",
+  "the-edible-codex-falafel-vip": "/brand/falafel/two-books.jpg",
+  "falafel-vip": "/brand/falafel/book.jpg",
 };
 
 const imageFor = (route) => {
@@ -543,7 +543,7 @@ const render = (route, lang) => {
       : meta ? `${meta.title} | The Edible Codex` : pageTitle(route),
   );
   const description = escape(seo ? seo.description[lang] : meta ? meta.description : route.description);
-  const image = origin + (imageFor(route) ?? "/brand/logo-square.jpg");
+  const image = origin + (imageFor(route) ?? "/brand/logo.jpg");
 
   let html = withFallback(template, route, lang);
   // The first screen shows this page's own headline. الشاشة الأولى بعنوان الصفحة.

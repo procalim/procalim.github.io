@@ -36,7 +36,7 @@ const CodexLegalPage = () => {
     <>
       <Seo title={title} description={title} noindex />
 
-      <header className="border-b border-border bg-navy-700/60">
+      <header className="border-b border-border bg-umber-700/60">
         <div className="container-luxe py-5 text-center font-display text-xl text-ivory">
           The <span className="text-gold">Edible</span> Codex
         </div>

@@ -95,8 +95,8 @@ const base = import.meta.env.BASE_URL;
 export const brandImages = {
   /** أطباق فلافل من فوق: خلفية الصفحات الداخلية · the dishes from above, behind the inner pages' titles */
   falafelTable: `${base}brand/home/falafel-table.jpg`,
-  logoCrest: `${base}brand/logo-crest.jpg`,
-  logoFull: `${base}brand/logo-square.jpg`,
+  logoCrest: `${base}brand/crest.jpg`,
+  logoFull: `${base}brand/logo.jpg`,
   /** الشيف بالبرتقالي · the chef: his portrait, then at his counter, upright and wide */
   chefPortrait: `${base}brand/home/chef-orange.jpg`,
   chefBoat: `${base}brand/home/chef-falafel-boat.jpg`,
@@ -122,11 +122,11 @@ export const brandImages = {
  * wants to see a page, not another photograph of a plate.
  */
 export const bookPages = {
-  cover: `${base}brand/cookbook/cover.jpg`,
-  frontispiece: `${base}brand/cookbook/frontispiece.jpg`,
-  contents: `${base}brand/cookbook/contents.jpg`,
-  recipeMain: `${base}brand/cookbook/recipe-main.jpg`,
-  recipeSide: `${base}brand/cookbook/recipe-side.jpg`,
+  cover: `${base}brand/codex/pages/cover.jpg`,
+  frontispiece: `${base}brand/codex/pages/frontispiece.jpg`,
+  contents: `${base}brand/codex/pages/contents.jpg`,
+  recipeMain: `${base}brand/codex/pages/recipe-main.jpg`,
+  recipeSide: `${base}brand/codex/pages/recipe-side.jpg`,
   /** The book on a tablet and a phone — it is a file, not a parcel. */
-  onScreen: `${base}brand/cookbook/on-screen.jpg`,
+  onScreen: `${base}brand/codex/pages/on-screen.jpg`,
 } as const;

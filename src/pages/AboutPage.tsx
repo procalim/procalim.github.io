@@ -86,7 +86,7 @@ const AboutPage = () => {
       </section>
 
       {/* Values */}
-      <section className="texture-navy section">
+      <section className="texture-umber section">
         <div className="container-luxe">
           <SectionHeading eyebrow={t("about.eyebrow")} title={t("about.values.title")} tone="light" />
 

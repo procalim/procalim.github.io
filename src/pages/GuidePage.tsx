@@ -58,7 +58,7 @@ const GuidePage = () => {
 
       <PageHero eyebrow={L(guide.eyebrow)} title={L(guide.title)} image={cover ?? undefined} compact />
 
-      <div className="border-b border-border bg-navy-700/60">
+      <div className="border-b border-border bg-umber-700/60">
         <nav aria-label="breadcrumb" className="container-luxe flex flex-wrap items-center gap-2 py-4 text-[12px] text-muted-foreground">
           <Link to="/" className="hover:text-gold">{t("nav.home")}</Link>
           <span aria-hidden="true">/</span>
@@ -85,7 +85,7 @@ const GuidePage = () => {
               <li key={recipe.slug} className="card-luxe overflow-hidden">
                 <Link to={`/recipes/${recipe.slug}/`} className="group grid sm:grid-cols-[200px_1fr]">
                   {photo && (
-                    <div className="relative aspect-[4/3] overflow-hidden bg-navy-700 sm:aspect-auto">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-umber-700 sm:aspect-auto">
                       <img
                         src={photo}
                         alt={L(recipe.title)}
@@ -128,7 +128,7 @@ const GuidePage = () => {
           ))}
         </div>
 
-        <div className="mx-auto mt-16 max-w-3xl rounded-sm border border-gold/40 bg-navy-700/60 p-7 text-center shadow-gold-glow md:p-10">
+        <div className="mx-auto mt-16 max-w-3xl rounded-sm border border-gold/40 bg-umber-700/60 p-7 text-center shadow-gold-glow md:p-10">
           <p className="font-display text-2xl text-ivory">{t("guides.cta.book.title")}</p>
           <p className="mx-auto mt-3 max-w-xl text-[14px] leading-relaxed text-ivory/75">
             {t("guides.cta.book.body")}

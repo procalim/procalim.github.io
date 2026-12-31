@@ -54,7 +54,7 @@ const GuidesPage = () => {
               <article key={guide.slug} className="card-luxe group flex h-full flex-col">
                 <Link to={`/guides/${guide.slug}/`} className="flex h-full flex-col">
                   {photo && (
-                    <div className="relative aspect-[16/10] overflow-hidden bg-navy-700">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-umber-700">
                       <img
                         src={photo}
                         alt={L(guide.title)}

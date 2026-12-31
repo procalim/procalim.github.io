@@ -132,7 +132,7 @@ const ProductReviews = ({ product, data, onRated }: { product: string; data: Dat
               value={name}
               onChange={(event) => setName(event.target.value)}
               maxLength={40}
-              className="mt-1.5 w-full rounded-sm border border-gold/25 bg-navy-800/60 px-3 py-2.5 text-[14px] text-ivory outline-none focus:border-gold"
+              className="mt-1.5 w-full rounded-sm border border-gold/25 bg-umber-800/60 px-3 py-2.5 text-[14px] text-ivory outline-none focus:border-gold"
             />
           </label>
           <label className="mt-4 block text-[12px] text-ivory/70">
@@ -143,7 +143,7 @@ const ProductReviews = ({ product, data, onRated }: { product: string; data: Dat
               maxLength={800}
               rows={4}
               dir="auto"
-              className="mt-1.5 w-full resize-y rounded-sm border border-gold/25 bg-navy-800/60 px-3 py-2.5 text-[14px] text-ivory outline-none focus:border-gold"
+              className="mt-1.5 w-full resize-y rounded-sm border border-gold/25 bg-umber-800/60 px-3 py-2.5 text-[14px] text-ivory outline-none focus:border-gold"
             />
           </label>
 

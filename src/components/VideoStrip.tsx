@@ -43,7 +43,7 @@ const VideoCard = ({ video }: { video: SiteVideo }) => {
             className="absolute inset-0 flex items-center justify-center bg-ink/25 transition-colors hover:bg-ink/10"
           >
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-ivory/95 shadow-lg transition-transform group-hover:scale-105">
-              <Play className="ml-0.5 h-5 w-5 fill-navy text-navy" />
+              <Play className="ml-0.5 h-5 w-5 fill-ink text-ink" />
             </span>
           </button>
         )}
