@@ -225,6 +225,48 @@
     100% { transform: skewX(-18deg) translateX(520%); }
   }
 
+  /* The buy button on the sales pages: the same gold, with a pressed edge
+     under it that gives way to the finger.
+     زر الشراء بحافة سفلية تنضغط مع الإصبع. */
+  .btn-deep {
+    @apply rounded-2xl px-6 text-[17px] font-bold normal-case tracking-normal;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 5px 0 #6f5510, 0 20px 36px -14px rgba(201, 162, 39, 0.55);
+  }
+
+  .btn-deep:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 0 #6f5510, 0 10px 20px -12px rgba(201, 162, 39, 0.55);
+  }
+
+  /* The second buy button in a section: outlined, no glint. */
+  .btn-line {
+    @apply rounded-2xl border-2 border-gold/60 bg-none px-5 text-[15px] font-bold normal-case tracking-normal text-gold shadow-none hover:border-gold hover:bg-gold/10;
+  }
+
+  .btn-line::after {
+    display: none;
+  }
+
+  /* A phrase marked over with gold, as with a pen. */
+  .marked {
+    @apply rounded-md bg-gold/30 box-decoration-clone px-1.5 py-0.5 font-bold;
+  }
+
+  /* The paper of the books' own pages: the light sections. ورق الكتاب: الأقسام الفاتحة. */
+  .paper {
+    background-color: #f6eedc;
+    background-image: radial-gradient(circle at 85% 0%, rgba(201, 162, 39, 0.22) 0%, transparent 45%);
+    color: #17110a;
+  }
+
+  /* A falafel's crust, seen from very close: the warm dark sections. */
+  .crust {
+    background-color: #180e05;
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(190, 112, 30, 0.24) 0%, transparent 44%),
+      radial-gradient(circle at 100% 100%, rgba(150, 84, 20, 0.2) 0%, transparent 46%);
+  }
+
   /* A hairline of gold with a diamond at its centre, between sections. */
   .gold-divider {
     @apply relative h-px w-full bg-gradient-to-r from-transparent via-gold/70 to-transparent;

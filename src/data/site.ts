@@ -93,14 +93,16 @@ export const whatsappLink = (message: string) =>
 const base = import.meta.env.BASE_URL;
 
 export const brandImages = {
-  /** خلفية الواجهة: الشيف وأطباقه · the hero backdrop */
-  heroBackdrop: `${base}brand/hero-backdrop.jpg`,
+  /** أطباق فلافل من فوق: خلفية الصفحات الداخلية · the dishes from above, behind the inner pages' titles */
+  falafelTable: `${base}brand/home/falafel-table.jpg`,
   logoCrest: `${base}brand/logo-crest.jpg`,
   logoFull: `${base}brand/logo-square.jpg`,
-  chefPortrait: `${base}brand/chef-portrait.jpg`,
-  chefShrimp: `${base}brand/chef-shrimp-rainbow.jpg`,
-  chefDuck: `${base}brand/chef-duck-cherry.jpg`,
-  chefBeef: `${base}brand/chef-beef-tenderloin.jpg`,
+  /** الشيف بالبرتقالي · the chef: his portrait, then at his counter, upright and wide */
+  chefPortrait: `${base}brand/home/chef-orange.jpg`,
+  chefBoat: `${base}brand/home/chef-falafel-boat.jpg`,
+  chefServing: `${base}brand/home/chef-serving.jpg`,
+  chefTable: `${base}brand/home/chef-table.jpg`,
+  chefTableWide: `${base}brand/home/wide-chef-table.jpg`,
   codexCover: `${base}brand/edible-codex-cover.jpg`,
   /** The black-and-gold kitchen behind the 3D book on the home page: a tall
    *  crop for phones and a wide one for larger screens.

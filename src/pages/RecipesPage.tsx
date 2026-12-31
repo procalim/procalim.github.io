@@ -5,7 +5,7 @@ import RecipeCard from "@/components/RecipeCard";
 import { localePath } from "@/i18n/locale-path";
 import { useLang } from "@/i18n/LanguageContext";
 import { recipes, recipeTags, recipeText } from "@/data/recipe-library";
-import { brandImages, site } from "@/data/site";
+import { site } from "@/data/site";
 import PageHero from "@/components/PageHero";
 import SeenOnInstagram from "@/components/SeenOnInstagram";
 
@@ -70,8 +70,6 @@ const RecipesPage = () => {
         eyebrow={t("recipes.eyebrow")}
         title={t("recipes.title")}
         subtitle={t("recipes.subtitle")}
-        image={brandImages.chefBeef}
-        focus="center 72%"
       />
 
       {/* The falafel dishes are not among the free recipes: say where they are. */}

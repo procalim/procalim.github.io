@@ -62,7 +62,7 @@ export const dictionary = {
   "nav.language": { ar: "English", en: "العربية" },
 
   "announce.1": { ar: "تحميل فوري بعد الشراء · يعمل على كل الأجهزة", en: "Instant download · Works on every device" },
-  "announce.2": { ar: "هدية: ١٠٠ من أشهر وصفات الإنترنت مع كل نسخة", en: "Bonus: 100 of the internet's most-cooked dishes with every copy" },
+  "announce.2": { ar: "هدية مع ذا إديبل كودكس: ١٠٠ من أشهر وصفات الإنترنت", en: "Bonus with The Edible Codex: 100 of the internet's most-cooked dishes" },
   "announce.3": { ar: "ضمان استرداد خلال ٣٠ يوماً", en: "30-day money-back guarantee" },
 
   /* ── Home · hero ── */
@@ -120,26 +120,6 @@ export const dictionary = {
   },
 
   /* ── Home · scrolling band ── */
-  "band.1": {
-    ar: "٣٩٥ وصفة",
-    en: "395 recipes",
-  },
-  "band.2": {
-    ar: "١٠٠ وصفة اجتاحت الإنترنت",
-    en: "100 viral recipes",
-  },
-  "band.3": {
-    ar: "صلصات بالجرام",
-    en: "Sauces to the gram",
-  },
-  "band.4": {
-    ar: "تحميل فوري",
-    en: "Instant download",
-  },
-  "band.5": {
-    ar: "بسعر وجبة واحدة",
-    en: "The price of one meal",
-  },
 
   /* ── Home · the book reveal ── */
   // The line over the 3D book. While the Falafel VIP offer is on it is the

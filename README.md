@@ -43,8 +43,8 @@ All content lives in four files — you never have to dig through components.
 - `logo-full.jpg` — الشعار الأصلي كما أرسلته
 - `logo-crest.jpg` — الشارة وحدها (الشوكة والسكين والملعقة) وتظهر في الشريط العلوي
 - `logo-square.jpg` · `icon-180.png` — أيقونة المتصفّح وصورة المشاركة الاجتماعية
-- `chef-portrait.jpg` — الواجهة الرئيسية وصفحة عن الشيف
-- `chef-shrimp-rainbow.jpg`, `chef-duck-cherry.jpg`, `chef-beef-tenderloin.jpg` — المعرض وبطاقات المنتجات
+- `home/chef-orange.jpg` — الشيف: الصفحة الرئيسية وصفحة عن الشيف
+- `home/chef-table.jpg`, `home/chef-serving.jpg`, `home/chef-falafel-boat.jpg` — صور الشيف مع أكلات الفلافل
 - `edible-codex-cover.jpg` — غلاف الإصدار الرئيسي وصورة المشاركة الاجتماعية
 
 لتبديل أي صورة: ضع ملفاً بنفس الاسم في نفس المجلد.

@@ -148,8 +148,8 @@ export const products: Product[] = [
     title: { ar: "الكتابين معاً: ذا إديبل كودكس + فلافل VIP", en: "Both Books: The Edible Codex + Falafel VIP" },
     subtitle: { ar: "كتاب الطبخ الكامل بـ٣٩٥ وصفة مصوّرة، ومعه ٢٨ وصفة فلافل صحية بالفرن: كتابا PDF بأقل من سعرهما منفصلين.", en: "The full 395-recipe cookbook with 28 healthy baked falafel recipes: two PDF books for less than buying them one by one." },
     description: {
-      ar: "الكتابان في طلب واحد. ذا إديبل كودكس: ٣٩٥ وصفة مصوّرة من الفطور إلى الحلو، كل وصفة على صفحة واحدة بصورتها وملاحظة الشيف، و٢٧ صفحة من علم المطبخ تشرح لماذا ينجح الطبق. ومعه فلافل VIP: ٢٨ وصفة فلافل صحية بالفرن بأشكال لم يصنعها أحد، قوارب وكاسات وتارت وتاكو وصحون تؤكل، كل حصة ٦٠٠ سعرة أو أقل و٢٥ غ بروتين أو أكثر. الكتابان بالعربية والإنجليزية، يُحمَّلان فوراً بعد الدفع، وإن لم يعجباك تستردّ مالك كاملاً خلال ٣٠ يوماً.",
-      en: "Both books in one order. The Edible Codex: 395 photographed recipes from breakfast to dessert, every recipe on one page with its own photograph and a chef's note, plus 27 pages of kitchen science on why a dish works. With it, Falafel VIP: 28 healthy baked falafel recipes in shapes nobody has made, boats, cups, tarts, tacos and edible bowls, every serving 600 kcal or less with 25 g protein or more. Both in Arabic and English, both download the moment you pay, and if they aren't for you, you get every cent back within 30 days.",
+      ar: "الكتابان في طلب واحد. ذا إديبل كودكس: ٣٩٥ وصفة مصوّرة من الفطور إلى الحلو، كل وصفة على صفحة واحدة بصورتها وملاحظة الشيف، و٢٧ صفحة من علم المطبخ تشرح لماذا ينجح الطبق. ومعه فلافل VIP: ٢٨ وصفة فلافل صحية بالفرن بأشكال لم يصنعها أحد، قوارب وكاسات وتارت وتاكو وصحون تؤكل، كل حصة ٦٠٠ سعرة أو أقل و٣٠ غ بروتين أو أكثر. الكتابان بالعربية والإنجليزية، يُحمَّلان فوراً بعد الدفع، وإن لم يعجباك تستردّ مالك كاملاً خلال ٣٠ يوماً.",
+      en: "Both books in one order. The Edible Codex: 395 photographed recipes from breakfast to dessert, every recipe on one page with its own photograph and a chef's note, plus 27 pages of kitchen science on why a dish works. With it, Falafel VIP: 28 healthy baked falafel recipes in shapes nobody has made, boats, cups, tarts, tacos and edible bowls, every serving 600 kcal or less with 30 g protein or more. Both in Arabic and English, both download the moment you pay, and if they aren't for you, you get every cent back within 30 days.",
     },
     seo: {
       title: { ar: "كتاب طبخ PDF + وصفات فلافل صحية: ٣٩٥ وصفة و٢٨ فلافل VIP", en: "Cookbook PDF + Healthy Falafel Recipes: 395 Recipes & 28 Falafel VIP" },
@@ -162,7 +162,7 @@ export const products: Product[] = [
       { ar: "ذا إديبل كودكس: ٣٩٥ وصفة، لكل وصفة صورتها الخاصة", en: "The Edible Codex: 395 recipes, each with its own photograph" },
       { ar: "٢٧ صفحة من علم المطبخ: لماذا تنجح الوصفة", en: "27 pages of kitchen science: why recipes work" },
       { ar: "فلافل VIP: ٢٨ وصفة فلافل صحية بالفرن، لا وصفة مقلية واحدة", en: "Falafel VIP: 28 healthy baked falafel recipes, not one fried" },
-      { ar: "كل حصة فلافل ٦٠٠ سعرة أو أقل، و٢٥ غ بروتين أو أكثر", en: "Every falafel serving 600 kcal or less, with 25 g protein or more" },
+      { ar: "كل حصة فلافل ٦٠٠ سعرة أو أقل، و٣٠ غ بروتين أو أكثر", en: "Every falafel serving 600 kcal or less, with 30 g protein or more" },
       { ar: "الكتابان بالعربية والإنجليزية، يُقرآن على الجوال والحاسوب", en: "Both books in Arabic and English, on phone or desktop" },
       { ar: "تحميل فوري للكتابين بعد الدفع", en: "Both books download instantly after payment" },
     ],
@@ -190,7 +190,7 @@ export const products: Product[] = [
     id: 3,
     slug: "falafel-vip",
     title: { ar: "فلافل VIP: ٢٨ وصفة فلافل صحية بالفرن", en: "Falafel VIP: 28 Healthy Baked Falafel Recipes" },
-    subtitle: { ar: "قوارب، كاسات، تارت، تاكو، وصحون تؤكل: كلها بالفرن، وكل حصة ٦٠٠ سعرة أو أقل و٢٥ غ بروتين أو أكثر.", en: "Boats, cups, tarts, tacos and edible bowls: all baked, every serving 600 kcal or less with 25 g protein or more." },
+    subtitle: { ar: "قوارب، كاسات، تارت، تاكو، وصحون تؤكل: كلها بالفرن، وكل حصة ٦٠٠ سعرة أو أقل و٣٠ غ بروتين أو أكثر.", en: "Boats, cups, tarts, tacos and edible bowls: all baked, every serving 600 kcal or less with 30 g protein or more." },
     // Felt, not sold: the owner's own pick. The facts live in "includes",
     // the format row and the trust box. وصف عاطفي اختاره صاحب الموقع؛ الأرقام في قائمة «ماذا يتضمّن».
     description: {
@@ -200,13 +200,13 @@ export const products: Product[] = [
     seo: {
       title: { ar: "وصفات فلافل صحية PDF: ٢٨ وصفة فلافل بالفرن · فلافل VIP", en: "Healthy Falafel Recipes PDF: 28 Baked Falafel Recipes · Falafel VIP" },
       description: {
-        ar: "كتاب فلافل VIP بصيغة PDF من الشيف أحمد سلامة: ٢٨ وصفة فلافل صحية بالفرن بأشكال جديدة، كل حصة ٦٠٠ سعرة أو أقل و٢٥ غ بروتين أو أكثر. عربي وإنجليزي، تحميل فوري.",
-        en: "Falafel VIP, a PDF by Chef Ahmet Salameh: 28 healthy baked falafel recipes in new shapes, each serving 600 kcal or less with 25 g protein or more. Arabic & English, instant download.",
+        ar: "كتاب فلافل VIP بصيغة PDF من الشيف أحمد سلامة: ٢٨ وصفة فلافل صحية بالفرن بأشكال جديدة، كل حصة ٦٠٠ سعرة أو أقل و٣٠ غ بروتين أو أكثر. عربي وإنجليزي، تحميل فوري.",
+        en: "Falafel VIP, a PDF by Chef Ahmet Salameh: 28 healthy baked falafel recipes in new shapes, each serving 600 kcal or less with 30 g protein or more. Arabic & English, instant download.",
       },
     },
     features: [
       { ar: "٢٨ وصفة فلافل، كلها بالفرن، لا وصفة مقلية واحدة", en: "28 falafel recipes, all baked, not one fried" },
-      { ar: "كل حصة ٦٠٠ سعرة أو أقل، و٢٥ غ بروتين أو أكثر", en: "600 kcal or less and 25 g protein or more per serving" },
+      { ar: "كل حصة ٦٠٠ سعرة أو أقل، و٣٠ غ بروتين أو أكثر", en: "600 kcal or less and 30 g protein or more per serving" },
       { ar: "قوارب بالجمبري، تارت بالطاووق، سوشي بالسلمون، وصحون تؤكل", en: "Shrimp boats, shish tawook tarts, salmon sushi squares and edible bowls" },
       { ar: "السعرات والبروتين مطبوعة مع كل وصفة", en: "Calories and protein printed on every recipe" },
       { ar: "بالعربية والإنجليزية، يُقرأ على الجوال والحاسوب", en: "Arabic and English, on phone or desktop" },

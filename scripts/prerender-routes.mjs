@@ -78,7 +78,7 @@ const imageFor = (route) => {
  */
 const vite = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
 const load = (file) => vite.ssrLoadModule(file);
-const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }, { policies }, { guides }, { recipeSeo }, bookGuide, { falafel, offerOpen, OFFER_ENDS, BUNDLE_ENDS, bundleOpen }] = await Promise.all([
+const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }, { policies }, { guides }, { recipeSeo }, bookGuide, { falafel, offerOpen, OFFER_ENDS, BUNDLE_ENDS, bundleOpen }, { home: homeCopy }] = await Promise.all([
   load("/src/data/recipe-library.ts"),
   load("/src/data/products.ts"),
   load("/src/data/videos.ts"),
@@ -89,6 +89,7 @@ const [{ recipes, recipeText }, { products }, { videos }, schema, { dictionary }
   load("/src/data/recipe-seo.ts"),
   load("/src/data/book-guide.ts"),
   load("/src/data/offer.ts"),
+  load("/src/data/home.ts"),
 ]);
 /**
  * Whether Falafel VIP, the bonus book, still comes with the book at build
@@ -343,6 +344,7 @@ const HOME = {
     h1: "ذا إديبل كودكس — اطبخ كأنك شيف مطعم",
     paras: [
       "ذا إديبل كودكس كتاب وصفات PDF بالعربي والإنجليزي من تأليف الشيف أحمد سلامة، فيه ٣٩٥ وصفة في أكثر من ٤٤٠ صفحة: ٢٦١ وصفة من المطبخ المحترف، و١٠٠ وصفة من أشهر الوصفات التي اجتاحت الإنترنت، و٣٤ طبقاً جديداً من فيديوهات المطبخ، ثم ٢٧ صفحة من علم المطبخ تشرح لماذا تنجح الوصفات والخرافات التي تفسدها. لكل وصفة صفحتها الخاصة، بصورتها، ومقاديرها المضبوطة، وخطواتها، وملاحظة الشيف — مكتوبة كما تُطبخ فعلاً في مطبخ مطعم، لا كما تُكتب في الكتب.",
+      "فلافل VIP كتاب PDF ثانٍ للشيف أحمد سلامة: ٢٨ وصفة فلافل صحية بالفرن على شكل قوارب وتاكو وتارت وكاسات وبيتزا، كل حصة ٦٠٠ سعرة أو أقل و٣٠ غ بروتين أو أكثر، بالعربي والإنجليزي، وسعره ١٩٫٩٩ دولار.",
       "الصلصة هي الفرق بين طبق جيّد وطبق لا يُنسى. لذلك في الكتاب فصل كامل عن الصلصات الملوّنة: البنجر، الكركم، الأعشاب، الفلفل المشوي، والبلسمك المركّز، بنِسَب بالجرام وطريقة رسمها على الطبق.",
       "الكتاب ملف رقمي يُقرأ على الجوال واللوح والحاسوب، بتحميل فوري بعد الدفع، وسعره ١٤٫٩٩ دولار — أقل من سعر وجبة واحدة في مطعم — مع ضمان استرداد كامل خلال ٣٠ يوماً.",
       "على الموقع ٥٨ وصفة كاملة من الكتاب مجاناً، ومقاطع قصيرة لتقنيات المطبخ مثل شيبس ورق الأرز الذي ينتفخ في ثانية واحدة، وصوص الهولنديز، والأرز المقرمش.",
@@ -352,6 +354,7 @@ const HOME = {
     h1: "The Edible Codex — Cook Like a Fine-Dining Chef",
     paras: [
       "The Edible Codex is a recipe book PDF, in English and Arabic, by Chef Ahmet Salameh: 395 recipes over 440 pages — 261 from a professional kitchen, 100 of the internet's most-cooked dishes and 34 new dishes from the kitchen videos, followed by 27 pages of kitchen science on why recipes work and the myths that ruin them. Every recipe has its own page, its own photograph, exact measurements, a step-by-step method and a chef's note, written the way a restaurant kitchen actually cooks it.",
+      "Falafel VIP is Chef Ahmet Salameh's second PDF: 28 healthy baked falafel recipes shaped as boats, tacos, tarts, cups and pizza, each serving 600 kcal or less with 30 g protein or more, in Arabic and English, for $19.99.",
       "Sauce is the difference between a good plate and one people remember, so the book gives a whole chapter to colour sauces — beetroot, turmeric, herb, roasted pepper and reduced balsamic — with ratios in grams and how to draw each one on the plate.",
       "The book is a digital file that reads on phone, tablet and desktop, with instant download after payment. It costs $14.99 — less than one restaurant meal — with a full 30-day money-back guarantee.",
       "The site also publishes 58 complete recipes from the book for free, and short technique videos such as rice-paper chips that puff up in one second, hollandaise and crispy rice.",
@@ -477,12 +480,8 @@ const ownBody = (route, lang) => {
 
 /** The headline the first screen shows before the app arrives. */
 const shellTitle = (route, lang) => {
-  if (route.path === "/")
-    return bonus
-      ? `${say("reveal.line1", lang)}: ${say("reveal.line2", lang)}`
-      : bundleOpen()
-        ? `${say("reveal.line1.bundle", lang)} ${say("reveal.line2.bundle", lang)}`
-        : `${say("reveal.line1.after", lang)} ${say("reveal.line2.after", lang)}`;
+  // Two lines, the second in gold, as the app sets them.
+  if (route.path === "/") return `${homeCopy.hero.line1[lang]}\n${homeCopy.hero.line2[lang]}`;
   if (lang === "en") return englishMeta(route).title;
   return route.title;
 };
@@ -548,29 +547,36 @@ const render = (route, lang) => {
 
   let html = withFallback(template, route, lang);
   // The first screen shows this page's own headline. الشاشة الأولى بعنوان الصفحة.
-  html = html.replace(/(<p data-shell-title[^>]*>)[\s\S]*?(<\/p>)/, (_, open, close) => `${open}${escape(shellTitle(route, lang))}${close}`);
-  // On the home page the first screen also shows the book's cover, loaded
+  html = html.replace(/(<p data-shell-title[^>]*>)[\s\S]*?(<\/p>)/, (_, open, close) => `${open}${escape(shellTitle(route, lang)).replace(/\n(.*)/, '<span style="display:block;color:#C9A227">$1</span>')}${close}`);
+  // On the home page the first screen also shows the chef's photograph, loaded
   // straight from the HTML at high priority: it is the page's largest image,
-  // and it no longer waits for the app's code to be asked for.
-  // الصفحة الرئيسية: غلاف الكتاب في الشاشة الأولى، يُحمَّل فوراً.
+  // and it no longer waits for the app's code to be asked for. The headline
+  // sits above it where the app puts it (src/components/home/HomeHero.tsx),
+  // so the first screen hands over without a jump.
+  // الصفحة الرئيسية: صورة الشيف والعنوان في مكانهما من أول لحظة.
   if (route.path === "/") {
-    html = html.replace(
-      "<!--shell-image-->",
-      `<img src="/brand/book/cover.webp" alt="" width="270" height="338" fetchpriority="high" style="display:block;margin:40px auto 0;width:min(64vw,270px);height:auto;border-radius:2px;box-shadow:0 0 40px rgba(201,162,39,.25)" />`,
-    );
-    // The same black-and-gold kitchen the app paints behind the book, so the
-    // first screen hands over without a flash of navy. Each crop is preloaded
-    // only for the screen shape that shows it.
-    // المطبخ نفسه في الشاشة الأولى، يُحمَّل مسبقاً لشكل الشاشة فقط.
-    const shade = "linear-gradient(180deg,rgba(5,5,5,.75) 0%,rgba(5,5,5,.25) 32%,rgba(5,5,5,.05) 60%,rgba(5,5,5,.85) 100%)";
-    html = html.replace(
-      "</head>",
-      `  <link rel="preload" as="image" href="/brand/kitchen-portrait.webp" media="(max-width: 767px)" />\n` +
-        `  <link rel="preload" as="image" href="/brand/kitchen-landscape.webp" media="(min-width: 768px)" />\n` +
-        `  <style>#app-shell{background:${shade},#050505 url(/brand/kitchen-portrait.webp) center/cover no-repeat !important}` +
-        `@media (min-width:768px){#app-shell{background:${shade},#050505 url(/brand/kitchen-landscape.webp) center/cover no-repeat !important}}</style>\n` +
-        `  </head>`,
-    );
+    const photo = homeCopy.hero.image.replace(/\.jpg$/, ".webp");
+    html = html
+      .replace(
+        "<!--shell-image-->",
+        `<img data-shell-photo src="${photo}" alt="" width="1120" height="1500" fetchpriority="high" />`,
+      )
+      .replace(/(<p )(style="[^"]*">)THE EDIBLE CODEX(<\/p>)/, (_, open, style, close) => `${open}data-shell-hook ${style}${escape(homeCopy.hero.hook[lang])}${close}`)
+      .replace(
+        "</head>",
+        `  <style>#app-shell{background:#050505 !important}` +
+          `#app-shell>div:last-child{padding:16px 0 0 !important}` +
+          `[data-shell-hook]{font-size:13px !important;letter-spacing:0 !important;margin:0 0 6px !important;font-weight:600}` +
+          `[data-shell-title]{font-size:clamp(34px,10.5vw,58px) !important;line-height:${lang === "ar" ? "1.25" : "1.02"} !important}` +
+          `[data-shell-photo]{display:block;width:100%;max-width:620px;height:auto;aspect-ratio:4/5;margin:-36px auto 0;object-fit:cover;object-position:bottom;` +
+          `-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%);mask-image:linear-gradient(180deg,transparent,#000 12%)}` +
+          `@media (max-height:760px){[data-shell-photo]{width:86%}}` +
+          // On a wide screen the photograph stands beside the words, as in the app.
+          `@media (min-width:1024px){[data-shell-photo]{position:absolute;top:110px;bottom:0;${lang === "ar" ? "left" : "right"}:0;width:50%;max-width:none;height:auto;aspect-ratio:auto;margin:0;object-position:50% 58%;` +
+          `-webkit-mask-image:linear-gradient(${lang === "ar" ? "270deg" : "90deg"},transparent,#000 26%);mask-image:linear-gradient(${lang === "ar" ? "270deg" : "90deg"},transparent,#000 26%)}` +
+          `#app-shell>div:last-child{padding-top:24vh !important;text-align:start !important;max-width:1320px;margin:0 auto}[data-shell-hook],[data-shell-title]{padding-inline:32px;margin-inline:0 !important}[data-shell-hook]{font-size:16px !important}[data-shell-title]{font-size:clamp(54px,5.6vw,90px) !important}}</style>\n` +
+          `  </head>`,
+      );
   }
   if (lang === "en") html = html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
   return html
