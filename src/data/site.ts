@@ -122,11 +122,11 @@ export const brandImages = {
  * wants to see a page, not another photograph of a plate.
  */
 export const bookPages = {
-  cover: `${base}brand/book/cover.jpg`,
-  frontispiece: `${base}brand/book/frontispiece.jpg`,
-  contents: `${base}brand/book/contents.jpg`,
-  recipeMain: `${base}brand/book/recipe-main.jpg`,
-  recipeSide: `${base}brand/book/recipe-side.jpg`,
+  cover: `${base}brand/cookbook/cover.jpg`,
+  frontispiece: `${base}brand/cookbook/frontispiece.jpg`,
+  contents: `${base}brand/cookbook/contents.jpg`,
+  recipeMain: `${base}brand/cookbook/recipe-main.jpg`,
+  recipeSide: `${base}brand/cookbook/recipe-side.jpg`,
   /** The book on a tablet and a phone — it is a file, not a parcel. */
-  onScreen: `${base}brand/book/on-screen.jpg`,
+  onScreen: `${base}brand/cookbook/on-screen.jpg`,
 } as const;
