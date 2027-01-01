@@ -48,7 +48,7 @@ const MeetChef = () => {
               {chef.figures.map((figure) => (
                 <div key={figure.value} className="flex flex-col-reverse justify-end rounded-2xl border border-gold/50 bg-[#17110a] px-1.5 pb-3 pt-3.5 text-center shadow-xl">
                   <dt className="mt-1.5 text-[12.5px] leading-snug text-ivory/85">{L(figure.label)}</dt>
-                  <dd dir="ltr" className="font-poster text-[1.8rem] !leading-none text-gold-300 md:text-[2.2rem]">{figure.value}</dd>
+                  <dd dir="ltr" className="font-poster text-[1.8rem] max-[374px]:text-[1.4rem] !leading-none text-gold-300 md:text-[2.2rem]">{figure.value}</dd>
                 </div>
               ))}
             </dl>

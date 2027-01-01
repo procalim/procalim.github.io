@@ -27,8 +27,8 @@ export const falafelPitch = {
   } satisfies Localized,
   /** The owner's figure from Instagram's own insights for the boats reel. */
   proof: {
-    ar: "29,000 مشاركة لفيديو قوارب الفلافل على إنستغرام",
-    en: "The falafel boats reel was shared 29,000 times on Instagram",
+    ar: "29,500 مشاركة لفيديو قوارب الفلافل على إنستغرام",
+    en: "The falafel boats reel was shared 29,500 times on Instagram",
   } satisfies Localized,
   body: {
     ar: "خلطة وحدة بتعملها ببيتك، وبتطلّع منها 28 أكلة. بتشكّلها وبتفرّزها لشهر، وبتخبزها وقت ما بدك.\nكل حصة فيها 30 غ بروتين أو أكتر، و600 سعرة أو أقل، والأرقام مكتوبة على كل وصفة.",

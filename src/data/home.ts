@@ -9,7 +9,7 @@ type TwoLines = { ar: [string, string]; en: [string, string] };
  * The home page's own words, in the order a visitor meets them: the promise
  * over the chef's photograph, the two books, a week of falafel, the chef, why
  * it works, the last offer. Figures are the books' own or the owner's; the
- * 29,000 shares and the followers come from Instagram's own insights.
+ * 29,500 shares and the followers come from Instagram's own insights.
  *
  * As in falafel-pitch.ts, no ingredient, amount or step may be written here.
  *
@@ -83,7 +83,7 @@ export const home = {
 
   /** The moving strip of proof. The readers' stars join it live. */
   proof: [
-    { ar: "29,000 مشاركة لفيديو قوارب الفلافل", en: "29,000 shares on the falafel boats reel" },
+    { ar: "29,500 مشاركة لفيديو قوارب الفلافل", en: "29,500 shares on the falafel boats reel" },
     { ar: "16,000+ متابع على إنستغرام", en: "16,000+ Instagram followers" },
     { ar: "11 سنة بالمطبخ", en: "11 years in kitchens" },
     { ar: "395 وصفة مصوّرة", en: "395 photographed recipes" },
@@ -118,7 +118,7 @@ export const home = {
     figures: [
       { value: "11", label: { ar: "سنة بالمطبخ", en: "years in kitchens" } },
       { value: "395", label: { ar: "وصفة بكتابي", en: "recipes in my cookbook" } },
-      { value: "29K", label: { ar: "مشاركة لفيديو الفلافل", en: "shares on one falafel reel" } },
+      { value: "29.5K", label: { ar: "مشاركة لفيديو الفلافل", en: "shares on one falafel reel" } },
     ] satisfies { value: string; label: Localized }[],
     followers: "16K+",
   },
